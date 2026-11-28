@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>ExcelSilience ES-CRISIS — Telemetria Executiva & 360°</title>
     <style>
         :root {
@@ -24,7 +24,7 @@
         .header-brand { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 16px; gap: 8px; flex-wrap: wrap; }
         .brand-title { font-size: 16px; font-weight: 800; color: var(--accent); }
         .brand-subtitle { font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
-        .badge-mode { background: rgba(56, 189, 248, 0.14); border: 1px solid var(--accent); color: var(--accent); padding: 5px 10px; border-radius: 20px; font-size: 10px; font-weight: 800; }
+        .badge-mode { background: rgba(168, 85, 247, 0.2); border: 1px solid #a855f7; color: #e9d5ff; padding: 5px 10px; border-radius: 20px; font-size: 10px; font-weight: 800; }
         .screen { display: none; animation: fadeIn 0.25s ease-in-out forwards; }
         .screen.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
@@ -84,7 +84,7 @@
             <div class="brand-title">ExcelSilience ES-CRISIS</div>
             <div class="brand-subtitle" id="lblHeaderSub">Prontidão Executiva C-I-R & Auditoria 360°</div>
         </div>
-        <button type="button" class="badge-mode" id="lblEnvBadge" onclick="toggleExecSandbox()" style="cursor:pointer;">PRODUÇÃO</button>
+        <span class="badge-mode">🧪 PASTA TESTE (24H)</span>
     </div>
 
     <!-- TELA 0: IDENTIFICAÇÃO + TERMO LGPD -->
@@ -158,7 +158,7 @@
             <div class="meter-bar"><div class="meter-fill" id="pbVoice"></div></div>
             <p id="lblVoiceStatus" style="font-size:11px; color:var(--muted); margin-bottom:8px; text-align:center;"></p>
             <button class="btn" id="btnStartVoice" onclick="recordVoice7s()">🔴 Gravar Voz (7s)</button>
-            <button class="btn btn-secondary" id="btnSkipVoice" style="display:none;" onclick="showScreen('scr-3-intro')">⏭️ Pular Voz / Seguir com Go/No-Go →</button>
+            <button class="btn btn-secondary" id="btnSkipVoice" onclick="showScreen('scr-3-intro')">⏭️ Pular Voz / Seguir com Go/No-Go →</button>
         </div>
     </div>
 
@@ -204,7 +204,7 @@
         <button class="btn no-print" onclick="location.reload()">Novo Check-in</button>
     </div>
 
-    <!-- TELA 360: AVALIAÇÃO 360° PROJETO ARISTÓTELES COM RÉGUAS 1 A 5 + NOTA QUALITATIVA -->
+    <!-- TELA 360: AVALIAÇÃO 360° PROJETO ARISTÓTELES COM RÉGUAS 1 A 5 -->
     <div id="scr-360" class="screen">
         <div class="card">
             <h3>🧭 Avaliação 360° Anti-Viés (Projeto Aristóteles)</h3>
@@ -231,7 +231,7 @@
                 <textarea id="txt360Note" rows="2" placeholder="Sugestão prática para os próximos 30 dias..."></textarea>
             </div>
             <button class="btn btn-green" onclick="submit360Response()">Enviar Avaliação 360° ✅</button>
-            <button class="btn btn-secondary" onclick="showScreen('scr-0')">Voltar</button>
+            <button class="btn btn-secondary" onclick="showScreen('scr-0')">← Voltar para o Check-in de Prontidão C-I-R</button>
         </div>
     </div>
 </div>
@@ -241,41 +241,11 @@
     const SUPABASE_KEY = "sb_publishable_o9kI6CRx6XzKNABTVef4Bw_dgaSyl3b";
     const urlParams = new URLSearchParams(window.location.search);
     const companyParam = (urlParams.get('company') || 'GROU').toUpperCase();
-    const urlSb = (urlParams.get('env') || '').toUpperCase() === 'SANDBOX' || urlParams.get('sandbox') === '1' || urlParams.get('teste') === 'true';
-    if (urlSb) { try { sessionStorage.setItem('es_crisis_sandbox', '1'); } catch (_) {} }
-    let envMode = (urlSb || (function(){ try { return sessionStorage.getItem('es_crisis_sandbox') === '1'; } catch(_) { return false; } })()) ? 'SANDBOX' : 'PRODUCAO';
+    const envMode = 'SANDBOX';
 
     function updateExecEnvUi() {
-        const isSb = envMode === 'SANDBOX';
-        const b = document.getElementById('lblEnvBadge');
-        b.innerText = isSb ? '🧪 MODO TESTE (CLIQUE P/ SAIR)' : 'PRODUÇÃO (CLIQUE P/ TESTAR)';
-        document.getElementById('btnSkipVoice').style.display = isSb ? 'block' : 'none';
-    }
-
-    async function toggleExecSandbox() {
-        if (envMode === 'SANDBOX') {
-            envMode = 'PRODUCAO';
-            try { sessionStorage.removeItem('es_crisis_sandbox'); } catch (_) {}
-            updateExecEnvUi();
-            return;
-        }
-        const pin = prompt('Digite o PIN de Teste / Demonstração (padrão: DEMO2026):');
-        if (!pin) return;
-        let ok = false;
-        try {
-            const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/verify_sandbox_pin`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` },
-                body: JSON.stringify({ p_company: companyParam, p_pin: pin.trim() })
-            });
-            if (res.ok) ok = Boolean(await res.json());
-        } catch (e) {
-            if (pin.trim() === 'DEMO2026') ok = true;
-        }
-        if (!ok) { alert('PIN inválido.'); return; }
-        envMode = 'SANDBOX';
-        try { sessionStorage.setItem('es_crisis_sandbox', '1'); } catch (_) {}
-        updateExecEnvUi();
+        const skip = document.getElementById('btnSkipVoice');
+        if (skip) skip.style.display = 'block';
     }
 
     let selectedContext = 'ROUTINE';
@@ -307,7 +277,8 @@
 
     function showScreen(id) {
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-        document.getElementById(id).classList.add('active');
+        const target = document.getElementById(id);
+        if (target) target.classList.add('active');
     }
 
     function selectContext(ctx) {
@@ -321,8 +292,8 @@
         const name = document.getElementById('txtName').value.trim();
         const role = document.getElementById('txtRole').value;
         const dept = document.getElementById('txtDept').value.trim() || 'Presidência';
-        if (!name) { alert('Informe seu nome.'); return; }
-        if (!document.getElementById('chkAuth').checked) { alert('Confirme o termo de participação.'); return; }
+        if (!name) { alert('Por favor, informe seu nome completo.'); return; }
+        if (!document.getElementById('chkAuth').checked) { alert('Por favor, confirme o termo voluntário de participação.'); return; }
         try {
             localStorage.setItem('es_exec_name', name);
             localStorage.setItem('es_exec_role', role);
@@ -330,12 +301,19 @@
         } catch (e) {}
         photoBase64 = null;
 
-        if (!withCamera) { showScreen('scr-2'); return; }
+        if (!withCamera) { 
+            showScreen('scr-2'); 
+            return; 
+        }
         showScreen('scr-1');
         try {
-            mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 480 } }, audio: false });
+            mediaStream = await navigator.mediaDevices.getUserMedia({ 
+                video: { facingMode: 'user', width: { ideal: 480 } }, 
+                audio: false 
+            });
             document.getElementById('webcamVideo').srcObject = mediaStream;
         } catch (e) {
+            console.warn('Câmera indisponível ou permissão negada, prosseguindo sem foto:', e);
             showScreen('scr-2');
         }
     }
@@ -366,14 +344,14 @@
         }
     }
 
-    async async function recordVoice7s() {
+    async function recordVoice7s() {
         const btn = document.getElementById('btnStartVoice');
         const skip = document.getElementById('btnSkipVoice');
         const lbl = document.getElementById('lblVoiceStatus');
         const pb = document.getElementById('pbVoice');
         const canvas = document.getElementById('canvasWave');
         btn.disabled = true;
-        skip.style.display = (envMode === 'SANDBOX') ? 'block' : 'none';
+        if (skip) skip.style.display = 'block';
         let secLeft = 7;
         lbl.innerText = `🎙️ Captando voz... ${secLeft}s restantes`;
 
@@ -441,7 +419,7 @@
                     btn.disabled = false;
                     btn.innerText = '🔄 Tentar Voz Novamente (7s)';
                     lbl.innerText = 'Voz baixa ou não detectada. Fale mais firme próximo ao aparelho ou siga para o teste visuomotor.';
-                    skip.style.display = 'block';
+                    if (skip) skip.style.display = 'block';
                     return;
                 }
                 const meanRms = rmsFrames.reduce((a, b) => a + b, 0) / rmsFrames.length;
@@ -457,7 +435,7 @@
             vsiScoreVal = null;
             btn.disabled = false;
             lbl.innerText = 'Microfone indisponível ou permissão negada. Siga para o desafio visuomotor.';
-            skip.style.display = 'block';
+            if (skip) skip.style.display = 'block';
         }
     }
 
@@ -626,7 +604,9 @@
             sel.innerHTML = rows.length
                 ? rows.map(c => `<option value="${c.id}">${c.leader_name} — ${c.managed_sector} (${c.cycle_label})</option>`).join('')
                 : '<option value="">Nenhum ciclo aberto (crie no Dashboard ES-CRISIS)</option>';
-        } catch (e) {}
+        } catch (e) {
+            sel.innerHTML = '<option value="">Erro ao carregar ciclos.</option>';
+        }
     }
 
     async function submit360Response() {
@@ -655,9 +635,11 @@
         });
         if (res.ok) {
             document.getElementById('txt360Note').value = '';
-            alert('Avaliação 360° registrada!');
+            alert('Avaliação 360° registrada com sucesso!');
             showScreen('scr-0');
-        } else alert('Erro ao enviar avaliação 360°.');
+        } else {
+            alert('Erro ao enviar avaliação 360°.');
+        }
     }
 </script>
 </body>
