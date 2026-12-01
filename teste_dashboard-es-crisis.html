@@ -1,430 +1,904 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ExcelSilience ES-CRISIS — Cockpit de Governança Executiva v5.2</title>
-    <style>
+ <head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline' blob: https://cdn.tailwindcss.com/3.4.17 https://unpkg.com/lucide@1.43.0/dist/umd/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/ https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/ https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/ https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.32.0/ https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/ https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://cdn.jsdelivr.net/npm/mathjs@12.4.3/lib/browser/ https://cdn.jsdelivr.net/npm/three@0.160.0/build/ https://cdn.jsdelivr.net/npm/tone@14.9.17/build/ https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/ https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/ https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/ https://cdn.jsdelivr.net/npm/cytoscape@3.34.3/dist/ https://unpkg.com/roughjs@4.6.6/bundled/;style-src 'self' 'unsafe-inline' https://fonts.googleapis.com/css https://fonts.googleapis.com/css2 https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/ https://cdn.jsdelivr.net/npm/iconoir@7.12.1/css/;img-src 'self' blob: data: https://unpkg.com/leaflet@1.9.4/dist/images/ https://cdn.jsdelivr.net/npm/heroicons@2.2.0/ https://lh3.googleusercontent.com https://contribution.usercontent.google.com https://lh3.google.com/rd-notebooklm/ https://lh3-dz.googleusercontent.com/notebooklm-qual/ https://lh3-dz.sandbox.google.com/rd-notebooklm-qual/ https://lh3-dy.googleusercontent.com/notebooklm/ https://lh3-dy.sandbox.google.com/rd-notebooklm/;font-src 'self' data: https://fonts.gstatic.com/s/ https://fonts.gstatic.com/l/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/fonts/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/fonts/ https://www.gstatic.com/external_hosted/katex/dist/fonts/;connect-src 'self' https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/ https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/ https://cdn.jsdelivr.net/npm/plotly.js@2.32.0/dist/topojson/;frame-src 'none';media-src 'self' blob: data:;object-src 'none';base-uri 'none';form-action 'none';worker-src 'self' blob:">
+  <script>document.addEventListener('securitypolicyviolation',function(e){try{var u=e.blockedURI||'',s=e.sourceFile||'';if(!/^https?:/i.test(u)||/^(chrome|moz|safari|safari-web)-extension(:|$)/i.test(s)){return;}window.parent.postMessage({version:'1.0',action:'ResourceBlocked',payload:{uri:u,directive:e.effectiveDirective||''}},'*');}catch(_){}});</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ExcelSilience SRT-RH — Check-in Anônimo de Prontidão</title>
+  <style>
         :root {
-            --bg: #030712;
-            --card: #0b1329;
-            --card-inner: #111c38;
-            --border: #1e293b;
-            --accent: #38bdf8;
-            --text: #f8fafc;
-            --muted: #94a3b8;
-            --green: #34d399;
-            --yellow: #fbbf24;
-            --purple: #c084fc;
-            --red: #f87171;
+            --bg-dark: #0b0f19;
+            --panel-bg: #151c2c;
+            --panel-border: #2a364f;
+            --input-bg: #0b0f19;
+            --input-border: #334155;
+            --text-main: #e2e8f0;
+            --text-sub: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent-cyan: #38bdf8;
+            --accent-cyan-hover: #0284c7;
+            --accent-green: #10b981;
+            --accent-green-bright: #34d399;
+            --accent-yellow: #f59e0b;
+            --accent-yellow-bright: #fbbf24;
+            --accent-red: #ef4444;
+            --accent-red-bright: #f87171;
+            --accent-purple: #a855f7;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { background: var(--bg); color: var(--text); padding: 20px; min-height: 100vh; }
-        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 18px; flex-wrap: wrap; gap: 12px; }
-        .header h1 { font-size: 20px; font-weight: 800; color: var(--accent); }
-        .header p { font-size: 11px; color: var(--muted); }
-        .btn { background: #1e293b; color: #fff; border: 1px solid var(--border); padding: 8px 13px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
-        .btn.active { background: #0284c7; border-color: var(--accent); }
-        .btn-accent { background: #0284c7; border-color: var(--accent); }
-        .btn-purple { background: #7e22ce; border: none; }
-        .btn-green { background: #059669; border: none; }
-        .btn-red { background: #b91c1c; border: none; }
+        body { background-color: var(--bg-dark); color: var(--text-main); display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 16px; }
+        .container { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 20px; width: 100%; max-width: 540px; padding: 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8); margin: auto 0; }
+        .header-box { text-align: center; margin-bottom: 16px; border-bottom: 1px solid var(--panel-border); padding-bottom: 14px; }
+        .header-box h1 { font-size: 1.3rem; color: var(--accent-cyan); font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+        .header-box p { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+        .badge-gov { background: rgba(56, 189, 248, 0.1); color: var(--accent-cyan); padding: 8px 12px; border-radius: 14px; font-size: 11px; font-weight: 700; display: block; margin-bottom: 14px; text-align: center; border: 1px solid rgba(56, 189, 248, 0.25); }
+        .badge-sandbox { background: rgba(168, 85, 247, 0.16); color: #e9d5ff; border: 1px solid var(--accent-purple); padding: 8px 12px; border-radius: 10px; font-size: 11px; font-weight: 800; text-align: center; margin-bottom: 14px; display: none; }
+        .window-banner { padding: 12px 14px; border-radius: 12px; font-size: 12px; margin-bottom: 14px; line-height: 1.45; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text-sub); }
+        .window-banner.blocked { background: rgba(239, 68, 68, 0.12); border-color: var(--accent-red); color: #fecaca; }
+        .window-banner.open { background: rgba(16, 185, 129, 0.12); border-color: var(--accent-green); color: #bbf7d0; }
 
-        .explanation-panel { background: var(--card); border: 1px solid #0284c7; border-radius: 14px; padding: 16px; margin-bottom: 18px; }
-        .exp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 10px; }
-        .exp-card { background: #070d19; border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 11px; color: var(--muted); line-height: 1.45; }
-        .exp-card b { color: #fff; display: block; margin-bottom: 4px; }
+        .step { display: none; animation: fadeIn 0.25s ease-in-out forwards; }
+        .step.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-        .filter-panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 18px; display: flex; flex-direction: column; gap: 10px; }
-        .filter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        input[type="date"], .input-box { background: #070d19; border: 1px solid var(--border); color: #fff; padding: 8px 10px; border-radius: 8px; font-size: 12px; outline: none; }
+        .form-group { margin-bottom: 14px; }
+        label { font-size: 11px; color: var(--accent-cyan); font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 6px; }
+        select, input[type="text"], textarea { width: 100%; padding: 12px 14px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 10px; color: #ffffff; font-size: 13px; outline: none; }
+        select:focus, input[type="text"]:focus, textarea:focus { border-color: var(--accent-cyan); }
 
-        .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 18px; }
-        .card-metric { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; text-align: center; }
-        .card-metric .lbl { font-size: 10px; color: var(--muted); font-weight: 800; text-transform: uppercase; }
-        .card-metric .val { font-size: 22px; font-weight: 800; margin-top: 4px; color: var(--accent); }
+        .chk-box { display: flex; align-items: flex-start; gap: 10px; background: var(--input-bg); padding: 12px; border-radius: 10px; border: 1px solid var(--input-border); margin-bottom: 14px; }
+        .chk-box input[type="checkbox"] { margin-top: 2px; accent-color: var(--accent-cyan-hover); width: 18px; height: 18px; cursor: pointer; flex-shrink: 0; }
+        .chk-box label { font-size: 11px; color: var(--text-sub); text-transform: none; line-height: 1.45; margin: 0; font-weight: 400; cursor: pointer; }
 
-        .panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 18px; overflow-x: auto; }
-        .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
-        .panel-title { font-size: 14px; font-weight: 800; }
+        .btn { width: 100%; padding: 14px; border: none; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; background: var(--accent-cyan-hover); color: #ffffff; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; text-transform: uppercase; }
+        .btn:hover:not(:disabled) { background: #0369a1; }
+        .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .btn-secondary { background: #1e293b; color: var(--text-sub); border: 1px solid var(--input-border); margin-top: 8px; }
+        .btn-ethics { background: rgba(168, 85, 247, 0.18); color: #e9d5ff; border: 1px solid var(--accent-purple); margin-top: 8px; }
+        .btn-green { background: #059669; color: #fff; }
 
-        table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 720px; }
-        th { text-align: left; padding: 10px 8px; color: var(--muted); font-size: 10px; text-transform: uppercase; border-bottom: 1px solid var(--border); }
-        td { padding: 10px 8px; border-bottom: 1px solid rgba(30, 41, 59, 0.7); vertical-align: middle; }
+        .ruler-card { background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+        .ruler-title { font-size: 12px; font-weight: 700; color: #fff; margin-bottom: 8px; line-height: 1.4; }
+        .ruler-wrap { display: flex; align-items: center; gap: 10px; }
+        .ruler-wrap input[type="range"] { flex: 1; accent-color: var(--accent-cyan); height: 6px; cursor: pointer; }
+        .ruler-val { min-width: 34px; text-align: center; font-weight: 800; font-size: 14px; color: var(--accent-cyan); background: #151c2c; border: 1px solid var(--panel-border); border-radius: 8px; padding: 4px 6px; }
+        .ruler-scale-labels { display: flex; justify-content: space-between; font-size: 10px; color: var(--text-muted); margin-top: 4px; }
 
-        .user-photo { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); cursor: pointer; }
-        .avatar-fallback { width: 42px; height: 42px; border-radius: 50%; background: #1e293b; color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 800; }
-        .badge { padding: 4px 8px; border-radius: 6px; font-size: 10px; font-weight: 800; display: inline-block; }
-        .b-GREEN { background: rgba(52, 211, 153, 0.16); color: var(--green); border: 1px solid var(--green); }
-        .b-YELLOW { background: rgba(251, 191, 36, 0.16); color: var(--yellow); border: 1px solid var(--yellow); }
-        .b-PURPLE { background: rgba(192, 132, 252, 0.16); color: var(--purple); border: 1px solid var(--purple); }
-        .b-RED { background: rgba(248, 113, 113, 0.16); color: var(--red); border: 1px solid var(--red); }
+        .yn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+        .yn-btn { padding: 10px; border-radius: 10px; border: 1px solid var(--input-border); background: #151c2c; color: var(--text-sub); font-weight: 800; font-size: 12px; cursor: pointer; }
+        .yn-btn.selected { background: rgba(56, 189, 248, 0.18); border-color: var(--accent-cyan); color: #fff; }
 
-        .easy-card { background: #070d19; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 8px; font-size: 12px; line-height: 1.5; }
-        .modal-backdrop { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+        .opt-chip { display: flex; align-items: flex-start; gap: 8px; background: #151c2c; border: 1px solid var(--input-border); border-radius: 8px; padding: 8px 10px; font-size: 11px; color: var(--text-sub); cursor: pointer; }
+        .opt-chip input { margin-top: 2px; accent-color: var(--accent-cyan); }
+
+        .meter-bar { width: 100%; height: 8px; background: #1e293b; border-radius: 4px; overflow: hidden; margin-top: 12px; }
+        .meter-fill { height: 100%; background: var(--accent-cyan); width: 0%; transition: width 0.2s linear; }
+        .audio-vis-box { width: 100%; height: 86px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 10px; margin-bottom: 14px; display: flex; align-items: center; justify-content: center; padding: 8px; }
+        canvas.audio-canvas { width: 100%; height: 100%; display: block; }
+
+        .game-box { width: 100%; height: 255px; background: var(--input-bg); border: 2px dashed var(--input-border); border-radius: 14px; position: relative; overflow: hidden; margin-bottom: 14px; touch-action: none; user-select: none; -webkit-user-select: none; }
+        .target-shape { position: absolute; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; font-size: 11px; color: #ffffff; user-select: none; touch-action: none; box-shadow: 0 0 18px rgba(255, 255, 255, 0.3); }
+        .shape-go { width: 68px; height: 68px; border-radius: 50%; background: var(--accent-green); border: 3px solid #a7f3d0; }
+        .shape-nogo { width: 66px; height: 66px; border-radius: 12px; background: var(--accent-red); border: 3px solid #fecaca; }
+
+        .sync-banner { padding: 12px; border-radius: 10px; font-size: 12px; font-weight: 700; text-align: center; margin-bottom: 14px; background: rgba(16, 185, 129, 0.15); color: var(--accent-green-bright); border: 1px solid var(--accent-green); }
+        .info-card { background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 12px; padding: 14px; margin-bottom: 12px; font-size: 12px; color: var(--text-sub); line-height: 1.5; }
+        .info-card h4 { color: var(--accent-cyan); font-size: 13px; margin-bottom: 6px; font-weight: 700; }
+
+        .benefit-item { background: #151c2c; border: 1px solid var(--input-border); border-radius: 10px; padding: 10px; margin-bottom: 8px; font-size: 11px; }
+        .benefit-btn { margin-top: 6px; background: rgba(56, 189, 248, 0.16); color: var(--accent-cyan); border: 1px solid rgba(56, 189, 248, 0.4); padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
+
+        .modal-backdrop { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.85); z-index: 999; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
         .modal-backdrop.active { display: flex; }
-        .modal-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; max-width: 360px; width: 100%; text-align: center; }
+        .modal-box { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 16px; max-width: 500px; width: 100%; padding: 20px; max-height: 90vh; overflow-y: auto; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--panel-border); padding-bottom: 10px; margin-bottom: 14px; }
+        .modal-header h3 { font-size: 15px; color: var(--accent-cyan); }
+        .modal-close { background: none; border: none; color: var(--text-muted); font-size: 22px; cursor: pointer; }
+        .tab-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+        .tab-pill { padding: 9px; border-radius: 8px; background: var(--input-bg); border: 1px solid var(--input-border); color: var(--text-muted); font-size: 11px; font-weight: 800; cursor: pointer; text-align: center; }
+        .tab-pill.active { background: #0284c7; color: #fff; border-color: var(--accent-cyan); }
+        .footer-brand { margin-top: 16px; text-align: center; font-size: 10px; color: var(--text-muted); border-top: 1px solid var(--panel-border); padding-top: 12px; }
     </style>
-</head>
-<body>
-
-<div class="header">
-    <div>
-        <h1>ExcelSilience ES-CRISIS — Cockpit de Governança C-Suite</h1>
-        <p id="lblSub">Fórmula ((C+I+R)+MIN(C,I,R))/4 • Conferência Visual (30d) • Auditoria 360° Projeto Aristóteles</p>
+ </head>
+ <body>
+  <div class="container">
+   <div class="header-box">
+    <h1>ExcelSilience SRT-RH</h1>
+    <p id="lblHeaderCompany">Telemetria Preventiva Anônima &amp; Escuta NR-05</p>
+   </div>
+   <div id="sandboxBanner" class="badge-sandbox">
+    🧪 <b>PASTA TESTE / HOMOLOGAÇÃO (SEM TRAVAS 24H | N ≥ 1)</b> — Ambiente exclusivo para demos (não usar em clientes)
+   </div>
+   <span class="badge-gov">🔒 100% ANÔNIMO • ZERO CÂMERA • QUÓRUM LGPD (N ≥ 5) • PARTICIPAÇÃO FACULTATIVA</span>
+   <div id="windowBanner" class="window-banner">⏳ Verificando janela de horário permitida no servidor...</div>
+   <!-- PASSO 1: INÍCIO & TERMO TRABALHISTA / LGPD -->
+   <div id="stepForm" class="step active">
+    <div class="form-group">
+     <label for="txtDept">Seu Setor / Departamento (GHE):</label> <select id="txtDept"> <option value="">-- Selecione o setor --</option> <option value="TI">TI / Tecnologia &amp; Sistemas</option> <option value="Comercial / Vendas">Comercial / Vendas</option> <option value="Financeiro">Financeiro &amp; Contabilidade</option> <option value="Operações / Logística">Operações / Logística</option> <option value="Recursos Humanos">Recursos Humanos / DHO</option> <option value="Atendimento">Atendimento &amp; Suporte</option> <option value="Produção">Produção &amp; Fábrica</option> </select>
     </div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <span class="btn" style="background:rgba(168,85,247,0.2); border-color:#a855f7; color:#e9d5ff;">🧪 PASTA TESTE (N ≥ 1 • 24H)</span>
-        <button class="btn btn-green" id="btnOpenExecTest" onclick="openExecTestApp()">🚀 Abrir App Executivo Sem Travas</button>
-        <button class="btn" onclick="copy360Link()">🔗 Copiar Link 360°</button>
-        <button class="btn btn-purple" onclick="runEasy360()">⚡ Motor E.A.S.Y. (Gemini)</button>
-        <button class="btn btn-accent" onclick="loadAll()">🔄 Atualizar</button>
+    <div class="form-group">
+     <label for="txtShiftName">Turno:</label> <select id="txtShiftName"> <option value="Comercial">Comercial (8h / 17h)</option> <option value="Manhã">Turno 1 — Manhã</option> <option value="Tarde">Turno 2 — Tarde</option> <option value="Noite">Turno 3 — Noite</option> </select>
     </div>
-</div>
-
-<!-- GUIA TÁTICO DAS VARIÁVEIS (SEM VFC SIMULADA / SEM PUPILOMETRIA) -->
-<div class="explanation-panel">
-    <div style="font-size:12px; font-weight:800; color:var(--accent);">📘 GUIA DE TELEMETRIA EXECUTIVA & PROJETO ARISTÓTELES</div>
-    <div class="exp-grid">
-        <div class="exp-card"><b>🧠 Controle (Vetor C)</b>Controle inibitório pré-frontal (NO-GO), estabilidade de latência (jitter) e Segurança Psicológica no 360°.</div>
-        <div class="exp-card"><b>⚡ Intencionalidade (Vetor I)</b>Agilidade e clareza cognitiva (GO!), cômputo integral de omissões e clareza/impacto no 360°.</div>
-        <div class="exp-card"><b>🎙️ Resiliência (Vetor R)</b>Estabilidade bioacústica vocal (VSI válido) e ritmo sustentável/confiabilidade no 360°.</div>
-        <div class="exp-card"><b>🛡️ Regra do Elo Mais Fraco</b>Score = ((C + I + R) + MIN(C, I, R)) / 4. O menor vetor limita a prontidão e define a prioridade E.A.S.Y.</div>
-        <div class="exp-card"><b>📷 Conferência Visual (30d)</b>Foto opcional exclusiva para identificação visual pelo CEO, com descarte automático em 30 dias (LGPD Art. 11, II, "e").</div>
+    <div class="form-group" id="sandboxWindowGroup" style="display:none;">
+     <label for="selSandboxWindow">🧪 Janela Simulada (exclusivo Sandbox para testar Delta 8h→17h):</label> <select id="selSandboxWindow"> <option value="ENTRADA_8H">☀️ Simular Entrada (8h)</option> <option value="SAIDA_17H">🌇 Simular Saída (17h)</option> <option value="AVULSO">⏱️ Avulso</option> </select>
     </div>
-</div>
-
-<!-- FILTROS -->
-<div class="filter-panel">
-    <div class="filter-row">
-        <input type="date" id="startDate" onchange="applyFilters()">
-        <input type="date" id="endDate" onchange="applyFilters()">
-        <button class="btn" id="pToday" onclick="setQuickPeriod('today', this)">Hoje</button>
-        <button class="btn" id="p7d" onclick="setQuickPeriod('7d', this)">7 Dias</button>
-        <button class="btn" id="p30d" onclick="setQuickPeriod('30d', this)">30 Dias</button>
-        <button class="btn active" id="pAll" onclick="setQuickPeriod('all', this)">Todo Histórico</button>
+    <div class="chk-box">
+     <input type="checkbox" id="chkAuth" checked> <label for="chkAuth"> <b>Termo Trabalhista &amp; LGPD:</b> Participação <b>100% facultativa</b>, sem registro de recusa e sem qualquer reflexo disciplinar, salarial ou de ponto. Realizada dentro do expediente normal. Não há captura de foto, nome ou CPF; os indicadores agregados (N ≥ 5) apoiam ações preventivas da NR-01 e NR-17, sem finalidade clínica ou diagnóstica. </label>
     </div>
-    <div class="filter-row">
-        <span style="font-size:11px; color:var(--muted); font-weight:700;">STATUS:</span>
-        <button class="btn active" id="stALL" onclick="setStatusFilter('ALL', this)">Todos</button>
-        <button class="btn" id="stGREEN" onclick="setStatusFilter('GREEN', this)">🟢 Verde</button>
-        <button class="btn" id="stYELLOW" onclick="setStatusFilter('YELLOW', this)">🟡 Amarelo</button>
-        <button class="btn" id="stPURPLE" onclick="setStatusFilter('PURPLE', this)">🟣 Roxo</button>
-        <button class="btn" id="stRED" onclick="setStatusFilter('RED', this)">🔴 Vermelho</button>
+    <div class="chk-box">
+     <input type="checkbox" id="chkAccessExempt"> <label for="chkAccessExempt"> <b>Acessibilidade / Isenção Motora ou Vocal:</b> Caso tenha limitação de fala, visão ou mobilidade, marque aqui para pular testes físicos com isenção total (ou optar por não participar sem qualquer registro). </label>
     </div>
-</div>
-
-<div class="metrics-grid">
-    <div class="card-metric"><div class="lbl">Aferições</div><div class="val" id="mTotal">0</div></div>
-    <div class="card-metric"><div class="lbl">🟢 Verde</div><div class="val" style="color:var(--green);" id="mGreen">0</div></div>
-    <div class="card-metric"><div class="lbl">🟡 Amarelo</div><div class="val" style="color:var(--yellow);" id="mYellow">0</div></div>
-    <div class="card-metric"><div class="lbl">🟣 Roxo</div><div class="val" style="color:var(--purple);" id="mPurple">0</div></div>
-    <div class="card-metric"><div class="lbl">🔴 Vermelho</div><div class="val" style="color:var(--red);" id="mRed">0</div></div>
-    <div class="card-metric"><div class="lbl">Média ES-Crisis</div><div class="val" id="mAvgEs">--</div></div>
-    <div class="card-metric"><div class="lbl">Média Latência</div><div class="val" id="mAvgLat">--</div></div>
-    <div class="card-metric"><div class="lbl">Ciclos 360°</div><div class="val" id="mCycles">0</div></div>
-</div>
-
-<div class="panel">
-    <div class="panel-header"><div class="panel-title">🧠 Análise Dinâmica E.A.S.Y. (Gemini + Livro ExcelSilience Corporate OS)</div></div>
-    <div id="easyOutBox"><div class="easy-card">Clique em <b>Motor E.A.S.Y. (Gemini)</b> para cruzar C, I, R, 360° e desgaste da área liderada.</div></div>
-    <div id="easyHistoryExec" style="margin-top:10px;"></div>
-</div>
-
-<div class="panel">
-    <div class="panel-header"><div class="panel-title">Aferições Executivas (Vetores C, I, R • Sem VFC Simulada)</div></div>
-    <table>
-        <thead>
-            <tr>
-                <th>Data / Empresa</th>
-                <th>Executivo</th>
-                <th>Conferência Visual (30d)</th>
-                <th>Área / Contexto</th>
-                <th>Voz VSI</th>
-                <th>Latência / Veto</th>
-                <th>C / I / R (ES-Crisis)</th>
-                <th>Gargalo & Status</th>
-            </tr>
-        </thead>
-        <tbody id="tblExecBody"></tbody>
-    </table>
-</div>
-
-<div class="panel">
-    <div class="panel-header">
-        <div class="panel-title">🧭 Auditoria 360° Anti-Viés (Projeto Aristóteles)</div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <input class="input-box" id="cLabel" placeholder="Ciclo (ex: Q4-2026)">
-            <input class="input-box" id="cLeader" placeholder="Nome do Líder">
-            <input class="input-box" id="cRole" placeholder="Cargo">
-            <input class="input-box" id="cSector" placeholder="Setor Liderado">
-            <button class="btn btn-green" onclick="createCycle360()">+ Abrir Ciclo 360°</button>
-        </div>
+    <button id="btnStartCheckin" class="btn" onclick="startCheckinFlow()">Iniciar Checagem Anônima (30s) 🚀</button> <button class="btn btn-ethics" onclick="openWhistleModal()">🛡️ Canal de Denúncias &amp; Escuta Segura (NR-05) — 24h</button> <button class="btn btn-secondary" onclick="openModal('helpModal')">❓ Como funciona o anonimato e seus direitos?</button>
+   </div>
+   <!-- PASSO 2: VOZ BRUTA (SEM AGC/SUPRESSÃO) -->
+   <div id="stepVoz" class="step">
+    <h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:8px; font-size:15px;">🎙️ Captação Vocal (7 segundos)</h3>
+    <p style="font-size:12px; text-align:center; color:var(--text-muted); margin-bottom:10px;">Leia em voz natural no microfone (sem filtros automáticos de ganho):</p>
+    <div style="background:var(--input-bg); padding:14px; border-radius:12px; text-align:center; font-weight:700; color:var(--accent-yellow-bright); margin-bottom:14px; border:1px solid var(--input-border); font-size:13px;">"Iniciando atividade hoje com foco, clareza e atenção."</div>
+    <div class="audio-vis-box">
+     <canvas id="audioCanvas" class="audio-canvas"></canvas>
     </div>
-    <table>
-        <thead>
-            <tr>
-                <th>Ciclo / Líder</th>
-                <th>Setor</th>
-                <th>ES-360° (C/I/R)</th>
-                <th>Equipe (N≥5) / Pares / Auto</th>
-                <th>Seg. Psicológica / Confiabilidade</th>
-                <th>Alerta 17h Setor</th>
-                <th>Contradições & Ação</th>
-            </tr>
-        </thead>
-        <tbody id="tbl360Body"></tbody>
-    </table>
-</div>
-
-<div id="photoModal" class="modal-backdrop" onclick="this.classList.remove('active')">
-    <div class="modal-box" onclick="event.stopPropagation()">
-        <h3 style="color:var(--accent); font-size:14px; margin-bottom:10px;" id="pmTitle">Conferência Visual</h3>
-        <img id="pmImg" src="" style="width:220px; height:220px; border-radius:14px; object-fit:cover; border:2px solid var(--accent); margin-bottom:10px;">
-        <p id="pmExpiry" style="font-size:11px; color:var(--muted); margin-bottom:10px;"></p>
-        <button class="btn" onclick="document.getElementById('photoModal').classList.remove('active')">Fechar</button>
+    <p id="audioHint" style="font-size:11px; text-align:center; color:var(--text-muted); margin-bottom:10px;"></p>
+    <button id="btnRec" class="btn" onclick="runAudioTest()">🔴 Gravar Voz (7s)</button> <button id="btnSkipAudio" class="btn btn-secondary" style="display:none;" onclick="skipAudioAndContinue()">⏭️ Pular Áudio / Seguir com teste visuomotor →</button>
+    <div class="meter-bar">
+     <div class="meter-fill" id="progressAudio"></div>
     </div>
-</div>
-
-<script>
+   </div>
+   <!-- PASSO 3: GO/NO-GO ACESSÍVEL (16 RODADAS BALANCEADAS) -->
+   <div id="stepInstruction" class="step">
+    <h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:12px; font-size:15px;">🎯 Teste de Atenção e Controle de Impulso</h3>
+    <div class="info-card">
+     <p style="color:var(--accent-green-bright); margin-bottom:8px;">● <b>CÍRCULO VERDE (✓ GO!):</b> Toque o mais rápido possível.</p>
+     <p style="color:var(--accent-red-bright);">■ <b>QUADRADO VERMELHO (✕ NO-GO!):</b> NÃO toque! Aguarde desaparecer.</p>
+    </div>
+    <button class="btn" onclick="startGame()">Iniciar 16 Rodadas 🎯</button>
+   </div>
+   <div id="stepBolinhas" class="step">
+    <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-bottom:8px; font-weight:700;">
+     <span>Rodada: <b id="lblRound" style="color:var(--accent-cyan);">1 / 16</b></span> <span>Erros / Omissões: <b id="lblErrors" style="color:var(--accent-red-bright);">0</b></span>
+    </div>
+    <div class="game-box" id="gameArea"></div>
+   </div>
+   <!-- PASSO 4 (SEXTA-FEIRA SEMANAL OU SANDBOX): RÉGUAS 1 A 5 + 12 OPÇÕES -->
+   <div id="stepWeeklyQuestions" class="step">
+    <h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:6px; font-size:15px;">📏 Pulso Semanal de Condições de Trabalho</h3>
+    <p style="font-size:11px; text-align:center; color:var(--text-muted); margin-bottom:14px;">Aparece apenas 1x por semana (Sexta-feira). Responda usando as réguas de 1 a 5 — sem digitação aberta para proteger seu anonimato.</p>
+    <div class="ruler-card">
+     <div class="ruler-title">1. Você sentiu que conseguiu descansar o suficiente antes de iniciar esta semana de trabalho?</div>
+     <div class="ruler-wrap">
+      <input type="range" id="rngPreWeekRest" min="1" max="5" step="1" value="3" oninput="document.getElementById('valPreWeekRest').innerText=this.value"> <span class="ruler-val" id="valPreWeekRest">3</span>
+     </div>
+     <div class="ruler-scale-labels">
+      <span>1 • Quase nada</span><span>3 • Razoável</span><span>5 • Totalmente</span>
+     </div>
+    </div>
+    <div class="ruler-card">
+     <div class="ruler-title">2. Esse local de trabalho pode ser melhor?</div>
+     <div class="yn-row">
+      <button type="button" class="yn-btn" id="btnImproveYes" onclick="setImproveChoice(true)">Sim, pode melhorar</button> <button type="button" class="yn-btn" id="btnImproveNo" onclick="setImproveChoice(false)">Não, está adequado</button>
+     </div>
+     <div id="improveOptionsBox" style="display:none; margin-top:10px;">
+      <div style="font-size:11px; color:var(--accent-cyan); font-weight:700;">Marque uma ou mais opções que precisam de melhoria:</div>
+      <div class="options-grid" id="improvementGrid">
+       <label class="opt-chip"><input type="checkbox" value="CHEFIA"> Chefia / Liderança</label> <label class="opt-chip"><input type="checkbox" value="CONFORTO"> Conforto / Mobiliário</label> <label class="opt-chip"><input type="checkbox" value="TEMPERATURA"> Temperatura / Ventilação</label> <label class="opt-chip"><input type="checkbox" value="COLEGAS"> Relacionamento com colegas</label> <label class="opt-chip"><input type="checkbox" value="VOLUME_METAS"> Volume de trabalho / Metas</label> <label class="opt-chip"><input type="checkbox" value="AUTONOMIA_PAUSAS"> Autonomia ou pausas</label> <label class="opt-chip"><input type="checkbox" value="CLAREZA_TAREFAS"> Clareza nas tarefas</label> <label class="opt-chip"><input type="checkbox" value="RUIDO_ILUMINACAO_EQUIP"> Ruído / Iluminação / Equip.</label> <label class="opt-chip"><input type="checkbox" value="COMUNICACAO_APOIO"> Comunicação / Treinamento</label> <label class="opt-chip"><input type="checkbox" value="OUTRO_OUVIDORIA" onchange="if(this.checked) document.getElementById('btnOutroOuvidoria').style.display='flex';"> Outro (Canal NR-05)</label>
+      </div>
+      <button type="button" id="btnOutroOuvidoria" class="btn btn-ethics" style="display:none; margin-top:10px; font-size:11px; padding:10px;" onclick="openWhistleModal()"> 🛡️ Abrir Canal de Escuta Segura (NR-05) para relatar em sigilo </button>
+     </div>
+    </div>
+    <div class="ruler-card">
+     <div class="ruler-title">3. Ritmo e volume de demandas desta semana (1 = Excessivo / 5 = Equilibrado):</div>
+     <div class="ruler-wrap">
+      <input type="range" id="rngDemands" min="1" max="5" step="1" value="3" oninput="document.getElementById('valDemands').innerText=this.value"> <span class="ruler-val" id="valDemands">3</span>
+     </div>
+     <div class="ruler-scale-labels">
+      <span>1 • Sobrecarregado</span><span>5 • Equilibrado</span>
+     </div>
+    </div>
+    <div class="ruler-card">
+     <div class="ruler-title">4. Autonomia para organizar tarefas e fazer pausas (1 = Nenhuma / 5 = Plena):</div>
+     <div class="ruler-wrap">
+      <input type="range" id="rngAutonomy" min="1" max="5" step="1" value="3" oninput="document.getElementById('valAutonomy').innerText=this.value"> <span class="ruler-val" id="valAutonomy">3</span>
+     </div>
+     <div class="ruler-scale-labels">
+      <span>1 • Sem autonomia</span><span>5 • Plena</span>
+     </div>
+    </div>
+    <div class="ruler-card">
+     <div class="ruler-title">5. Clareza sobre prioridades e o que se espera do seu trabalho (1 a 5):</div>
+     <div class="ruler-wrap">
+      <input type="range" id="rngClarity" min="1" max="5" step="1" value="3" oninput="document.getElementById('valClarity').innerText=this.value"> <span class="ruler-val" id="valClarity">3</span>
+     </div>
+     <div class="ruler-scale-labels">
+      <span>1 • Confuso</span><span>5 • Total clareza</span>
+     </div>
+    </div>
+    <div class="ruler-card">
+     <div class="ruler-title">6. Apoio prático da liderança e equipe quando há gargalos (1 a 5):</div>
+     <div class="ruler-wrap">
+      <input type="range" id="rngSupport" min="1" max="5" step="1" value="3" oninput="document.getElementById('valSupport').innerText=this.value"> <span class="ruler-val" id="valSupport">3</span>
+     </div>
+     <div class="ruler-scale-labels">
+      <span>1 • Sem apoio</span><span>5 • Forte apoio</span>
+     </div>
+    </div>
+    <button class="btn btn-green" onclick="submitWeeklyAndFinish()">Concluir e Enviar Anonimamente ✅</button>
+   </div>
+   <!-- PASSO 5: CONFIRMAÇÃO NEUTRA (ZERO PRESCRIÇÃO DE PAUSAS / ZERO ATO MÉDICO) -->
+   <div id="stepResult" class="step">
+    <div id="syncStatus" class="sync-banner">⏳ Enviando participação anônima...</div>
+    <div class="info-card" style="border-color: var(--accent-green);">
+     <h4>✅ Participação Anônima Registrada (30s)</h4>
+     <p id="resNeutralMsg">Obrigado por participar. Seus indicadores não identificam você e serão exibidos ao RH apenas de forma agregada por setor quando houver quórum mínimo (N ≥ 5), para apoiar melhorias na organização do trabalho.</p>
+     <p style="margin-top:8px; font-size:11px; color:var(--text-muted);" id="resDept">Setor: --</p>
+    </div>
+    <!-- NOVO BOTÃO OPCIONAL: PULSO SEMANAL (SEM FORÇAR O CHECK-IN) -->
+    <div class="info-card" style="border-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.05);">
+     <h4>📏 Pulso Semanal Opcional (Condições de Trabalho)</h4>
+     <p style="margin-bottom:8px; font-size:11px; color:var(--text-sub);">Deseja avaliar o ritmo semanal, autonomia e apoio da liderança? (Opcional, 1x por semana).</p>
+     <button type="button" class="btn btn-secondary" style="border-color:var(--accent-cyan); color:#fff;" onclick="openWeeklyRulers()">Responder Pulso Semanal (1 min) →</button>
+    </div>
+    <div class="info-card">
+     <h4>🛡️ Canais Confidenciais &amp; Programas de Apoio</h4>
+     <p style="margin-bottom:8px;">Caso queira registrar uma situação específica em sigilo ou acessar os benefícios corporativos:</p>
+     <button class="btn btn-ethics" onclick="openWhistleModal()">🛡️ Abrir Canal de Denúncias / Escuta NR-05</button> <button class="btn btn-secondary" onclick="loadCompanyBenefits()">🎁 Ver Programas &amp; Benefícios de Apoio</button>
+     <div id="benefitsListBox" style="margin-top:10px; display:none;"></div>
+    </div>
+    <div class="info-card">
+     <h4>📏 Avaliação Rápida de Experiência (Opcional — Melhora do App)</h4>
+     <div class="ruler-title" style="font-size:11px;">Clareza e facilidade de uso (1 a 5):</div>
+     <div class="ruler-wrap" style="margin-bottom:8px;">
+      <input type="range" id="rngUxClarity" min="1" max="5" value="5" oninput="this.nextElementSibling.innerText=this.value"> <span class="ruler-val">5</span>
+     </div>
+     <div class="ruler-title" style="font-size:11px;">Confiança no anonimato da ferramenta (1 a 5):</div>
+     <div class="ruler-wrap" style="margin-bottom:10px;">
+      <input type="range" id="rngUxTrust" min="1" max="5" value="5" oninput="this.nextElementSibling.innerText=this.value"> <span class="ruler-val">5</span>
+     </div>
+     <button id="btnSendUx" class="btn btn-secondary" onclick="submitPilotFeedback()">Enviar Avaliação Opcional</button>
+    </div>
+    <button class="btn" onclick="location.reload()">Concluir</button>
+   </div>
+   <!-- MODAL CANAL DE DENÚNCIAS & ESCUTA NR-05 -->
+   <div id="whistleModal" class="modal-backdrop">
+    <div class="modal-box">
+     <div class="modal-header">
+      <h3>🛡️ Canal de Escuta Segura &amp; Denúncias (NR-05 / Lei 14.457)</h3>
+      <button class="modal-close" onclick="closeModal('whistleModal')">×</button>
+     </div>
+     <div class="tab-pills">
+      <button class="tab-pill active" id="tabBtnReport" onclick="switchWhistleTab('report')">📝 Novo Relato</button> <button class="tab-pill" id="tabBtnCheck" onclick="switchWhistleTab('check')">🔍 Consultar Protocolo</button>
+     </div>
+     <div id="whistleTabReport">
+      <p style="font-size:11px; color:var(--text-sub); margin-bottom:12px; line-height:1.45;">Base isolada da telemetria, sem captura de IP ou identificação. Relatos envolvendo chefia são direcionados exclusivamente ao Comitê de Ética.</p>
+      <div class="form-group">
+       <label>Setor relacionado:</label> <input type="text" id="denSector" placeholder="Ex.: Operações, Comercial, TI">
+      </div>
+      <div class="form-group">
+       <label>Categoria:</label> <select id="denCategory"> <option value="PRESSAO_ABUSIVA_METAS">Pressão Abusiva / Metas Inexequíveis</option> <option value="ASSEDIO_MORAL">Assédio Moral</option> <option value="ASSEDIO_SEXUAL">Assédio Sexual</option> <option value="DISCRIMINACAO">Discriminação</option> <option value="CONFLITO_LIDERANCA">Conflito com Liderança</option> <option value="ERGONOMIA_CONDICAO_INSEGURA">Ergonomia / Condição Insegura</option> <option value="DESCONFORTO_FERRAMENTA_APP">Desconforto / Pressão de Uso da Ferramenta</option> <option value="OUTRO">Outro motivo</option> </select>
+      </div>
+      <div class="form-group">
+       <label>Envolve liderança? (Opcional — bloqueia chefia local)</label> <input type="text" id="denLeaderRole" placeholder="Ex.: Coordenação / Gerência (deixe em branco se não houver)">
+      </div>
+      <div class="form-group">
+       <label>Relato confidencial:</label> <textarea id="denDesc" rows="3" placeholder="Descreva os fatos sem precisar se identificar..."></textarea>
+      </div>
+      <button class="btn btn-ethics" id="btnSubmitWhistle" onclick="sendWhistleblowerReport()">Enviar Relato Sigiloso &amp; Gerar Protocolo 🔒</button>
+      <div id="denResultBox" style="margin-top:10px; font-size:12px; display:none;"></div>
+     </div>
+     <div id="whistleTabCheck" style="display:none;">
+      <div class="form-group">
+       <label>Consultar Andamento pelo Protocolo (sem login):</label>
+       <div style="display:flex; gap:8px;">
+        <input type="text" id="denLookupCode" placeholder="Ex.: DEN-4821-A"> <button class="btn" style="width:auto; padding:0 16px;" onclick="lookupProtocol()">Consultar</button>
+       </div>
+      </div>
+      <div id="denLookupResult" style="font-size:12px; color:var(--text-sub); line-height:1.5;"></div>
+     </div>
+    </div>
+   </div>
+   <!-- MODAL DE AJUDA LGPD & DIREITOS -->
+   <div id="helpModal" class="modal-backdrop">
+    <div class="modal-box">
+     <div class="modal-header">
+      <h3>❓ Privacidade, Direitos Trabalhistas &amp; LGPD</h3>
+      <button class="modal-close" onclick="closeModal('helpModal')">×</button>
+     </div>
+     <div style="font-size:12px; color:var(--text-sub); line-height:1.55;">
+      <ul style="padding-left:18px;">
+       <li><b>Zero Câmera e Zero Identificação:</b> Não há foto, nome, CPF ou gravação persistente de áudio.</li>
+       <li><b>Quórum Mínimo N ≥ 5:</b> O RH só vê médias do setor quando houver pelo menos 5 participações.</li>
+       <li><b>Participação Facultativa:</b> Não há registro de recusa nem uso para controle de ponto, metas ou punições.</li>
+       <li><b>Sem Diagnóstico Médico:</b> A ferramenta mede apenas atenção/voz agregada para prevenção e melhoria de ambiente.</li>
+      </ul>
+     </div>
+    </div>
+   </div>
+   <div class="footer-brand">
+    <b>ExcelSilience SRT-RH</b> • Ferramenta Complementar de Prevenção e Escuta (NR-01 / NR-17 / NR-05)
+   </div>
+  </div>
+  <script>
     const SUPABASE_URL = "https://uywfcrhryrzmhrukxgaf.supabase.co";
     const SUPABASE_KEY = "sb_publishable_o9kI6CRx6XzKNABTVef4Bw_dgaSyl3b";
+
     const urlParams = new URLSearchParams(window.location.search);
-    const currentCompany = (urlParams.get('company') || 'TODAS').toUpperCase();
+    const companyParam = (urlParams.get('company') || 'EXCELSILIENCE').toUpperCase();
+    const sectorParam = urlParams.get('sector') || '';
     const envMode = 'SANDBOX';
-    let allExecs = [];
-    let selectedStatus = 'ALL';
 
-    function sbHeaders() {
-        return { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` };
+    let windowAllowed = true;
+    let showWeeklyQuestions = true;
+    let detectedShiftWindow = 'AVULSO';
+
+    let roundPlan = [];
+    let reactionTimes = [];
+    let greenLapses = 0;
+    let vetoErrors = 0;
+    let currentRound = 0;
+    const totalRounds = 16;
+    let ballTimer = null;
+    let ballSpawnTime = 0;
+    let isRoundProcessing = false;
+    let checkinSubmitted = false;
+
+    let sessionStartMs = performance.now();
+    let audioRetryCount = 0;
+    let audioQualityOk = false;
+    let vsiScoreVal = null;
+    let canImproveChoice = null;
+    let computedRt = 480;
+    let lastBand = 'GREEN';
+
+    function applyEnvUi() {
+        document.getElementById('sandboxBanner').style.display = 'block';
+        document.getElementById('sandboxWindowGroup').style.display = 'block';
+        document.getElementById('btnSkipAudio').style.display = 'flex';
     }
-
-    function isAllCompanies() {
-        return currentCompany === 'TODAS' || currentCompany === 'ALL' || !currentCompany;
-    }
-
-    function getTestExecAppFile() {
-        const fname = (window.location.pathname.split('/').pop() || '');
-        return fname.startsWith('teste_') ? 'teste_index-es-crisis.html' : 'index-es-crisis.html';
-    }
-
-    function openExecTestApp() {
-        const base = window.location.href.split('?')[0].replace(/[^/]*$/, getTestExecAppFile());
-        const comp = isAllCompanies() ? 'GROU' : currentCompany;
-        window.open(`${base}?company=${encodeURIComponent(comp)}`, '_blank');
-    }
-
-    function copy360Link() {
-        const base = window.location.href.split('?')[0].replace(/[^/]*$/, getTestExecAppFile());
-        const comp = isAllCompanies() ? 'GROU' : currentCompany;
-        const link = `${base}?company=${encodeURIComponent(comp)}&mode=360`;
-        if (navigator.clipboard) navigator.clipboard.writeText(link);
-        alert('Link da Avaliação 360° copiado:\n' + link);
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-        document.getElementById('lblSub').innerText = `${currentCompany} • Fórmula ((C+I+R)+MIN)/4 • Conferência Visual (30d)`;
-        loadAll();
+    window.addEventListener('DOMContentLoaded', async () => {
+        document.getElementById('lblHeaderCompany').innerText = `${companyParam} • Check-in Anônimo & Escuta NR-05`;
+        applyEnvUi();
+        const savedDept = sectorParam || localStorage.getItem('srt_rh_dept');
+        if (savedDept) {
+            const sel = document.getElementById('txtDept');
+            for (const opt of sel.options) {
+                if (opt.value.toLowerCase().replace(/[^a-z0-9]/g, '_') === savedDept.toLowerCase() || opt.value.toLowerCase() === savedDept.toLowerCase()) {
+                    sel.value = opt.value;
+                    break;
+                }
+            }
+            document.getElementById('denSector').value = sel.value || savedDept;
+        }
+        await checkServerWindow();
     });
 
-    async function loadAll() {
-        const execUrl = isAllCompanies()
-            ? `${SUPABASE_URL}/rest/v1/es_crisis_exec_checkins?environment_mode=eq.${envMode}&order=created_at.desc&limit=100`
-            : `${SUPABASE_URL}/rest/v1/es_crisis_exec_checkins?company=eq.${encodeURIComponent(currentCompany)}&environment_mode=eq.${envMode}&order=created_at.desc&limit=100`;
+    async function checkServerWindow() {
+        const banner = document.getElementById('windowBanner');
+        const btn = document.getElementById('btnStartCheckin');
+        // Modo Teste 24h 100% liberado sem PIN e sem travas de horário
+        windowAllowed = true;
+        detectedShiftWindow = 'AVULSO';
+        showWeeklyQuestions = false; // Não trava o check-in rápido de 30s
 
-        const easyUrl = isAllCompanies()
-            ? `${SUPABASE_URL}/rest/v1/easy_ai_analyses?analysis_scope=in.(ES_CRISIS_360,ES_CRISIS_LIDER)&order=created_at.desc&limit=5`
-            : `${SUPABASE_URL}/rest/v1/easy_ai_analyses?company=eq.${encodeURIComponent(currentCompany)}&analysis_scope=in.(ES_CRISIS_360,ES_CRISIS_LIDER)&order=created_at.desc&limit=5`;
-
-        const [execRes, auditRes, easyRes] = await Promise.allSettled([
-            fetch(execUrl, { headers: sbHeaders() }).then(r => r.ok ? r.json() : []),
-            fetch(`${SUPABASE_URL}/rest/v1/rpc/get_es_crisis_360_audit`, { method: 'POST', headers: sbHeaders(), body: JSON.stringify({ p_company: isAllCompanies() ? 'ALL' : currentCompany, p_env: envMode }) }).then(r => r.ok ? r.json() : []),
-            fetch(easyUrl, { headers: sbHeaders() }).then(r => r.ok ? r.json() : [])
-        ]);
-
-        allExecs = execRes.status === 'fulfilled' && Array.isArray(execRes.value) ? execRes.value : [];
-        const audits = auditRes.status === 'fulfilled' && Array.isArray(auditRes.value) ? auditRes.value : [];
-        const easyHist = easyRes.status === 'fulfilled' && Array.isArray(easyRes.value) ? easyRes.value : [];
-
-        applyFilters();
-        renderAudits(audits);
-        renderEasyHistoryExec(easyHist);
+        banner.className = 'window-banner open';
+        banner.innerHTML = '🧪 <b>Modo Demonstração / Teste Ativo (24h):</b> Check-in de 30s liberado 24h sem senhas.';
+        btn.disabled = false;
     }
 
-    function setQuickPeriod(p, btn) {
-        document.querySelectorAll('#pToday, #p7d, #p30d, #pAll').forEach(b => b.classList.remove('active'));
-        if (btn) btn.classList.add('active');
-        const today = new Date();
-        const fmt = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-        if (p === 'today') {
-            document.getElementById('startDate').value = fmt(today);
-            document.getElementById('endDate').value = fmt(today);
-        } else if (p === '7d') {
-            const d = new Date(); d.setDate(today.getDate() - 7);
-            document.getElementById('startDate').value = fmt(d);
-            document.getElementById('endDate').value = fmt(today);
-        } else if (p === '30d') {
-            const d = new Date(); d.setDate(today.getDate() - 30);
-            document.getElementById('startDate').value = fmt(d);
-            document.getElementById('endDate').value = fmt(today);
-        } else {
-            document.getElementById('startDate').value = '';
-            document.getElementById('endDate').value = '';
-        }
-        applyFilters();
+    function openModal(id) { document.getElementById(id).classList.add('active'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+    function showStep(stepId) {
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        document.getElementById(stepId).classList.add('active');
     }
 
-    function setStatusFilter(st, btn) {
-        selectedStatus = st;
-        document.querySelectorAll('#stALL, #stGREEN, #stYELLOW, #stPURPLE, #stRED').forEach(b => b.classList.remove('active'));
-        if (btn) btn.classList.add('active');
-        applyFilters();
-    }
-
-    function applyFilters() {
-        const sVal = document.getElementById('startDate').value;
-        const eVal = document.getElementById('endDate').value;
-        const filtered = allExecs.filter(r => {
-            if (selectedStatus !== 'ALL' && (r.status || 'GREEN').toUpperCase() !== selectedStatus) return false;
-            if (sVal || eVal) {
-                const dt = new Date(r.created_at);
-                const dStr = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
-                if (sVal && dStr < sVal) return false;
-                if (eVal && dStr > eVal) return false;
-            }
-            return true;
-        });
-        renderExecs(filtered);
-    }
-
-    function renderExecs(list) {
-        document.getElementById('mTotal').innerText = list.length;
-        document.getElementById('mGreen').innerText = list.filter(r => r.status === 'GREEN').length;
-        document.getElementById('mYellow').innerText = list.filter(r => r.status === 'YELLOW').length;
-        document.getElementById('mPurple').innerText = list.filter(r => r.status === 'PURPLE').length;
-        document.getElementById('mRed').innerText = list.filter(r => r.status === 'RED').length;
-        const validEs = list.filter(r => r.es_crisis_score != null);
-        document.getElementById('mAvgEs').innerText = validEs.length
-            ? (validEs.reduce((a, r) => a + Number(r.es_crisis_score), 0) / validEs.length).toFixed(2) : '--';
-        document.getElementById('mAvgLat').innerText = list.length
-            ? Math.round(list.reduce((a, r) => a + Number(r.reaction_time_ms || 0), 0) / list.length) + ' ms' : '--';
-
-        const tb = document.getElementById('tblExecBody');
-        tb.innerHTML = '';
-        if (!list.length) {
-            tb.innerHTML = `<tr><td colspan="8" style="color:var(--muted); text-align:center;">Nenhum check-in executivo encontrado no ambiente ${envMode}.</td></tr>`;
+    function startCheckinFlow() {
+        if (!windowAllowed && envMode === 'PRODUCAO') {
+            alert('Check-in indisponível fora do horário do turno.');
             return;
         }
-        list.forEach(r => {
-            const initial = (r.exec_name || 'E').charAt(0).toUpperCase();
-            const expStr = r.photo_expires_at ? new Date(r.photo_expires_at).toLocaleDateString('pt-BR') : '30 dias';
-            const photoHtml = r.photo_url
-                ? `<img src="${r.photo_url}" class="user-photo" alt="Foto visual" onclick="openPhotoModal('${r.exec_name}','${r.photo_url}','${expStr}')"><br><small style="color:var(--muted);">Expira: ${expStr}</small>`
-                : `<div class="avatar-fallback">${initial}</div><small style="color:var(--muted);">${r.face_verification_mode || 'Sem foto'}</small>`;
-            const ctxInfo = r.context_type === 'PRE_MEETING' ? `<br><small style="color:var(--yellow);">⚡ Pré-Reunião: ${r.meeting_topic || 'Geral'}</small>` : '';
+        const dept = document.getElementById('txtDept').value.trim();
+        if (!dept) { alert('Por favor, selecione seu setor.'); return; }
+        if (!document.getElementById('chkAuth').checked) { alert('Confirme o termo de participação facultativa e anônima.'); return; }
+        localStorage.setItem('srt_rh_dept', dept);
+        document.getElementById('denSector').value = dept;
+        sessionStartMs = performance.now();
+        if (envMode === 'SANDBOX') {
+            detectedShiftWindow = document.getElementById('selSandboxWindow').value || 'AVULSO';
+        }
 
-            tb.innerHTML += `<tr>
-                <td>${new Date(r.created_at).toLocaleString('pt-BR')}<br><small style="color:var(--accent);">${r.company}</small></td>
-                <td><b>${r.exec_name}</b><br><small style="color:var(--muted);">${r.exec_role}</small></td>
-                <td>${photoHtml}</td>
-                <td>${r.managed_sector}${ctxInfo}</td>
-                <td>${r.audio_quality_ok ? ('VSI ' + r.vsi_score) : 'Sem áudio válido'}</td>
-                <td>${r.reaction_time_ms ?? '--'} ms<br><small>Veto: ${r.veto_errors ?? 0} | Lapsos: ${r.green_lapses ?? 0}</small></td>
-                <td>C:${r.score_c ?? '-'} I:${r.score_i ?? '-'} R:${r.score_r ?? '-'}<br><b>ES: ${r.es_crisis_score ?? '--'}</b></td>
-                <td><span class="badge b-${r.status || 'GREEN'}">${r.status || 'GREEN'}</span><br><small>Elo: ${r.weakest_vector || '-'}</small></td>
-            </tr>`;
-        });
-    }
-
-    function openPhotoModal(name, src, exp) {
-        document.getElementById('pmTitle').innerText = `Conferência Visual — ${name}`;
-        document.getElementById('pmImg').src = src;
-        document.getElementById('pmExpiry').innerText = `Descarte automático LGPD (Art. 11, II, "e") programado para: ${exp}`;
-        document.getElementById('photoModal').classList.add('active');
-    }
-
-    function renderAudits(list) {
-        document.getElementById('mCycles').innerText = list.length;
-        const tb = document.getElementById('tbl360Body');
-        tb.innerHTML = '';
-        if (!list.length) {
-            tb.innerHTML = `<tr><td colspan="7" style="color:var(--muted); text-align:center;">Nenhum ciclo 360° aberto.</td></tr>`;
+        if (document.getElementById('chkAccessExempt').checked) {
+            audioQualityOk = false;
+            vsiScoreVal = null;
+            computedRt = 480;
+            if (showWeeklyQuestions) showStep('stepWeeklyQuestions');
+            else submitTelemetryFinal();
             return;
         }
-        list.forEach(c => {
-            const btnClose = c.status === 'ABERTO'
-                ? `<br><button class="btn btn-red" style="padding:3px 7px; font-size:10px; margin-top:4px;" onclick="closeCycle360('${c.cycle_id}')">Fechar Ciclo</button>`
-                : `<br><small style="color:var(--muted);">[FECHADO]</small>`;
-            tb.innerHTML += `<tr>
-                <td><b>${c.leader_name}</b><br><small>${c.cycle_label} • ${c.leader_role}</small></td>
-                <td>${c.managed_sector}</td>
-                <td><b>${c.es_360_score ?? '--'}</b> (C:${c.c_360 ?? '-'} I:${c.i_360 ?? '-'} R:${c.r_360 ?? '-'})</td>
-                <td>Eq: ${c.equipe_quorum_ok ? c.media_equipe_protegida : 'N<5'} | Par: ${c.media_pares ?? '--'} | Auto: ${c.media_auto ?? '--'}</td>
-                <td>Seg.Psic: ${c.media_psych_safety ?? 'N<5'} | Conf.: ${c.media_reliability ?? 'N<5'}</td>
-                <td>${c.area_pct_alerta_17h != null ? c.area_pct_alerta_17h + '%' : '--'}</td>
-                <td>${(c.detector_contradicoes || []).join(', ') || 'Sem alertas'}${btnClose}</td>
-            </tr>`;
-        });
+        showStep('stepVoz');
     }
 
-    async function createCycle360() {
-        const comp = isAllCompanies() ? 'GROU' : currentCompany;
-        const payload = {
-            company: comp,
-            cycle_label: document.getElementById('cLabel').value.trim() || 'Ciclo Atual',
-            leader_name: document.getElementById('cLeader').value.trim(),
-            leader_role: document.getElementById('cRole').value.trim() || 'Diretor',
-            managed_sector: document.getElementById('cSector').value.trim() || 'Geral'
-        };
-        if (!payload.leader_name) { alert('Informe o nome do líder.'); return; }
-        await fetch(`${SUPABASE_URL}/rest/v1/es_crisis_360_cycles`, { method: 'POST', headers: sbHeaders(), body: JSON.stringify(payload) });
-        document.getElementById('cLeader').value = '';
-        loadAll();
-    }
+    async function runAudioTest() {
+        const btn = document.getElementById('btnRec');
+        const skipBtn = document.getElementById('btnSkipAudio');
+        const hint = document.getElementById('audioHint');
+        const progress = document.getElementById('progressAudio');
+        const canvas = document.getElementById('audioCanvas');
+        btn.disabled = true;
+        btn.innerText = '🎙️ Captando voz (7s)... Fale em tom natural';
+        hint.innerText = '';
+        skipBtn.style.display = (envMode === 'SANDBOX') ? 'flex' : 'none';
 
-    async function closeCycle360(cycleId) {
-        await fetch(`${SUPABASE_URL}/rest/v1/es_crisis_360_cycles?id=eq.${cycleId}`, {
-            method: 'PATCH', headers: sbHeaders(),
-            body: JSON.stringify({ status: 'FECHADO', closed_at: new Date().toISOString() })
-        });
-        loadAll();
-    }
-
-    async function runEasy360() {
-        const box = document.getElementById('easyOutBox');
-        box.innerHTML = '<div class="easy-card">⏳ Consultando Motor E.A.S.Y. (Gemini)...</div>';
         try {
-            const res = await fetch(`${SUPABASE_URL}/functions/v1/easy-gemini-engine`, {
-                method: 'POST', headers: sbHeaders(),
+            const audioStream = await navigator.mediaDevices.getUserMedia({
+                audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+            });
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const analyser = audioCtx.createAnalyser();
+            audioCtx.createMediaStreamSource(audioStream).connect(analyser);
+            analyser.fftSize = 1024;
+            const timeData = new Float32Array(analyser.fftSize);
+            const freqData = new Uint8Array(analyser.frequencyBinCount);
+
+            const rmsFrames = [];
+            const f0Frames = [];
+            let animId = null;
+
+            function estimatePitchHz(buf, sampleRate) {
+                let rms = 0;
+                for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
+                rms = Math.sqrt(rms / buf.length);
+                if (rms < 0.015) return { rms, f0: null };
+                let bestOffset = -1, bestCorr = 0;
+                const minLag = Math.floor(sampleRate / 350);
+                const maxLag = Math.floor(sampleRate / 70);
+                for (let lag = minLag; lag <= maxLag; lag++) {
+                    let corr = 0;
+                    for (let i = 0; i < buf.length - lag; i++) corr += buf[i] * buf[i + lag];
+                    if (corr > bestCorr) { bestCorr = corr; bestOffset = lag; }
+                }
+                return { rms, f0: bestOffset > 0 ? sampleRate / bestOffset : null };
+            }
+
+            const ctx = canvas.getContext('2d');
+            function drawEq() {
+                animId = requestAnimationFrame(drawEq);
+                analyser.getFloatTimeDomainData(timeData);
+                analyser.getByteFrequencyData(freqData);
+                const est = estimatePitchHz(timeData, audioCtx.sampleRate);
+                if (est.rms >= 0.015) {
+                    rmsFrames.push(est.rms);
+                    if (est.f0) f0Frames.push(est.f0);
+                }
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                const barWidth = (canvas.width / 32);
+                for (let i = 0; i < 32; i++) {
+                    const barHeight = (freqData[i] / 255) * canvas.height * 0.9;
+                    ctx.fillStyle = '#38bdf8';
+                    ctx.fillRect(i * barWidth, canvas.height - barHeight, barWidth - 2, barHeight);
+                }
+            }
+            drawEq();
+
+            let p = 0;
+            const timer = setInterval(() => {
+                p += 14.3;
+                progress.style.width = Math.min(100, p) + '%';
+                if (p >= 100) {
+                    clearInterval(timer);
+                    if (animId) cancelAnimationFrame(animId);
+                    audioStream.getTracks().forEach(t => t.stop());
+                    audioCtx.close();
+
+                    if (rmsFrames.length < 10) {
+                        audioRetryCount++;
+                        audioQualityOk = false;
+                        vsiScoreVal = null;
+                        btn.disabled = false;
+                        btn.innerText = '🔄 Áudio insuficiente — Tentar novamente (7s)';
+                        hint.innerText = 'Silêncio ou volume baixo detectado. Nenhum número foi inventado — repita ou siga sem voz.';
+                        skipBtn.style.display = 'flex';
+                        return;
+                    }
+
+                    const meanRms = rmsFrames.reduce((a, b) => a + b, 0) / rmsFrames.length;
+                    let ampDiff = 0;
+                    for (let i = 1; i < rmsFrames.length; i++) ampDiff += Math.abs(rmsFrames[i] - rmsFrames[i - 1]);
+                    const relShimmer = (ampDiff / rmsFrames.length) / Math.max(0.001, meanRms);
+
+                    let relJitter = 0.05;
+                    if (f0Frames.length >= 5) {
+                        const meanF0 = f0Frames.reduce((a, b) => a + b, 0) / f0Frames.length;
+                        let fDiff = 0;
+                        for (let i = 1; i < f0Frames.length; i++) fDiff += Math.abs(f0Frames[i] - f0Frames[i - 1]);
+                        relJitter = (fDiff / f0Frames.length) / Math.max(50, meanF0);
+                    }
+
+                    audioQualityOk = true;
+                    vsiScoreVal = Number(Math.min(5.0, Math.max(1.0, 1.40 + relJitter * 3.5 + relShimmer * 1.9)).toFixed(2));
+                    btn.innerText = '✅ Captação Vocal Concluída';
+                    setTimeout(() => showStep('stepInstruction'), 700);
+                }
+            }, 1000);
+        } catch (err) {
+            audioRetryCount++;
+            audioQualityOk = false;
+            vsiScoreVal = null;
+            btn.disabled = false;
+            btn.innerText = '🔄 Microfone bloqueado — Tentar novamente';
+            hint.innerText = 'Microfone indisponível. Nenhuma nota simulada será gerada.';
+            skipBtn.style.display = 'flex';
+        }
+    }
+
+    function skipAudioAndContinue() {
+        audioQualityOk = false;
+        vsiScoreVal = null;
+        showStep('stepInstruction');
+    }
+
+    function buildBalancedRounds() {
+        const arr = [];
+        for (let i = 0; i < 11; i++) arr.push(true);
+        for (let i = 0; i < 5; i++) arr.push(false);
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function startGame() {
+        checkinSubmitted = false;
+        isRoundProcessing = false;
+        reactionTimes = [];
+        greenLapses = 0;
+        vetoErrors = 0;
+        currentRound = 0;
+        roundPlan = buildBalancedRounds();
+        if (ballTimer) { clearTimeout(ballTimer); ballTimer = null; }
+        document.getElementById('lblErrors').innerText = '0';
+        showStep('stepBolinhas');
+        nextRound();
+    }
+
+    function nextRound() {
+        if (ballTimer) { clearTimeout(ballTimer); ballTimer = null; }
+        if (currentRound >= totalRounds) {
+            finishVisuomotor();
+            return;
+        }
+        const isGo = roundPlan[currentRound];
+        currentRound++;
+        isRoundProcessing = false;
+        document.getElementById('lblRound').innerText = `${currentRound} / ${totalRounds}`;
+        const area = document.getElementById('gameArea');
+        area.innerHTML = '';
+
+        const el = document.createElement('div');
+        el.className = 'target-shape ' + (isGo ? 'shape-go' : 'shape-nogo');
+        el.innerHTML = isGo ? '<span>✓</span><span>GO!</span>' : '<span>✕</span><span>NO-GO!</span>';
+
+        const maxX = Math.max(40, (area.clientWidth || 300) - 76);
+        const maxY = Math.max(40, (area.clientHeight || 200) - 76);
+        el.style.left = Math.max(10, Math.floor(Math.random() * maxX)) + 'px';
+        el.style.top = Math.max(10, Math.floor(Math.random() * maxY)) + 'px';
+        ballSpawnTime = performance.now();
+
+        function handleHit(e) {
+            if (e) { try { e.preventDefault(); e.stopPropagation(); } catch (_) {} }
+            if (isRoundProcessing) return;
+            const rt = Math.round(performance.now() - ballSpawnTime);
+            if (rt < 100) return;
+            isRoundProcessing = true;
+            if (ballTimer) { clearTimeout(ballTimer); ballTimer = null; }
+            if (isGo) reactionTimes.push(rt);
+            else {
+                vetoErrors++;
+                document.getElementById('lblErrors').innerText = vetoErrors + greenLapses;
+            }
+            area.innerHTML = '';
+            setTimeout(nextRound, 260);
+        }
+
+        el.addEventListener('pointerdown', handleHit, { passive: false });
+        area.appendChild(el);
+
+        ballTimer = setTimeout(() => {
+            if (isRoundProcessing) return;
+            isRoundProcessing = true;
+            area.innerHTML = '';
+            if (isGo) {
+                greenLapses++;
+                reactionTimes.push(1050);
+                document.getElementById('lblErrors').innerText = vetoErrors + greenLapses;
+            }
+            setTimeout(nextRound, 260);
+        }, 1050);
+    }
+
+    function finishVisuomotor() {
+        computedRt = reactionTimes.length > 0
+            ? Math.round(reactionTimes.reduce((a, b) => a + b, 0) / reactionTimes.length)
+            : 480;
+
+        // Conclui imediatamente o check-in de 30s
+        submitTelemetryFinal();
+    }
+
+    function setImproveChoice(canImprove) {
+        canImproveChoice = canImprove;
+        document.getElementById('btnImproveYes').classList.toggle('selected', canImprove === true);
+        document.getElementById('btnImproveNo').classList.toggle('selected', canImprove === false);
+        document.getElementById('improveOptionsBox').style.display = canImprove ? 'block' : 'none';
+    }
+
+    function openWeeklyRulers() {
+        showWeeklyQuestions = true;
+        showStep('stepWeeklyQuestions');
+    }
+
+    function submitWeeklyAndFinish() {
+        showWeeklyQuestions = true;
+        checkinSubmitted = false; // permite salvar as réguas no mesmo registro
+        submitTelemetryFinal();
+    }
+
+    async function submitTelemetryFinal() {
+        if (checkinSubmitted) return;
+        checkinSubmitted = true;
+        showStep('stepResult');
+
+        const dept = document.getElementById('txtDept').value.trim() || 'Geral';
+        const shiftName = document.getElementById('txtShiftName').value;
+        document.getElementById('resDept').innerText = `Setor: ${dept} • Empresa: ${companyParam} • Ambiente: ${envMode}`;
+
+        let weeklyPayload = {};
+        if (showWeeklyQuestions) {
+            const tags = [];
+            document.querySelectorAll('#improvementGrid input[type="checkbox"]:checked').forEach(cb => tags.push(cb.value));
+            weeklyPayload = {
+                pre_week_rest_score: Number(document.getElementById('rngPreWeekRest').value),
+                can_improve_workplace: canImproveChoice,
+                improvement_tags: canImproveChoice ? tags : [],
+                org_demands_score: Number(document.getElementById('rngDemands').value),
+                org_autonomy_score: Number(document.getElementById('rngAutonomy').value),
+                org_clarity_score: Number(document.getElementById('rngClarity').value),
+                org_support_score: Number(document.getElementById('rngSupport').value),
+            };
+        }
+
+        const syncEl = document.getElementById('syncStatus');
+
+        try {
+            const efRes = await fetch(`${SUPABASE_URL}/functions/v1/ingest-telemetry`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` },
                 body: JSON.stringify({
-                    company: isAllCompanies() ? 'ALL' : currentCompany,
-                    cadence_type: 'SOB_DEMANDA',
-                    analysis_scope: 'ES_CRISIS_360',
+                    module_type: 'SRT_RH',
+                    company: companyParam,
+                    sector: dept,
+                    shift_name: shiftName,
+                    shift_window: detectedShiftWindow,
+                    reaction_time_ms: computedRt,
+                    veto_errors: vetoErrors,
+                    green_lapses: greenLapses,
+                    audio_quality_ok: audioQualityOk,
+                    vsi_score: vsiScoreVal,
                     environment_mode: envMode,
-                    days: 30
+                    ...weeklyPayload
                 })
             });
-            const data = await res.json();
-            if (!res.ok || !data.ok) throw new Error(data.error || 'Edge Function não publicada');
-            const a = data.analysis;
-            box.innerHTML = `
-                <div class="easy-card"><b>E — Examine:</b> ${a.easy_e_examination}</div>
-                <div class="easy-card"><b>A — Adapt:</b> ${a.easy_a_adaptation}</div>
-                <div class="easy-card"><b>S — Systematize:</b> ${a.easy_s_systematization}</div>
-                <div class="easy-card"><b>Y — Yardstick:</b> ${a.easy_y_yardstick}</div>
-            `;
-            loadAll();
+            if (efRes.ok) {
+                syncEl.innerText = '✅ Participação anônima registrada com segurança no servidor!';
+                return;
+            }
+            if (efRes.status === 403) {
+                const blockedJson = await efRes.json();
+                syncEl.innerText = `⛔ ${blockedJson.reason || 'Fora da janela permitida.'}`;
+                syncEl.style.background = 'rgba(239, 68, 68, 0.15)';
+                syncEl.style.color = '#fca5a5';
+                return;
+            }
+        } catch (e) {
+            console.warn('Edge Function indisponível, usando RPC protegido v5.1:', e);
+        }
+
+        try {
+            const vsiSt = audioQualityOk && vsiScoreVal !== null ? `Captação vocal válida (VSI ${vsiScoreVal})` : 'Sem medição vocal válida';
+            let status = 'GREEN';
+            if (vetoErrors >= 2 || computedRt >= 800 || greenLapses >= 3 || (audioQualityOk && vsiScoreVal >= 4.4)) status = 'RED';
+            else if (audioQualityOk && vsiScoreVal >= 3.41) status = 'PURPLE';
+            else if (computedRt >= 650 || vetoErrors === 1 || greenLapses >= 1 || (audioQualityOk && vsiScoreVal >= 2.8)) status = 'YELLOW';
+            lastBand = status;
+
+            const rpcRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/submit_srt_rh_telemetry_v51`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` },
+                body: JSON.stringify({
+                    p_company: companyParam,
+                    p_sector: dept,
+                    p_shift_name: shiftName,
+                    p_shift_window: detectedShiftWindow,
+                    p_reaction_time_ms: computedRt,
+                    p_veto_errors: vetoErrors,
+                    p_green_lapses: greenLapses,
+                    p_audio_quality_ok: audioQualityOk,
+                    p_vsi_score: vsiScoreVal,
+                    p_vsi_status: vsiSt,
+                    p_status: status,
+                    p_action: 'Participação anônima registrada para análise agregada (N >= 5).',
+                    p_org_demands: weeklyPayload.org_demands_score ?? null,
+                    p_org_autonomy: weeklyPayload.org_autonomy_score ?? null,
+                    p_org_clarity: weeklyPayload.org_clarity_score ?? null,
+                    p_org_support: weeklyPayload.org_support_score ?? null,
+                    p_pre_week_rest_score: weeklyPayload.pre_week_rest_score ?? null,
+                    p_can_improve_workplace: weeklyPayload.can_improve_workplace ?? null,
+                    p_improvement_tags: weeklyPayload.improvement_tags ?? null,
+                    p_environment_mode: envMode,
+                    p_is_demo_test: envMode === 'SANDBOX',
+                    p_demo_session_tag: envMode === 'SANDBOX' ? 'SANDBOX' : null
+                })
+            });
+
+            if (rpcRes.ok) {
+                syncEl.innerText = '✅ Participação anônima registrada com sucesso!';
+            } else {
+                const errTxt = await rpcRes.text();
+                syncEl.innerText = errTxt.includes('CHECKIN_BLOQUEADO_HORARIO')
+                    ? '⛔ Envio bloqueado: fora do horário permitido pela empresa.'
+                    : '⚠️ Não foi possível sincronizar agora.';
+                syncEl.style.background = 'rgba(245, 158, 11, 0.15)';
+                syncEl.style.color = '#fbbf24';
+            }
         } catch (err) {
-            box.innerHTML = `<div class="easy-card" style="border-color:var(--yellow);">⚠️ ${err.message}</div>`;
+            syncEl.innerText = '⚠️ Falha de rede ao enviar.';
+            syncEl.style.background = 'rgba(245, 158, 11, 0.15)';
+            syncEl.style.color = '#fbbf24';
         }
     }
 
-    function renderEasyHistoryExec(list) {
-        const box = document.getElementById('easyHistoryExec');
-        if (!list.length) { box.innerHTML = ''; return; }
-        box.innerHTML = '<div style="font-size:11px; color:var(--muted); margin-bottom:6px;">Últimas análises E.A.S.Y. executivas arquivadas:</div>' +
-            list.map(a => `<div class="easy-card"><b>${new Date(a.created_at).toLocaleString('pt-BR')} (${a.company})</b><br><b>E:</b> ${a.easy_e_examination}<br><b>A:</b> ${a.easy_a_adaptation}</div>`).join('');
+    function openWhistleModal() {
+        const currentDept = document.getElementById('txtDept').value.trim();
+        if (currentDept && !document.getElementById('denSector').value) {
+            document.getElementById('denSector').value = currentDept;
+        }
+        openModal('whistleModal');
+    }
+
+    function switchWhistleTab(tab) {
+        document.getElementById('tabBtnReport').classList.toggle('active', tab === 'report');
+        document.getElementById('tabBtnCheck').classList.toggle('active', tab === 'check');
+        document.getElementById('whistleTabReport').style.display = tab === 'report' ? 'block' : 'none';
+        document.getElementById('whistleTabCheck').style.display = tab === 'check' ? 'block' : 'none';
+    }
+
+    async function sendWhistleblowerReport() {
+        const sec = document.getElementById('denSector').value.trim() || document.getElementById('txtDept').value || 'Geral';
+        const cat = document.getElementById('denCategory').value;
+        const leader = document.getElementById('denLeaderRole').value.trim();
+        const desc = document.getElementById('denDesc').value.trim();
+        const box = document.getElementById('denResultBox');
+        if (desc.length < 10) { alert('Descreva o relato com pelo menos 10 caracteres.'); return; }
+
+        try {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/submit_whistleblower_report`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` },
+                body: JSON.stringify({
+                    p_company: companyParam,
+                    p_target_sector: sec,
+                    p_category: cat,
+                    p_reported_leader_role: leader || null,
+                    p_description: desc
+                })
+            });
+            if (res.ok) {
+                const code = await res.json();
+                box.style.display = 'block';
+                box.innerHTML = `<div style="padding:10px; border-radius:8px; background:rgba(16,185,129,0.15); border:1px solid #10b981; color:#bbf7d0;">
+                    ✅ Relato registrado em sigilo absoluto!<br>
+                    <b>Protocolo anônimo: <span id="lblProtoCode" style="font-size:15px; color:#fff;">${code}</span></b><br>
+                    <button type="button" class="benefit-btn" onclick="navigator.clipboard && navigator.clipboard.writeText('${code}'); alert('Protocolo ${code} copiado!')">📋 Copiar Protocolo</button>
+                </div>`;
+                document.getElementById('denDesc').value = '';
+            }
+        } catch (e) {
+            alert('Erro ao enviar relato sigiloso.');
+        }
+    }
+
+    async function lookupProtocol() {
+        const code = document.getElementById('denLookupCode').value.trim();
+        const out = document.getElementById('denLookupResult');
+        if (!code) return;
+        try {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/check_whistleblower_protocol`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` },
+                body: JSON.stringify({ p_protocol_code: code })
+            });
+            if (res.ok) {
+                const rows = await res.json();
+                const row = Array.isArray(rows) ? rows[0] : rows;
+                if (!row) { out.innerText = 'Protocolo não encontrado.'; return; }
+                out.innerHTML = `<b>Status:</b> ${row.status}<br><b>Resposta do Comitê:</b> ${row.committee_public_reply || 'Em análise pelo Comitê de Ética.'}<br><b>Medida:</b> ${row.resolution_action || 'Aguardando conclusão.'}`;
+            }
+        } catch (e) {
+            out.innerText = 'Erro ao consultar protocolo.';
+        }
+    }
+
+    async function loadCompanyBenefits() {
+        const box = document.getElementById('benefitsListBox');
+        box.style.display = 'block';
+        box.innerHTML = '⏳ Carregando programas...';
+        try {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/company_benefits?is_active=eq.true&or=(company.eq.${encodeURIComponent(companyParam)},company.eq.EXCELSILIENCE)&select=*`, {
+                headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }
+            });
+            const data = res.ok ? await res.json() : [];
+            if (!data.length) { box.innerHTML = 'Consulte o RH para os programas ativos da sua unidade.'; return; }
+            box.innerHTML = '';
+            data.forEach(b => {
+                const div = document.createElement('div');
+                div.className = 'benefit-item';
+                div.innerHTML = `<b style="color:var(--accent-cyan);">${b.benefit_name}</b> (${b.provider_name || 'Interno'})<br>${b.description}<br><button type="button" class="benefit-btn">Acessar com Sigilo 🔗</button>`;
+                div.querySelector('button').onclick = () => logBenefitEngagement(b.id, b.access_url);
+                box.appendChild(div);
+            });
+        } catch (e) {
+            box.innerHTML = 'Programas temporariamente indisponíveis.';
+        }
+    }
+
+    async function logBenefitEngagement(benefitId, accessUrl) {
+        const dept = document.getElementById('txtDept').value.trim() || 'Geral';
+        try {
+            await fetch(`${SUPABASE_URL}/rest/v1/benefit_engagement_logs`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Prefer': 'return=minimal' },
+                body: JSON.stringify({
+                    company: companyParam,
+                    benefit_id: benefitId,
+                    sector: dept,
+                    shift_window: detectedShiftWindow,
+                    trigger_band: lastBand,
+                    environment_mode: envMode
+                })
+            });
+        } catch (e) {}
+        if (accessUrl && accessUrl.startsWith('http')) window.open(accessUrl, '_blank', 'noopener,noreferrer');
+        else alert('Acesso sigiloso registrado! Consulte o portal de benefícios do RH para agendamento.');
+    }
+
+    async function submitPilotFeedback() {
+        const btn = document.getElementById('btnSendUx');
+        btn.disabled = true;
+        btn.innerText = 'Enviando...';
+        const dept = document.getElementById('txtDept').value.trim() || 'Geral';
+        const dur = Math.max(10, Math.round((performance.now() - sessionStartMs) / 1000));
+        try {
+            await fetch(`${SUPABASE_URL}/rest/v1/rh_pilot_ux_metrics`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Prefer': 'return=minimal' },
+                body: JSON.stringify({
+                    company: companyParam,
+                    sector: dept,
+                    completed: true,
+                    duration_sec: dur,
+                    audio_retry_count: audioRetryCount,
+                    audio_failed: !audioQualityOk,
+                    clarity_rating: Number(document.getElementById('rngUxClarity').value),
+                    trust_rating: Number(document.getElementById('rngUxTrust').value)
+                })
+            });
+            btn.innerText = '✅ Obrigado pela avaliação!';
+        } catch (e) {
+            btn.disabled = false;
+            btn.innerText = 'Tentar novamente';
+        }
     }
 </script>
-</body>
+ </body>
 </html>
