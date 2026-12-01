@@ -717,7 +717,18 @@
 
             renderHeaderMetrics(overviewCache, overdueCache, wList);
             renderOverviewTables(overviewCache, deltaCache);
-            const sbLogs = sbLogsRes.status === 'fulfilled' && Array.isArray(sbLogsRes.value) ? sbLogsRes.value : [];
+            let sbLogs = sbLogsRes.status === 'fulfilled' && Array.isArray(sbLogsRes.value) ? sbLogsRes.value : [];
+            if (!sbLogs.length) {
+                try {
+                    const fallbackRes = await fetch(`${SUPABASE_URL}/rest/v1/srt_rh_checkins?select=*&order=id.desc&limit=100`, { headers: sbHeaders() });
+                    if (fallbackRes.ok) {
+                        const directRows = await fallbackRes.json();
+                        if (Array.isArray(directRows) && directRows.length) {
+                            sbLogs = directRows;
+                        }
+                    }
+                } catch (_) {}
+            }
             renderSandboxLogs(sbLogs);
             renderPilotUx(uxRows[0]);
             renderPreventiveTelemetry(overviewCache, docsCache);
