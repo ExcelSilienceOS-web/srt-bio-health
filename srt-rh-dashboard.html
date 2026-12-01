@@ -1,867 +1,1413 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ExcelSilience SRT-RH | Painel Executivo & Compliance SST (NR-01, NR-17, eSocial)</title>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    <style>
+ <head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline' blob: https://cdn.tailwindcss.com/3.4.17 https://unpkg.com/lucide@1.43.0/dist/umd/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/ https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/ https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/ https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.32.0/ https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/ https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://cdn.jsdelivr.net/npm/mathjs@12.4.3/lib/browser/ https://cdn.jsdelivr.net/npm/three@0.160.0/build/ https://cdn.jsdelivr.net/npm/tone@14.9.17/build/ https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/ https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/ https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/ https://cdn.jsdelivr.net/npm/cytoscape@3.34.3/dist/ https://unpkg.com/roughjs@4.6.6/bundled/;style-src 'self' 'unsafe-inline' https://fonts.googleapis.com/css https://fonts.googleapis.com/css2 https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/ https://cdn.jsdelivr.net/npm/iconoir@7.12.1/css/;img-src 'self' blob: data: https://unpkg.com/leaflet@1.9.4/dist/images/ https://cdn.jsdelivr.net/npm/heroicons@2.2.0/ https://lh3.googleusercontent.com https://contribution.usercontent.google.com https://lh3.google.com/rd-notebooklm/ https://lh3-dz.googleusercontent.com/notebooklm-qual/ https://lh3-dz.sandbox.google.com/rd-notebooklm-qual/ https://lh3-dy.googleusercontent.com/notebooklm/ https://lh3-dy.sandbox.google.com/rd-notebooklm/;font-src 'self' data: https://fonts.gstatic.com/s/ https://fonts.gstatic.com/l/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/fonts/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/fonts/ https://www.gstatic.com/external_hosted/katex/dist/fonts/;connect-src 'self' https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/ https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/ https://cdn.jsdelivr.net/npm/plotly.js@2.32.0/dist/topojson/;frame-src 'none';media-src 'self' blob: data:;object-src 'none';base-uri 'none';form-action 'none';worker-src 'self' blob:">
+  <script>document.addEventListener('securitypolicyviolation',function(e){try{var u=e.blockedURI||'',s=e.sourceFile||'';if(!/^https?:/i.test(u)||/^(chrome|moz|safari|safari-web)-extension(:|$)/i.test(s)){return;}window.parent.postMessage({version:'1.0',action:'ResourceBlocked',payload:{uri:u,directive:e.effectiveDirective||''}},'*');}catch(_){}});</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExcelSilience SRT-RH — Cockpit Corporativo v5.2</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
         :root {
-            --bg: #0b1329;
-            --card: #0f172a;
-            --card-inner: #1e293b;
-            --border: #334155;
+            --bg: #0b0f19;
+            --card: #151c2c;
+            --card-inner: #0d1527;
+            --border: #2a364f;
             --accent: #38bdf8;
-            --text: #f8fafc;
+            --accent-glow: rgba(56, 189, 248, 0.25);
+            --text: #e2e8f0;
             --muted: #94a3b8;
-            --green: #10b981;
-            --yellow: #f59e0b;
-            --purple: #a855f7;
-            --red: #ef4444;
+            --green: #34d399;
+            --yellow: #fbbf24;
+            --purple: #c084fc;
+            --red: #f87171;
         }
-
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); padding: 18px; min-height: 100vh; }
 
-        body { background: var(--bg); color: var(--text); padding: 20px 16px; min-height: 100vh; }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 18px; flex-wrap: wrap; gap: 12px; }
+        .title-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .company-badge { background: rgba(56, 189, 248, 0.15); color: var(--accent); border: 1px solid var(--accent); padding: 6px 12px; border-radius: 20px; font-size: 11px; font-weight: 800; text-transform: uppercase; }
+        .env-badge { padding: 6px 12px; border-radius: 20px; font-size: 11px; font-weight: 800; cursor: pointer; border: 1px solid var(--border); background: var(--card); color: #fff; }
+        .env-badge.sandbox { background: rgba(168, 85, 247, 0.2); border-color: var(--purple); color: #e9d5ff; }
+        .title-group h1 { font-size: 19px; font-weight: 800; color: #fff; }
+        .title-group p { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 16px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
+        .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .period-selector { display: flex; background: #0d1527; border: 1px solid var(--border); border-radius: 8px; padding: 3px; gap: 3px; }
+        .period-btn { background: transparent; border: none; color: var(--muted); padding: 6px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; cursor: pointer; text-transform: uppercase; }
+        .period-btn.active { background: var(--accent); color: #000; }
 
-        h1 { font-size: 20px; color: #fff; font-weight: 800; letter-spacing: 0.5px; }
+        .btn { background: var(--card-inner); color: #fff; border: 1px solid var(--border); padding: 8px 13px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: 0.2s; }
+        .btn:hover { border-color: var(--accent); }
+        .btn-green { background: #059669; border: none; }
+        .btn-accent { background: #0284c7; border-color: var(--accent); }
+        .btn-purple { background: #7e22ce; border: none; }
+        .btn-red { background: #b91c1c; border: none; }
 
-        .header-sub { color: var(--muted); font-size: 12px; margin-top: 4px; }
+        .nav-tabs { display: flex; gap: 6px; margin-bottom: 18px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+        .tab-btn { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 9px 13px; border-radius: 10px; font-size: 11px; font-weight: 800; cursor: pointer; }
+        .tab-btn.active { background: #0284c7; color: #fff; border-color: var(--accent); box-shadow: 0 0 10px var(--accent-glow); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
 
-        .btn-refresh {
-            background: #0284c7;
-            color: #fff;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 6px;
-            font-weight: 700;
-            font-size: 12px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-bottom: 20px; }
+        .card-metric { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; }
+        .card-metric .lbl { font-size: 10px; text-transform: uppercase; color: var(--muted); font-weight: 800; margin-bottom: 6px; }
+        .card-metric .val { font-size: 24px; font-weight: 800; }
+        .card-metric .subtext { font-size: 10px; color: var(--muted); margin-top: 4px; }
 
-        .btn-refresh:hover { background: #0369a1; }
+        .panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 20px; overflow-x: auto; }
+        .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+        .panel-title { font-size: 14px; font-weight: 800; color: #fff; }
+        .panel-subtitle { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-        .nav-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .grid-two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        @media (max-width: 900px) { .grid-two { grid-template-columns: 1fr; } }
 
-        .tab-btn {
-            background: var(--card-inner);
-            border: 1px solid var(--border);
-            color: var(--muted);
-            padding: 10px 18px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 12px;
-            transition: 0.2s;
-        }
+        table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 540px; }
+        th { text-align: left; padding: 10px 8px; color: var(--muted); font-size: 10px; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+        td { padding: 10px 8px; border-bottom: 1px solid rgba(42, 54, 79, 0.55); vertical-align: middle; }
 
-        .tab-btn.active {
-            background: #0284c7;
-            color: #fff;
-            border-color: var(--accent);
-            box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
-        }
+        .badge { padding: 4px 8px; border-radius: 6px; font-size: 10px; font-weight: 800; display: inline-block; }
+        .b-green { background: rgba(52, 211, 153, 0.16); color: var(--green); border: 1px solid var(--green); }
+        .b-yellow { background: rgba(251, 191, 36, 0.16); color: var(--yellow); border: 1px solid var(--yellow); }
+        .b-purple { background: rgba(192, 132, 252, 0.16); color: var(--purple); border: 1px solid var(--purple); }
+        .b-red { background: rgba(248, 113, 113, 0.16); color: var(--red); border: 1px solid var(--red); }
+        .b-lock { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid #475569; }
 
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; margin-bottom: 22px; }
+        .input-box, .select-box, textarea { background: var(--card-inner); border: 1px solid var(--border); color: #fff; padding: 9px 12px; border-radius: 8px; font-size: 12px; outline: none; width: 100%; }
+        .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 10px; }
+        .report-preview-box { background: #070c16; border: 1px solid var(--border); border-radius: 12px; padding: 16px; font-family: monospace; font-size: 11.5px; line-height: 1.55; white-space: pre-wrap; max-height: 360px; overflow-y: auto; color: #e2e8f0; }
 
-        .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+        .heatmap-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+        .hm-card { border-radius: 12px; padding: 14px; border: 1px solid var(--border); background: var(--card-inner); }
+        .hm-card.VERDE { border-color: var(--green); background: rgba(16, 185, 129, 0.08); }
+        .hm-card.AMARELO { border-color: var(--yellow); background: rgba(245, 158, 11, 0.08); }
+        .hm-card.ROXO { border-color: var(--purple); background: rgba(168, 85, 247, 0.08); }
+        .hm-card.VERMELHO { border-color: var(--red); background: rgba(239, 68, 68, 0.08); }
 
-        .card h3 { font-size: 15px; color: var(--accent); margin-bottom: 12px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-
-        input[type="text"], select {
-            width: 100%;
-            padding: 10px 12px;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-            background: var(--card-inner);
-            color: #fff;
-            font-size: 12px;
-            outline: none;
-        }
-
-        input[type="text"]:focus, select:focus { border-color: var(--accent); }
-
-        button.btn-primary {
-            background: #0284c7;
-            color: #fff;
-            font-weight: 700;
-            cursor: pointer;
-            border: none;
-            padding: 10px 14px;
-            border-radius: 6px;
-            font-size: 12px;
-            transition: 0.2s;
-        }
-
-        button.btn-primary:hover { background: #0369a1; }
-
-        .table-responsive { width: 100%; overflow-x: auto; }
-
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12px; min-width: 760px; }
-
-        th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); }
-
-        th { background: var(--card-inner); color: var(--accent); font-weight: 700; text-transform: uppercase; font-size: 10px; }
-
-        tr:hover { background: rgba(255, 255, 255, 0.02); }
-
-        .badge { padding: 4px 10px; border-radius: 12px; font-weight: 800; font-size: 10px; display: inline-block; line-height: 1.3; }
-
-        .badge-green { background: rgba(16, 185, 129, 0.2); color: var(--green); border: 1px solid #10b981; }
-        .badge-yellow { background: rgba(245, 158, 11, 0.2); color: var(--yellow); border: 1px solid #f59e0b; }
-        .badge-purple { background: rgba(168, 85, 247, 0.2); color: var(--purple); border: 1px solid #a855f7; }
-        .badge-red { background: rgba(239, 68, 68, 0.2); color: var(--red); border: 1px solid #ef4444; }
-
-        .badge-contagion-topdown {
-            background: rgba(239, 68, 68, 0.25);
-            color: #f87171;
-            border: 1px solid #ef4444;
-            padding: 4px 8px;
-            border-radius: 6px;
-            font-size: 10px;
-            font-weight: 800;
-        }
-
-        .badge-friction {
-            background: rgba(245, 158, 11, 0.25);
-            color: #fbbf24;
-            border: 1px solid #f59e0b;
-            padding: 4px 8px;
-            border-radius: 6px;
-            font-size: 10px;
-            font-weight: 800;
-        }
-
-        .hidden { display: none !important; }
-
-        /* ESTILOS DE COMPLIANCE SST (NR-01, NR-17 & ESOCIAL) */
-        .compliance-panel {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 22px;
-            margin-bottom: 24px;
-        }
-
-        .compliance-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 14px;
-            margin-bottom: 18px;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .compliance-title { font-size: 16px; font-weight: 800; color: var(--accent); }
-
-        .filter-sector-box {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: var(--card-inner);
-            padding: 10px 14px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            margin-bottom: 16px;
-            flex-wrap: wrap;
-        }
-
-        .filter-sector-box label {
-            font-size: 11px;
-            font-weight: 800;
-            color: var(--accent);
-            text-transform: uppercase;
-        }
-
-        .report-section {
-            background: #070d19;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 16px;
-            margin-bottom: 16px;
-            font-size: 12px;
-            line-height: 1.6;
-            color: #cbd5e1;
-        }
-
-        .report-section h4 {
-            color: var(--accent);
-            font-size: 13px;
-            margin-bottom: 10px;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 6px;
-            text-transform: uppercase;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .report-section h4 .easy-pill {
-            background: rgba(56, 189, 248, 0.15);
-            color: var(--accent);
-            border: 1px solid #0284c7;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 10px;
-            font-weight: 800;
-        }
-
-        .esocial-box {
-            background: rgba(56, 189, 248, 0.08);
-            border: 1px solid var(--accent);
-            border-radius: 8px;
-            padding: 12px;
-            margin-top: 10px;
-            font-size: 11px;
-            color: #e2e8f0;
-        }
-
-        .pdca-easy-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 10px;
-            margin-top: 10px;
-        }
-
-        .pdca-card {
-            background: var(--card-inner);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 12px;
-        }
-
-        .pdca-card h5 {
-            color: var(--accent);
-            font-size: 11px;
-            margin-bottom: 6px;
-            text-transform: uppercase;
-            font-weight: 800;
-        }
-
-        .pdca-card p {
-            font-size: 11px;
-            line-height: 1.45;
-            color: #cbd5e1;
-        }
-
-        .signature-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-top: 24px;
-            padding-top: 16px;
-            border-top: 1px solid var(--border);
-        }
-
-        .signature-box {
-            background: #070d19;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 12px;
-        }
-
-        .signature-box h5 {
-            font-size: 11px;
-            color: var(--accent);
-            margin-bottom: 8px;
-            text-transform: uppercase;
-        }
-
-        .signature-line {
-            border-top: 1px solid #64748b;
-            margin-top: 30px;
-            padding-top: 6px;
-            font-size: 11px;
-            color: var(--muted);
-            text-align: center;
-        }
-
-        @media print {
-            body { background: #fff; color: #000; padding: 0; }
-            .header, .nav-tabs, .btn-refresh, .btn-primary, #tab-exec, #tab-tech, .filter-sector-box { display: none !important; }
-            #tab-compliance { display: block !important; }
-            .compliance-panel { border: none; background: #fff; color: #000; padding: 0; }
-            .report-section { background: #fff; border: 1px solid #ccc; color: #000; }
-            .esocial-box { background: #f0f9ff; border: 1px solid #0284c7; color: #000; }
-            .pdca-card { background: #f8fafc; border: 1px solid #ccc; color: #000; }
-            .pdca-card p { color: #000; }
-            .signature-box { background: #fff; border: 1px solid #ccc; color: #000; }
-        }
+        .easy-card { background: #070d19; border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 10px; font-size: 12px; line-height: 1.55; }
+        .easy-card b { color: var(--accent); }
+        .tag-pill { display: inline-block; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: #bae6fd; padding: 3px 8px; border-radius: 12px; font-size: 10px; margin: 2px; font-weight: 700; }
+        @media print { .no-print { display: none !important; } body { background: #fff; color: #000; } }
     </style>
-</head>
-<body>
-
-<div class="header">
+ </head>
+ <body>
+  <div class="header no-print">
+   <div class="title-group">
     <div>
-        <h1>👥 ExcelSilience SRT-RH | Painel de Gestão & Compliance SST v5.7</h1>
-        <div class="header-sub">People Analytics Anônimo, Matriz de Contágio C-Level & Laudos Auditáveis NR-01, NR-17 e eSocial S-2240</div>
+     <h1>ExcelSilience SRT-RH — Cockpit de Governança &amp; People Analytics</h1>
+     <p>Agregação Estrita N ≥ 5 • Indicadores Telemétricos &amp; Fatores NR-01 / NR-17 (Zero Ato Médico)</p>
     </div>
-    <button class="btn-refresh" onclick="loadAllData()">🔄 Atualizar Dados</button>
-</div>
-
-<!-- NAVEGAÇÃO ENTRE ABAS -->
-<div class="nav-tabs">
-    <button class="tab-btn active" id="btn-tab-exec" onclick="switchTab('exec')">📊 Dashboard RH & Setores</button>
-    <button class="tab-btn" id="btn-tab-compliance" onclick="switchTab('compliance')">📜 Compliance SST (NR-01, NR-17 & eSocial S-2240)</button>
-    <button class="tab-btn" id="btn-tab-tech" onclick="switchTab('tech')">🧪 Validação Técnica de Sessões</button>
-</div>
-
-<!-- ABA 1: DASHBOARD EXECUTIVO & MAPA DE CALOR -->
-<div id="tab-exec">
-    <div class="grid">
-        <!-- CARD 1: GERENCIADOR DE DEPARTAMENTOS -->
-        <div class="card">
-            <h3>⚙️ Gerenciador de Setores da Empresa</h3>
-            <div style="display:flex; gap:8px; margin-bottom:12px;">
-                <input type="text" id="new-dept-input" placeholder="Nome do novo setor (ex: Financeiro)...">
-                <button class="btn-primary" onclick="addDepartment()">+ Adicionar</button>
-            </div>
-            <div id="dept-list-manager" style="max-height: 180px; overflow-y: auto;">Carregando setores...</div>
-        </div>
-
-        <!-- CARD 2: CENTRAL DE LINKS POR SETOR -->
-        <div class="card">
-            <h3>🔗 Central de Links Parametrizados por Setor</h3>
-            <p style="font-size:11px; color:var(--muted); margin-bottom:10px;">
-                Envie o link seguro do setor para os colaboradores realizarem o check-in anônimo de 30 segundos:
-            </p>
-            <div id="link-generator-list" style="max-height: 180px; overflow-y: auto;">Carregando links...</div>
-        </div>
+    <span class="company-badge" id="companyBadgeLabel">EXCELSILIENCE</span> <span class="env-badge sandbox">🧪 PASTA TESTE (N ≥ 1 • 24H)</span>
+   </div>
+   <div class="header-actions">
+    <div style="display:flex; align-items:center; gap:6px; background:#0d1527; padding:4px 8px; border-radius:8px; border:1px solid var(--border);">
+     <label style="font-size:11px; color:var(--muted); font-weight:700;">Empresa:</label> <input id="inpHeaderCompany" class="input-box" style="width:170px; padding:4px 8px; font-size:11px; text-transform:uppercase;" placeholder="EX: COCRIARSE_PATRICIA"> <button class="btn btn-accent" style="padding:4px 8px; font-size:10px;" onclick="applyCompanyFilter()">Filtrar</button> <button class="btn" style="padding:4px 8px; font-size:10px;" onclick="clearCompanyFilter()">Ver Todas</button>
     </div>
-
-    <!-- CARD 3: MAPA DE CALOR E MATRIZ DE CONTÁGIO TOP-DOWN -->
-    <div class="card">
-        <h3>🔥 Mapa de Calor de Estresse Ocupacional & Matriz de Contágio C-Level (Blindagem N ≥ 5)</h3>
-        <p style="font-size:11px; color:var(--muted); margin-bottom:12px;">
-            Cruza a saúde do setor no SRT-RH com o estado neurofisiológico do respectivo líder no Módulo ES-Crise Executivo.
-        </p>
-        <div class="table-responsive">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Setor / Departamento</th>
-                        <th>Aferições</th>
-                        <th>🟢 Homeostase (%)</th>
-                        <th>🟡 Sobrecarga (%)</th>
-                        <th>🔴 Exaustão (%)</th>
-                        <th>Análise do Líder (ES-Crise)</th>
-                        <th>Diagnóstico de Contágio / Status</th>
-                    </tr>
-                </thead>
-                <tbody id="tbody-heatmap">
-                    <tr><td colspan="7" style="text-align:center; padding:20px; color:var(--accent);">Carregando mapa de calor executivo...</td></tr>
-                </tbody>
-            </table>
-        </div>
+    <div class="period-selector">
+     <button class="period-btn" id="pBtnDay" onclick="setPeriod(1)">Dia</button> <button class="period-btn" id="pBtnWeek" onclick="setPeriod(7)">7 Dias</button> <button class="period-btn active" id="pBtnMonth" onclick="setPeriod(30)">30 Dias</button>
     </div>
-</div>
-
-<!-- ABA 2: COMPLIANCE LEGAL & LAUDOS AUTOMÁTICOS (AUDITORIA SEM RESTRIÇÕES) -->
-<div id="tab-compliance" class="hidden">
-    <div class="filter-sector-box">
-        <label for="selComplianceDept">🎯 Filtrar Laudo por Setor / GHE:</label>
-        <select id="selComplianceDept" style="max-width: 280px;" onchange="updateComplianceSectionFromSelect()">
-            <option value="ALL">🌐 Todos os Setores (Consolidado Corporativo)</option>
-        </select>
-        <span style="font-size:11px; color:var(--muted); margin-left:auto;">
-            📅 Data do Laudo: <b style="color:var(--text);" id="lblReportDate">--/--/----</b>
-        </span>
+    <button class="btn btn-accent" onclick="refreshAll()">🔄 Atualizar</button>
+   </div>
+  </div>
+  <div id="sandboxTopBanner" class="no-print" style="display:none; background:rgba(168,85,247,0.16); border:1px solid #a855f7; border-radius:12px; padding:12px 16px; margin-bottom:16px; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+   <div style="font-size:12px; color:#f3e8ff; line-height:1.45;">
+    <b>🧪 PASTA DE TESTE / HOMOLOGAÇÃO (N ≥ 1 • 24H):</b> Quórum liberado a partir de <b>N ≥ 1</b> em todas as visões e links apontando para a pasta de teste.
+   </div>
+   <button class="btn btn-purple" onclick="openAppInSandbox()">🚀 Abrir App Colaborador Sem Travas</button>
+  </div>
+  <!-- CARDS GERAIS -->
+  <div class="cards-grid no-print">
+   <div class="card-metric">
+    <div class="lbl">Check-ins no Período</div>
+    <div class="val" style="color:var(--accent);" id="mTotal">0</div>
+    <div class="subtext">Agregados no servidor</div>
+   </div>
+   <div class="card-metric">
+    <div class="lbl">Setores com Quórum (N ≥ 5)</div>
+    <div class="val" style="color:var(--green);" id="mQuorumOk">0</div>
+    <div class="subtext">Blindagem LGPD ativa</div>
+   </div>
+   <div class="card-metric">
+    <div class="lbl">Alerta Médio Setorial</div>
+    <div class="val" style="color:var(--yellow);" id="mAvgAlert">--</div>
+    <div class="subtext">% fora de equilíbrio</div>
+   </div>
+   <div class="card-metric">
+    <div class="lbl">Planos 5W2H Pendentes/Vencidos</div>
+    <div class="val" style="color:var(--red);" id="mOverdue">0</div>
+    <div class="subtext">Cobrança semanal ativa</div>
+   </div>
+   <div class="card-metric">
+    <div class="lbl">Relatos NR-05 Abertos</div>
+    <div class="val" style="color:var(--purple);" id="mOpenWhistle">0</div>
+    <div class="subtext">Base isolada Comitê</div>
+   </div>
+  </div>
+  <!-- NAVEGAÇÃO -->
+  <div class="nav-tabs no-print">
+   <button class="tab-btn active" onclick="switchTab('visao-geral', this)">📊 People Analytics &amp; Réguas</button> <button class="tab-btn" onclick="switchTab('saude-ocupacional', this)">🛡️ Telemetria Preventiva &amp; PCMSO</button> <button class="tab-btn" onclick="switchTab('mapa-calor', this)">🔥 Mapa de Calor (Dia Anterior) &amp; Tendência</button> <button class="tab-btn" onclick="switchTab('matriz-contagio', this)">👑 Matriz Contágio C-Level (360°)</button> <button class="tab-btn" onclick="switchTab('hub-easy', this)">🧠 Hub E.A.S.Y., 5W2H, Ouvidoria, ROI &amp; Benefícios</button> <button class="tab-btn" onclick="switchTab('laudos', this)">📄 Central de Relatórios &amp; Compliance</button> <button class="tab-btn" onclick="switchTab('gerenciador-setores', this)">⚙️ Setores, Horários, WhatsApp &amp; Links</button>
+  </div>
+  <!-- ABA 1: PEOPLE ANALYTICS, DELTA 8H->17H, RÉGUAS SEMANAIS E UX PILOTO -->
+  <div id="tab-visao-geral" class="tab-content active">
+   <div class="panel">
+    <div class="panel-header">
+     <div>
+      <div class="panel-title">Visão Setorial Agregada (Trava LGPD N ≥ 5 no Servidor)</div>
+      <div class="panel-subtitle">Métricas organizacionais e recomendações exclusivas para decisão do RH (colaborador não recebe sugestões no celular)</div>
+     </div>
     </div>
-
-    <div class="compliance-panel" id="printComplianceArea">
-        <div class="compliance-header">
-            <div>
-                <div class="compliance-title">📄 LAUDO TÉCNICO DE COMPLIANCE EM SAÚDE OCUPACIONAL & SST</div>
-                <div style="font-size:11px; color:var(--muted); margin-top:2px;">
-                    Enquadramento Regulatório: NR-01 (PGR - Riscos Psicossociais), NR-17 (AEP - Carga Cognitiva) & eSocial S-2240
-                </div>
-            </div>
-            <button class="btn-primary" onclick="exportCompliancePDF()">📄 Baixar Laudo de Compliance em PDF (1-Clique)</button>
-        </div>
-
-        <div class="report-section">
-            <h4>
-                <span>1. IDENTIFICAÇÃO DA EMPRESA, SETOR / GHE & GARANTIA DE PRIVACIDADE (LGPD)</span>
-                <span class="easy-pill">L-A-I-R BASE</span>
-            </h4>
-            <p>
-                <b>Razão Social / Empresa:</b> <span id="lblCompCompany">Grou / ExcelSilience Cliente</span><br>
-                <b>Setor / GHE (Grupo Homogêneo de Exposição):</b> <span id="lblCompGHE" style="color:var(--accent); font-weight:800;">Todos os Setores (Consolidado Corporativo)</span><br>
-                <b>Período de Amostragem:</b> Últimos 30 Dias (Telemetria Telemétrica Não-Invasiva em Tempo Real).<br>
-                <b>Data de Emissão do Laudo:</b> <span id="lblCompDate">--/--/----</span><br>
-                <b>Garantia de Anonimato & LGPD:</b> Aferições 100% anônimas sem uso de câmera ou cadastro de CPF/Nome, resguardadas pela trava estatística de quórum de proteção (N ≥ 5) por setor.
-            </p>
-        </div>
-
-        <div class="report-section">
-            <h4>
-                <span>2. EXAMINE — NR-01: INVENTÁRIO DE RISCOS PSICOSSOCIAIS & SOBRECARGA MENTAL (PGR)</span>
-                <span class="easy-pill">E.A.S.Y. / EXAMINE</span>
-            </h4>
-            <p id="lblNR01Text">
-                Calculando inventário de riscos psicossociais por setor...
-            </p>
-        </div>
-
-        <div class="report-section">
-            <h4>
-                <span>3. ADAPT — NR-17: AVALIAÇÃO ERGONÔMICA PRELIMINAR DE CARGA COGNITIVA (AEP)</span>
-                <span class="easy-pill">E.A.S.Y. / ADAPT</span>
-            </h4>
-            <p id="lblNR17Text">
-                Analisando estresse bioacústico vocal (VSI) e tempo de reação neuromuscular do Córtex Pré-Frontal...
-            </p>
-        </div>
-
-        <div class="report-section">
-            <h4>
-                <span>4. SYSTEMATIZE — eSOCIAL: ENQUADRAMENTO DE FATORES DE RISCO (EVENTO S-2240)</span>
-                <span class="easy-pill">E.A.S.Y. / SYSTEMATIZE</span>
-            </h4>
-            <p>
-                Mapeamento das condições ambientais e cognitivas do trabalho para o evento <b>S-2240 (Condições Ambientais do Trabalho - Fatores de Risco)</b>:
-            </p>
-            <div class="esocial-box" id="lblESocialBox">
-                <b>Código do Fator de Risco Ergônomico/Psicossocial:</b> 04.01.001 — Exigência de atenção e foco mantidos sob pressão de tempo e carga cognitiva contínua.<br>
-                <b>Rastreabilidade & Prevenção:</b> O monitoramento contínuo no SRT-RH atua na fonte como medida de controle preventivo, comprovando para a fiscalização do Ministério do Trabalho a mitigação ativa de riscos à saúde mental do trabalhador.
-            </div>
-        </div>
-
-        <div class="report-section">
-            <h4>
-                <span>5. YARDSTICK — MATRIZ DE RECOMENDAÇÕES ORGANIZACIONAIS (PLANO DE AÇÃO PDCA / MOTOR E.A.S.Y.)</span>
-                <span class="easy-pill">E.A.S.Y. / YARDSTICK</span>
-            </h4>
-            <p style="margin-bottom:8px;">
-                Integração do Ciclo PDCA da NR-01 com a execução contínua do Motor E.A.S.Y. para os próximos 14 a 30 dias:
-            </p>
-            <div class="pdca-easy-grid" id="lblPDCAPlanGrid">
-                <div class="pdca-card">
-                    <h5>P (Plan) / EXAMINE</h5>
-                    <p><b>Diagnóstico Continuado:</b> Manter rotina de check-in anônimo de 30s 2x por semana no setor para mapear a estabilidade da carga mental e do tônus vocal (VSI).</p>
-                </div>
-                <div class="pdca-card">
-                    <h5>D (Do) / ADAPT</h5>
-                    <p><b>Intervenção Imediata:</b> Aplicar a Poda de Reuniões de 40%, instituir micropausas de descompressão a cada 90 min e autorizar pausa tática para colaboradores com VSI > 0.45.</p>
-                </div>
-                <div class="pdca-card">
-                    <h5>C (Check) / SYSTEMATIZE</h5>
-                    <p><b>Governança de Jornada:</b> Disjuntores de reuniões pós-18h30, teto de 30 min por pauta e quarentena decisória de 60 min para aprovações estratégicas sob sobrecarga.</p>
-                </div>
-                <div class="pdca-card">
-                    <h5>A (Act) / YARDSTICK</h5>
-                    <p><b>Régua de Metas Biométricas:</b> Elevar a taxa do setor para > 80% em Sinal Verde (Homeostase) e reduzir a exaustão (Sinal Vermelho) para menos de 5% na próxima medição.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="signature-grid">
-            <div class="signature-box">
-                <h5>👨‍⚕️ Responsável Técnico de SST / SESMT</h5>
-                <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:10px;">
-                    <input type="text" id="txtSestmName" value="Dr. Responsável Técnico de SST" placeholder="Nome do Médico/Psicólogo/Engenheiro...">
-                    <input type="text" id="txtSestmRole" value="Médico do Trabalho / Eng. de Segurança do Trabalho" placeholder="Especialidade / Função...">
-                    <input type="text" id="txtSestmCouncil" value="CRM / CRP / CREA: 123456-BR" placeholder="Registro do Conselho Profissional...">
-                </div>
-                <div class="signature-line">
-                    <b id="dispSestmName">Dr. Responsável Técnico de SST</b><br>
-                    <span id="dispSestmCouncil">CRM / CRP / CREA: 123456-BR</span>
-                </div>
-            </div>
-            <div class="signature-box">
-                <h5>🏛️ Representante Legal da Empresa</h5>
-                <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:10px;">
-                    <input type="text" id="txtRepName" value="Diretoria de Recursos Humanos / CHRO" placeholder="Nome do Gestor de RH / C-Level...">
-                    <input type="text" id="txtRepRole" value="Diretor de Pessoas & Cultura / CHRO" placeholder="Cargo Executivo...">
-                    <input type="text" id="txtRepCompany" value="Grou / ExcelSilience Cliente" placeholder="Razão Social da Empresa...">
-                </div>
-                <div class="signature-line">
-                    <b id="dispRepName">Diretoria de Recursos Humanos / CHRO</b><br>
-                    <span id="dispRepRole">Diretor de Pessoas & Cultura</span>
-                </div>
-            </div>
-        </div>
+    <table>
+     <thead>
+      <tr>
+       <th>Setor (GHE)</th>
+       <th>Participações</th>
+       <th>Latência Média</th>
+       <th>VSI Válido</th>
+       <th>% Alerta</th>
+       <th>Descanso Pré-Semana (1-5)</th>
+       <th>% Pede Melhoria</th>
+       <th>Principais Motivos Marcados (12 opções)</th>
+      </tr>
+     </thead>
+     <tbody id="tblRhSectorsBody"></tbody>
+    </table>
+   </div>
+   <div class="grid-two">
+    <div class="panel">
+     <div class="panel-header">
+      <div>
+       <div class="panel-title">Comparativo Entrada 8h vs. Saída 17h (Origem da Carga)</div>
+       <div class="panel-subtitle">Separa carga pré-jornada de desgaste gerado durante o trabalho</div>
+      </div>
+     </div>
+     <table>
+      <thead>
+       <tr>
+        <th>Setor / Turno</th>
+        <th>N (8h / 17h)</th>
+        <th>Latência Δ</th>
+        <th>Alerta 8h → 17h</th>
+        <th>Classificação</th>
+       </tr>
+      </thead>
+      <tbody id="tblDeltaBody"></tbody>
+     </table>
     </div>
-</div>
-
-<!-- ABA 3: VALIDAÇÃO TÉCNICA (SESSÕES TELEMÉTRICAS) -->
-<div id="tab-tech" class="hidden">
-    <div class="card">
-        <h3>🧪 Registro de Sessões & Parâmetros Telemétricos (100% Anônimo)</h3>
-        <p style="font-size:11px; color:var(--muted); margin-bottom:12px;">
-            Visualização detalhada das variáveis biométricas (tempo de resposta, erros de veto e índice VSI vocal) para auditoria do RH.
-        </p>
-        <div class="table-responsive">
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID da Sessão</th>
-                        <th>Data / Hora</th>
-                        <th>Departamento / Setor</th>
-                        <th>Tempo Reação (ms)</th>
-                        <th>Alertas de Impulso</th>
-                        <th>Score Voz (VSI)</th>
-                        <th>Status Calculado</th>
-                    </tr>
-                </thead>
-                <tbody id="tbody-tech">
-                    <tr><td colspan="7" style="text-align:center; padding:20px; color:var(--accent);">Carregando respostas telemétricas...</td></tr>
-                </tbody>
-            </table>
-        </div>
+    <div class="panel">
+     <div class="panel-header">
+      <div>
+       <div class="panel-title">Média das 4 Réguas Organizacionais (NR-1 / MTE)</div>
+       <div class="panel-subtitle">Escala de 1 (crítico) a 5 (equilibrado) • Somente setores com N ≥ 5</div>
+      </div>
+     </div>
+     <table>
+      <thead>
+       <tr>
+        <th>Setor</th>
+        <th>Demandas</th>
+        <th>Autonomia</th>
+        <th>Clareza</th>
+        <th>Apoio Liderança</th>
+       </tr>
+      </thead>
+      <tbody id="tblOrgRulersBody"></tbody>
+     </table>
     </div>
-</div>
+   </div>
+   <div class="panel">
+    <div class="panel-header">
+     <div class="panel-title">🧪 Indicadores de Usabilidade e Confiança do Piloto (Agregado)</div>
+    </div>
+    <div id="pilotUxBox" style="font-size:12px; color:var(--muted);">Carregando métricas de experiência...</div>
+   </div>
+   <div class="panel" id="sandboxLogPanel" style="display:none; border-color:#a855f7;">
+    <div class="panel-header">
+     <div>
+      <div class="panel-title" style="color:#e9d5ff;">🧪 Conferência Direta dos Testes em Sandbox (Exclusivo Modo Teste — N ≥ 1)</div>
+      <div class="panel-subtitle">
+       Exibe exclusivamente registros de teste (<code>SANDBOX</code>) para validar imediatamente suas aferições, réguas e tags. Nunca exibe dados reais de Produção.
+      </div>
+     </div>
+    </div>
+    <table>
+     <thead>
+      <tr>
+       <th>Data / Empresa</th>
+       <th>Setor / Janela</th>
+       <th>Latência / Erros</th>
+       <th>Voz (VSI)</th>
+       <th>Status</th>
+       <th>Réguas (Descanso / NR-1)</th>
+       <th>Melhoria &amp; Tags</th>
+      </tr>
+     </thead>
+     <tbody id="tblSandboxLogsBody"></tbody>
+    </table>
+   </div>
+  </div>
+  <!-- ABA 2: INDICADORES TELEMÉTRICOS PREVENTIVOS + PCMSO (ZERO ATO MÉDICO) -->
+  <div id="tab-saude-ocupacional" class="tab-content">
+   <div class="panel">
+    <div class="panel-header">
+     <div>
+      <div class="panel-title">Indicadores Telemétricos Preventivos &amp; Cruzamento com PCMSO / AEP (N ≥ 5)</div>
+      <div class="panel-subtitle">Acompanhamento estritamente agregado por setor. Sem prontuário individual, sem diagnóstico médico e sem atos privativos da NR-07.</div>
+     </div>
+     <span class="badge b-purple">🛡️ Apenas Telemetria Agregada</span>
+    </div>
+    <table>
+     <thead>
+      <tr>
+       <th>Setor / GHE</th>
+       <th>Check-ins</th>
+       <th>Estabilidade Vocal (VSI Válido)</th>
+       <th>Carga Visuomotora (ms)</th>
+       <th>Documentos SST Vinculados (PCMSO/AEP/PGR)</th>
+       <th>Apoio Preventivo Sugerido ao RH</th>
+      </tr>
+     </thead>
+     <tbody id="tblPreventiveBody"></tbody>
+    </table>
+   </div>
+  </div>
+  <!-- ABA 3: MAPA DE CALOR (MÉDIA DO DIA ANTERIOR) + TENDÊNCIA TEMPORAL -->
+  <div id="tab-mapa-calor" class="tab-content">
+   <div class="panel">
+    <div class="panel-header">
+     <div>
+      <div class="panel-title">🔥 Mapa de Calor Setorial — Média Consolidada do Dia Anterior (N ≥ 5)</div>
+      <div class="panel-subtitle">Resumo fechado do expediente de ontem para ação imediata do RH na abertura de hoje</div>
+     </div>
+     <span style="font-size:11px; color:var(--accent); font-weight:800;">🟢 ≥ 4.2 | 🟡 3.0-4.1 | 🟣 2.0-2.9 | 🔴 &lt; 2.0</span>
+    </div>
+    <div class="heatmap-cards" id="heatmapYesterdayGrid"></div>
+   </div>
+   <div class="panel">
+    <div class="panel-header">
+     <div>
+      <div class="panel-title">📈 Tendência Temporal Diária (Apenas Dias com N ≥ 5)</div>
+      <div class="panel-subtitle">Evolução da latência média de reação por dia consolidado</div>
+     </div>
+     <select class="select-box" style="width:auto;" id="selChartSector" onchange="loadTrendChart()"> <option value="ALL">Todos os Setores</option> </select>
+    </div>
+    <div style="height:260px; position:relative;">
+     <canvas id="trendChartCanvas"></canvas>
+    </div>
+   </div>
+  </div>
+  <!-- ABA 4: MATRIZ DE CONTÁGIO C-LEVEL (360° PROJETO ARISTÓTELES) -->
+  <div id="tab-matriz-contagio" class="tab-content">
+   <div class="panel">
+    <div class="panel-header">
+     <div>
+      <div class="panel-title">👑 Matriz de Contágio C-Level &amp; Auditoria 360° (Projeto Aristóteles)</div>
+      <div class="panel-subtitle">Cruza liderança (C, I, R), equipe anônima (N ≥ 5), pares, autoavaliação e desgaste 17h do setor gerenciado</div>
+     </div>
+    </div>
+    <table>
+     <thead>
+      <tr>
+       <th>Líder / Cargo</th>
+       <th>Setor Liderado</th>
+       <th>ES-360° (C/I/R)</th>
+       <th>Seg. Psicológica / Confiabilidade</th>
+       <th>Alerta 17h da Área</th>
+       <th>Detector de Contradições</th>
+      </tr>
+     </thead>
+     <tbody id="tblContagioBody"></tbody>
+    </table>
+   </div>
+  </div>
+  <!-- ABA 5: HUB MOTOR E.A.S.Y., COBRANÇA SEMANAL, 5W2H, OUVIDORIA, ROI & BENEFÍCIOS -->
+  <div id="tab-hub-easy" class="tab-content">
+   <div class="panel">
+    <div class="panel-header">
+     <div>
+      <div class="panel-title">🧠 Motor E.A.S.Y. com IA Viva (Gemini + Livro ExcelSilience Corporate OS)</div>
+      <div class="panel-subtitle">Cruza telemetria 8h→17h, dia anterior, réguas semanais, Ouvidoria NR-05 e PCMSO/AEP/PGR, cobrando ações da semana passada</div>
+     </div>
+     <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+      <select class="select-box" id="selEasyCadence" style="width:auto;"> <option value="SEXTA">Fechamento Sexta-feira</option> <option value="SEGUNDA">Abertura Segunda-feira</option> <option value="SEMANAL">Consolidado Semanal</option> <option value="MENSAL">Fechamento Mensal</option> <option value="SOB_DEMANDA">Análise Sob Demanda</option> </select> <label style="font-size:11px; display:flex; align-items:center; gap:5px;"> <input type="checkbox" id="chkAutoPlans" checked> Gerar rascunhos 5W2H </label> <button class="btn btn-purple" id="btnRunEasyGemini" onclick="runEasyGemini()">⚡ Rodar E.A.S.Y. (IA Gemini)</button>
+     </div>
+    </div>
+    <div id="easyAiOutputBox">
+     <div class="easy-card">
+      Clique em <b>Rodar E.A.S.Y. (IA Gemini)</b> ou consulte as rodadas automáticas salvas abaixo.
+     </div>
+    </div>
+    <div id="easyHistoryBox" style="margin-top:12px;"></div>
+   </div>
+   <!-- COBRANÇA DA SEMANA PASSADA + CRIAR PLANO 5W2H -->
+   <div class="grid-two">
+    <div class="panel">
+     <div class="panel-header">
+      <div>
+       <div class="panel-title">⏰ Cobrança Semanal — Planos Pendentes / Vencidos</div>
+       <div class="panel-subtitle">Auditados automaticamente toda sexta-feira no fechamento E.A.S.Y.</div>
+      </div>
+     </div>
+     <table>
+      <thead>
+       <tr>
+        <th>Setor</th>
+        <th>Ação 5W2H</th>
+        <th>Responsável</th>
+        <th>Vencimento</th>
+        <th>Status</th>
+       </tr>
+      </thead>
+      <tbody id="tblOverdueBody"></tbody>
+     </table>
+    </div>
+    <div class="panel">
+     <div class="panel-header">
+      <div class="panel-title">📋 Criar Plano de Ação 5W2H Interno</div>
+     </div>
+     <div class="form-row">
+      <input class="input-box" id="planSector" placeholder="Setor / GHE"> <input class="input-box" id="planWho" placeholder="Gestor responsável">
+     </div>
+     <div class="form-row">
+      <input class="input-box" id="planWhat" placeholder="O que será feito (What)"> <input class="input-box" id="planWhy" placeholder="Causa-raiz (Why)">
+     </div>
+     <div class="form-row">
+      <input class="input-box" id="planHow" placeholder="Metodologia (How)"> <input class="input-box" id="planDue" type="date">
+     </div>
+     <button class="btn btn-green" onclick="createActionPlan5W2H()">➕ Salvar Plano 5W2H na Plataforma</button>
+    </div>
+   </div>
+   <div class="panel">
+    <div class="panel-header">
+     <div class="panel-title">📌 Planos 5W2H, Anuência / Contraproposta do Gestor &amp; Yardstick (30 dias)</div>
+    </div>
+    <table>
+     <thead>
+      <tr>
+       <th>Setor</th>
+       <th>Ação &amp; Contraproposta / Evidência</th>
+       <th>Responsável &amp; Prazo</th>
+       <th>Anuência</th>
+       <th>Yardstick</th>
+       <th>Ações</th>
+      </tr>
+     </thead>
+     <tbody id="tblAllPlansBody"></tbody>
+    </table>
+   </div>
+   <!-- DOCUMENTOS SST + OUVIDORIA NR-05 COMPLETA -->
+   <div class="grid-two">
+    <div class="panel">
+     <div class="panel-header">
+      <div class="panel-title">📎 Cadastrar Documento SST (PCMSO / AEP / PGR)</div>
+     </div>
+     <div class="form-row">
+      <select class="select-box" id="docType"> <option value="PCMSO_ANALITICO_NR07">PCMSO Analítico (NR-07)</option> <option value="AEP_NR17">AEP (NR-17)</option> <option value="AET_NR17">AET (NR-17)</option> <option value="PGR_NR01">PGR (NR-01)</option> </select> <input class="input-box" id="docSector" placeholder="Setor ou GERAL">
+     </div>
+     <div class="form-row">
+      <input class="input-box" id="docTitle" placeholder="Título do documento"> <input class="input-box" id="docOwner" placeholder="Responsável Técnico (CRM/CREA/CRP)">
+     </div>
+     <textarea id="docSummary" rows="2" placeholder="Principais achados ou riscos para cruzar no Motor E.A.S.Y."></textarea> <button class="btn btn-accent" style="margin-top:8px;" onclick="saveComplianceDoc()">💾 Salvar Documento no Hub</button>
+     <div id="docsListBox" style="margin-top:10px; font-size:11px;"></div>
+    </div>
+    <div class="panel">
+     <div class="panel-header">
+      <div class="panel-title">🛡️ Ouvidoria / Canal de Denúncias NR-05 (Comitê de Ética)</div>
+     </div>
+     <div id="whistleSummaryBox" style="font-size:11px; margin-bottom:10px;"></div>
+     <div style="display:flex; gap:8px; margin-bottom:10px;">
+      <input class="input-box" type="password" id="inpCommitteePin" placeholder="PIN do Comitê de Ética (padrão inicial: EXCELSILIENCE2026)"> <button class="btn btn-purple" style="white-space:nowrap;" onclick="unlockCommitteeReports()">🔓 Abrir &amp; Tratar Fila</button>
+     </div>
+     <div id="committeeQueueBox" style="font-size:11px;"></div>
+    </div>
+   </div>
+   <!-- ROI REAL (CADASTRO HISTÓRICO PASSADO VS ATUAL + DEFESAS TRABALHISTAS) -->
+   <div class="panel">
+    <div class="panel-header">
+     <div class="panel-title">💰 ROI Real (Passado vs. Atual em R$ e % + Defesas Trabalhistas &amp; Autuações)</div>
+     <span class="panel-subtitle">Sem multas hipotéticas: apenas economia operacional medida e defesas reais registradas</span>
+    </div>
+    <div id="roiSummaryBox" style="font-size:12px; margin-bottom:14px;"></div>
+    <div class="grid-two">
+     <div class="easy-card">
+      <b>📊 Lançar Histórico (Baseline Passado ou Fechamento Mensal):</b>
+      <div class="form-row" style="margin-top:8px;">
+       <input class="input-box" id="roiSector" placeholder="Setor"> <select class="select-box" id="roiType"> <option value="BASELINE_PASSADO">BASELINE_PASSADO</option> <option value="FECHAMENTO_MENSAL">FECHAMENTO_MENSAL</option> </select>
+      </div>
+      <div class="form-row">
+       <input class="input-box" id="roiMonth" type="date"> <input class="input-box" id="roiHeadcount" type="number" placeholder="Headcount (ex: 40)"> <input class="input-box" id="roiAbs" type="number" step="0.1" placeholder="Absenteísmo %">
+      </div>
+      <div class="form-row">
+       <input class="input-box" id="roiDaysLost" type="number" placeholder="Dias perdidos"> <input class="input-box" id="roiHourly" type="number" step="0.1" placeholder="Custo hora R$"> <input class="input-box" id="roiInvest" type="number" step="0.1" placeholder="Investimento ações R$">
+      </div>
+      <button class="btn btn-green" onclick="saveRoiHistory()">💾 Salvar Histórico ROI</button>
+     </div>
+     <div class="easy-card">
+      <b>⚖️ Registrar Autuação / Ação Trabalhista Real:</b>
+      <div class="form-row" style="margin-top:8px;">
+       <select class="select-box" id="legType"> <option value="ACAO_TRABALHISTA_ESTRESSE">Ação Trabalhista (Estresse/Sobrecarga)</option> <option value="AUTUACAO_FISCALIZACAO">Autuação / Fiscalização MTE</option> </select> <input class="input-box" id="legRef" placeholder="Nº Processo / Auto">
+      </div>
+      <div class="form-row">
+       <input class="input-box" id="legClaim" type="number" placeholder="Valor pedido/autuado R$"> <input class="input-box" id="legSettled" type="number" placeholder="Valor pago/condenado R$"> <select class="select-box" id="legStatus"> <option value="GANHO_CONTABILIZADO">GANHO_CONTABILIZADO</option> <option value="ENCERRADO">ENCERRADO</option> <option value="EM_ANDAMENTO">EM_ANDAMENTO</option> </select>
+      </div>
+      <input class="input-box" id="legSummary" placeholder="Resumo da defesa / prova usada" style="margin-bottom:8px;"> <button class="btn btn-accent" onclick="saveLegalDefense()">💾 Registrar Defesa Real</button>
+     </div>
+    </div>
+   </div>
+   <!-- BENEFÍCIOS CORPORATIVOS (CADASTRO + ADOÇÃO ANÔNIMA N >= 5) -->
+   <div class="panel">
+    <div class="panel-header">
+     <div class="panel-title">🎁 Benefícios Corporativos &amp; Adoção Anônima (N ≥ 5)</div>
+    </div>
+    <div class="grid-two">
+     <div>
+      <div class="form-row">
+       <input class="input-box" id="benName" placeholder="Nome do benefício (ex: Apoio Psicológico)"> <input class="input-box" id="benProvider" placeholder="Parceiro / Provedor">
+      </div>
+      <div class="form-row">
+       <select class="select-box" id="benCategory"> <option value="SAUDE_MENTAL_EAP">SAUDE_MENTAL_EAP</option> <option value="SONO_RECUPERACAO">SONO_RECUPERACAO</option> <option value="ATIVIDADE_FISICA">ATIVIDADE_FISICA</option> <option value="TELEMEDICINA">TELEMEDICINA</option> <option value="NUTRICAO">NUTRICAO</option> <option value="FLEXIBILIDADE_PAUSAS">FLEXIBILIDADE_PAUSAS</option> </select> <input class="input-box" id="benUrl" placeholder="URL de acesso (opcional)">
+      </div>
+      <input class="input-box" id="benDesc" placeholder="Descrição breve para o colaborador" style="margin-bottom:8px;"> <button class="btn btn-green" onclick="saveCompanyBenefit()">➕ Cadastrar Benefício</button>
+     </div>
+     <div id="benefitsAdoptionBox" style="font-size:12px;">Carregando adoção...</div>
+    </div>
+   </div>
+  </div>
+  <!-- ABA 6: CENTRAL DE RELATÓRIOS & COMPLIANCE (NR-01, NR-17 E APOIO AO PCMSO) -->
+  <div id="tab-laudos" class="tab-content">
+   <div class="panel">
+    <div class="panel-header">
+     <div>
+      <div class="panel-title">📄 Central de Relatórios de Apoio &amp; Compliance Trabalhista</div>
+      <div class="panel-subtitle">Cruza dados da plataforma + Motor E.A.S.Y. Exige avaliação e assinatura de profissional habilitado, com log imutável de revisões.</div>
+     </div>
+    </div>
+    <div class="grid-two">
+     <div style="display:flex; flex-direction:column; gap:10px;">
+      <select class="select-box" id="selReportSector" onchange="buildSupportReport(currentReportType)"> <option value="GERAL">Escopo: Todos os Setores (GERAL)</option> </select> <button class="btn btn-green" onclick="buildSupportReport('RELATORIO_APOIO_NR01_PGR')">📄 Relatório de Apoio NR-01 (PGR — Fatores Organizacionais)</button> <button class="btn btn-accent" onclick="buildSupportReport('RELATORIO_APOIO_NR17_AEP')">📋 Relatório de Apoio NR-17 (AEP — Carga Cognitiva)</button> <button class="btn btn-purple" onclick="buildSupportReport('RELATORIO_APOIO_PCMSO_NR07')">🛡️ Subsídio Agregado ao PCMSO (NR-07 — Sem Ato Médico)</button> <button class="btn" onclick="buildSupportReport('RELATORIO_EXECUTIVO_EASY')">📊 Relatório Executivo E.A.S.Y. (Decisão RH)</button>
+      <hr style="border-color:var(--border); margin:6px 0;">
+      <div class="panel-title" style="font-size:12px;">✍️ Validação Obrigatória de Profissional Regularizado</div>
+      <input class="input-box" id="profName" placeholder="Nome completo do profissional (CRM / CRP / CREA / SST)">
+      <div class="form-row">
+       <input class="input-box" id="profCouncil" placeholder="Conselho (ex.: CRM-SP, CRP-06, CREA)"> <input class="input-box" id="profReg" placeholder="Nº Registro">
+      </div>
+      <input class="input-box" id="profReason" placeholder="Motivo da criação / revisão (gravado no log imutável)"> <button class="btn btn-green" onclick="saveAndValidateReport()">✅ Registrar &amp; Validar no Log Imutável</button>
+     </div>
+     <div>
+      <div class="report-preview-box" id="laudoPreviewText">Selecione um relatório à esquerda para cruzar os dados vivos do setor...</div>
+      <button class="btn btn-accent no-print" style="margin-top:10px; width:100%; justify-content:center;" onclick="printReportPdf()">🖨️ Imprimir / Salvar PDF Limpo</button>
+      <div id="revisionLogsBox" style="margin-top:10px; font-size:11px; color:var(--muted);"></div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <!-- ABA 7: GERADOR DE SETORES, HORÁRIOS, WHATSAPP DO CLIENTE & LINKS -->
+  <div id="tab-gerenciador-setores" class="tab-content">
+   <div class="grid-two">
+    <div class="panel">
+     <div class="panel-header">
+      <div class="panel-title">⏰ Regras de Horário (Bloqueio no Servidor) &amp; WhatsApp do Cliente</div>
+     </div>
+     <label style="font-size:11px; display:flex; align-items:center; gap:8px; margin-bottom:10px;"> <input type="checkbox" id="cfgEnforceWindow" checked> Bloquear check-in fora dos horários em Produção </label>
+     <div class="form-row">
+      <div>
+       <small style="color:var(--muted);">Janela Manhã Início</small><input class="input-box" type="time" id="cfgMornStart" value="07:30">
+      </div>
+      <div>
+       <small style="color:var(--muted);">Janela Manhã Fim</small><input class="input-box" type="time" id="cfgMornEnd" value="09:30">
+      </div>
+      <div>
+       <small style="color:var(--muted);">Janela Tarde Início</small><input class="input-box" type="time" id="cfgEveStart" value="16:30">
+      </div>
+      <div>
+       <small style="color:var(--muted);">Janela Tarde Fim</small><input class="input-box" type="time" id="cfgEveEnd" value="18:30">
+      </div>
+     </div>
+     <div class="form-row">
+      <div>
+       <small style="color:var(--muted);">Dia das Réguas Semanais</small> <select class="select-box" id="cfgWeeklyDow"> <option value="5" selected>Sexta-feira</option> <option value="1">Segunda-feira</option> </select>
+      </div>
+      <div>
+       <small style="color:var(--muted);">Janela Semanal Início</small><input class="input-box" type="time" id="cfgWeekStart" value="16:30">
+      </div>
+      <div>
+       <small style="color:var(--muted);">Janela Semanal Fim</small><input class="input-box" type="time" id="cfgWeekEnd" value="18:30">
+      </div>
+     </div>
+     <hr style="border-color:var(--border); margin:12px 0;">
+     <label style="font-size:11px; display:flex; align-items:center; gap:8px; margin-bottom:6px;"> <input type="checkbox" id="cfgWaEnabled"> Ativar Disparo Automático pelo WhatsApp do Cliente </label>
+     <div id="waSavedHint" style="font-size:11px; color:var(--muted); margin-bottom:8px;"></div>
+     <div class="form-row">
+      <select class="select-box" id="cfgWaProvider"> <option value="NONE">Manual / QR Code</option> <option value="ZAPI">Z-API (WhatsApp do Cliente)</option> <option value="META_CLOUD">Meta Cloud API Oficial</option> <option value="TWILIO">Twilio WhatsApp</option> </select> <input class="input-box" id="cfgWaSender" placeholder="Número remetente (DDI+DDD+Num)">
+     </div>
+     <div class="form-row">
+      <input class="input-box" id="cfgWaUrl" placeholder="Endpoint / Instance URL da API do cliente"> <input class="input-box" type="password" id="cfgWaToken" placeholder="Token / Secret (preencha apenas para alterar)">
+     </div>
+     <small style="color:var(--muted);">Grupos / Destinos por Setor (JSON — link genérico do setor, nunca individual):</small> <textarea id="cfgWaTargets" rows="3" style="margin-top:4px;">[{"sector":"TI","phone":"5511999999999"}]</textarea>
+     <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+      <button class="btn btn-green" onclick="saveScheduleAndWhatsapp()">💾 Salvar Horários &amp; WhatsApp</button> <button class="btn btn-accent" onclick="triggerWhatsappNow('ENTRADA_8H')">📲 Testar Disparo 8h Agora</button>
+     </div>
+    </div>
+    <div class="panel">
+     <div class="panel-header">
+      <div class="panel-title">🏢 Setores &amp; Links Genéricos (Produção vs. Sandbox)</div>
+     </div>
+     <div style="display:flex; gap:8px; margin-bottom:12px;">
+      <input class="input-box" id="inpNovoSetor" placeholder="Novo setor (ex.: Operações, Vendas)"> <button class="btn btn-accent" onclick="cadastrarNovoSetor()">+ Adicionar</button>
+     </div>
+     <div id="link-generator-list" style="max-height:380px; overflow-y:auto;"></div>
+    </div>
+   </div>
+  </div>
+  <script>
+    const SUPABASE_URL = "https://uywfcrhryrzmhrukxgaf.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_o9kI6CRx6XzKNABTVef4Bw_dgaSyl3b";
 
-<script>
-    var SUPABASE_HOST = ["uywfcrhryrzmhrukxgaf", "supabase", "co"].join(".");
-    var SUPABASE_URL = "https://" + SUPABASE_HOST;
-    var SUPABASE_KEY = ["sb_", "publishable_", "o9kI6CRx6XzKNABTVef4Bw_dgaSyl3b"].join("");
+    const urlParams = new URLSearchParams(window.location.search);
+    const companyParamUrl = urlParams.get('company');
+    let currentCompany = (companyParamUrl && companyParamUrl.trim() !== '') ? companyParamUrl.toUpperCase() : 'ALL';
+    const envMode = 'SANDBOX';
+    let currentDays = 30;
+    let setoresCadastrados = ["TI", "Comercial / Vendas", "Financeiro", "Operações / Logística", "Recursos Humanos"];
 
-    var db = null;
-    try {
-        db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    } catch(e) {}
+    let overviewCache = [];
+    let deltaCache = [];
+    let yesterdayCache = [];
+    let docsCache = [];
+    let overdueCache = [];
+    let currentReportType = 'RELATORIO_APOIO_NR01_PGR';
+    let trendChartInstance = null;
 
-    var urlParams = new URLSearchParams(window.location.search);
-    var companyId = urlParams.get('company') || urlParams.get('c') || 'grou';
+    const TAG_LABELS = {
+        CHEFIA: 'Chefia', SALARIO: 'Salário', BENEFICIOS: 'Benefícios', CONFORTO: 'Conforto',
+        TEMPERATURA: 'Temperatura', COLEGAS: 'Colegas', VOLUME_METAS: 'Volume/Metas',
+        AUTONOMIA_PAUSAS: 'Autonomia/Pausas', CLAREZA_TAREFAS: 'Clareza',
+        RUIDO_ILUMINACAO_EQUIP: 'Ruído/Ilum./Equip.', COMUNICACAO_APOIO: 'Comunicação', OUTRO_OUVIDORIA: 'Outro (NR-05)'
+    };
 
-    var globalSrtData = [];
-    var globalExecData = [];
-    var globalDepts = [];
-
-    var BASE_APP_URL = window.location.origin + window.location.pathname.replace('srt-rh-dashboard.html', 'index-rh.html');
-    if (BASE_APP_URL.indexOf('.html') === -1) {
-        BASE_APP_URL = window.location.href.substring(0, window.location.href.lastIndexOf('/')) + '/index-rh.html';
-    }
-
-    function switchTab(tab) {
-        document.getElementById('btn-tab-exec').className = 'tab-btn ' + (tab === 'exec' ? 'active' : '');
-        document.getElementById('btn-tab-compliance').className = 'tab-btn ' + (tab === 'compliance' ? 'active' : '');
-        document.getElementById('btn-tab-tech').className = 'tab-btn ' + (tab === 'tech' ? 'active' : '');
-
-        document.getElementById('tab-exec').className = tab === 'exec' ? '' : 'hidden';
-        document.getElementById('tab-compliance').className = tab === 'compliance' ? '' : 'hidden';
-        document.getElementById('tab-tech').className = tab === 'tech' ? '' : 'hidden';
-    }
-
-    async function loadAllData() {
-        var todayStr = new Date().toLocaleDateString('pt-BR');
-        document.getElementById('lblReportDate').innerText = todayStr;
-        document.getElementById('lblCompDate').innerText = todayStr;
-
-        setupSignatureBindings();
-        await loadDepartments();
-        await loadHeatmapAndTechData();
-    }
-
-    function setupSignatureBindings() {
-        var txtSestmName = document.getElementById('txtSestmName');
-        var txtSestmCouncil = document.getElementById('txtSestmCouncil');
-        var txtRepName = document.getElementById('txtRepName');
-        var txtRepRole = document.getElementById('txtRepRole');
-
-        if (txtSestmName) txtSestmName.oninput = function() { document.getElementById('dispSestmName').innerText = this.value || 'Dr. Responsável Técnico de SST'; };
-        if (txtSestmCouncil) txtSestmCouncil.oninput = function() { document.getElementById('dispSestmCouncil').innerText = this.value || 'CRM / CRP / CREA'; };
-        if (txtRepName) txtRepName.oninput = function() { document.getElementById('dispRepName').innerText = this.value || 'Diretoria de Recursos Humanos'; };
-        if (txtRepRole) txtRepRole.oninput = function() { document.getElementById('dispRepRole').innerText = this.value || 'Diretor de Pessoas'; };
-    }
-
-    async function loadDepartments() {
-        var listManager = document.getElementById('dept-list-manager');
-        var listLinks = document.getElementById('link-generator-list');
-        var selCompliance = document.getElementById('selComplianceDept');
-
-        listManager.innerHTML = 'Carregando...';
-        listLinks.innerHTML = 'Carregando...';
-
-        var depts = [];
-        try {
-            var res = await fetch(SUPABASE_URL + '/rest/v1/srt_rh_departments?select=*&order=name.asc', {
-                headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY }
-            });
-            if (res.ok) depts = await res.json() || [];
-        } catch(e) {}
-
-        if (depts.length === 0) {
-            depts = [
-                { id: 1, name: 'Presidência / C-Suite' },
-                { id: 2, name: 'Comercial e Vendas' },
-                { id: 3, name: 'Consultoria PDA' },
-                { id: 4, name: 'Operações e Suporte' },
-                { id: 5, name: 'Financeiro e RH' }
-            ];
+    function applyCompanyFilter() {
+        const val = document.getElementById('inpHeaderCompany').value.trim().toUpperCase();
+        if (val) {
+            window.location.search = `?company=${encodeURIComponent(val)}`;
         }
+    }
 
-        globalDepts = depts;
+    function clearCompanyFilter() {
+        window.location.search = '?company=ALL';
+    }
 
-        listManager.innerHTML = '';
-        listLinks.innerHTML = '';
-        selCompliance.innerHTML = '<option value="ALL">🌐 Todos os Setores (Consolidado Corporativo)</option>';
+    window.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('companyBadgeLabel').innerText = (currentCompany === 'ALL' || currentCompany === 'TODAS') ? '🌐 TODAS AS EMPRESAS (TESTE LIVRE)' : currentCompany;
+        const inpComp = document.getElementById('inpHeaderCompany');
+        if (inpComp) inpComp.value = (currentCompany === 'ALL' || currentCompany === 'TODAS') ? '' : currentCompany;
+        // Ativa o botão de 30 Dias por padrão para cobrir os testes desde 24/11
+        document.getElementById('pBtnDay').classList.remove('active');
+        document.getElementById('pBtnWeek').classList.remove('active');
+        document.getElementById('pBtnMonth').classList.add('active');
+        updateEnvBadge();
+        populateSectorSelectors();
+        renderLinksGenerator();
+        refreshAll();
+    });
 
-        depts.forEach(function(d) {
-            var itemManager = document.createElement('div');
-            itemManager.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid #1e293b; font-size:12px;";
-            itemManager.innerHTML = '<span>' + d.name + '</span><button class="btn-primary" style="background:#ef4444; padding:3px 8px; font-size:10px;" data-id="' + d.id + '" onclick="deleteDepartment(this.dataset.id)">Excluir</button>';
-            listManager.appendChild(itemManager);
+    function sbHeaders() {
+        return { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` };
+    }
 
-            var appLink = BASE_APP_URL + '?c=' + encodeURIComponent(companyId) + '&dept=' + encodeURIComponent(d.name);
-            var itemLink = document.createElement('div');
-            itemLink.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid #1e293b; font-size:12px;";
-            itemLink.innerHTML = '<span><b>' + d.name + '</b></span><button class="btn-primary" style="padding:4px 8px; font-size:10px;" data-url="' + appLink + '" onclick="copyToClipboard(this.dataset.url)">Copiar Link 🔗</button>';
-            listLinks.appendChild(itemLink);
+    async function callRpc(fn, payload) {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+            method: 'POST', headers: sbHeaders(), body: JSON.stringify(payload || {})
+        });
+        if (!res.ok) throw new Error(await res.text());
+        return res.json();
+    }
 
-            var opt = document.createElement('option');
-            opt.value = d.name;
-            opt.textContent = d.name;
-            selCompliance.appendChild(opt);
+    function updateEnvBadge() {
+        const isSb = envMode === 'SANDBOX';
+
+        const topB = document.getElementById('sandboxTopBanner');
+        if (topB) topB.style.display = isSb ? 'flex' : 'none';
+        const sbPanel = document.getElementById('sandboxLogPanel');
+        if (sbPanel) sbPanel.style.display = isSb ? 'block' : 'none';
+    }
+
+    function getTestIndexRhFile() {
+        const fname = (window.location.pathname.split('/').pop() || '');
+        return fname.startsWith('teste_') ? 'teste_index-rh.html' : 'index-rh.html';
+    }
+
+    function openAppInSandbox() {
+        const base = window.location.href.split('?')[0].replace(/[^/]*$/, getTestIndexRhFile());
+        const comp = (currentCompany === 'TODAS' || currentCompany === 'ALL') ? 'EXCELSILIENCE' : currentCompany;
+        window.open(`${base}?company=${encodeURIComponent(comp.toLowerCase())}`, '_blank');
+    }
+
+    function toggleEnvironmentMode() {
+        envMode = envMode === 'PRODUCAO' ? 'SANDBOX' : 'PRODUCAO';
+        updateEnvBadge();
+        renderLinksGenerator();
+        refreshAll();
+    }
+
+    function setPeriod(days) {
+        currentDays = days;
+        document.getElementById('pBtnDay').classList.toggle('active', days === 1);
+        document.getElementById('pBtnWeek').classList.toggle('active', days === 7);
+        document.getElementById('pBtnMonth').classList.toggle('active', days === 30);
+        refreshAll();
+    }
+
+    function switchTab(tabId, btn) {
+        document.querySelectorAll('.nav-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        document.getElementById('tab-' + tabId).classList.add('active');
+        if (tabId === 'mapa-calor') setTimeout(loadTrendChart, 80);
+    }
+
+    function populateSectorSelectors() {
+        const selC = document.getElementById('selChartSector');
+        const selR = document.getElementById('selReportSector');
+        selC.innerHTML = '<option value="ALL">Todos os Setores</option>';
+        selR.innerHTML = '<option value="GERAL">Escopo: Todos os Setores (GERAL)</option>';
+        setoresCadastrados.forEach(s => {
+            selC.innerHTML += `<option value="${s}">${s}</option>`;
+            selR.innerHTML += `<option value="${s}">${s}</option>`;
         });
     }
 
-    async function addDepartment() {
-        var input = document.getElementById('new-dept-input');
-        var name = input.value.trim();
-        if (!name) return alert('Digite o nome do setor.');
-
+    async function refreshAll() {
         try {
-            await fetch(SUPABASE_URL + '/rest/v1/srt_rh_departments', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'apikey': SUPABASE_KEY,
-                    'Authorization': 'Bearer ' + SUPABASE_KEY
-                },
-                body: JSON.stringify({ name: name })
-            });
-        } catch(e) {}
+            const compFilter = (currentCompany === 'TODAS' || currentCompany === 'ALL' || !currentCompany)
+                ? '' : `company=eq.${encodeURIComponent(currentCompany)}&`;
+            const [ov, dl, ym, ovd, wSum, docsRes, plansRes, easyRes, roiRes, schedRes, audit360, logsRes, uxRes, benAdRes, sbLogsRes] = await Promise.allSettled([
+                callRpc('get_rh_sector_overview_v51', { p_company: currentCompany, p_days: currentDays, p_env: envMode }),
+                callRpc('get_rh_delta_8h_17h_v51', { p_company: currentCompany, p_days: currentDays, p_env: envMode }),
+                callRpc('get_rh_heatmap_yesterday', { p_company: currentCompany, p_env: envMode }),
+                callRpc('get_overdue_action_plans', { p_company: currentCompany }),
+                callRpc('get_whistleblower_sector_summary', { p_company: currentCompany }),
+                fetch(`${SUPABASE_URL}/rest/v1/rh_compliance_documents?${compFilter}order=created_at.desc`, { headers: sbHeaders() }).then(r => r.ok ? r.json() : []),
+                fetch(`${SUPABASE_URL}/rest/v1/easy_action_plans?${compFilter}order=created_at.desc`, { headers: sbHeaders() }).then(r => r.ok ? r.json() : []),
+                fetch(`${SUPABASE_URL}/rest/v1/easy_ai_analyses?${compFilter}order=created_at.desc&limit=5`, { headers: sbHeaders() }).then(r => r.ok ? r.json() : []),
+                fetch(`${SUPABASE_URL}/rest/v1/vw_rh_company_roi_summary?${compFilter}`, { headers: sbHeaders() }).then(r => r.ok ? r.json() : []),
+                callRpc('get_company_schedule_public', { p_company: currentCompany }),
+                callRpc('get_es_crisis_360_audit', { p_company: currentCompany, p_env: envMode }),
+                fetch(`${SUPABASE_URL}/rest/v1/rh_report_revision_logs?${compFilter}order=created_at.desc&limit=10`, { headers: sbHeaders() }).then(r => r.ok ? r.json() : []),
+                callRpc('get_rh_pilot_ux_summary', { p_company: currentCompany, p_days: currentDays }),
+                callRpc('get_rh_benefits_adoption', { p_company: currentCompany, p_days: currentDays, p_env: envMode }),
+                envMode === 'SANDBOX' ? callRpc('get_rh_sandbox_checkins', { p_company: currentCompany, p_limit: 100 }) : Promise.resolve([])
+            ]);
 
-        input.value = '';
-        loadDepartments();
-    }
+            overviewCache = ov.status === 'fulfilled' && Array.isArray(ov.value) ? ov.value : [];
+            deltaCache = dl.status === 'fulfilled' && Array.isArray(dl.value) ? dl.value : [];
+            yesterdayCache = ym.status === 'fulfilled' && Array.isArray(ym.value) ? ym.value : [];
+            overdueCache = ovd.status === 'fulfilled' && Array.isArray(ovd.value) ? ovd.value : [];
+            docsCache = docsRes.status === 'fulfilled' && Array.isArray(docsRes.value) ? docsRes.value : [];
 
-    async function deleteDepartment(id) {
-        if (confirm('Deseja remover este departamento?')) {
-            try {
-                await fetch(SUPABASE_URL + '/rest/v1/srt_rh_departments?id=eq.' + id, {
-                    method: 'DELETE',
-                    headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY }
-                });
-            } catch(e) {}
-            loadDepartments();
+            const wList = wSum.status === 'fulfilled' && Array.isArray(wSum.value) ? wSum.value : [];
+            const plans = plansRes.status === 'fulfilled' && Array.isArray(plansRes.value) ? plansRes.value : [];
+            const easyHist = easyRes.status === 'fulfilled' && Array.isArray(easyRes.value) ? easyRes.value : [];
+            const roiList = roiRes.status === 'fulfilled' && Array.isArray(roiRes.value) ? roiRes.value : [];
+            const schedRows = schedRes.status === 'fulfilled' && Array.isArray(schedRes.value) ? schedRes.value : [];
+            const list360 = audit360.status === 'fulfilled' && Array.isArray(audit360.value) ? audit360.value : [];
+            const revLogs = logsRes.status === 'fulfilled' && Array.isArray(logsRes.value) ? logsRes.value : [];
+            const uxRows = uxRes.status === 'fulfilled' && Array.isArray(uxRes.value) ? uxRes.value : [];
+            const benAd = benAdRes.status === 'fulfilled' && Array.isArray(benAdRes.value) ? benAdRes.value : [];
+
+            renderHeaderMetrics(overviewCache, overdueCache, wList);
+            renderOverviewTables(overviewCache, deltaCache);
+            const sbLogs = sbLogsRes.status === 'fulfilled' && Array.isArray(sbLogsRes.value) ? sbLogsRes.value : [];
+            renderSandboxLogs(sbLogs);
+            renderPilotUx(uxRows[0]);
+            renderPreventiveTelemetry(overviewCache, docsCache);
+            renderYesterdayHeatmap(yesterdayCache);
+            render360Matrix(list360);
+            renderEasyHistory(easyHist);
+            renderOverduePlans(overdueCache);
+            renderAllPlans(plans);
+            renderDocsList(docsCache);
+            renderWhistleSummary(wList);
+            renderRoi(roiList);
+            renderBenefitsAdoption(benAd);
+            populateScheduleForm(schedRows[0]);
+            renderRevisionLogs(revLogs);
+            buildSupportReport(currentReportType);
+            loadTrendChart();
+        } catch (err) {
+            console.warn('Erro ao atualizar painel:', err);
         }
     }
 
-    function copyToClipboard(text) {
-        navigator.clipboard.writeText(text);
-        alert('Link do setor copiado com sucesso!');
+    function renderHeaderMetrics(ov, overdue, wList) {
+        const total = ov.reduce((a, r) => a + Number(r.total_checkins || 0), 0);
+        const quorumOk = envMode === 'SANDBOX' ? ov.length : ov.filter(r => r.quorum_lgpd_ok).length;
+        const validOv = envMode === 'SANDBOX' ? ov.filter(r => r.pct_alerta_total != null) : ov.filter(r => r.quorum_lgpd_ok && r.pct_alerta_total != null);
+        const avgAlert = validOv.length ? (validOv.reduce((a, r) => a + Number(r.pct_alerta_total), 0) / validOv.length).toFixed(1) + '%' : '--';
+        const openWhistle = wList.reduce((a, r) => a + Number(r.open_reports || 0), 0);
+
+        document.getElementById('mTotal').innerText = total;
+        document.getElementById('mQuorumOk').innerText = quorumOk;
+        document.getElementById('mAvgAlert').innerText = avgAlert;
+        document.getElementById('mOverdue').innerText = overdue.length;
+        document.getElementById('mOpenWhistle').innerText = openWhistle;
     }
 
-    async function loadHeatmapAndTechData() {
-        var tbodyTech = document.getElementById('tbody-tech');
-        var tbodyHeatmap = document.getElementById('tbody-heatmap');
-        tbodyTech.innerHTML = '';
-        tbodyHeatmap.innerHTML = '';
 
-        var srtData = [];
-        var execData = [];
+    function renderSandboxLogs(rows) {
+        const tb = document.getElementById('tblSandboxLogsBody');
+        if (!tb) return;
+        tb.innerHTML = '';
+        if (!rows.length) {
+            tb.innerHTML = '<tr><td colspan="7" style="color:var(--muted); text-align:center;">Nenhum teste gravado em SANDBOX ainda. Clique em "Abrir App Colaborador Sem Travas" acima para testar.</td></tr>';
+            return;
+        }
+        rows.forEach(r => {
+            const tags = Array.isArray(r.improvement_tags) && r.improvement_tags.length
+                ? r.improvement_tags.map(t => `<span class="tag-pill">${TAG_LABELS[t] || t}</span>`).join('')
+                : '—';
+            const rulers = r.org_demands_score != null
+                ? `Desc:${r.pre_week_rest_score ?? '-'} | D:${r.org_demands_score} A:${r.org_autonomy_score} C:${r.org_clarity_score} S:${r.org_support_score}`
+                : 'Sem pulso semanal';
+            tb.innerHTML += `<tr>
+                <td>${r.checkin_date}<br><small style="color:var(--muted);">${r.company}</small></td>
+                <td><b>${r.sector}</b><br><small>${r.shift_window} (${r.shift_name})</small></td>
+                <td>${r.reaction_time_ms ?? '--'} ms<br><small>Veto:${r.veto_errors ?? 0} | Omissões:${r.green_lapses ?? 0}</small></td>
+                <td>${r.audio_quality_ok ? ('VSI ' + r.vsi_score) : 'Áudio pulado/N/A'}</td>
+                <td><span class="badge ${r.status === 'GREEN' ? 'b-green' : (r.status === 'RED' ? 'b-red' : 'b-yellow')}">${r.status}</span></td>
+                <td><small>${rulers}</small></td>
+                <td>${r.can_improve_workplace === true ? 'Sim: ' : (r.can_improve_workplace === false ? 'Não ' : '')}${tags}</td>
+            </tr>`;
+        });
+    }
 
-        try {
-            var resSrt = await fetch(SUPABASE_URL + '/rest/v1/srt_checkins?select=*&order=created_at.desc', {
-                headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY }
+    function renderPilotUx(u) {
+        const box = document.getElementById('pilotUxBox');
+        if (!u || !Number(u.total_respostas)) {
+            box.innerText = 'Nenhuma avaliação de experiência registrada no período.';
+            return;
+        }
+        box.innerHTML = `<b>Avaliações:</b> ${u.total_respostas} • <b>Tempo médio real:</b> ${u.avg_duration_sec ?? '--'}s • <b>Falhas de áudio:</b> ${u.pct_audio_failed ?? 0}% • <b>Clareza (1-5):</b> ${u.avg_clarity_rating ?? '--'} • <b>Confiança no anonimato (1-5):</b> ${u.avg_trust_rating ?? '--'}`;
+    }
+
+    function renderOverviewTables(ov, dl) {
+        const tb = document.getElementById('tblRhSectorsBody');
+        const tbOrg = document.getElementById('tblOrgRulersBody');
+        tb.innerHTML = '';
+        tbOrg.innerHTML = '';
+
+        if (!ov.length) {
+            tb.innerHTML = `<tr><td colspan="8" style="color:var(--muted); text-align:center;">Nenhum check-in encontrado no ambiente ${envMode}.</td></tr>`;
+            tbOrg.innerHTML = `<tr><td colspan="5" style="color:var(--muted); text-align:center;">Aguardando quórum N ≥ 5.</td></tr>`;
+        } else {
+            ov.forEach(r => {
+                if (!r.quorum_lgpd_ok && envMode !== 'SANDBOX') {
+                    tb.innerHTML += `<tr><td><b>${r.sector}</b><br><small style="color:var(--accent); font-size:10px;">${r.company || ''}</small></td><td>${r.total_checkins}</td><td colspan="6"><span class="badge b-lock">🔒 Coleta em andamento (N &lt; 5)</span></td></tr>`;
+                    return;
+                }
+                const tagsMap = r.improvement_tags_counts || {};
+                const tagsHtml = Object.keys(tagsMap).length
+                    ? Object.entries(tagsMap).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, v]) => `<span class="tag-pill">${TAG_LABELS[k] || k}: ${v}</span>`).join('')
+                    : '<span style="color:var(--muted);">Sem marcações</span>';
+
+                tb.innerHTML += `<tr>
+                    <td><b>${r.sector}</b><br><small style="color:var(--accent); font-size:10px;">${r.company || ''}</small></td>
+                    <td><span class="badge b-green">${r.total_checkins}</span></td>
+                    <td>${r.avg_latency_ms ?? '--'} ms</td>
+                    <td>${r.avg_vsi_valid ?? '--'}</td>
+                    <td><b>${r.pct_alerta_total ?? 0}%</b></td>
+                    <td>${r.avg_pre_week_rest ?? '--'} / 5</td>
+                    <td>${r.pct_can_improve != null ? r.pct_can_improve + '%' : '--'}</td>
+                    <td>${tagsHtml}</td>
+                </tr>`;
+
+                tbOrg.innerHTML += `<tr>
+                    <td><b>${r.sector}</b><br><small style="color:var(--accent); font-size:10px;">${r.company || ''}</small></td>
+                    <td>${r.avg_org_demands ?? '--'}</td>
+                    <td>${r.avg_org_autonomy ?? '--'}</td>
+                    <td>${r.avg_org_clarity ?? '--'}</td>
+                    <td>${r.avg_org_support ?? '--'}</td>
+                </tr>`;
             });
-            if (resSrt.ok) srtData = await resSrt.json() || [];
-        } catch(e) {}
-
-        if (srtData.length === 0) {
-            try {
-                var localBackup = localStorage.getItem('es_crisis_history');
-                if (localBackup) srtData = JSON.parse(localBackup) || [];
-            } catch(e) {}
         }
 
-        try {
-            var resExec = await fetch(SUPABASE_URL + '/rest/v1/es_crisis_exec_checkins?select=*&order=created_at.desc', {
-                headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY }
+        const tbDl = document.getElementById('tblDeltaBody');
+        tbDl.innerHTML = '';
+        if (!dl.length) {
+            tbDl.innerHTML = `<tr><td colspan="5" style="color:var(--muted); text-align:center;">Aguardando pares 8h / 17h.</td></tr>`;
+        } else {
+            dl.forEach(d => {
+                tbDl.innerHTML += `<tr>
+                    <td><b>${d.sector}</b> (${d.shift_name})</td>
+                    <td>${d.n_8h} / ${d.n_17h}</td>
+                    <td>${(d.quorum_lgpd_ok || envMode === 'SANDBOX') ? (d.delta_latency_ms + ' ms') : '🔒 N < 5'}</td>
+                    <td>${(d.quorum_lgpd_ok || envMode === 'SANDBOX') ? (d.pct_alerta_8h + '% → ' + d.pct_alerta_17h + '%') : '—'}</td>
+                    <td><span class="badge ${d.classificacao_origem_carga === 'DESGASTE_GERADO_NO_TRABALHO' ? 'b-red' : 'b-green'}">${d.classificacao_origem_carga}</span></td>
+                </tr>`;
             });
-            if (resExec.ok) execData = await resExec.json() || [];
-        } catch(e) {}
+        }
+    }
 
-        globalSrtData = srtData;
-        globalExecData = execData;
+    function renderPreventiveTelemetry(ov, docs) {
+        const tb = document.getElementById('tblPreventiveBody');
+        tb.innerHTML = '';
+        if (!ov.length) {
+            tb.innerHTML = `<tr><td colspan="6" style="color:var(--muted); text-align:center;">Sem registros agregados.</td></tr>`;
+            return;
+        }
+        ov.forEach(r => {
+            if (!r.quorum_lgpd_ok && envMode !== 'SANDBOX') {
+                tb.innerHTML += `<tr><td><b>${r.sector}</b><br><small style="color:var(--accent); font-size:10px;">${r.company || ''}</small></td><td>${r.total_checkins}</td><td colspan="4"><span class="badge b-lock">🔒 Protegido até atingir N ≥ 5</span></td></tr>`;
+                return;
+            }
+            const relDocs = docs.filter(d => d.target_sector.toUpperCase() === r.sector.toUpperCase() || d.target_sector === 'GERAL');
+            const docsStr = relDocs.length ? relDocs.map(d => d.doc_type).join(', ') : 'Nenhum cadastrado';
+            const apoio = Number(r.pct_alerta_total || 0) >= 30
+                ? 'Revisar carga/metas do setor e acionar SESMT/NR-17 para avaliação organizacional.'
+                : 'Manter monitoramento telemétrico e revisão mensal.';
 
-        if (srtData.length === 0) {
-            tbodyTech.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:16px;">Nenhum teste registrado ainda.</td></tr>';
-            tbodyHeatmap.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:16px;">Nenhum dado registrado para o mapa de calor.</td></tr>';
-            updateComplianceSectionFromSelect();
+            tb.innerHTML += `<tr>
+                <td><b>${r.sector}</b><br><small style="color:var(--accent); font-size:10px;">${r.company || ''}</small></td>
+                <td>${r.total_checkins}</td>
+                <td>${r.avg_vsi_valid ?? 'Sem áudio válido'}</td>
+                <td>${r.avg_latency_ms ?? '--'} ms</td>
+                <td>${docsStr}</td>
+                <td>${apoio}</td>
+            </tr>`;
+        });
+    }
+
+    function renderYesterdayHeatmap(ym) {
+        const grid = document.getElementById('heatmapYesterdayGrid');
+        grid.innerHTML = '';
+        if (!ym.length) {
+            grid.innerHTML = `<div class="hm-card">Sem dados do dia anterior no ambiente ${envMode}.</div>`;
+            return;
+        }
+        ym.forEach(y => {
+            if (!y.quorum_lgpd_ok && envMode !== 'SANDBOX') {
+                grid.innerHTML += `<div class="hm-card"><b>${y.sector}</b><br><small>Ontem (${y.yesterday_date}): ${y.yesterday_n} envios</small><br><span class="badge b-lock" style="margin-top:6px;">🔒 N &lt; 5</span></div>`;
+                return;
+            }
+            grid.innerHTML += `<div class="hm-card ${y.yesterday_band}">
+                <div style="font-weight:800; font-size:13px;">${y.sector}</div>
+                <div style="font-size:11px; color:var(--muted); margin:4px 0;">Ontem (${y.yesterday_date}) • N=${y.yesterday_n}</div>
+                <div style="font-size:20px; font-weight:800;">${y.yesterday_score_1_5} / 5.0</div>
+                <div style="font-size:11px;">Latência: ${y.yesterday_avg_latency_ms} ms • Alertas: ${y.yesterday_pct_alerta}%</div>
+            </div>`;
+        });
+    }
+
+    async function loadTrendChart() {
+        const sec = document.getElementById('selChartSector').value || 'ALL';
+        let rows = [];
+        try {
+            rows = await callRpc('get_rh_daily_trend_v51', { p_company: currentCompany, p_sector: sec, p_days: currentDays, p_env: envMode });
+        } catch (e) {}
+
+        const ctx = document.getElementById('trendChartCanvas').getContext('2d');
+        if (trendChartInstance) trendChartInstance.destroy();
+        trendChartInstance = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: rows.length ? rows.map(r => r.checkin_date) : ['Aguardando dias com N ≥ 5'],
+                datasets: [{
+                    label: 'Latência Média (ms)',
+                    data: rows.length ? rows.map(r => r.avg_latency_ms) : [0],
+                    borderColor: '#38bdf8',
+                    backgroundColor: 'rgba(56, 189, 248, 0.12)',
+                    fill: true, tension: 0.3
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+    }
+
+    function render360Matrix(list) {
+        const tb = document.getElementById('tblContagioBody');
+        tb.innerHTML = '';
+        if (!list.length) {
+            tb.innerHTML = `<tr><td colspan="6" style="color:var(--muted); text-align:center;">Nenhum ciclo 360° registrado ainda.</td></tr>`;
+            return;
+        }
+        list.forEach(c => {
+            const alerts = (c.detector_contradicoes || []).join(', ') || 'Sem contradições';
+            tb.innerHTML += `<tr>
+                <td><b>${c.leader_name}</b><br><small style="color:var(--muted);">${c.leader_role}</small></td>
+                <td>${c.managed_sector}</td>
+                <td><b>${c.es_360_score ?? '--'}</b> (C:${c.c_360 ?? '-'} I:${c.i_360 ?? '-'} R:${c.r_360 ?? '-'})</td>
+                <td>Seg.Psic: ${c.media_psych_safety ?? 'N<5'} | Conf.: ${c.media_reliability ?? 'N<5'}</td>
+                <td>${c.area_pct_alerta_17h != null ? c.area_pct_alerta_17h + '%' : '--'}</td>
+                <td>${alerts}</td>
+            </tr>`;
+        });
+    }
+
+    async function runEasyGemini() {
+        const btn = document.getElementById('btnRunEasyGemini');
+        const out = document.getElementById('easyAiOutputBox');
+        const cadence = document.getElementById('selEasyCadence').value;
+        const autoPlans = document.getElementById('chkAutoPlans').checked;
+        btn.disabled = true;
+        btn.innerText = '⏳ Gemini cruzando dados + livro...';
+        out.innerHTML = `<div class="easy-card">⏳ Executando Motor E.A.S.Y. (${cadence}) no Supabase...</div>`;
+
+        try {
+            const res = await fetch(`${SUPABASE_URL}/functions/v1/easy-gemini-engine`, {
+                method: 'POST', headers: sbHeaders(),
+                body: JSON.stringify({
+                    company: currentCompany,
+                    cadence_type: cadence,
+                    analysis_scope: 'SRT_RH_SETOR',
+                    environment_mode: envMode,
+                    days: cadence === 'MENSAL' ? 30 : 7,
+                    auto_create_plans: autoPlans
+                })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) throw new Error(data.error || 'Falha na Edge Function easy-gemini-engine');
+
+            const a = data.analysis;
+            const cobrancas = (data.overdue_followup_alerts || []).map(o => `<li><b>${o.sector}</b> (${o.who_manager_name}, ${o.days_overdue}d atraso): ${o.cobranca || o.what_action}</li>`).join('');
+            out.innerHTML = `
+                <div class="easy-card"><b>E — Examine (${a.cadence_type}):</b> ${a.easy_e_examination}</div>
+                <div class="easy-card"><b>A — Adapt + Cobrança Semana Passada:</b> ${a.easy_a_adaptation}${cobrancas ? '<ul style="margin-top:6px;padding-left:18px;">' + cobrancas + '</ul>' : ''}</div>
+                <div class="easy-card"><b>S — Systematize:</b> ${a.easy_s_systematization}</div>
+                <div class="easy-card"><b>Y — Yardstick:</b> ${a.easy_y_yardstick}</div>
+                <div class="easy-card">✅ Rascunhos 5W2H gerados na plataforma: <b>${data.created_plans_count || 0}</b></div>
+            `;
+            refreshAll();
+        } catch (err) {
+            out.innerHTML = `<div class="easy-card" style="border-color:var(--yellow);">⚠️ <b>Edge Function <code>easy-gemini-engine</code>:</b> ${err.message}</div>`;
+        } finally {
+            btn.disabled = false;
+            btn.innerText = '⚡ Rodar E.A.S.Y. (IA Gemini)';
+        }
+    }
+
+    function renderEasyHistory(list) {
+        const box = document.getElementById('easyHistoryBox');
+        if (!list.length) { box.innerHTML = ''; return; }
+        box.innerHTML = '<div style="font-size:11px; color:var(--muted); margin-bottom:6px;">Últimas rodadas arquivadas (Segunda / Sexta / Semanal / Mensal):</div>' +
+            list.map(a => `<div class="easy-card"><b>[${a.cadence_type}] ${new Date(a.created_at).toLocaleString('pt-BR')}</b><br><b>E:</b> ${a.easy_e_examination}<br><b>A:</b> ${a.easy_a_adaptation}</div>`).join('');
+    }
+
+    function renderOverduePlans(list) {
+        const tb = document.getElementById('tblOverdueBody');
+        tb.innerHTML = '';
+        if (!list.length) {
+            tb.innerHTML = `<tr><td colspan="5" style="color:var(--green); text-align:center;">✅ Nenhum plano atrasado da semana passada.</td></tr>`;
+            return;
+        }
+        list.forEach(p => {
+            tb.innerHTML += `<tr>
+                <td><b>${p.target_sector}</b></td>
+                <td>${p.what_action}</td>
+                <td>${p.who_manager_name}</td>
+                <td>${p.when_due_date} (${p.days_overdue}d)</td>
+                <td><span class="badge b-red">${p.yardstick_status}</span></td>
+            </tr>`;
+        });
+    }
+
+    async function createActionPlan5W2H() {
+        const payload = {
+            company: currentCompany,
+            target_sector: document.getElementById('planSector').value.trim() || 'Geral',
+            origin_source: 'MOTOR_EASY_IA',
+            what_action: document.getElementById('planWhat').value.trim(),
+            why_root_cause: document.getElementById('planWhy').value.trim() || 'Fatores organizacionais NR-01 / Telemetria',
+            where_ghe: document.getElementById('planSector').value.trim() || 'Geral',
+            who_manager_name: document.getElementById('planWho').value.trim() || 'Gestor da Área',
+            how_methodology: document.getElementById('planHow').value.trim() || 'Execução interna acompanhada pelo RH',
+            when_due_date: document.getElementById('planDue').value || undefined
+        };
+        if (!payload.what_action) { alert('Descreva o campo "O que será feito".'); return; }
+        await fetch(`${SUPABASE_URL}/rest/v1/easy_action_plans`, { method: 'POST', headers: sbHeaders(), body: JSON.stringify(payload) });
+        document.getElementById('planWhat').value = '';
+        refreshAll();
+    }
+
+    function renderAllPlans(plans) {
+        const tb = document.getElementById('tblAllPlansBody');
+        tb.innerHTML = '';
+        if (!plans.length) {
+            tb.innerHTML = `<tr><td colspan="6" style="color:var(--muted); text-align:center;">Nenhum plano 5W2H cadastrado ainda.</td></tr>`;
+            return;
+        }
+        plans.forEach(p => {
+            tb.innerHTML += `<tr>
+                <td><b>${p.target_sector}</b></td>
+                <td>
+                    ${p.what_action}
+                    ${p.manager_counterproposal ? `<br><small style="color:var(--yellow);">Contraproposta: ${p.manager_counterproposal}</small>` : ''}
+                    ${p.evidence_note ? `<br><small style="color:var(--green);">Evidência: ${p.evidence_note}</small>` : ''}
+                </td>
+                <td>${p.who_manager_name}<br><small>${p.when_due_date}</small></td>
+                <td><span class="badge ${p.consent_status === 'ACEITO_COM_ANUENCIA' ? 'b-green' : 'b-yellow'}">${p.consent_status}</span></td>
+                <td><span class="badge b-purple">${p.yardstick_status}</span></td>
+                <td>
+                    <button class="btn btn-green" style="padding:4px 8px; font-size:10px;" onclick="registerPlanConsent('${p.id}')">Anuência/Evidência</button>
+                    <button class="btn btn-accent" style="padding:4px 8px; font-size:10px;" onclick="validatePlan30d('${p.id}')">Validar 30d</button>
+                </td>
+            </tr>`;
+        });
+    }
+
+    async function registerPlanConsent(id) {
+        const sig = prompt('Nome/assinatura do gestor que assume a anuência:') || '';
+        const counter = prompt('Contraproposta ou ajuste do gestor (deixe vazio se aceito integralmente):') || null;
+        const ev = prompt('Nota de evidência já executada (opcional):') || null;
+        await fetch(`${SUPABASE_URL}/rest/v1/easy_action_plans?id=eq.${id}`, {
+            method: 'PATCH', headers: sbHeaders(),
+            body: JSON.stringify({
+                consent_status: counter ? 'EM_AJUSTE_GESTOR' : 'ACEITO_COM_ANUENCIA',
+                manager_consent_signature: sig || undefined,
+                manager_counterproposal: counter,
+                evidence_note: ev,
+                yardstick_status: 'EM_EXECUCAO',
+                consented_at: new Date().toISOString()
+            })
+        });
+        refreshAll();
+    }
+
+    async function validatePlan30d(id) {
+        const eff = confirm('A telemetria do setor melhorou após 30 dias? OK = Eficácia Validada | Cancelar = Reabrir por Ineficácia');
+        await fetch(`${SUPABASE_URL}/rest/v1/easy_action_plans?id=eq.${id}`, {
+            method: 'PATCH', headers: sbHeaders(),
+            body: JSON.stringify({ yardstick_status: eff ? 'EFICACIA_VALIDADA' : 'REABERTO_POR_INEFICACIA' })
+        });
+        refreshAll();
+    }
+
+    async function saveComplianceDoc() {
+        const title = document.getElementById('docTitle').value.trim();
+        if (!title) { alert('Informe o título do documento.'); return; }
+        await fetch(`${SUPABASE_URL}/rest/v1/rh_compliance_documents`, {
+            method: 'POST', headers: sbHeaders(),
+            body: JSON.stringify({
+                company: currentCompany,
+                doc_type: document.getElementById('docType').value,
+                target_sector: document.getElementById('docSector').value.trim() || 'GERAL',
+                title,
+                technical_owner_name: document.getElementById('docOwner').value.trim(),
+                raw_summary: document.getElementById('docSummary').value.trim()
+            })
+        });
+        document.getElementById('docTitle').value = '';
+        refreshAll();
+    }
+
+    function renderDocsList(docs) {
+        const box = document.getElementById('docsListBox');
+        box.innerHTML = docs.map(d => `<div style="padding:6px; border-bottom:1px solid var(--border);"><b>[${d.doc_type}]</b> ${d.title} — Setor: ${d.target_sector} (${d.technical_owner_name || 'Sem RT'})</div>`).join('') || 'Nenhum documento cadastrado.';
+    }
+
+    function renderWhistleSummary(list) {
+        const box = document.getElementById('whistleSummaryBox');
+        box.innerHTML = list.map(w => `<div>• <b>${w.target_sector}</b> [${w.category}]: ${w.open_reports} abertos / ${w.closed_reports} concluídos</div>`).join('') || 'Nenhum relato na Ouvidoria NR-05.';
+    }
+
+    async function unlockCommitteeReports() {
+        const pin = document.getElementById('inpCommitteePin').value;
+        const box = document.getElementById('committeeQueueBox');
+        try {
+            const rows = await callRpc('committee_list_whistleblower_reports', { p_company: currentCompany, p_pin: pin });
+            if (!rows.length) { box.innerHTML = 'Sem relatos pendentes.'; return; }
+            box.innerHTML = rows.map(r => `
+                <div class="easy-card">
+                    <b>${r.protocol_code}</b> • ${r.target_sector} • ${r.category} [${r.status}]<br>
+                    <div style="margin:6px 0; color:#cbd5e1;">${r.description}</div>
+                    <div class="form-row">
+                        <select class="select-box" id="wst-${r.id}">
+                            <option value="EM_APURACAO" ${r.status === 'EM_APURACAO' ? 'selected' : ''}>EM_APURACAO</option>
+                            <option value="MEDIDA_APLICADA" ${r.status === 'MEDIDA_APLICADA' ? 'selected' : ''}>MEDIDA_APLICADA</option>
+                            <option value="ENCERRADA" ${r.status === 'ENCERRADA' ? 'selected' : ''}>ENCERRADA</option>
+                        </select>
+                        <input class="input-box" id="wrep-${r.id}" value="${r.committee_public_reply || ''}" placeholder="Parecer público ao protocolo">
+                        <input class="input-box" id="wres-${r.id}" value="${r.resolution_action || ''}" placeholder="Medida aplicada">
+                    </div>
+                    <button class="btn btn-green" onclick="updateWhistleReport('${r.id}')">💾 Salvar Tratativa Comitê</button>
+                </div>
+            `).join('');
+        } catch (e) {
+            box.innerHTML = `<span style="color:var(--red);">PIN inválido do Comitê de Ética.</span>`;
+        }
+    }
+
+    async function updateWhistleReport(reportId) {
+        const pin = document.getElementById('inpCommitteePin').value;
+        await callRpc('committee_update_whistleblower_report', {
+            p_company: currentCompany,
+            p_pin: pin,
+            p_report_id: reportId,
+            p_new_status: document.getElementById(`wst-${reportId}`).value,
+            p_public_reply: document.getElementById(`wrep-${reportId}`).value.trim() || null,
+            p_resolution_action: document.getElementById(`wres-${reportId}`).value.trim() || null
+        });
+        alert('Tratativa salva no protocolo sigiloso!');
+        unlockCommitteeReports();
+        refreshAll();
+    }
+
+    function renderRoi(list) {
+        const box = document.getElementById('roiSummaryBox');
+        if (!list.length) {
+            box.innerHTML = 'Cadastre abaixo um Baseline (Passado) e um Fechamento Mensal ou Defesas Trabalhistas reais para calcular a economia em R$ e %.';
+            return;
+        }
+        const r = list[0];
+        box.innerHTML = `<b>Economia Operacional:</b> R$ ${r.economia_acoes_operacionais_brl} (${r.reducao_custo_operacional_pct ?? 0}%) | <b>Economia Autuações/Ações Reais:</b> R$ ${Number(r.ganho_real_autuacoes_brl) + Number(r.ganho_real_acoes_trabalhistas_brl)} | <b>Total:</b> R$ ${r.economia_total_empresa_brl} (ROI ${r.roi_consolidado_pct ?? '--'}%)`;
+    }
+
+    async function saveRoiHistory() {
+        const sec = document.getElementById('roiSector').value.trim() || 'Geral';
+        const dt = document.getElementById('roiMonth').value || new Date().toISOString().slice(0, 10);
+        await fetch(`${SUPABASE_URL}/rest/v1/rh_sector_impact_history`, {
+            method: 'POST', headers: { ...sbHeaders(), 'Prefer': 'resolution=merge-duplicates' },
+            body: JSON.stringify({
+                company: currentCompany,
+                sector: sec,
+                record_type: document.getElementById('roiType').value,
+                reference_month: dt,
+                headcount: Number(document.getElementById('roiHeadcount').value || 10),
+                absenteeism_rate_pct: Number(document.getElementById('roiAbs').value || 0),
+                lost_workdays: Number(document.getElementById('roiDaysLost').value || 0),
+                avg_hourly_cost_brl: Number(document.getElementById('roiHourly').value || 0),
+                actions_investment_brl: Number(document.getElementById('roiInvest').value || 0)
+            })
+        });
+        alert('Histórico de impacto salvo!');
+        refreshAll();
+    }
+
+    async function saveLegalDefense() {
+        const ref = document.getElementById('legRef').value.trim();
+        if (!ref) { alert('Informe o Nº do Processo ou Auto.'); return; }
+        await fetch(`${SUPABASE_URL}/rest/v1/rh_legal_defense_gains`, {
+            method: 'POST', headers: sbHeaders(),
+            body: JSON.stringify({
+                company: currentCompany,
+                sector: 'GERAL',
+                event_type: document.getElementById('legType').value,
+                case_reference: ref,
+                claim_summary: document.getElementById('legSummary').value.trim() || 'Defesa com registros rastreáveis',
+                claimed_amount_brl: Number(document.getElementById('legClaim').value || 0),
+                settled_amount_brl: Number(document.getElementById('legSettled').value || 0),
+                status: document.getElementById('legStatus').value
+            })
+        });
+        alert('Defesa real registrada!');
+        refreshAll();
+    }
+
+    async function saveCompanyBenefit() {
+        const name = document.getElementById('benName').value.trim();
+        if (!name) { alert('Informe o nome do benefício.'); return; }
+        await fetch(`${SUPABASE_URL}/rest/v1/company_benefits`, {
+            method: 'POST', headers: sbHeaders(),
+            body: JSON.stringify({
+                company: currentCompany,
+                benefit_name: name,
+                provider_name: document.getElementById('benProvider').value.trim(),
+                category: document.getElementById('benCategory').value,
+                access_url: document.getElementById('benUrl').value.trim() || '#beneficio',
+                description: document.getElementById('benDesc').value.trim() || 'Programa corporativo de apoio.'
+            })
+        });
+        document.getElementById('benName').value = '';
+        refreshAll();
+    }
+
+    function renderBenefitsAdoption(rows) {
+        const box = document.getElementById('benefitsAdoptionBox');
+        if (!rows.length) { box.innerText = 'Nenhum benefício ativo para esta unidade.'; return; }
+        box.innerHTML = '<b>Adoção Anônima por Setor (N ≥ 5):</b>' + rows.map(b =>
+            `<div style="padding:5px 0; border-bottom:1px solid var(--border);">• <b>${b.benefit_name}</b> (${b.sector}): ${(b.quorum_lgpd_ok || envMode === 'SANDBOX') ? b.total_acessos_anonimos + ' acessos' : '🔒 N < 5'}</div>`
+        ).join('');
+    }
+
+    function buildSupportReport(reportType) {
+        currentReportType = reportType;
+        const targetSec = document.getElementById('selReportSector').value || 'GERAL';
+        const dt = new Date().toLocaleDateString('pt-BR');
+        const valid = overviewCache.filter(r => r.quorum_lgpd_ok && (targetSec === 'GERAL' || r.sector.toUpperCase() === targetSec.toUpperCase()));
+        const lines = valid.map(r => `- ${r.sector}: N=${r.total_checkins}, Lat=${r.avg_latency_ms}ms, Alerta=${r.pct_alerta_total}%, Demandas=${r.avg_org_demands ?? '-'}/5, Autonomia=${r.avg_org_autonomy ?? '-'}/5`).join('\n')
+            || '- Aguardando setores atingirem quórum mínimo N >= 5.';
+
+        const body = `EXCELSILIENCE CORPORATE OS — ${reportType}
+EMPRESA: ${currentCompany} | SETOR: ${targetSec} | AMBIENTE: ${envMode} | DATA: ${dt}
+
+AVISO OBRIGATÓRIO:
+Relatório de apoio gerado pelo cruzamento de dados telemétricos agregados (N >= 5),
+réguas organizacionais, documentos SST cadastrados e Motor E.A.S.Y.
+Este documento NÃO constitui ato médico nem substitui AEP/PGR/PCMSO formais;
+deve ser obrigatoriamente avaliado, revisado e assinado por profissional habilitado.
+
+1. SÍNTESE SETORIAL AGREGADA (N >= 5):
+${lines}
+
+2. PLANOS 5W2H PENDENTES / COBRANÇA SEMANAL:
+${overdueCache.filter(o => targetSec === 'GERAL' || o.target_sector.toUpperCase() === targetSec.toUpperCase()).map(o => `- ${o.target_sector}: ${o.what_action} (Resp: ${o.who_manager_name}, Venc: ${o.when_due_date})`).join('\n') || '- Sem pendências vencidas.'}
+
+3. DOCUMENTOS SST CRUZADOS (PCMSO / AEP / PGR):
+${docsCache.filter(d => targetSec === 'GERAL' || d.target_sector.toUpperCase() === targetSec.toUpperCase() || d.target_sector === 'GERAL').map(d => `- [${d.doc_type}] ${d.title} (${d.target_sector})`).join('\n') || '- Nenhum documento externo cadastrado.'}
+`;
+        document.getElementById('laudoPreviewText').innerText = body;
+    }
+
+    async function saveAndValidateReport() {
+        const name = document.getElementById('profName').value.trim();
+        const council = document.getElementById('profCouncil').value.trim();
+        const reg = document.getElementById('profReg').value.trim();
+        const reason = document.getElementById('profReason').value.trim() || 'Validação técnica';
+        const targetSec = document.getElementById('selReportSector').value || 'GERAL';
+        const body = document.getElementById('laudoPreviewText').innerText;
+
+        if (!name || !council || !reg) {
+            alert('Preencha Nome, Conselho (CRM/CRP/CREA) e Registro do profissional habilitado.');
             return;
         }
 
-        srtData.forEach(function(row, idx) {
-            var tr = document.createElement('tr');
-            var st = row.status || 'GREEN';
-            var badgeClass = st === 'GREEN' ? 'badge-green' : (st === 'YELLOW' ? 'badge-yellow' : (st === 'PURPLE' ? 'badge-purple' : 'badge-red'));
-            var dateStr = row.created_at ? new Date(row.created_at).toLocaleString('pt-BR') : 'Hoje';
+        const prevRes = await fetch(`${SUPABASE_URL}/rest/v1/rh_report_revision_logs?company=eq.${encodeURIComponent(currentCompany)}&select=revision_number&order=revision_number.desc&limit=1`, { headers: sbHeaders() });
+        const prevRows = prevRes.ok ? await prevRes.json() : [];
+        const nextRev = prevRows.length ? Number(prevRows[0].revision_number || 0) + 1 : 1;
 
-            tr.innerHTML =
-                '<td><b>#' + (row.id || (idx + 1)) + '</b></td>' +
-                '<td>' + dateStr + '</td>' +
-                '<td>' + (row.department || row.role || 'Corporativo') + '</td>' +
-                '<td>' + (row.reaction_time_ms || 520) + ' ms</td>' +
-                '<td>' + (row.veto_errors || 0) + '</td>' +
-                '<td>' + (row.vsi_score || 0.22) + '</td>' +
-                '<td><span class="badge ' + badgeClass + '">' + st + '</span></td>';
-            tbodyTech.appendChild(tr);
+        const repRes = await fetch(`${SUPABASE_URL}/rest/v1/rh_generated_reports`, {
+            method: 'POST',
+            headers: { ...sbHeaders(), 'Prefer': 'return=representation' },
+            body: JSON.stringify({
+                company: currentCompany,
+                target_sector: targetSec,
+                report_type: currentReportType,
+                title: `${currentReportType} — ${currentCompany} (${targetSec})`,
+                report_body_markdown: body,
+                review_status: 'AVALIADO_E_VALIDADO_PROFISSIONAL',
+                regulated_professional_name: name,
+                regulated_professional_council: council,
+                regulated_professional_registry: reg,
+                professional_evaluation_notes: reason,
+                professional_validated_at: new Date().toISOString()
+            })
         });
-
-        var deptStats = {};
-        srtData.forEach(function(row) {
-            var deptName = row.department || row.role || 'Geral';
-            if (!deptStats[deptName]) {
-                deptStats[deptName] = { total: 0, green: 0, yellow: 0, purple: 0, red: 0 };
-            }
-            deptStats[deptName].total++;
-            var st = row.status || 'GREEN';
-            if (st === 'GREEN') deptStats[deptName].green++;
-            else if (st === 'YELLOW') deptStats[deptName].yellow++;
-            else if (st === 'PURPLE') deptStats[deptName].purple++;
-            else deptStats[deptName].red++;
-        });
-
-        Object.keys(deptStats).forEach(function(dept) {
-            var stats = deptStats[dept];
-            var tr = document.createElement('tr');
-
-            if (stats.total < 5) {
-                tr.innerHTML =
-                    '<td><b>' + dept + '</b></td>' +
-                    '<td>' + stats.total + ' check-ins</td>' +
-                    '<td colspan="5" style="color:var(--muted); font-style:italic;">🔒 Dados protegidos pela regra de blindagem (mínimo de 5 exames necessários para exibição).</td>';
-            } else {
-                var pGreen = Math.round((stats.green / stats.total) * 100);
-                var pYellow = Math.round(((stats.yellow + stats.purple) / stats.total) * 100);
-                var pRed = Math.round((stats.red / stats.total) * 100);
-
-                var leader = execData.find(function(l) {
-                    return l.department && l.department.toLowerCase().indexOf(dept.toLowerCase()) !== -1;
-                });
-
-                var leaderText = '<span style="color:var(--muted); font-size:11px;">Módulo ES-Crise não ativado para este setor</span>';
-                var statusTag = '<span class="badge badge-green">🟢 ESTÁVEL</span>';
-
-                if (leader) {
-                    var lScore = parseFloat(leader.es_crisis_score || 0);
-                    leaderText = '<b>' + leader.name + '</b> (' + lScore.toFixed(2) + ' / 5.0)';
-
-                    if (lScore < 3.20 && pRed > 15) {
-                        statusTag = '<span class="badge-contagion-topdown">🔴 CONTÁGIO TOP-DOWN (Líder em Estresse)</span>';
-                    } else if (lScore >= 3.80 && pRed > 15) {
-                        statusTag = '<span class="badge-friction">🟡 FRICÇÃO OPERACIONAL (Gargalo no Setor)</span>';
-                    } else if (pRed > 15) {
-                        statusTag = '<span class="badge badge-red">🔴 RISCO DE BURNOUT</span>';
-                    } else if (pYellow > 25) {
-                        statusTag = '<span class="badge badge-yellow">🟡 ATENÇÃO</span>';
-                    }
-                } else {
-                    if (pRed > 15) statusTag = '<span class="badge badge-red">🔴 RISCO DE BURNOUT</span>';
-                    else if (pYellow > 25) statusTag = '<span class="badge badge-yellow">🟡 ATENÇÃO</span>';
-                }
-
-                tr.innerHTML =
-                    '<td><b>' + dept + '</b></td>' +
-                    '<td>' + stats.total + '</td>' +
-                    '<td>' + pGreen + '%</td>' +
-                    '<td>' + pYellow + '%</td>' +
-                    '<td>' + pRed + '%</td>' +
-                    '<td>' + leaderText + '</td>' +
-                    '<td>' + statusTag + '</td>';
-            }
-
-            tbodyHeatmap.appendChild(tr);
-        });
-
-        updateComplianceSectionFromSelect();
-    }
-
-    function updateComplianceSectionFromSelect() {
-        var selectedDept = document.getElementById('selComplianceDept').value;
-        document.getElementById('lblCompCompany').innerText = companyId.toUpperCase() + ' / ExcelSilience Cliente';
-        document.getElementById('lblCompGHE').innerText = selectedDept === 'ALL' ? 'Todos os Setores (Consolidado Corporativo)' : selectedDept;
-
-        var filteredData = globalSrtData;
-        if (selectedDept !== 'ALL') {
-            filteredData = globalSrtData.filter(function(r) {
-                var dName = r.department || r.role || 'Geral';
-                return dName.toLowerCase().indexOf(selectedDept.toLowerCase()) !== -1;
+        const repRows = await repRes.json();
+        const repId = Array.isArray(repRows) ? repRows[0]?.id : repRows?.id;
+        if (repId) {
+            await fetch(`${SUPABASE_URL}/rest/v1/rh_report_revision_logs`, {
+                method: 'POST', headers: sbHeaders(),
+                body: JSON.stringify({
+                    report_id: repId,
+                    company: currentCompany,
+                    revision_number: nextRev,
+                    action_type: 'VALIDACAO_PROFISSIONAL',
+                    editor_name: name,
+                    professional_registry: `${council} ${reg}`,
+                    change_reason: reason,
+                    body_snapshot: body
+                })
             });
+            alert(`Relatório validado (Revisão #${nextRev}) e gravado no log imutável!`);
+            refreshAll();
         }
+    }
 
-        var total = filteredData.length;
-        var red = 0, yellow = 0, green = 0;
+    function renderRevisionLogs(logs) {
+        const box = document.getElementById('revisionLogsBox');
+        box.innerHTML = logs.length
+            ? '<b>Histórico Imutável de Versões:</b>' + logs.map(l => `<div>• Rev #${l.revision_number} (${new Date(l.created_at).toLocaleString('pt-BR')}) — ${l.action_type} por ${l.editor_name} (${l.professional_registry || '-'}): ${l.change_reason}</div>`).join('')
+            : '';
+    }
 
-        filteredData.forEach(function(r) {
-            var st = r.status || 'GREEN';
-            if (st === 'GREEN') green++;
-            else if (st === 'RED') red++;
-            else yellow++;
+    function printReportPdf() {
+        const txt = document.getElementById('laudoPreviewText').innerText;
+        const w = window.open('', '_blank');
+        w.document.write(`<html><head><title>Relatorio_${currentCompany}</title><style>body{font-family:monospace;padding:36px;white-space:pre-wrap;}</style></head><body>${txt}<script>window.onload=function(){window.print();};<\/script></body></html>`);
+        w.document.close();
+    }
+
+    function populateScheduleForm(s) {
+        if (!s) return;
+        document.getElementById('cfgEnforceWindow').checked = Boolean(s.enforce_time_window);
+        if (s.morning_start) document.getElementById('cfgMornStart').value = String(s.morning_start).slice(0, 5);
+        if (s.morning_end) document.getElementById('cfgMornEnd').value = String(s.morning_end).slice(0, 5);
+        if (s.evening_start) document.getElementById('cfgEveStart').value = String(s.evening_start).slice(0, 5);
+        if (s.evening_end) document.getElementById('cfgEveEnd').value = String(s.evening_end).slice(0, 5);
+        if (s.weekly_day_of_week != null) document.getElementById('cfgWeeklyDow').value = String(s.weekly_day_of_week);
+        if (s.weekly_start) document.getElementById('cfgWeekStart').value = String(s.weekly_start).slice(0, 5);
+        if (s.weekly_end) document.getElementById('cfgWeekEnd').value = String(s.weekly_end).slice(0, 5);
+        document.getElementById('cfgWaEnabled').checked = Boolean(s.whatsapp_enabled);
+        if (s.whatsapp_provider) document.getElementById('cfgWaProvider').value = s.whatsapp_provider;
+        if (s.whatsapp_sender_number) document.getElementById('cfgWaSender').value = s.whatsapp_sender_number;
+        if (s.whatsapp_targets_json) document.getElementById('cfgWaTargets').value = JSON.stringify(s.whatsapp_targets_json);
+        const hint = document.getElementById('waSavedHint');
+        hint.innerHTML = s.whatsapp_configured
+            ? '<span style="color:var(--green);">✅ Credenciais (URL + Token) já salvas com segurança no servidor. Deixe em branco se não quiser alterar.</span>'
+            : '<span style="color:var(--yellow);">⚠️ Nenhuma URL/Token de WhatsApp configurada ainda para esta empresa.</span>';
+    }
+
+    async function saveScheduleAndWhatsapp() {
+        let targets = [];
+        try { targets = JSON.parse(document.getElementById('cfgWaTargets').value || '[]'); } catch (e) { alert('JSON de destinos inválido.'); return; }
+        await callRpc('upsert_company_schedule', {
+            p_company: currentCompany,
+            p_enforce_time_window: document.getElementById('cfgEnforceWindow').checked,
+            p_morning_start: document.getElementById('cfgMornStart').value + ':00',
+            p_morning_end: document.getElementById('cfgMornEnd').value + ':00',
+            p_evening_start: document.getElementById('cfgEveStart').value + ':00',
+            p_evening_end: document.getElementById('cfgEveEnd').value + ':00',
+            p_weekly_day_of_week: Number(document.getElementById('cfgWeeklyDow').value),
+            p_weekly_start: document.getElementById('cfgWeekStart').value + ':00',
+            p_weekly_end: document.getElementById('cfgWeekEnd').value + ':00',
+            p_whatsapp_enabled: document.getElementById('cfgWaEnabled').checked,
+            p_whatsapp_provider: document.getElementById('cfgWaProvider').value,
+            p_whatsapp_instance_url: document.getElementById('cfgWaUrl').value.trim() || null,
+            p_whatsapp_token: document.getElementById('cfgWaToken').value.trim() || null,
+            p_whatsapp_sender_number: document.getElementById('cfgWaSender').value.trim() || null,
+            p_whatsapp_targets_json: targets
         });
-
-        var pRed = total > 0 ? Math.round((red / total) * 100) : 0;
-        var pYellow = total > 0 ? Math.round((yellow / total) * 100) : 0;
-        var pGreen = total > 0 ? Math.round((green / total) * 100) : 0;
-
-        var riskLevelText = pRed > 15 
-            ? '<b style="color:#f87171">ALTO (Ação Preventiva Imediata Requerida)</b>' 
-            : (pYellow > 25 ? '<b style="color:#fbbf24">MODERADO (Acompanhamento Recomendado)</b>' : '<b style="color:#34d399">BAIXO / CONTROLADO (Homeostase Preservada)</b>');
-
-        document.getElementById('lblNR01Text').innerHTML =
-            '• <b>Total de Colaboradores / Aferições Analisadas:</b> ' + total + ' check-ins anônimos.<br>' +
-            '• <b>Nível de Risco do Grupo Ocupacional / GHE:</b> ' + riskLevelText + '.<br>' +
-            '• <b>🟢 Taxa de Homeostase & Equilíbrio (Sinal Verde):</b> ' + pGreen + '% da amostra.<br>' +
-            '• <b>🟡 Taxa de Sobrecarga Moderada (Sinal Amarelo):</b> ' + pYellow + '% da amostra.<br>' +
-            '• <b>🔴 Taxa de Exaustão Crônica (Sinal Vermelho):</b> ' + pRed + '% da amostra.<br>' +
-            '• <b>Atendimento ao PGR (NR-01, Cap. 1.5):</b> O diagnóstico automatizado pelo algoritmo E.A.S.Y. identifica precocemente os fatores de risco psicossociais sem expor individualmente os trabalhadores, cumprindo integralmente as exigências de fiscalização do Ministério do Trabalho.';
-
-        document.getElementById('lblNR17Text').innerHTML =
-            '• <b>Aferição de Carga Mental & Cansaço Cognitivo:</b> Aferida via bioacústica vocal (VSI) e tempo de resposta inibitória neuromuscular (Veto Motor no Córtex Pré-Frontal Dorsolateral).<br>' +
-            '• <b>Indicador de Fadiga de Tela e Tensão Vocal:</b> ' + pYellow + '% da equipe do setor apresenta sinais de fadiga de tela ou sobrecarga de voz.<br>' +
-            '• <b>Medidas de Adaptação Ergonômica (AEP - NR-17):</b> Recomenda-se a implantação de micropausas ativas de 10 minutos a cada 90 minutos de esforço mantido, com pausa tática imediata de água e descompressão sempre que o teste individual indicar estresse vocal (VSI > 0.45).';
+        alert('Horários e configuração de WhatsApp salvos no Supabase!');
+        refreshAll();
     }
 
-    function exportCompliancePDF() {
-        var element = document.getElementById('printComplianceArea');
-        var selectedDept = document.getElementById('selComplianceDept').value;
-        var deptSlug = selectedDept === 'ALL' ? 'Consolidado' : selectedDept.replace(/\s+/g, '_');
-
-        if (typeof html2pdf !== 'undefined') {
-            var opt = {
-                margin: 10,
-                filename: 'Laudo_Compliance_SST_NR01_NR17_eSocial_' + deptSlug + '.pdf',
-                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2, backgroundColor: '#0f172a', useCORS: true },
-                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-            };
-            html2pdf().set(opt).from(element).save();
-        } else {
-            window.print();
+    async function triggerWhatsappNow(win) {
+        try {
+            const res = await fetch(`${SUPABASE_URL}/functions/v1/whatsapp-dispatcher`, {
+                method: 'POST', headers: sbHeaders(),
+                body: JSON.stringify({ company: currentCompany, window: win })
+            });
+            const data = await res.json();
+            alert('Disparo processado: ' + JSON.stringify(data.dispatched || data));
+        } catch (e) {
+            alert('Publique a Edge Function whatsapp-dispatcher no Supabase para disparar.');
         }
     }
 
-    window.onload = loadAllData;
-</script>
+    function cadastrarNovoSetor() {
+        const v = document.getElementById('inpNovoSetor').value.trim();
+        if (v && !setoresCadastrados.includes(v)) {
+            setoresCadastrados.push(v);
+            document.getElementById('inpNovoSetor').value = '';
+            populateSectorSelectors();
+            renderLinksGenerator();
+        }
+    }
 
-</body>
+    function renderLinksGenerator() {
+        const box = document.getElementById('link-generator-list');
+        const base = window.location.href.split('?')[0].replace(/[^/]*$/, getTestIndexRhFile());
+        box.innerHTML = setoresCadastrados.map(s => {
+            const slug = s.toLowerCase().replace(/[^a-z0-9]/g, '_');
+            const linkTest = `${base}?company=${encodeURIComponent(currentCompany.toLowerCase())}&sector=${slug}`;
+            return `<div class="easy-card">
+                <b>${s}</b><br>
+                <small style="color:var(--purple);">Link da Pasta Teste (24h sem travas):</small>
+                <input class="input-box" readonly value="${linkTest}" style="margin:4px 0; font-size:10px;">
+                <button class="btn btn-purple" style="padding:4px 10px; font-size:10px;" onclick="navigator.clipboard.writeText('${linkTest}'); alert('Link de teste copiado!');">📋 Copiar Link de Teste</button>
+            </div>`;
+        }).join('');
+    }
+</script>
+ </body>
 </html>
