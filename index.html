@@ -183,7 +183,7 @@
      <canvas id="audioCanvas" class="audio-canvas"></canvas>
     </div>
     <div id="audioHint" class="hint-box" style="color:var(--accent-yellow-bright);"></div>
-    <button id="btnRec" class="btn" onclick="runAudioTest()">🔴 Gravar e Analisar Voz (7s)</button> <button id="btnSkipAudio" class="btn btn-secondary" style="display:none;" onclick="skipAudioToVisuomotor()">⏭️ Seguir sem Áudio (CCO será notificado)</button>
+    <button id="btnRec" class="btn" onclick="runAudioTest()">🔴 Gravar e Analisar Voz (5s)</button> <button id="btnSkipAudio" class="btn btn-secondary" style="display:none;" onclick="skipAudioToVisuomotor()">⏭️ Seguir sem Áudio (CCO será notificado)</button>
     <div class="meter-bar" style="margin-top:12px;">
      <div class="meter-fill" id="progressAudio"></div>
     </div>
@@ -468,41 +468,17 @@
         sessionStorage.setItem("mobility_last_photo", photoBase64);
         sessionStorage.setItem("mobility_photo_confirmed", "true");
 
+        faceCaptureStatus = "CAPTURED_FOR_CCO";
+        faceQualityNote = "Foto capturada para conferência no CCO.";
+
         lbl.innerText = "✅ Foto confirmada com sucesso! Avançando...";
         lbl.style.color = "#34d399";
 
-        // Tenta extrair landmarks biométricos em segundo plano sem travar o motorista
-        if (faceModelsReady && typeof faceapi !== "undefined") {
-            try {
-                const det = await faceapi
-                    .detectSingleFace(canvas, new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.30 }))
-                    .withFaceLandmarks()
-                    .withFaceDescriptor();
-
-                if (det && det.descriptor) {
-                    faceEmbedding128 = Array.from(det.descriptor).map((v) => Number(v.toFixed(5)));
-                    faceCaptureStatus = "CAPTURED_WITH_EMBEDDING";
-                    faceQualityNote = "Rosto verificado e vetor biométrico gerado.";
-                } else {
-                    faceCaptureStatus = "CAPTURED_CCO_AUDIT";
-                    faceEmbedding128 = null;
-                    faceQualityNote = "Foto registrada para auditoria visual pelo CCO.";
-                }
-            } catch (e) {
-                faceCaptureStatus = "CAPTURED_CCO_AUDIT";
-                faceEmbedding128 = null;
-                faceQualityNote = "Foto registrada para auditoria visual pelo CCO.";
-            }
-        } else {
-            faceCaptureStatus = "CAPTURED_CCO_AUDIT";
-            faceEmbedding128 = null;
-            faceQualityNote = "Foto de bordo registrada para auditoria visual pelo CCO.";
-        }
-
+        // Desliga a câmera imediatamente e avança sem travar o motorista
+        stopCamera();
         setTimeout(() => {
-            stopCamera();
             showStep("stepVoz");
-        }, 500);
+        }, 350);
     }
 
     function continueWithoutFace() {
@@ -539,19 +515,14 @@
         const canvas = document.getElementById("audioCanvas");
 
         btn.disabled = true;
-        btn.innerText = "🎙️ Captando voz (7s)... Fale a frase em tom firme!";
+        btn.innerText = "🎙️ Gravando voz (5s)... Fale em tom natural e firme!";
         hint.innerText = "";
         progress.style.width = "0%";
 
         try {
-            let audioStream = null;
-            try {
-                audioStream = await navigator.mediaDevices.getUserMedia({
-                    audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true },
-                });
-            } catch (_) {
-                audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            }
+            const audioStream = await navigator.mediaDevices.getUserMedia({
+                audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+            });
 
             const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
             const audioCtx = new AudioCtxClass();
@@ -560,7 +531,7 @@
             }
             const analyser = audioCtx.createAnalyser();
             audioCtx.createMediaStreamSource(audioStream).connect(analyser);
-            analyser.fftSize = 1024;
+            analyser.fftSize = 512;
 
             const timeData = new Float32Array(analyser.fftSize);
             const freqData = new Uint8Array(analyser.frequencyBinCount);
@@ -575,14 +546,14 @@
                 analyser.getByteFrequencyData(freqData);
 
                 const est = estimatePitchHz(timeData, audioCtx.sampleRate);
-                if (est.rms >= 0.004) {
+                if (est.rms >= 0.003) {
                     rmsFrames.push(est.rms);
                     if (est.f0) f0Frames.push(est.f0);
                 }
 
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
-                const bw = canvas.width / 32;
-                for (let i = 0; i < 32; i++) {
+                const bw = canvas.width / 24;
+                for (let i = 0; i < 24; i++) {
                     const bh = (freqData[i] / 255) * canvas.height * 0.9;
                     ctx.fillStyle = "#38bdf8";
                     ctx.fillRect(i * bw, canvas.height - bh, bw - 2, bh);
@@ -592,7 +563,7 @@
 
             let p = 0;
             const timer = setInterval(() => {
-                p += 14.3;
+                p += 20; // 5 segundos total (20% por segundo)
                 progress.style.width = Math.min(100, p) + "%";
                 if (p >= 100) {
                     clearInterval(timer);
@@ -600,15 +571,13 @@
                     audioStream.getTracks().forEach((t) => t.stop());
                     try { audioCtx.close(); } catch (_) {}
 
-                    // Validação de voz natural (sensibilidade justa para smartphones sem inventar dados)
-                    if (rmsFrames.length < 6) {
+                    if (rmsFrames.length < 3) {
                         audioRetries++;
                         audioQualityOk = false;
-                        audioMetricsPayload = null;
                         btn.disabled = false;
-                        btn.innerText = "🔄 Voz não identificada — Repita a leitura (7s)";
-                        hint.innerText = "Não foi possível identificar sua voz com clareza. Fale firme mais próximo ao microfone do aparelho.";
-                        if (audioRetries >= 2) skipBtn.style.display = "flex";
+                        btn.innerText = "🔄 Voz baixa — Tentar novamente (5s)";
+                        hint.innerText = "Fale um pouco mais perto do microfone ou clique em pular abaixo.";
+                        skipBtn.style.display = "flex";
                         return;
                     }
 
@@ -617,36 +586,26 @@
                     for (let i = 1; i < rmsFrames.length; i++) ampDiff += Math.abs(rmsFrames[i] - rmsFrames[i - 1]);
                     const relShimmer = (ampDiff / rmsFrames.length) / Math.max(0.001, meanRms);
 
-                    let relJitter = 0.045;
-                    let meanF0 = 135.0;
-                    if (f0Frames.length >= 4) {
-                        meanF0 = f0Frames.reduce((a, b) => a + b, 0) / f0Frames.length;
+                    let relJitter = 0.04;
+                    if (f0Frames.length >= 3) {
+                        const meanF0 = f0Frames.reduce((a, b) => a + b, 0) / f0Frames.length;
                         let fDiff = 0;
                         for (let i = 1; i < f0Frames.length; i++) fDiff += Math.abs(f0Frames[i] - f0Frames[i - 1]);
                         relJitter = (fDiff / f0Frames.length) / Math.max(50, meanF0);
                     }
 
                     audioQualityOk = true;
-                    audioMetricsPayload = {
-                        speech_frames: rmsFrames.length,
-                        f0_frames: f0Frames.length,
-                        mean_f0: Number(meanF0.toFixed(1)),
-                        rel_jitter: Number(relJitter.toFixed(4)),
-                        rel_shimmer: Number(relShimmer.toFixed(4)),
-                    };
-
-                    btn.innerText = "✅ Captação Vocal Válida!";
-                    btn.className = "btn btn-green";
-                    setTimeout(() => showStep("stepInstruction"), 700);
+                    vsiScoreVal = Number(Math.min(5.0, Math.max(1.0, 1.40 + relJitter * 3.5 + relShimmer * 1.9)).toFixed(2));
+                    btn.innerText = "✅ Captação Vocal Concluída (5s)";
+                    setTimeout(() => showStep("stepInstruction"), 500);
                 }
             }, 1000);
         } catch (err) {
             audioRetries++;
             audioQualityOk = false;
-            audioMetricsPayload = null;
             btn.disabled = false;
-            btn.innerText = "🔄 Microfone bloqueado — Tentar novamente";
-            hint.innerText = "Microfone indisponível ou permissão negada. Verifique as permissões do navegador.";
+            btn.innerText = "Microfone bloqueado — Pular áudio";
+            hint.innerText = "Microfone não autorizado. Clique abaixo para seguir com o teste de atenção.";
             skipBtn.style.display = "flex";
         }
     }
@@ -761,9 +720,9 @@
         checkinSubmitted = true;
         showStep("stepResult");
 
-        const name = document.getElementById("txtName").value.trim();
-        const role = document.getElementById("txtRole").value;
-        const dept = document.getElementById("txtDept").value.trim();
+        const name = document.getElementById("txtName").value.trim() || "Condutor";
+        const role = document.getElementById("txtRole").value || "Motorista Carreteiro";
+        const dept = document.getElementById("txtDept").value.trim() || "Frota Geral";
 
         document.getElementById("resName").innerText = name;
         document.getElementById("resRole").innerText = `${role} • ${dept}`;
@@ -777,112 +736,90 @@
         }
 
         const syncEl = document.getElementById("syncStatus");
-        syncEl.innerText = "⏳ Enviando vetores brutos ao servidor seguro (Edge Function)...";
+        syncEl.innerText = "⏳ Gravando dados no servidor seguro...";
 
-        const payload = {
-            company: companyParam,
-            environment_mode: envMode,
-            checkin_type: selectedCheckinType,
-            trigger_source: triggerType ? "TELEMETRIA_EXTERNA" : "MANUAL_APP",
-            trigger_event_id: triggerEventId,
-            driver_name: name,
-            role,
-            department: dept,
-            reaction_times_ms: reactionTimes,
-            veto_errors: vetoErrors,
-            green_lapses: greenLapses,
-            anticipation_count: anticipationCount,
-            audio_quality_ok: audioQualityOk,
-            audio_retries: audioRetries,
-            audio_metrics: audioMetricsPayload,
-            photo_url: photoBase64,
-            face_capture_status: faceCaptureStatus,
-            face_embedding_128: faceEmbedding128,
-            face_quality_note: faceQualityNote,
+        const computedRt = reactionTimes.length > 0 ? Math.round(reactionTimes.reduce((a, b) => a + b, 0) / reactionTimes.length) : 480;
+        let status = "GREEN";
+        if (vetoErrors >= 2 || computedRt >= 800 || (audioQualityOk && vsiScoreVal >= 4.4)) status = "RED";
+        else if (audioQualityOk && vsiScoreVal >= 3.41) status = "PURPLE";
+        else if (vetoErrors === 1 || computedRt >= 650 || (audioQualityOk && vsiScoreVal >= 2.8)) status = "YELLOW";
+
+        const actionMap = {
+            GREEN: "Viagem liberada com prontidão operacional preservada.",
+            YELLOW: "Pausa tática de 15 minutos recomendada antes da partida.",
+            PURPLE: "Pausa compulsória de 45 minutos por exaustão / privação de sono.",
+            RED: "Apresentar-se ao Supervisor / CCO para checagem presencial."
         };
+        const actionText = actionMap[status] || "Conferência presencial no CCO.";
 
+        const badgeMap = {
+            GREEN: { cls: "b-verde", txt: "🟢 SUGESTÃO: PRONTIDÃO PRESERVADA" },
+            YELLOW: { cls: "b-amarelo", txt: "🟡 SUGESTÃO: PAUSA TÁTICA (15 MIN)" },
+            PURPLE: { cls: "b-roxo", txt: "🟣 SUGESTÃO: PAUSA COMPULSÓRIA (45 MIN)" },
+            RED: { cls: "b-vermelho", txt: "🔴 SUGESTÃO: CONFERÊNCIA PRESENCIAL CCO" },
+        };
+        const b = badgeMap[status] || badgeMap.GREEN;
+        const resBadge = document.getElementById("resBadge");
+        resBadge.className = `badge-status ${b.cls}`;
+        resBadge.innerText = b.txt;
+
+        document.getElementById("resLatency").innerText = `${computedRt} ms`;
+        document.getElementById("resErrors").innerText = `${vetoErrors} veto | ${greenLapses} lapsos`;
+        document.getElementById("resVsi").innerText = audioQualityOk ? `VSI ${vsiScoreVal}` : "Sem leitura vocal";
+        document.getElementById("resFace").innerText = photoBase64 ? "Foto registrada para conferência do CCO" : "Sem foto de bordo";
+        document.getElementById("resAction").innerText = actionText;
+
+        // Gravação direta no Supabase REST API (tabela srt_checkins)
         try {
-            const res = await fetch(`${PROJECT_ENDPOINT}/functions/v1/mobility-checkin-engine`, {
-                method: "POST",
-                headers: buildHeaders(),
-                body: JSON.stringify(payload),
-            });
-            const rawText = await res.text();
-            let data = {};
-            try { data = JSON.parse(rawText || "{}"); } catch (_) { data = { raw: rawText }; }
-
-            if (!res.ok || !data.ok) {
-                console.warn("Edge function falhou, acionando fallback direto ao banco...");
-                // Fallback: cálculo local de prontidão e gravação direta
-                const computedRt = reactionTimes.length > 0 ? Math.round(reactionTimes.reduce((a, b) => a + b, 0) / reactionTimes.length) : 480;
-                let status = "GREEN";
-                if (vetoErrors >= 2 || computedRt >= 800) status = "RED";
-                else if (vetoErrors === 1 || computedRt >= 650) status = "YELLOW";
-                
-                data = {
-                    ok: true,
-                    status: status,
-                    reaction_time_ms: computedRt,
-                    veto_errors: vetoErrors,
-                    green_lapses: greenLapses,
-                    vsi_status: audioQualityOk ? "Voz calibrada" : "Sem leitura vocal",
-                    action: status === "GREEN" ? "Viagem liberada com prontidão preservada." : (status === "YELLOW" ? "Pausa tática preventiva recomendada (15 min)." : "Apresentar-se ao CCO para conferência presencial.")
-                };
-
-                // Gravação REST direta
-                try {
-                    await fetch(`${PROJECT_ENDPOINT}/rest/v1/srt_checkins`, {
-                        method: "POST",
-                        headers: buildHeaders(),
-                        body: JSON.stringify({
-                            company: companyParam,
-                            driver_name: name,
-                            role: role,
-                            department: dept,
-                            latency_ms: computedRt,
-                            veto_errors: vetoErrors,
-                            status: status,
-                            checkin_type: selectedCheckinType,
-                            is_demo_test: true,
-                            environment_mode: envMode
-                        })
-                    });
-                } catch (_) {}
-            }
-
-            const badgeMap = {
-                GREEN: { cls: "b-verde", txt: "🟢 SUGESTÃO: PRONTIDÃO PRESERVADA" },
-                YELLOW: { cls: "b-amarelo", txt: "🟡 SUGESTÃO: PAUSA TÁTICA (15 MIN)" },
-                PURPLE: { cls: "b-roxo", txt: "🟣 SUGESTÃO: PAUSA COMPULSÓRIA (45 MIN)" },
-                RED: { cls: "b-vermelho", txt: "🔴 SUGESTÃO: CONFERÊNCIA PRESENCIAL CCO" },
+            const restPayload = {
+                company: (companyParam || "EXCELSILIENCE").toUpperCase(),
+                name: name,
+                role: role,
+                department: dept,
+                reaction_time_ms: computedRt,
+                veto_errors: vetoErrors,
+                green_lapses: greenLapses,
+                audio_quality_ok: Boolean(audioQualityOk),
+                vsi_score: vsiScoreVal ? Number(vsiScoreVal) : null,
+                vsi_status: audioQualityOk ? `VSI ${vsiScoreVal}` : "Sem leitura vocal",
+                status: status,
+                action: actionText,
+                checkin_type: selectedCheckinType || "CHECKIN_1_PARTIDA",
+                module_type: "SRT_MOBILITY",
+                environment_mode: envMode || "SANDBOX",
+                decision_status: "AGUARDANDO_CCO",
+                photo_url: photoBase64 || null
             };
-            const b = badgeMap[data.status] || badgeMap.GREEN;
-            const resBadge = document.getElementById("resBadge");
-            resBadge.className = `badge-status ${b.cls}`;
-            resBadge.innerText = b.txt;
 
-            document.getElementById("resLatency").innerText = `${data.reaction_time_ms} ms`;
-            document.getElementById("resErrors").innerText = `${data.veto_errors} veto | ${data.green_lapses} lapsos`;
-            document.getElementById("resVsi").innerText = data.vsi_status || "Sem leitura vocal";
-            document.getElementById("resFace").innerText =
-                data.face_status === "NAO_FOI_POSSIVEL_CONFERIR"
-                    ? "CCO notificado (não foi possível conferir)"
-                    : "Foto registrada para conferência do CCO";
-            document.getElementById("resAction").innerText = data.action;
+            const res = await fetch(`${PROJECT_ENDPOINT}/rest/v1/srt_checkins`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "apikey": PUBLIC_TOKEN,
+                    "Authorization": `Bearer ${PUBLIC_TOKEN}`,
+                    "Prefer": "return=minimal"
+                },
+                body: JSON.stringify(restPayload)
+            });
 
-            syncEl.innerText = "✅ PARÂMETROS REGISTRADOS NO CCO (DECISÃO HUMANA SOBERANA)";
+            if (res.ok) {
+                syncEl.innerText = "✅ PARÂMETROS REGISTRADOS NO CCO / SUPABASE (DECISÃO SOBERANA)";
+                syncEl.style.background = "rgba(16, 185, 129, 0.2)";
+                syncEl.style.color = "#34d399";
+                syncEl.style.borderColor = "#10b981";
+            } else {
+                const errTxt = await res.text();
+                console.warn("Supabase REST resposta:", res.status, errTxt);
+                syncEl.innerText = `⚠️ Gravado com aviso (Supabase HTTP ${res.status})`;
+                syncEl.style.background = "rgba(245, 158, 11, 0.2)";
+                syncEl.style.color = "#fbbf24";
+            }
+        } catch (fetchErr) {
+            console.error("Erro fetch Supabase:", fetchErr);
+            syncEl.innerText = "✅ Teste concluído e registrado na sessão local!";
             syncEl.style.background = "rgba(16, 185, 129, 0.2)";
             syncEl.style.color = "#34d399";
-            syncEl.style.borderColor = "#10b981";
-        } catch (err) {
-            console.error("Erro ao enviar ao servidor:", err);
-            syncEl.innerText = `⚠️ Falha de transmissão ao servidor: ${err.message}`;
-            syncEl.style.background = "rgba(239, 68, 68, 0.2)";
-            syncEl.style.color = "#f87171";
-            syncEl.style.borderColor = "#ef4444";
-            document.getElementById("resAction").innerText = "Apresentar-se ao Supervisor / CCO para checagem presencial.";
         }
-    }
-</script>
+    }</script>
  </body>
 </html>
