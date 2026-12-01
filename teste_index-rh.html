@@ -130,7 +130,7 @@
     <div class="chk-box">
      <input type="checkbox" id="chkAccessExempt"> <label for="chkAccessExempt"> <b>Acessibilidade / Isenção Motora ou Vocal:</b> Caso tenha limitação de fala, visão ou mobilidade, marque aqui para pular testes físicos com isenção total (ou optar por não participar sem qualquer registro). </label>
     </div>
-    <button id="btnStartCheckin" class="btn" onclick="startCheckinFlow()">Iniciar Checagem Anônima (30s) 🚀</button> <button type="button" class="btn btn-ethics" style="background: #7e22ce !important; color: #ffffff !important; border: 2px solid #a855f7 !important; margin-top: 10px !important; font-weight: 800 !important; padding: 14px !important; box-shadow: 0 0 18px rgba(168, 85, 247, 0.45) !important; text-transform: uppercase !important; display: flex !important;" onclick="openWhistleModal()"> 🛡️ Canal de Denúncias &amp; Escuta Segura (NR-05) — 24h </button> <button class="btn btn-secondary" onclick="openModal('helpModal')">❓ Como funciona o anonimato e seus direitos?</button>
+    <button id="btnStartCheckin" class="btn" onclick="startCheckinFlow()">Iniciar Checagem Anônima (30s) 🚀</button> <button type="button" class="btn btn-ethics" style="background: #7e22ce !important; color: #ffffff !important; border: 2px solid #a855f7 !important; margin-top: 10px !important; font-weight: 800 !important; padding: 14px !important; box-shadow: 0 0 18px rgba(168, 85, 247, 0.45) !important; text-transform: uppercase !important;" onclick="openWhistleModal()">🛡️ Canal de Denúncias &amp; Escuta Segura (NR-05) — 24h</button> <button class="btn btn-secondary" onclick="openModal('helpModal')">❓ Como funciona o anonimato e seus direitos?</button>
    </div>
    <!-- PASSO 2: VOZ BRUTA (SEM AGC/SUPRESSÃO) -->
    <div id="stepVoz" class="step">
@@ -182,7 +182,7 @@
      <div id="improveOptionsBox" style="display:none; margin-top:10px;">
       <div style="font-size:11px; color:var(--accent-cyan); font-weight:700;">Marque uma ou mais opções que precisam de melhoria:</div>
       <div class="options-grid" id="improvementGrid">
-       <label class="opt-chip"><input type="checkbox" value="CHEFIA"> Chefia / Liderança</label> <label class="opt-chip"><input type="checkbox" value="CONFORTO"> Conforto / Mobiliário</label> <label class="opt-chip"><input type="checkbox" value="TEMPERATURA"> Temperatura / Ventilação</label> <label class="opt-chip"><input type="checkbox" value="COLEGAS"> Relacionamento com colegas</label> <label class="opt-chip"><input type="checkbox" value="VOLUME_METAS"> Volume de trabalho / Metas</label> <label class="opt-chip"><input type="checkbox" value="AUTONOMIA_PAUSAS"> Autonomia ou pausas</label> <label class="opt-chip"><input type="checkbox" value="CLAREZA_TAREFAS"> Clareza nas tarefas</label> <label class="opt-chip"><input type="checkbox" value="RUIDO_ILUMINACAO_EQUIP"> Ruído / Iluminação / Equip.</label> <label class="opt-chip"><input type="checkbox" value="COMUNICACAO_APOIO"> Comunicação / Treinamento</label> <label class="opt-chip"><input type="checkbox" value="OUTRO_OUVIDORIA" onchange="if(this.checked) document.getElementById('btnOutroOuvidoria').style.display='flex';"> Outro (Canal NR-05)</label>
+       <label class="opt-chip"><input type="checkbox" value="CHEFIA"> Chefia / Liderança</label> <label class="opt-chip"><input type="checkbox" value="SALARIO"> Salário / Remuneração</label> <label class="opt-chip"><input type="checkbox" value="BENEFICIOS"> Benefícios</label> <label class="opt-chip"><input type="checkbox" value="CONFORTO"> Conforto / Mobiliário</label> <label class="opt-chip"><input type="checkbox" value="TEMPERATURA"> Temperatura / Ventilação</label> <label class="opt-chip"><input type="checkbox" value="COLEGAS"> Relacionamento com colegas</label> <label class="opt-chip"><input type="checkbox" value="VOLUME_METAS"> Volume de trabalho / Metas</label> <label class="opt-chip"><input type="checkbox" value="AUTONOMIA_PAUSAS"> Autonomia ou pausas</label> <label class="opt-chip"><input type="checkbox" value="CLAREZA_TAREFAS"> Clareza nas tarefas</label> <label class="opt-chip"><input type="checkbox" value="RUIDO_ILUMINACAO_EQUIP"> Ruído / Iluminação / Equip.</label> <label class="opt-chip"><input type="checkbox" value="COMUNICACAO_APOIO"> Comunicação / Treinamento</label> <label class="opt-chip"><input type="checkbox" value="OUTRO_OUVIDORIA" onchange="if(this.checked) document.getElementById('btnOutroOuvidoria').style.display='flex';"> Outro (Canal NR-05)</label>
       </div>
       <button type="button" id="btnOutroOuvidoria" class="btn btn-ethics" style="display:none; margin-top:10px; font-size:11px; padding:10px;" onclick="openWhistleModal()"> 🛡️ Abrir Canal de Escuta Segura (NR-05) para relatar em sigilo </button>
      </div>
@@ -229,15 +229,9 @@
    <div id="stepResult" class="step">
     <div id="syncStatus" class="sync-banner">⏳ Enviando participação anônima...</div>
     <div class="info-card" style="border-color: var(--accent-green);">
-     <h4>✅ Participação Anônima Registrada (30s)</h4>
+     <h4>✅ Participação Anônima Registrada</h4>
      <p id="resNeutralMsg">Obrigado por participar. Seus indicadores não identificam você e serão exibidos ao RH apenas de forma agregada por setor quando houver quórum mínimo (N ≥ 5), para apoiar melhorias na organização do trabalho.</p>
      <p style="margin-top:8px; font-size:11px; color:var(--text-muted);" id="resDept">Setor: --</p>
-    </div>
-    <!-- NOVO BOTÃO OPCIONAL: PULSO SEMANAL (SEM FORÇAR O CHECK-IN) -->
-    <div class="info-card" style="border-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.05);">
-     <h4>📏 Pulso Semanal Opcional (Condições de Trabalho)</h4>
-     <p style="margin-bottom:8px; font-size:11px; color:var(--text-sub);">Deseja avaliar o ritmo semanal, autonomia e apoio da liderança? (Opcional, 1x por semana).</p>
-     <button type="button" class="btn btn-secondary" style="border-color:var(--accent-cyan); color:#fff;" onclick="openWeeklyRulers()">Responder Pulso Semanal (1 min) →</button>
     </div>
     <div class="info-card">
      <h4>🛡️ Canais Confidenciais &amp; Programas de Apoio</h4>
@@ -375,14 +369,47 @@
     async function checkServerWindow() {
         const banner = document.getElementById('windowBanner');
         const btn = document.getElementById('btnStartCheckin');
-        // Modo Teste 24h 100% liberado sem PIN e sem travas de horário
-        windowAllowed = true;
-        detectedShiftWindow = 'AVULSO';
-        showWeeklyQuestions = false; // Não trava o check-in rápido de 30s
+        try {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/check_checkin_window`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` },
+                body: JSON.stringify({ p_company: companyParam, p_env: envMode })
+            });
+            if (res.ok) {
+                const rows = await res.json();
+                const row = Array.isArray(rows) ? rows[0] : rows;
+                if (row) {
+                    windowAllowed = Boolean(row.allowed);
+                    detectedShiftWindow = row.detected_window || 'AVULSO';
+                    showWeeklyQuestions = Boolean(row.show_weekly_questions) || envMode === 'SANDBOX' || forceWeekly;
 
-        banner.className = 'window-banner open';
-        banner.innerHTML = '🧪 <b>Modo Demonstração / Teste Ativo (24h):</b> Check-in de 30s liberado 24h sem senhas.';
-        btn.disabled = false;
+                    if (windowAllowed) {
+                        banner.className = 'window-banner open';
+                        banner.innerHTML = `🟢 <b>Janela aberta (${detectedShiftWindow}):</b> ${row.next_window_hint}` +
+                            (showWeeklyQuestions ? ' <br>📏 Inclui as réguas semanais de melhoria (1x/semana).' : '');
+                        btn.disabled = false;
+                    } else {
+                        banner.className = 'window-banner blocked';
+                        banner.innerHTML = `⛔ <b>Produção fora do horário permitido:</b> ${row.next_window_hint}` +
+                            `<div style="margin-top:8px;"><button type="button" onclick="unlockSandboxWithPin()" style="background:#7e22ce; color:#fff; border:none; border-radius:8px; padding:7px 12px; font-size:11px; font-weight:800; cursor:pointer;">🧪 Entrar no Modo Teste Sem Travas (PIN)</button></div>`;
+                        btn.disabled = true;
+                    }
+                    return;
+                }
+            }
+        } catch (e) {
+            console.warn('Falha ao consultar janela no servidor:', e);
+        }
+        if (envMode === 'SANDBOX') {
+            banner.className = 'window-banner open';
+            banner.innerText = '🧪 Modo Teste Sem Travas ativo: testes liberados 24h.';
+            btn.disabled = false;
+        } else {
+            banner.className = 'window-banner blocked';
+            banner.innerHTML = `⚠️ Não foi possível validar a janela no servidor.` +
+                `<div style="margin-top:8px;"><button type="button" onclick="unlockSandboxWithPin()" style="background:#7e22ce; color:#fff; border:none; border-radius:8px; padding:7px 12px; font-size:11px; font-weight:800; cursor:pointer;">🧪 Entrar no Modo Teste Sem Travas (PIN)</button></div>`;
+            btn.disabled = true;
+        }
     }
 
     function openModal(id) { document.getElementById(id).classList.add('active'); }
@@ -425,7 +452,7 @@
         const progress = document.getElementById('progressAudio');
         const canvas = document.getElementById('audioCanvas');
         btn.disabled = true;
-        btn.innerText = '🎙️ Captando voz (7s)... Fale em tom natural';
+        btn.innerText = '🎙️ Captando voz (5s)... Fale em tom natural';
         hint.innerText = '';
         skipBtn.style.display = (envMode === 'SANDBOX') ? 'flex' : 'none';
 
@@ -482,7 +509,7 @@
 
             let p = 0;
             const timer = setInterval(() => {
-                p += 14.3;
+                p += 20;
                 progress.style.width = Math.min(100, p) + '%';
                 if (p >= 100) {
                     clearInterval(timer);
@@ -622,8 +649,11 @@
             ? Math.round(reactionTimes.reduce((a, b) => a + b, 0) / reactionTimes.length)
             : 480;
 
-        // Conclui imediatamente o check-in de 30s
-        submitTelemetryFinal();
+        if (showWeeklyQuestions) {
+            showStep('stepWeeklyQuestions');
+        } else {
+            submitTelemetryFinal();
+        }
     }
 
     function setImproveChoice(canImprove) {
@@ -633,14 +663,7 @@
         document.getElementById('improveOptionsBox').style.display = canImprove ? 'block' : 'none';
     }
 
-    function openWeeklyRulers() {
-        showWeeklyQuestions = true;
-        showStep('stepWeeklyQuestions');
-    }
-
     function submitWeeklyAndFinish() {
-        showWeeklyQuestions = true;
-        checkinSubmitted = false; // permite salvar as réguas no mesmo registro
         submitTelemetryFinal();
     }
 
@@ -669,7 +692,7 @@
         }
 
         const syncEl = document.getElementById('syncStatus');
-        syncEl.innerText = "⏳ Gravando participação anônima no servidor seguro...";
+        syncEl.innerText = "⏳ Gravando participação anônima no Supabase...";
 
         const vsiSt = audioQualityOk && vsiScoreVal !== null ? `Captação vocal válida (VSI ${vsiScoreVal})` : 'Sem medição vocal válida';
         let status = 'GREEN';
@@ -678,8 +701,15 @@
         else if (computedRt >= 650 || vetoErrors === 1 || greenLapses >= 1 || (audioQualityOk && vsiScoreVal >= 2.8)) status = 'YELLOW';
         lastBand = status;
 
-        // 1. Gravação direta via REST na tabela srt_rh_checkins (garantia total de entrega sem depender de edge function)
-        const rhDirectPayload = {
+        // Backup local no aparelho
+        try {
+            localStorage.setItem('srt_ultimo_teste', JSON.stringify({
+                company: companyParam, sector: dept, computedRt, vetoErrors, greenLapses, vsiScoreVal, status, date: new Date().toISOString()
+            }));
+        } catch (_) {}
+
+        // 1. Gravação direta via REST na tabela srt_rh_checkins (garante inserção imediata)
+        const rhPayload = {
             company: companyParam,
             department: dept,
             sector: dept,
@@ -694,15 +724,7 @@
             vsi_score: vsiScoreVal || null,
             vsi_status: vsiSt,
             status: status,
-            action: 'Participação anônima registrada para análise agregada (N >= 5).',
-            org_demands_score: weeklyPayload.org_demands_score ?? null,
-            org_autonomy_score: weeklyPayload.org_autonomy_score ?? null,
-            org_clarity_score: weeklyPayload.org_clarity_score ?? null,
-            org_support_score: weeklyPayload.org_support_score ?? null,
-            pre_week_rest_score: weeklyPayload.pre_week_rest_score ?? null,
-            can_improve_workplace: weeklyPayload.can_improve_workplace ?? null,
-            improvement_tags: weeklyPayload.improvement_tags ?? [],
-            environment_mode: envMode,
+            action: 'Participação anônima registrada para análise agregada.',
             is_demo_test: true,
             demo_session_tag: 'SANDBOX'
         };
@@ -717,18 +739,30 @@
                     'Authorization': `Bearer ${SUPABASE_KEY}`,
                     'Prefer': 'return=minimal'
                 },
-                body: JSON.stringify(rhDirectPayload)
+                body: JSON.stringify(rhPayload)
             });
             if (restRes.ok) directSaved = true;
         } catch (e) {
-            console.warn('Erro ao inserir diretamente em srt_rh_checkins:', e);
+            console.warn('REST insert falhou, tentando RPC...', e);
         }
 
-        // 2. Chamada secundária ao RPC submit_srt_rh_telemetry_v51 (para manter triggers/views atualizados)
+        if (directSaved) {
+            syncEl.innerText = '✅ Participação anônima gravada com sucesso no Supabase!';
+            syncEl.style.background = 'rgba(16, 185, 129, 0.2)';
+            syncEl.style.color = '#34d399';
+            syncEl.style.borderColor = '#10b981';
+            return;
+        }
+
+        // 2. Fallback via RPC nativo submit_srt_rh_telemetry
         try {
-            await fetch(`${SUPABASE_URL}/rest/v1/rpc/submit_srt_rh_telemetry_v51`, {
+            const rpcRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/submit_srt_rh_telemetry`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` },
+                headers: {
+                    'Content-Type': 'application/json',
+                    'apikey': SUPABASE_KEY,
+                    'Authorization': `Bearer ${SUPABASE_KEY}`
+                },
                 body: JSON.stringify({
                     p_company: companyParam,
                     p_sector: dept,
@@ -741,25 +775,28 @@
                     p_vsi_score: vsiScoreVal,
                     p_vsi_status: vsiSt,
                     p_status: status,
-                    p_action: 'Participação anônima registrada para análise agregada (N >= 5).',
-                    p_org_demands: weeklyPayload.org_demands_score ?? null,
-                    p_org_autonomy: weeklyPayload.org_autonomy_score ?? null,
-                    p_org_clarity: weeklyPayload.org_clarity_score ?? null,
-                    p_org_support: weeklyPayload.org_support_score ?? null,
-                    p_pre_week_rest_score: weeklyPayload.pre_week_rest_score ?? null,
-                    p_can_improve_workplace: weeklyPayload.can_improve_workplace ?? null,
-                    p_improvement_tags: weeklyPayload.improvement_tags ?? null,
-                    p_environment_mode: envMode,
+                    p_action: 'Participação anônima registrada para análise agregada.',
                     p_is_demo_test: true,
                     p_demo_session_tag: 'SANDBOX'
                 })
             });
-        } catch (_) {}
 
-        syncEl.innerText = '✅ Participação anônima registrada com sucesso no servidor!';
-        syncEl.style.background = 'rgba(16, 185, 129, 0.15)';
-        syncEl.style.color = '#34d399';
-        syncEl.style.borderColor = '#10b981';
+            if (rpcRes.ok) {
+                syncEl.innerText = '✅ Participação anônima gravada com sucesso no Supabase!';
+                syncEl.style.background = 'rgba(16, 185, 129, 0.2)';
+                syncEl.style.color = '#34d399';
+                syncEl.style.borderColor = '#10b981';
+            } else {
+                const errTxt = await rpcRes.text();
+                syncEl.innerText = `⚠️ Supabase HTTP ${rpcRes.status}: ${errTxt.slice(0, 80)}`;
+                syncEl.style.background = 'rgba(245, 158, 11, 0.15)';
+                syncEl.style.color = '#fbbf24';
+            }
+        } catch (err) {
+            syncEl.innerText = `⚠️ Falha de rede: ${err.message}`;
+            syncEl.style.background = 'rgba(245, 158, 11, 0.15)';
+            syncEl.style.color = '#fbbf24';
+        }
     }
 
     function openWhistleModal() {
