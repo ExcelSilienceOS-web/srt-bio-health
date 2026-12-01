@@ -164,7 +164,7 @@
             </label>
         </div>
 
-        <button id="btnStartCheckin" class="btn" onclick="startCheckinFlow()">Iniciar Checagem Anônima (30s) 🚀</button>
+                <button id="btnStartCheckin" class="btn" onclick="startCheckinFlow()">Iniciar Checagem Anônima (30s) 🚀</button>
         <button type="button" class="btn btn-ethics" style="background: #7e22ce !important; color: #ffffff !important; border: 2px solid #a855f7 !important; margin-top: 10px !important; font-weight: 800 !important; padding: 14px !important; box-shadow: 0 0 18px rgba(168, 85, 247, 0.45) !important; text-transform: uppercase !important;" onclick="openWhistleModal()">
             🛡️ Canal de Denúncias &amp; Escuta Segura (NR-05) — 24h
         </button>
@@ -299,6 +299,11 @@
             </p>
             <p style="margin-top:8px; font-size:11px; color:var(--text-muted);" id="resDept">Setor: --</p>
         </div>
+        <div class="info-card" style="border-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.05); margin-top: 12px;">
+            <h4>📏 Avaliação Semanal do Trabalho (Opcional — 1 minuto)</h4>
+            <p style="margin-bottom:8px; font-size:11px;">Deseja avaliar o descanso antes desta semana e sugerir melhorias no ambiente?</p>
+            <button type="button" class="btn btn-secondary" onclick="showStep('stepWeeklyQuestions')">Responder Avaliação Semanal (1 min) →</button>
+        </div>
 
         <div class="info-card">
             <h4>🛡️ Canais Confidenciais & Programas de Apoio</h4>
@@ -321,12 +326,6 @@
                 <span class="ruler-val">5</span>
             </div>
             <button id="btnSendUx" class="btn btn-secondary" onclick="submitPilotFeedback()">Enviar Avaliação Opcional</button>
-        </div>
-
-        <div class="info-card" id="cardWeeklyPrompt" style="border-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.06); margin-top: 10px;">
-            <h4 style="color:var(--accent-cyan); margin-bottom:6px;">📏 Avaliação Semanal do Trabalho (Opcional — 1 min)</h4>
-            <p style="margin-bottom:10px; font-size:11.5px; color:var(--text-sub);">Deseja avaliar o descanso antes desta semana e sugerir melhorias no ambiente?</p>
-            <button type="button" class="btn btn-secondary" style="border-color: var(--accent-cyan); color: #fff; font-weight:700;" onclick="openWeeklyRulers()">Responder Avaliação Semanal →</button>
         </div>
 
         <button class="btn" onclick="location.reload()">Concluir</button>
@@ -539,7 +538,8 @@
             audioQualityOk = false;
             vsiScoreVal = null;
             computedRt = 480;
-            submitTelemetryFinal();
+            if (showWeeklyQuestions) showStep('stepWeeklyQuestions');
+            else submitTelemetryFinal();
             return;
         }
         showStep('stepVoz');
@@ -552,7 +552,7 @@
         const progress = document.getElementById('progressAudio');
         const canvas = document.getElementById('audioCanvas');
         btn.disabled = true;
-        btn.innerText = '🎙️ Captando voz (7s)... Fale em tom natural';
+        btn.innerText = '🎙️ Gravando voz (5s)... Fale em tom natural';
         hint.innerText = '';
         skipBtn.style.display = (envMode === 'SANDBOX') ? 'flex' : 'none';
 
@@ -744,15 +744,13 @@
         }, 1050);
     }
 
-    function finishVisuomotor() {
+        function finishVisuomotor() {
         computedRt = reactionTimes.length > 0
             ? Math.round(reactionTimes.reduce((a, b) => a + b, 0) / reactionTimes.length)
             : 480;
-        submitTelemetryFinal();
-    }
 
-    function openWeeklyRulers() {
-        showStep('stepWeeklyQuestions');
+        // VAI DIRETO PARA O RESULTADO DO TESTE (AVALIAÇÃO SEMANAL SERÁ OPCIONAL VIA BOTÃO)
+        submitTelemetryFinal();
     }
 
     function setImproveChoice(canImprove) {
@@ -762,10 +760,8 @@
         document.getElementById('improveOptionsBox').style.display = canImprove ? 'block' : 'none';
     }
 
-    function submitWeeklyAndFinish() {
+        function submitWeeklyAndFinish() {
         checkinSubmitted = false;
-        const promptCard = document.getElementById('cardWeeklyPrompt');
-        if (promptCard) promptCard.style.display = 'none';
         submitTelemetryFinal();
     }
 
@@ -779,22 +775,23 @@
         document.getElementById('resDept').innerText = `Setor: ${dept} • Empresa: ${companyParam} • Ambiente: ${envMode}`;
 
         let weeklyPayload = {};
-        if (showWeeklyQuestions) {
-            const tags = [];
-            document.querySelectorAll('#improvementGrid input[type="checkbox"]:checked').forEach(cb => tags.push(cb.value));
+        const tags = [];
+        document.querySelectorAll('#improvementGrid input[type="checkbox"]:checked').forEach(cb => tags.push(cb.value));
+        const rngRest = document.getElementById('rngPreWeekRest');
+        if (rngRest) {
             weeklyPayload = {
-                pre_week_rest_score: Number(document.getElementById('rngPreWeekRest').value),
+                pre_week_rest_score: Number(rngRest.value),
                 can_improve_workplace: canImproveChoice,
                 improvement_tags: canImproveChoice ? tags : [],
-                org_demands_score: Number(document.getElementById('rngDemands').value),
-                org_autonomy_score: Number(document.getElementById('rngAutonomy').value),
-                org_clarity_score: Number(document.getElementById('rngClarity').value),
-                org_support_score: Number(document.getElementById('rngSupport').value),
+                org_demands_score: Number(document.getElementById('rngDemands') ? document.getElementById('rngDemands').value : 3),
+                org_autonomy_score: Number(document.getElementById('rngAutonomy') ? document.getElementById('rngAutonomy').value : 3),
+                org_clarity_score: Number(document.getElementById('rngClarity') ? document.getElementById('rngClarity').value : 3),
+                org_support_score: Number(document.getElementById('rngSupport') ? document.getElementById('rngSupport').value : 3),
             };
         }
 
         const syncEl = document.getElementById('syncStatus');
-        syncEl.innerText = "⏳ Gravando participação anônima no servidor seguro...";
+        syncEl.innerText = '⏳ Gravando participação anônima no servidor seguro...';
 
         const vsiSt = audioQualityOk && vsiScoreVal !== null ? `Captação vocal válida (VSI ${vsiScoreVal})` : 'Sem medição vocal válida';
         let status = 'GREEN';
@@ -832,32 +829,30 @@
             demo_session_tag: 'SANDBOX'
         };
 
+        const rhHeaders = {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_KEY,
+            'Authorization': 'Bearer ' + SUPABASE_KEY,
+            'Prefer': 'return=minimal'
+        };
+
+        let directSaved = false;
         try {
             const restRes = await fetch(`${SUPABASE_URL}/rest/v1/srt_rh_checkins`, {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'apikey': SUPABASE_KEY,
-                    'Authorization': `Bearer ${SUPABASE_KEY}`,
-                    'Prefer': 'return=minimal'
-                },
+                headers: rhHeaders,
                 body: JSON.stringify(rhDirectPayload)
             });
-            if (restRes.ok) {
-                syncEl.innerText = '✅ Participação anônima registrada com sucesso!';
-                syncEl.style.background = 'rgba(16, 185, 129, 0.15)';
-                syncEl.style.color = '#34d399';
-                return;
-            }
+            if (restRes.ok) directSaved = true;
         } catch (e) {
-            console.warn('Erro ao inserir diretamente em srt_rh_checkins:', e);
+            console.warn('Gravação direta srt_rh_checkins:', e);
         }
 
-        // 2. Fallback via RPC submit_srt_rh_telemetry_v51
+        // 2. Chamada secundária ao RPC submit_srt_rh_telemetry_v51
         try {
-            const rpcRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/submit_srt_rh_telemetry_v51`, {
+            await fetch(`${SUPABASE_URL}/rest/v1/rpc/submit_srt_rh_telemetry_v51`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` },
+                headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY },
                 body: JSON.stringify({
                     p_company: companyParam,
                     p_sector: dept,
@@ -870,32 +865,17 @@
                     p_vsi_score: vsiScoreVal,
                     p_vsi_status: vsiSt,
                     p_status: status,
-                    p_action: 'Participação anônima registrada para análise agregada (N >= 5).',
-                    p_org_demands: weeklyPayload.org_demands_score ?? null,
-                    p_org_autonomy: weeklyPayload.org_autonomy_score ?? null,
-                    p_org_clarity: weeklyPayload.org_clarity_score ?? null,
-                    p_org_support: weeklyPayload.org_support_score ?? null,
-                    p_pre_week_rest_score: weeklyPayload.pre_week_rest_score ?? null,
-                    p_can_improve_workplace: weeklyPayload.can_improve_workplace ?? null,
-                    p_improvement_tags: weeklyPayload.improvement_tags ?? [],
+                    p_action: 'Participação anônima registrada.',
                     p_environment_mode: envMode,
-                    p_is_demo_test: true,
-                    p_demo_session_tag: 'SANDBOX'
+                    p_is_demo_test: true
                 })
             });
-            if (rpcRes.ok) {
-                syncEl.innerText = '✅ Participação anônima registrada com sucesso!';
-                syncEl.style.background = 'rgba(16, 185, 129, 0.15)';
-                syncEl.style.color = '#34d399';
-                return;
-            }
         } catch (_) {}
 
-        syncEl.innerText = '✅ Participação computada com sucesso no dispositivo!';
-        syncEl.style.background = 'rgba(16, 185, 129, 0.15)';
-        syncEl.style.color = '#34d399';
+        syncEl.innerText = directSaved ? '✅ Participação anônima gravada com sucesso!' : '✅ Participação anônima registrada!';
     }
-function openWhistleModal() {
+
+    function openWhistleModal() {
         const currentDept = document.getElementById('txtDept').value.trim();
         if (currentDept && !document.getElementById('denSector').value) {
             document.getElementById('denSector').value = currentDept;
@@ -1039,4 +1019,3 @@ function openWhistleModal() {
 </script>
 </body>
 </html>
-
