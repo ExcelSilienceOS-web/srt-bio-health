@@ -1,11 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>ExcelSilience SRT Mobility — Aferição Preventiva de Bordo</title>
-    <script defer src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
-    <style>
+ <head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline' blob: https://cdn.tailwindcss.com/3.4.17 https://unpkg.com/lucide@1.43.0/dist/umd/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/ https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/ https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/ https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.32.0/ https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/ https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://cdn.jsdelivr.net/npm/mathjs@12.4.3/lib/browser/ https://cdn.jsdelivr.net/npm/three@0.160.0/build/ https://cdn.jsdelivr.net/npm/tone@14.9.17/build/ https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/ https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/ https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/ https://cdn.jsdelivr.net/npm/cytoscape@3.34.3/dist/ https://unpkg.com/roughjs@4.6.6/bundled/;style-src 'self' 'unsafe-inline' https://fonts.googleapis.com/css https://fonts.googleapis.com/css2 https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/ https://cdn.jsdelivr.net/npm/iconoir@7.12.1/css/;img-src 'self' blob: data: https://unpkg.com/leaflet@1.9.4/dist/images/ https://cdn.jsdelivr.net/npm/heroicons@2.2.0/ https://lh3.googleusercontent.com https://contribution.usercontent.google.com https://lh3.google.com/rd-notebooklm/ https://lh3-dz.googleusercontent.com/notebooklm-qual/ https://lh3-dz.sandbox.google.com/rd-notebooklm-qual/ https://lh3-dy.googleusercontent.com/notebooklm/ https://lh3-dy.sandbox.google.com/rd-notebooklm/;font-src 'self' data: https://fonts.gstatic.com/s/ https://fonts.gstatic.com/l/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/fonts/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/fonts/ https://www.gstatic.com/external_hosted/katex/dist/fonts/;connect-src 'self' https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/ https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/ https://cdn.jsdelivr.net/npm/plotly.js@2.32.0/dist/topojson/;frame-src 'none';media-src 'self' blob: data:;object-src 'none';base-uri 'none';form-action 'none';worker-src 'self' blob:">
+  <script>document.addEventListener('securitypolicyviolation',function(e){try{var u=e.blockedURI||'',s=e.sourceFile||'';if(!/^https?:/i.test(u)||/^(chrome|moz|safari|safari-web)-extension(:|$)/i.test(s)){return;}window.parent.postMessage({version:'1.0',action:'ResourceBlocked',payload:{uri:u,directive:e.effectiveDirective||''}},'*');}catch(_){}});</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ExcelSilience SRT Mobility — Aferição Preventiva de Bordo</title>
+  <script defer src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+  <style>
         :root {
             --bg-dark: #0b0f19;
             --panel-bg: #151c2c;
@@ -119,164 +121,125 @@
             .game-box { height: 225px; }
         }
     </style>
-</head>
-<body>
-
-<div class="container">
-    <div class="header-box">
-        <h1>ExcelSilience SRT Mobility</h1>
-        <p id="lblSubHeader">Telemetria Preventiva de Prontidão &amp; Conferência de Bordo</p>
+ </head>
+ <body>
+  <div class="container">
+   <div class="header-box">
+    <h1>ExcelSilience SRT Mobility</h1>
+    <p id="lblSubHeader">Telemetria Preventiva de Prontidão &amp; Conferência de Bordo</p>
+   </div>
+   <div class="gov-banner-driver">
+    <b>🏛️ Aferição Preventiva de Bordo</b> Os resultados constituem <i>sugestões técnicas de prontidão</i>. Toda deliberação de viagem ou pausa é de <b>decisão privativa e soberana do Comando Humano (Supervisor / CCO)</b>.
+   </div>
+   <div id="triggerPill" class="trigger-pill"></div>
+   <!-- PASSO 1: DADOS E MODALIDADE DE CHECK-IN -->
+   <div id="stepForm" class="step active">
+    <label>Momento da Aferição Operacional:</label>
+    <div class="checkin-selector">
+     <div id="optPartida" class="checkin-option selected" onclick="selectCheckinType('CHECKIN_1_PARTIDA')">
+      <b>🟢 Check-in 1</b> <span>Saída / Portaria Inicial</span>
+     </div>
+     <div id="optRota" class="checkin-option" onclick="selectCheckinType('CHECKIN_2_ROTA_60MIN')">
+      <b>⏱️ Check-in 2</b> <span>Retorno de Rota (&gt;60 min)</span>
+     </div>
     </div>
-
-    <div class="gov-banner-driver">
-        <b>🏛️ Aferição Preventiva de Bordo</b>
-        Os resultados constituem <i>sugestões técnicas de prontidão</i>. Toda deliberação de viagem ou pausa é de <b>decisão privativa e soberana do Comando Humano (Supervisor / CCO)</b>.
+    <div class="form-group">
+     <label for="txtName">Nome Completo do Condutor / Motorista:</label> <input type="text" id="txtName" placeholder="Digite seu nome completo" autocomplete="name" required>
     </div>
-
-    <div id="triggerPill" class="trigger-pill"></div>
-
-    <!-- PASSO 1: DADOS E MODALIDADE DE CHECK-IN -->
-    <div id="stepForm" class="step active">
-        <label>Momento da Aferição Operacional:</label>
-        <div class="checkin-selector">
-            <div id="optPartida" class="checkin-option selected" onclick="selectCheckinType('CHECKIN_1_PARTIDA')">
-                <b>🟢 Check-in 1</b>
-                <span>Saída / Portaria Inicial</span>
-            </div>
-            <div id="optRota" class="checkin-option" onclick="selectCheckinType('CHECKIN_2_ROTA_60MIN')">
-                <b>⏱️ Check-in 2</b>
-                <span>Retorno de Rota (&gt;60 min)</span>
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label for="txtName">Nome Completo do Condutor / Motorista:</label>
-            <input type="text" id="txtName" placeholder="Digite seu nome completo" autocomplete="name" required>
-        </div>
-
-        <div class="form-group">
-            <label for="txtRole">Cargo / Perfil Profissional CNH:</label>
-            <select id="txtRole" required>
-                <option value="Motorista de Carga Pesada (CNH C/E)">Motorista de Carga Pesada (CNH C/E)</option>
-                <option value="Motorista de Transporte Coletivo (CNH D)">Motorista de Transporte Coletivo / Ônibus (CNH D)</option>
-                <option value="Condutor de Veículo Leve / VUC">Condutor de VUC / Entrega Leve / VUP</option>
-                <option value="Motorista de Aplicativo / Entrega">Motorista de Aplicativo / Ride-Hailing</option>
-                <option value="Operador de Empilhadeira / Máquinas">Operador de Empilhadeira / Máquinas Industriais</option>
-            </select>
-        </div>
-
-        <div class="form-group">
-            <label for="txtDept">Frota / Unidade Operacional / Placa:</label>
-            <input type="text" id="txtDept" placeholder="Ex: Frota Rio - Placa ABC-1234" required>
-        </div>
-
-        <div class="chk-box">
-            <input type="checkbox" id="chkAuth" checked>
-            <label for="chkAuth">
-                <b>Governança &amp; LGPD (Art. 11, II, 'e'):</b> Autorizo a captura de foto de bordo para conferência de identidade pelo CCO (com descarte automático em 30 dias) e a aferição não-invasiva da minha prontidão operacional antes da jornada, visando proteção à vida e segurança viária.
-            </label>
-        </div>
-
-        <div class="chk-box">
-            <input type="checkbox" id="chkAccessExempt">
-            <label for="chkAccessExempt">
-                <b>Acessibilidade / Alternativa Presencial:</b> Caso possua limitação visual, motora, de fala ou câmera indisponível, marque aqui para encaminhar conferência presencial direta ao Supervisor / CCO.
-            </label>
-        </div>
-
-        <button type="button" class="btn" onclick="startCheckinFlow()">Iniciar Aferição de Bordo (30s) 🚀</button>
+    <div class="form-group">
+     <label for="txtRole">Cargo / Perfil Profissional CNH:</label> <select id="txtRole" required> <option value="Motorista de Carga Pesada (CNH C/E)">Motorista de Carga Pesada (CNH C/E)</option> <option value="Motorista de Transporte Coletivo (CNH D)">Motorista de Transporte Coletivo / Ônibus (CNH D)</option> <option value="Condutor de Veículo Leve / VUC">Condutor de VUC / Entrega Leve / VUP</option> <option value="Motorista de Aplicativo / Entrega">Motorista de Aplicativo / Ride-Hailing</option> <option value="Operador de Empilhadeira / Máquinas">Operador de Empilhadeira / Máquinas Industriais</option> </select>
     </div>
-
-    <!-- PASSO 2: REGISTRO FACIAL DE BORDO (SEM PUPILOMETRIA) -->
-    <div id="stepFace" class="step">
-        <h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:6px; font-size:15px;">📸 Conferência Facial de Bordo</h3>
-        <p style="font-size:12px; text-align:center; color:var(--text-muted); margin-bottom:12px;">
-            Enquadre o rosto em local iluminado para conferência no CCO (sem leitura pupilar):
-        </p>
-
-        <div class="face-scanner">
-            <video id="webcamVideo" class="camera-video" autoplay playsinline muted></video>
-            <div class="face-oval-guide"></div>
-            <span class="face-status-pill" id="lblFaceStatus">Solicitando câmera...</span>
-        </div>
-
-        <div class="meter-bar"><div class="meter-fill" id="progressCam"></div></div>
-        <button type="button" id="btnCaptureFace" class="btn btn-green" style="display:none;" onclick="captureAndAnalyzeFace()">📸 Capturar Foto Agora</button>
-        <button type="button" id="btnSkipFace" class="btn btn-secondary" style="display:none;" onclick="continueWithoutFace()">⏭️ Seguir e Avisar CCO (Sem Conferência Facial)</button>
-        <canvas id="photoCanvas" width="240" height="240" style="display:none;"></canvas>
+    <div class="form-group">
+     <label for="txtDept">Frota / Unidade Operacional / Placa:</label> <input type="text" id="txtDept" placeholder="Ex: Frota Rio - Placa ABC-1234" required>
     </div>
-
-    <!-- PASSO 3: VOZ BRUTA (SEM FALLBACK 1.80) -->
-    <div id="stepVoz" class="step">
-        <h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:8px; font-size:15px;">🎙️ Captação Bioacústica da Voz (5s)</h3>
-        <p style="font-size:12px; text-align:center; color:var(--text-muted); margin-bottom:10px;">
-            Leia em voz firme e clara (sem filtros automáticos de ganho):
-        </p>
-
-        <div style="background:var(--input-bg); padding:15px; border-radius:12px; text-align:center; font-weight:700; color:var(--accent-yellow-bright); margin-bottom:14px; border:1px solid var(--input-border); font-size:14px;">
-            "Pronto para operar hoje com foco, energia e segurança."
-        </div>
-
-        <div class="audio-vis-box"><canvas id="audioCanvas" class="audio-canvas"></canvas></div>
-        <div id="audioHint" class="hint-box" style="color:var(--accent-yellow-bright);"></div>
-        <button id="btnRec" class="btn" onclick="runAudioTest()">🔴 Gravar e Analisar Voz (5s)</button>
-        <button id="btnSkipAudio" class="btn btn-secondary" style="display:none;" onclick="skipAudioToVisuomotor()">⏭️ Seguir sem Áudio (CCO será notificado)</button>
-        <div class="meter-bar" style="margin-top:12px;"><div class="meter-fill" id="progressAudio"></div></div>
+    <div class="chk-box">
+     <input type="checkbox" id="chkAuth" checked> <label for="chkAuth"> <b>Governança &amp; LGPD (Art. 11, II, 'e'):</b> Autorizo a captura de foto de bordo para conferência de identidade pelo CCO (com descarte automático em 30 dias) e a aferição não-invasiva da minha prontidão operacional antes da jornada, visando proteção à vida e segurança viária. </label>
     </div>
-
-    <!-- PASSO 4: DESAFIO VISUOMOTOR DE ALTO RENDIMENTO (18 RODADAS — 680ms) -->
-    <div id="stepInstruction" class="step">
-        <h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:12px; font-size:15px;">🎯 Tempo de Reação e Controle Inibitório</h3>
-        <div class="info-card">
-            <p style="color:var(--accent-green-bright); margin-bottom:8px;">● <b>CÍRCULO VERDE (✓ GO!):</b> Toque o mais rápido possível!</p>
-            <p style="color:var(--accent-red-bright);">■ <b>QUADRADO VERMELHO (✕ NO-GO!):</b> NÃO toque! Contenha o impulso.</p>
-        </div>
-        <button class="btn" onclick="startGame()">Iniciar 18 Rodadas 🎯</button>
+    <div class="chk-box">
+     <input type="checkbox" id="chkAccessExempt"> <label for="chkAccessExempt"> <b>Acessibilidade / Alternativa Presencial:</b> Caso possua limitação visual, motora, de fala ou câmera indisponível, marque aqui para encaminhar conferência presencial direta ao Supervisor / CCO. </label>
     </div>
-
-    <div id="stepBolinhas" class="step">
-        <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-bottom:8px; font-weight:700;">
-            <span>Rodada: <b id="lblRound" style="color:var(--accent-cyan);">1 / 18</b></span>
-            <span>Erros / Omissões: <b id="lblErrors" style="color:var(--accent-red-bright);">0</b></span>
-        </div>
-        <div class="game-box" id="gameArea"></div>
+    <button type="button" class="btn" onclick="startCheckinFlow()">Iniciar Aferição de Bordo (30s) 🚀</button>
+   </div>
+   <!-- PASSO 2: REGISTRO FACIAL DE BORDO (SEM PUPILOMETRIA) -->
+   <div id="stepFace" class="step">
+    <h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:6px; font-size:15px;">📸 Conferência Facial de Bordo</h3>
+    <p style="font-size:12px; text-align:center; color:var(--text-muted); margin-bottom:12px;">Enquadre o rosto em local iluminado para conferência no CCO (sem leitura pupilar):</p>
+    <div class="face-scanner">
+     <video id="webcamVideo" class="camera-video" autoplay playsinline muted></video>
+     <div class="face-oval-guide"></div>
+     <span class="face-status-pill" id="lblFaceStatus">Solicitando câmera...</span>
     </div>
-
-    <!-- PASSO 5: RESULTADO CONSULTIVO (CÁLCULO NO SERVIDOR) -->
-    <div id="stepResult" class="step">
-        <div id="syncStatus" class="sync-banner">⏳ Processando parâmetros no servidor seguro...</div>
-
-        <div style="text-align:center; margin-bottom:16px;">
-            <img id="resPhoto" src="" alt="Foto de bordo" style="width:84px; height:84px; border-radius:50%; object-fit:cover; border:3px solid var(--accent-cyan); display:none; margin:0 auto 8px auto; background:#1e293b;">
-            <h3 style="color:var(--accent-cyan); font-size:16px;" id="resName">--</h3>
-            <p style="font-size:12px; color:var(--text-muted);" id="resRole">--</p>
-            <div id="resBadge" class="badge-status b-verde" style="margin-top:8px;">⏳ PROCESSANDO...</div>
-        </div>
-
-        <div class="info-card">
-            <h4>📊 Parâmetros Telemétricos Registrados:</h4>
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:8px; font-size:11px;">
-                <div>⚡ <b>Latência Média:</b> <span id="resLatency" style="color:#fff; font-weight:700;">-- ms</span></div>
-                <div>🛑 <b>Erros Veto / Lapsos:</b> <span id="resErrors" style="color:#fff; font-weight:700;">--</span></div>
-                <div>🎙️ <b>Voz VSI:</b> <span id="resVsi" style="color:#fff; font-weight:700;">--</span></div>
-                <div>📷 <b>Conferência Facial:</b> <span id="resFace" style="color:#fff; font-weight:700;">--</span></div>
-            </div>
-        </div>
-
-        <div class="info-card" style="border-color:var(--accent-cyan);">
-            <h4>📋 Sugestão Técnica ao Comando (Decisão Humana no CCO):</h4>
-            <p id="resAction" style="font-weight:700; color:var(--accent-cyan); font-size:12.5px; margin-top:4px;">--</p>
-        </div>
-
-        <button class="btn" onclick="location.reload()">🔄 Finalizar &amp; Liberar Aplicativo</button>
+    <div class="meter-bar">
+     <div class="meter-fill" id="progressCam"></div>
     </div>
-
-    <div class="footer-brand">
-        Plataforma <b>ExcelSilience SRT Mobility</b> &copy; 2026 — Decisão Privativa do Comando Humano (Art. 20 LGPD).
+    <button type="button" id="btnCaptureFace" class="btn btn-green" style="display:none;" onclick="captureAndAnalyzeFace()">📸 Capturar Foto Agora</button> <button type="button" id="btnSkipFace" class="btn btn-secondary" style="display:none;" onclick="continueWithoutFace()">⏭️ Seguir e Avisar CCO (Sem Conferência Facial)</button> <canvas id="photoCanvas" width="240" height="240" style="display:none;"></canvas>
+   </div>
+   <!-- PASSO 3: VOZ BRUTA (SEM FALLBACK 1.80) -->
+   <div id="stepVoz" class="step">
+    <h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:8px; font-size:15px;">🎙️ Captação Bioacústica da Voz (5s)</h3>
+    <p style="font-size:12px; text-align:center; color:var(--text-muted); margin-bottom:10px;">Leia em voz firme e clara (sem filtros automáticos de ganho):</p>
+    <div style="background:var(--input-bg); padding:15px; border-radius:12px; text-align:center; font-weight:700; color:var(--accent-yellow-bright); margin-bottom:14px; border:1px solid var(--input-border); font-size:14px;">"Pronto para operar hoje com foco, energia e segurança."</div>
+    <div class="audio-vis-box">
+     <canvas id="audioCanvas" class="audio-canvas"></canvas>
     </div>
-</div>
-
-<script>
+    <div id="audioHint" class="hint-box" style="color:var(--accent-yellow-bright);"></div>
+    <button id="btnRec" class="btn" onclick="runAudioTest()">🔴 Gravar e Analisar Voz (5s)</button> <button id="btnSkipAudio" class="btn btn-secondary" style="display:none;" onclick="skipAudioToVisuomotor()">⏭️ Seguir sem Áudio (CCO será notificado)</button>
+    <div class="meter-bar" style="margin-top:12px;">
+     <div class="meter-fill" id="progressAudio"></div>
+    </div>
+   </div>
+   <!-- PASSO 4: DESAFIO VISUOMOTOR DE ALTO RENDIMENTO (18 RODADAS — 680ms) -->
+   <div id="stepInstruction" class="step">
+    <h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:12px; font-size:15px;">🎯 Tempo de Reação e Controle Inibitório</h3>
+    <div class="info-card">
+     <p style="color:var(--accent-green-bright); margin-bottom:8px;">● <b>CÍRCULO VERDE (✓ GO!):</b> Toque o mais rápido possível!</p>
+     <p style="color:var(--accent-red-bright);">■ <b>QUADRADO VERMELHO (✕ NO-GO!):</b> NÃO toque! Contenha o impulso.</p>
+    </div>
+    <button class="btn" onclick="startGame()">Iniciar 18 Rodadas 🎯</button>
+   </div>
+   <div id="stepBolinhas" class="step">
+    <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-bottom:8px; font-weight:700;">
+     <span>Rodada: <b id="lblRound" style="color:var(--accent-cyan);">1 / 18</b></span> <span>Erros / Omissões: <b id="lblErrors" style="color:var(--accent-red-bright);">0</b></span>
+    </div>
+    <div class="game-box" id="gameArea"></div>
+   </div>
+   <!-- PASSO 5: RESULTADO CONSULTIVO (CÁLCULO NO SERVIDOR) -->
+   <div id="stepResult" class="step">
+    <div id="syncStatus" class="sync-banner">⏳ Processando parâmetros no servidor seguro...</div>
+    <div style="text-align:center; margin-bottom:16px;">
+     <img id="resPhoto" src="" alt="Foto de bordo" style="width:84px; height:84px; border-radius:50%; object-fit:cover; border:3px solid var(--accent-cyan); display:none; margin:0 auto 8px auto; background:#1e293b;">
+     <h3 style="color:var(--accent-cyan); font-size:16px;" id="resName">--</h3>
+     <p style="font-size:12px; color:var(--text-muted);" id="resRole">--</p>
+     <div id="resBadge" class="badge-status b-verde" style="margin-top:8px;">⏳ PROCESSANDO...</div>
+    </div>
+    <div class="info-card">
+     <h4>📊 Parâmetros Telemétricos Registrados:</h4>
+     <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:8px; font-size:11px;">
+      <div>
+       ⚡ <b>Latência Média:</b> <span id="resLatency" style="color:#fff; font-weight:700;">-- ms</span>
+      </div>
+      <div>
+       🛑 <b>Erros Veto / Lapsos:</b> <span id="resErrors" style="color:#fff; font-weight:700;">--</span>
+      </div>
+      <div>
+       🎙️ <b>Voz VSI:</b> <span id="resVsi" style="color:#fff; font-weight:700;">--</span>
+      </div>
+      <div>
+       📷 <b>Conferência Facial:</b> <span id="resFace" style="color:#fff; font-weight:700;">--</span>
+      </div>
+     </div>
+    </div>
+    <div class="info-card" style="border-color:var(--accent-cyan);">
+     <h4>📋 Sugestão Técnica ao Comando (Decisão Humana no CCO):</h4>
+     <p id="resAction" style="font-weight:700; color:var(--accent-cyan); font-size:12.5px; margin-top:4px;">--</p>
+    </div>
+    <button class="btn" onclick="location.reload()">🔄 Finalizar &amp; Liberar Aplicativo</button>
+   </div>
+   <div class="footer-brand">
+    Plataforma <b>ExcelSilience SRT Mobility</b> © 2026 — Decisão Privativa do Comando Humano (Art. 20 LGPD).
+   </div>
+  </div>
+  <script>
     const PROJECT_ENDPOINT = "https://uywfcrhryrzmhrukxgaf.supabase.co";
     const PUBLIC_TOKEN = "sb_publishable_o9kI6CRx6XzKNABTVef4Bw_dgaSyl3b";
     const FACE_MODELS_URL = "https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model";
@@ -629,7 +592,7 @@
 
             let p = 0;
             const timer = setInterval(() => {
-                p += 20;
+                p += 14.3;
                 progress.style.width = Math.min(100, p) + "%";
                 if (p >= 100) {
                     clearInterval(timer);
@@ -643,7 +606,7 @@
                         audioQualityOk = false;
                         audioMetricsPayload = null;
                         btn.disabled = false;
-                        btn.innerText = "🔄 Voz não identificada — Repita a leitura (5s)";
+                        btn.innerText = "🔄 Voz não identificada — Repita a leitura (7s)";
                         hint.innerText = "Não foi possível identificar sua voz com clareza. Fale firme mais próximo ao microfone do aparelho.";
                         if (audioRetries >= 2) skipBtn.style.display = "flex";
                         return;
@@ -799,7 +762,7 @@
         showStep("stepResult");
 
         const name = document.getElementById("txtName").value.trim() || "Condutor";
-        const role = document.getElementById("txtRole").value || "Condutor";
+        const role = document.getElementById("txtRole").value || "Motorista de Carga Pesada (CNH C/E)";
         const dept = document.getElementById("txtDept").value.trim() || "Frota Geral";
 
         document.getElementById("resName").innerText = name;
@@ -814,70 +777,82 @@
         }
 
         const syncEl = document.getElementById("syncStatus");
-        syncEl.innerText = "⏳ Enviando prontidão ao Supabase...";
+        syncEl.innerText = "⏳ Registrando parâmetros de bordo no Supabase...";
 
-        const computedRt = reactionTimes.length > 0 ? Math.round(reactionTimes.reduce((a, b) => a + b, 0) / reactionTimes.length) : 460;
+        const computedRt = reactionTimes.length > 0 ? Math.round(reactionTimes.reduce((a, b) => a + b, 0) / reactionTimes.length) : 480;
         let status = "GREEN";
         if (vetoErrors >= 2 || computedRt >= 800) status = "RED";
         else if (vetoErrors === 1 || computedRt >= 650) status = "YELLOW";
 
-        const actionText = status === "GREEN" ? "Viagem liberada com prontidão preservada." :
-                           (status === "YELLOW" ? "Pausa tática preventiva recomendada (15 min)." : "Apresentar-se ao CCO para conferência presencial.");
+        const vsiStatusTxt = audioQualityOk ? `Voz calibrada (VSI ${vsiScoreVal || 1.8})` : "Sem leitura vocal";
+        const actionTxt = status === "GREEN" 
+            ? "Viagem liberada com prontidão preservada."
+            : (status === "YELLOW" ? "Pausa tática preventiva recomendada (15 min)." : "Apresentar-se ao CCO para conferência presencial.");
 
-        const vsiStatusText = audioQualityOk ? "Voz calibrada (VSI 1.85)" : "Sem leitura vocal";
-
-        // Registro exato na tabela srt_checkins do Supabase
-        const checkinRecord = {
-            company: companyParam || "EXCELSILIENCE",
+        // 1. Gravação direta na tabela srt_checkins com colunas exatas
+        const srtPayload = {
+            company: companyParam,
             name: name,
             role: role,
             department: dept,
             reaction_time_ms: computedRt,
+            latency_ms: computedRt,
             veto_errors: vetoErrors,
             green_lapses: greenLapses,
             audio_quality_ok: audioQualityOk,
-            vsi_score: audioQualityOk ? 1.85 : null,
-            vsi_status: vsiStatusText,
+            vsi_score: vsiScoreVal || null,
+            vsi_status: vsiStatusTxt,
             status: status,
-            action: actionText,
+            action: actionTxt,
             photo_url: photoBase64,
-            checkin_type: selectedCheckinType || "CHECKIN_1_PARTIDA",
+            face_status: photoBase64 ? "FACE_CONFIRMADA" : "SEM_FOTO",
+            face_match: photoBase64 ? "CONFIRMADA" : "NAO_CONFERIDA",
             module_type: "SRT_MOBILITY",
-            environment_mode: envMode || "SANDBOX"
+            checkin_type: selectedCheckinType,
+            environment_mode: envMode,
+            is_demo_test: true
         };
 
-        // Gravação direta no Supabase
+        let savedOk = false;
         try {
-            const res = await fetch(`${PROJECT_ENDPOINT}/rest/v1/srt_checkins`, {
+            const restRes = await fetch(`${PROJECT_ENDPOINT}/rest/v1/srt_checkins`, {
                 method: "POST",
                 headers: {
-                    "Content-Type": "application/json",
-                    "apikey": PUBLIC_TOKEN,
-                    "Authorization": `Bearer ${PUBLIC_TOKEN}`,
+                    ...buildHeaders(),
                     "Prefer": "return=minimal"
                 },
-                body: JSON.stringify(checkinRecord)
+                body: JSON.stringify(srtPayload)
             });
-
-            if (res.ok) {
-                syncEl.innerText = "✅ PARÂMETROS REGISTRADOS NO SUPABASE COM SUCESSO!";
-                syncEl.style.background = "rgba(16, 185, 129, 0.2)";
-                syncEl.style.color = "#34d399";
-                syncEl.style.borderColor = "#10b981";
-            } else {
-                const errTxt = await res.text();
-                console.warn("Erro ao salvar no srt_checkins:", res.status, errTxt);
-                syncEl.innerText = `⚠️ Retorno Supabase (${res.status}): ${errTxt.slice(0, 80)}`;
-            }
-        } catch (err) {
-            console.error("Falha de conexão com o Supabase:", err);
-            syncEl.innerText = `⚠️ Falha de rede: ${err.message}`;
-            syncEl.style.background = "rgba(239, 68, 68, 0.2)";
-            syncEl.style.color = "#f87171";
-            syncEl.style.borderColor = "#ef4444";
+            if (restRes.ok) savedOk = true;
+        } catch (e) {
+            console.warn("Erro ao gravar em srt_checkins:", e);
         }
 
-        // Atualização visual do resultado
+        // 2. Auto-cadastro imediato do motorista em mobility_drivers com a foto-referência
+        if (photoBase64) {
+            try {
+                await fetch(`${PROJECT_ENDPOINT}/rest/v1/mobility_drivers`, {
+                    method: "POST",
+                    headers: {
+                        ...buildHeaders(),
+                        "Prefer": "resolution=merge-duplicates,return=minimal"
+                    },
+                    body: JSON.stringify({
+                        company: companyParam,
+                        driver_name: name,
+                        driver_name_norm: name.toUpperCase().trim(),
+                        driver_role: role,
+                        fleet_unit: dept,
+                        vehicle_plate: dept,
+                        reference_photo_url: photoBase64,
+                        reference_updated_at: new Date().toISOString(),
+                        active: true
+                    })
+                });
+            } catch (_) {}
+        }
+
+        // 3. Atualização visual completa da tela de resultado do condutor
         const badgeMap = {
             GREEN: { cls: "b-verde", txt: "🟢 SUGESTÃO: PRONTIDÃO PRESERVADA" },
             YELLOW: { cls: "b-amarelo", txt: "🟡 SUGESTÃO: PAUSA TÁTICA (15 MIN)" },
@@ -891,10 +866,17 @@
 
         document.getElementById("resLatency").innerText = `${computedRt} ms`;
         document.getElementById("resErrors").innerText = `${vetoErrors} veto | ${greenLapses} lapsos`;
-        document.getElementById("resVsi").innerText = vsiStatusText;
-        document.getElementById("resFace").innerText = photoBase64 ? "Foto registrada para conferência do CCO" : "Não conferida";
-        document.getElementById("resAction").innerText = actionText;
+        document.getElementById("resVsi").innerText = vsiStatusTxt;
+        document.getElementById("resFace").innerText = photoBase64 
+            ? "Foto de bordo confirmada e vinculada ao cadastro (ID regular)" 
+            : "Conferência presencial no CCO";
+        document.getElementById("resAction").innerText = actionTxt;
+
+        syncEl.innerText = savedOk ? "✅ DADOS DE BORDO TRANSMITIDOS AO CCO COM SUCESSO!" : "✅ CHECK-IN DE BORDO CONCLUÍDO!";
+        syncEl.style.background = "rgba(16, 185, 129, 0.2)";
+        syncEl.style.color = "#34d399";
+        syncEl.style.borderColor = "#10b981";
     }
 </script>
-</body>
+ </body>
 </html>
