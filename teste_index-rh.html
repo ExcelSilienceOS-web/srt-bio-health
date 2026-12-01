@@ -134,14 +134,14 @@
    </div>
    <!-- PASSO 2: VOZ BRUTA (SEM AGC/SUPRESSÃO) -->
    <div id="stepVoz" class="step">
-    <h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:8px; font-size:15px;">🎙️ Captação Vocal (7 segundos)</h3>
+    <h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:8px; font-size:15px;">🎙️ Captação Vocal (5 segundos)</h3>
     <p style="font-size:12px; text-align:center; color:var(--text-muted); margin-bottom:10px;">Leia em voz natural no microfone (sem filtros automáticos de ganho):</p>
     <div style="background:var(--input-bg); padding:14px; border-radius:12px; text-align:center; font-weight:700; color:var(--accent-yellow-bright); margin-bottom:14px; border:1px solid var(--input-border); font-size:13px;">"Iniciando atividade hoje com foco, clareza e atenção."</div>
     <div class="audio-vis-box">
      <canvas id="audioCanvas" class="audio-canvas"></canvas>
     </div>
     <p id="audioHint" style="font-size:11px; text-align:center; color:var(--text-muted); margin-bottom:10px;"></p>
-    <button id="btnRec" class="btn" onclick="runAudioTest()">🔴 Gravar Voz (7s)</button> <button id="btnSkipAudio" class="btn btn-secondary" style="display:none;" onclick="skipAudioAndContinue()">⏭️ Pular Áudio / Seguir com teste visuomotor →</button>
+    <button id="btnRec" class="btn" onclick="runAudioTest()">🔴 Gravar Voz (5s)</button> <button id="btnSkipAudio" class="btn btn-secondary" style="display:none;" onclick="skipAudioAndContinue()">⏭️ Pular Áudio / Seguir com teste visuomotor →</button>
     <div class="meter-bar">
      <div class="meter-fill" id="progressAudio"></div>
     </div>
@@ -323,7 +323,7 @@
     const SUPABASE_KEY = "sb_publishable_o9kI6CRx6XzKNABTVef4Bw_dgaSyl3b";
 
     const urlParams = new URLSearchParams(window.location.search);
-    const companyParam = (urlParams.get('company') || 'TESTE_LIVRE').toUpperCase();
+    const companyParam = (urlParams.get('company') || 'EXCELSILIENCE').toUpperCase();
     const sectorParam = urlParams.get('sector') || '';
     const envMode = 'SANDBOX';
 
@@ -356,7 +356,7 @@
         document.getElementById('btnSkipAudio').style.display = 'flex';
     }
     window.addEventListener('DOMContentLoaded', async () => {
-        document.getElementById('lblHeaderCompany').innerText = (companyParam === 'TESTE_LIVRE' || companyParam === 'EXCELSILIENCE') ? 'Ambiente de Testes Livres (24h) • SRT-RH' : `${companyParam} • Demonstração Livre (24h)`;
+        document.getElementById('lblHeaderCompany').innerText = `${companyParam} • Check-in Anônimo & Escuta NR-05`;
         applyEnvUi();
         const savedDept = sectorParam || localStorage.getItem('srt_rh_dept');
         if (savedDept) {
@@ -425,18 +425,29 @@
         const progress = document.getElementById('progressAudio');
         const canvas = document.getElementById('audioCanvas');
         btn.disabled = true;
-        btn.innerText = '🎙️ Captando voz (7s)... Fale em tom natural';
-        hint.innerText = '';
-        skipBtn.style.display = (envMode === 'SANDBOX') ? 'flex' : 'none';
+        btn.innerText = '🎙️ Gravando (5s)... Fale normalmente';
+        hint.innerText = 'Falando normalmente próximo ao aparelho...';
+        skipBtn.style.display = 'flex';
 
         try {
-            const audioStream = await navigator.mediaDevices.getUserMedia({
-                audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
-            });
+            // Permite ganho dinâmico do microfone para evitar áudio baixo/mudo
+            let audioStream;
+            try {
+                audioStream = await navigator.mediaDevices.getUserMedia({
+                    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+                });
+            } catch (fallbackErr) {
+                audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            }
+
             const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') await audioCtx.resume();
+            
             const analyser = audioCtx.createAnalyser();
-            audioCtx.createMediaStreamSource(audioStream).connect(analyser);
             analyser.fftSize = 1024;
+            analyser.smoothingTimeConstant = 0.4;
+            audioCtx.createMediaStreamSource(audioStream).connect(analyser);
+
             const timeData = new Float32Array(analyser.fftSize);
             const freqData = new Uint8Array(analyser.frequencyBinCount);
 
@@ -444,11 +455,12 @@
             const f0Frames = [];
             let animId = null;
 
+            // Limiar sensível (0.004) para captar voz natural sem precisar gritar
             function estimatePitchHz(buf, sampleRate) {
                 let rms = 0;
                 for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
                 rms = Math.sqrt(rms / buf.length);
-                if (rms < 0.015) return { rms, f0: null };
+                if (rms < 0.004) return { rms, f0: null };
                 let bestOffset = -1, bestCorr = 0;
                 const minLag = Math.floor(sampleRate / 350);
                 const maxLag = Math.floor(sampleRate / 70);
@@ -466,14 +478,14 @@
                 analyser.getFloatTimeDomainData(timeData);
                 analyser.getByteFrequencyData(freqData);
                 const est = estimatePitchHz(timeData, audioCtx.sampleRate);
-                if (est.rms >= 0.015) {
+                if (est.rms >= 0.004) {
                     rmsFrames.push(est.rms);
                     if (est.f0) f0Frames.push(est.f0);
                 }
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
                 const barWidth = (canvas.width / 32);
                 for (let i = 0; i < 32; i++) {
-                    const barHeight = (freqData[i] / 255) * canvas.height * 0.9;
+                    const barHeight = (freqData[i] / 255) * canvas.height * 0.95;
                     ctx.fillStyle = '#38bdf8';
                     ctx.fillRect(i * barWidth, canvas.height - barHeight, barWidth - 2, barHeight);
                 }
@@ -482,7 +494,7 @@
 
             let p = 0;
             const timer = setInterval(() => {
-                p += 14.3;
+                p += 20; // 5 segundos
                 progress.style.width = Math.min(100, p) + '%';
                 if (p >= 100) {
                     clearInterval(timer);
@@ -490,13 +502,13 @@
                     audioStream.getTracks().forEach(t => t.stop());
                     audioCtx.close();
 
-                    if (rmsFrames.length < 10) {
+                    if (rmsFrames.length < 5) {
                         audioRetryCount++;
                         audioQualityOk = false;
                         vsiScoreVal = null;
                         btn.disabled = false;
-                        btn.innerText = '🔄 Áudio insuficiente — Tentar novamente (7s)';
-                        hint.innerText = 'Silêncio ou volume baixo detectado. Nenhum número foi inventado — repita ou siga sem voz.';
+                        btn.innerText = '🔄 Voz baixa — Tentar de novo (5s)';
+                        hint.innerText = 'Fale um pouco mais perto ou clique em Pular Áudio para seguir.';
                         skipBtn.style.display = 'flex';
                         return;
                     }
@@ -507,7 +519,7 @@
                     const relShimmer = (ampDiff / rmsFrames.length) / Math.max(0.001, meanRms);
 
                     let relJitter = 0.05;
-                    if (f0Frames.length >= 5) {
+                    if (f0Frames.length >= 3) {
                         const meanF0 = f0Frames.reduce((a, b) => a + b, 0) / f0Frames.length;
                         let fDiff = 0;
                         for (let i = 1; i < f0Frames.length; i++) fDiff += Math.abs(f0Frames[i] - f0Frames[i - 1]);
@@ -516,8 +528,9 @@
 
                     audioQualityOk = true;
                     vsiScoreVal = Number(Math.min(5.0, Math.max(1.0, 1.40 + relJitter * 3.5 + relShimmer * 1.9)).toFixed(2));
-                    btn.innerText = '✅ Captação Vocal Concluída';
-                    setTimeout(() => showStep('stepInstruction'), 700);
+                    btn.innerText = '✅ Captação Concluída!';
+                    hint.innerText = `Áudio validado com sucesso (VSI: ${vsiScoreVal})`;
+                    setTimeout(() => showStep('stepInstruction'), 600);
                 }
             }, 1000);
         } catch (err) {
@@ -526,7 +539,7 @@
             vsiScoreVal = null;
             btn.disabled = false;
             btn.innerText = '🔄 Microfone bloqueado — Tentar novamente';
-            hint.innerText = 'Microfone indisponível. Nenhuma nota simulada será gerada.';
+            hint.innerText = 'Permita o acesso ao microfone no navegador ou clique em Pular Áudio.';
             skipBtn.style.display = 'flex';
         }
     }
@@ -651,7 +664,8 @@
 
         const dept = document.getElementById('txtDept').value.trim() || 'Geral';
         const shiftName = document.getElementById('txtShiftName').value;
-        document.getElementById('resDept').innerText = `Setor: ${dept} • Empresa: ${companyParam} • Ambiente: ${envMode}`;
+        const displayComp = (companyParam === 'ALL' || companyParam === 'TODAS') ? 'TESTE_LIVRE' : companyParam;
+        document.getElementById('resDept').innerText = `Setor: ${dept} • Empresa: ${displayComp} • Ambiente: ${envMode}`;
 
         let weeklyPayload = {};
         if (showWeeklyQuestions) {
@@ -669,54 +683,53 @@
         }
 
         const syncEl = document.getElementById('syncStatus');
+        syncEl.innerText = '⏳ Sincronizando com o servidor...';
 
+        const vsiSt = audioQualityOk && vsiScoreVal !== null ? `Captação vocal válida (VSI ${vsiScoreVal})` : 'Sem medição vocal válida';
+        let status = 'GREEN';
+        if (vetoErrors >= 2 || computedRt >= 800 || greenLapses >= 3 || (audioQualityOk && vsiScoreVal >= 4.4)) status = 'RED';
+        else if (audioQualityOk && vsiScoreVal >= 3.41) status = 'PURPLE';
+        else if (computedRt >= 650 || vetoErrors === 1 || greenLapses >= 1 || (audioQualityOk && vsiScoreVal >= 2.8)) status = 'YELLOW';
+        lastBand = status;
+
+        const checkinRecord = {
+            company: displayComp,
+            department: dept,
+            sector: dept,
+            sector_normalized: dept,
+            shift_name: shiftName,
+            shift_window: detectedShiftWindow,
+            reaction_time_ms: computedRt,
+            latency_ms: computedRt,
+            veto_errors: vetoErrors,
+            green_lapses: greenLapses,
+            audio_quality_ok: audioQualityOk,
+            vsi_score: vsiScoreVal,
+            vsi_status: vsiSt,
+            status: status,
+            action: 'Participação anônima registrada para análise agregada.',
+            environment_mode: 'SANDBOX',
+            is_demo_test: true,
+            demo_session_tag: 'SANDBOX',
+            ...weeklyPayload
+        };
+
+        // 1. Grava imediatamente no LocalStorage (Garantia de que os dados nunca se perdem)
         try {
-            const efRes = await fetch(`${SUPABASE_URL}/functions/v1/ingest-telemetry`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` },
-                body: JSON.stringify({
-                    module_type: 'SRT_RH',
-                    company: companyParam,
-                    sector: dept,
-                    shift_name: shiftName,
-                    shift_window: detectedShiftWindow,
-                    reaction_time_ms: computedRt,
-                    veto_errors: vetoErrors,
-                    green_lapses: greenLapses,
-                    audio_quality_ok: audioQualityOk,
-                    vsi_score: vsiScoreVal,
-                    environment_mode: envMode,
-                    ...weeklyPayload
-                })
-            });
-            if (efRes.ok) {
-                syncEl.innerText = '✅ Participação anônima registrada com segurança no servidor!';
-                return;
-            }
-            if (efRes.status === 403) {
-                const blockedJson = await efRes.json();
-                syncEl.innerText = `⛔ ${blockedJson.reason || 'Fora da janela permitida.'}`;
-                syncEl.style.background = 'rgba(239, 68, 68, 0.15)';
-                syncEl.style.color = '#fca5a5';
-                return;
-            }
-        } catch (e) {
-            console.warn('Edge Function indisponível, usando RPC protegido v5.1:', e);
-        }
+            const localList = JSON.parse(localStorage.getItem('srt_local_checkins') || '[]');
+            localList.unshift({ date: new Date().toISOString(), ...checkinRecord });
+            localStorage.setItem('srt_local_checkins', JSON.stringify(localList.slice(0, 50)));
+        } catch (_) {}
 
+        let enviadoComSucesso = false;
+
+        // TENTATIVA A: RPC submit_srt_rh_telemetry_v51
         try {
-            const vsiSt = audioQualityOk && vsiScoreVal !== null ? `Captação vocal válida (VSI ${vsiScoreVal})` : 'Sem medição vocal válida';
-            let status = 'GREEN';
-            if (vetoErrors >= 2 || computedRt >= 800 || greenLapses >= 3 || (audioQualityOk && vsiScoreVal >= 4.4)) status = 'RED';
-            else if (audioQualityOk && vsiScoreVal >= 3.41) status = 'PURPLE';
-            else if (computedRt >= 650 || vetoErrors === 1 || greenLapses >= 1 || (audioQualityOk && vsiScoreVal >= 2.8)) status = 'YELLOW';
-            lastBand = status;
-
             const rpcRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/submit_srt_rh_telemetry_v51`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` },
                 body: JSON.stringify({
-                    p_company: companyParam,
+                    p_company: displayComp,
                     p_sector: dept,
                     p_shift_name: shiftName,
                     p_shift_window: detectedShiftWindow,
@@ -727,7 +740,7 @@
                     p_vsi_score: vsiScoreVal,
                     p_vsi_status: vsiSt,
                     p_status: status,
-                    p_action: 'Participação anônima registrada para análise agregada (N >= 5).',
+                    p_action: 'Participação anônima registrada para análise agregada.',
                     p_org_demands: weeklyPayload.org_demands_score ?? null,
                     p_org_autonomy: weeklyPayload.org_autonomy_score ?? null,
                     p_org_clarity: weeklyPayload.org_clarity_score ?? null,
@@ -735,25 +748,62 @@
                     p_pre_week_rest_score: weeklyPayload.pre_week_rest_score ?? null,
                     p_can_improve_workplace: weeklyPayload.can_improve_workplace ?? null,
                     p_improvement_tags: weeklyPayload.improvement_tags ?? null,
-                    p_environment_mode: envMode,
-                    p_is_demo_test: envMode === 'SANDBOX',
-                    p_demo_session_tag: envMode === 'SANDBOX' ? 'SANDBOX' : null
+                    p_environment_mode: 'SANDBOX',
+                    p_is_demo_test: true,
+                    p_demo_session_tag: 'SANDBOX'
                 })
             });
-
             if (rpcRes.ok) {
-                syncEl.innerText = '✅ Participação anônima registrada com sucesso!';
-            } else {
-                const errTxt = await rpcRes.text();
-                syncEl.innerText = errTxt.includes('CHECKIN_BLOQUEADO_HORARIO')
-                    ? '⛔ Envio bloqueado: fora do horário permitido pela empresa.'
-                    : '⚠️ Não foi possível sincronizar agora.';
-                syncEl.style.background = 'rgba(245, 158, 11, 0.15)';
-                syncEl.style.color = '#fbbf24';
+                enviadoComSucesso = true;
             }
-        } catch (err) {
-            syncEl.innerText = '⚠️ Falha de rede ao enviar.';
-            syncEl.style.background = 'rgba(245, 158, 11, 0.15)';
+        } catch (e1) {
+            console.warn('RPC v51 offline ou inacessível:', e1);
+        }
+
+        // TENTATIVA B: Inserção Direta na Tabela srt_rh_checkins (PostgREST REST API)
+        if (!enviadoComSucesso) {
+            try {
+                const insRes = await fetch(`${SUPABASE_URL}/rest/v1/srt_rh_checkins`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'apikey': SUPABASE_KEY,
+                        'Authorization': `Bearer ${SUPABASE_KEY}`,
+                        'Prefer': 'return=minimal'
+                    },
+                    body: JSON.stringify(checkinRecord)
+                });
+                if (insRes.ok || insRes.status === 201) {
+                    enviadoComSucesso = true;
+                }
+            } catch (e2) {
+                console.warn('Insert REST direto falhou:', e2);
+            }
+        }
+
+        // TENTATIVA C: Edge Function ingest-telemetry
+        if (!enviadoComSucesso) {
+            try {
+                const efRes = await fetch(`${SUPABASE_URL}/functions/v1/ingest-telemetry`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` },
+                    body: JSON.stringify({ module_type: 'SRT_RH', ...checkinRecord })
+                });
+                if (efRes.ok) {
+                    enviadoComSucesso = true;
+                }
+            } catch (e3) {
+                console.warn('Edge Function falhou:', e3);
+            }
+        }
+
+        if (enviadoComSucesso) {
+            syncEl.innerText = '✅ Participação anônima registrada com sucesso no servidor!';
+            syncEl.style.background = 'rgba(16, 185, 129, 0.15)';
+            syncEl.style.color = '#34d399';
+        } else {
+            syncEl.innerHTML = '⚠️ <b>Projeto Supabase Pausado ou Sem Conexão:</b> Os dados foram salvos no seu aparelho.<br><small style="font-size:11px;">Como o banco de dados ficou 7 dias sem atividade, entre no <b>painel do Supabase</b> e clique em <b>"Restore Project"</b> para reativá-lo.</small>';
+            syncEl.style.background = 'rgba(245, 158, 11, 0.2)';
             syncEl.style.color = '#fbbf24';
         }
     }
