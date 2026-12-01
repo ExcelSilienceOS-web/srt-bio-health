@@ -1,13 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
- <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline' blob: https://cdn.tailwindcss.com/3.4.17 https://unpkg.com/lucide@1.43.0/dist/umd/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/ https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/ https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/ https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.32.0/ https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/ https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://cdn.jsdelivr.net/npm/mathjs@12.4.3/lib/browser/ https://cdn.jsdelivr.net/npm/three@0.160.0/build/ https://cdn.jsdelivr.net/npm/tone@14.9.17/build/ https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/ https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/ https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/ https://cdn.jsdelivr.net/npm/cytoscape@3.34.3/dist/ https://unpkg.com/roughjs@4.6.6/bundled/;style-src 'self' 'unsafe-inline' https://fonts.googleapis.com/css https://fonts.googleapis.com/css2 https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/ https://cdn.jsdelivr.net/npm/iconoir@7.12.1/css/;img-src 'self' blob: data: https://unpkg.com/leaflet@1.9.4/dist/images/ https://cdn.jsdelivr.net/npm/heroicons@2.2.0/ https://lh3.googleusercontent.com https://contribution.usercontent.google.com https://lh3.google.com/rd-notebooklm/ https://lh3-dz.googleusercontent.com/notebooklm-qual/ https://lh3-dz.sandbox.google.com/rd-notebooklm-qual/ https://lh3-dy.googleusercontent.com/notebooklm/ https://lh3-dy.sandbox.google.com/rd-notebooklm/;font-src 'self' data: https://fonts.gstatic.com/s/ https://fonts.gstatic.com/l/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/fonts/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/fonts/ https://www.gstatic.com/external_hosted/katex/dist/fonts/;connect-src 'self' https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/ https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/ https://cdn.jsdelivr.net/npm/plotly.js@2.32.0/dist/topojson/;frame-src 'none';media-src 'self' blob: data:;object-src 'none';base-uri 'none';form-action 'none';worker-src 'self' blob:">
-  <script>document.addEventListener('securitypolicyviolation',function(e){try{var u=e.blockedURI||'',s=e.sourceFile||'';if(!/^https?:/i.test(u)||/^(chrome|moz|safari|safari-web)-extension(:|$)/i.test(s)){return;}window.parent.postMessage({version:'1.0',action:'ResourceBlocked',payload:{uri:u,directive:e.effectiveDirective||''}},'*');}catch(_){}});</script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ExcelSilience SRT-RH — Cockpit Corporativo v5.2</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <style>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExcelSilience SRT-RH — Cockpit Corporativo v5.2</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
         :root {
             --bg: #0b0f19;
             --card: #151c2c;
@@ -92,481 +90,531 @@
         .tag-pill { display: inline-block; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: #bae6fd; padding: 3px 8px; border-radius: 12px; font-size: 10px; margin: 2px; font-weight: 700; }
         @media print { .no-print { display: none !important; } body { background: #fff; color: #000; } }
     </style>
- </head>
- <body>
-  <div class="header no-print">
-   <div class="title-group">
-    <div>
-     <h1>ExcelSilience SRT-RH — Cockpit de Governança &amp; People Analytics</h1>
-     <p>Agregação Estrita N ≥ 5 • Indicadores Telemétricos &amp; Fatores NR-01 / NR-17 (Zero Ato Médico)</p>
+</head>
+<body>
+
+<div class="header no-print">
+    <div class="title-group">
+        <div>
+            <h1>ExcelSilience SRT-RH — Cockpit de Governança & People Analytics</h1>
+            <p>Agregação Estrita N ≥ 5 • Indicadores Telemétricos & Fatores NR-01 / NR-17 (Zero Ato Médico)</p>
+        </div>
+        <span class="company-badge" id="companyBadgeLabel">EXCELSILIENCE</span>
+        <span class="env-badge sandbox">🧪 PASTA TESTE (N ≥ 1 • 24H)</span>
     </div>
-    <span class="company-badge" id="companyBadgeLabel">EXCELSILIENCE</span> <span class="env-badge sandbox">🧪 PASTA TESTE (N ≥ 1 • 24H)</span>
-   </div>
-   <div class="header-actions">
-    <div style="display:flex; align-items:center; gap:6px; background:#0d1527; padding:4px 8px; border-radius:8px; border:1px solid var(--border);">
-     <label style="font-size:11px; color:var(--muted); font-weight:700;">Empresa:</label> <input id="inpHeaderCompany" class="input-box" style="width:170px; padding:4px 8px; font-size:11px; text-transform:uppercase;" placeholder="EX: COCRIARSE_PATRICIA"> <button class="btn btn-accent" style="padding:4px 8px; font-size:10px;" onclick="applyCompanyFilter()">Filtrar</button> <button class="btn" style="padding:4px 8px; font-size:10px;" onclick="clearCompanyFilter()">Ver Todas</button>
+
+    <div class="header-actions">
+        <input type="text" id="inpHeaderCompany" class="input-box" placeholder="Filtrar Empresa (vazio = Todas)" style="width:160px; padding:6px 10px; font-size:11px;">
+        <button class="btn btn-accent" onclick="applyCompanyFilter()">Filtrar</button>
+        <button class="btn" onclick="clearCompanyFilter()">Ver Todas</button>
+        <div class="period-selector">
+            <button class="period-btn" id="pBtnDay" onclick="setPeriod(1)">Dia</button>
+            <button class="period-btn" id="pBtnWeek" onclick="setPeriod(7)">7 Dias</button>
+            <button class="period-btn active" id="pBtnMonth" onclick="setPeriod(30)">30 Dias</button>
+        </div>
+        <button class="btn btn-accent" onclick="refreshAll()">🔄 Atualizar Dados</button>
     </div>
-    <div class="period-selector">
-     <button class="period-btn" id="pBtnDay" onclick="setPeriod(1)">Dia</button> <button class="period-btn" id="pBtnWeek" onclick="setPeriod(7)">7 Dias</button> <button class="period-btn active" id="pBtnMonth" onclick="setPeriod(30)">30 Dias</button>
+</div>
+
+<div id="sandboxTopBanner" class="no-print" style="display:none; background:rgba(168,85,247,0.16); border:1px solid #a855f7; border-radius:12px; padding:12px 16px; margin-bottom:16px; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+    <div style="font-size:12px; color:#f3e8ff; line-height:1.45;">
+        <b>🧪 PASTA DE TESTE / HOMOLOGAÇÃO (N ≥ 1 • 24H):</b> Quórum liberado a partir de <b>N ≥ 1</b> em todas as visões e links apontando para a pasta de teste.
     </div>
-    <button class="btn btn-accent" onclick="refreshAll()">🔄 Atualizar</button>
-   </div>
-  </div>
-  <div id="sandboxTopBanner" class="no-print" style="display:none; background:rgba(168,85,247,0.16); border:1px solid #a855f7; border-radius:12px; padding:12px 16px; margin-bottom:16px; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-   <div style="font-size:12px; color:#f3e8ff; line-height:1.45;">
-    <b>🧪 PASTA DE TESTE / HOMOLOGAÇÃO (N ≥ 1 • 24H):</b> Quórum liberado a partir de <b>N ≥ 1</b> em todas as visões e links apontando para a pasta de teste.
-   </div>
-   <button class="btn btn-purple" onclick="openAppInSandbox()">🚀 Abrir App Colaborador Sem Travas</button>
-  </div>
-  <!-- CARDS GERAIS -->
-  <div class="cards-grid no-print">
-   <div class="card-metric">
-    <div class="lbl">Check-ins no Período</div>
-    <div class="val" style="color:var(--accent);" id="mTotal">0</div>
-    <div class="subtext">Agregados no servidor</div>
-   </div>
-   <div class="card-metric">
-    <div class="lbl">Setores com Quórum (N ≥ 5)</div>
-    <div class="val" style="color:var(--green);" id="mQuorumOk">0</div>
-    <div class="subtext">Blindagem LGPD ativa</div>
-   </div>
-   <div class="card-metric">
-    <div class="lbl">Alerta Médio Setorial</div>
-    <div class="val" style="color:var(--yellow);" id="mAvgAlert">--</div>
-    <div class="subtext">% fora de equilíbrio</div>
-   </div>
-   <div class="card-metric">
-    <div class="lbl">Planos 5W2H Pendentes/Vencidos</div>
-    <div class="val" style="color:var(--red);" id="mOverdue">0</div>
-    <div class="subtext">Cobrança semanal ativa</div>
-   </div>
-   <div class="card-metric">
-    <div class="lbl">Relatos NR-05 Abertos</div>
-    <div class="val" style="color:var(--purple);" id="mOpenWhistle">0</div>
-    <div class="subtext">Base isolada Comitê</div>
-   </div>
-  </div>
-  <!-- NAVEGAÇÃO -->
-  <div class="nav-tabs no-print">
-   <button class="tab-btn active" onclick="switchTab('visao-geral', this)">📊 People Analytics &amp; Réguas</button> <button class="tab-btn" onclick="switchTab('saude-ocupacional', this)">🛡️ Telemetria Preventiva &amp; PCMSO</button> <button class="tab-btn" onclick="switchTab('mapa-calor', this)">🔥 Mapa de Calor (Dia Anterior) &amp; Tendência</button> <button class="tab-btn" onclick="switchTab('matriz-contagio', this)">👑 Matriz Contágio C-Level (360°)</button> <button class="tab-btn" onclick="switchTab('hub-easy', this)">🧠 Hub E.A.S.Y., 5W2H, Ouvidoria, ROI &amp; Benefícios</button> <button class="tab-btn" onclick="switchTab('laudos', this)">📄 Central de Relatórios &amp; Compliance</button> <button class="tab-btn" onclick="switchTab('gerenciador-setores', this)">⚙️ Setores, Horários, WhatsApp &amp; Links</button>
-  </div>
-  <!-- ABA 1: PEOPLE ANALYTICS, DELTA 8H->17H, RÉGUAS SEMANAIS E UX PILOTO -->
-  <div id="tab-visao-geral" class="tab-content active">
-   <div class="panel">
-    <div class="panel-header">
-     <div>
-      <div class="panel-title">Visão Setorial Agregada (Trava LGPD N ≥ 5 no Servidor)</div>
-      <div class="panel-subtitle">Métricas organizacionais e recomendações exclusivas para decisão do RH (colaborador não recebe sugestões no celular)</div>
-     </div>
-    </div>
-    <table>
-     <thead>
-      <tr>
-       <th>Setor (GHE)</th>
-       <th>Participações</th>
-       <th>Latência Média</th>
-       <th>VSI Válido</th>
-       <th>% Alerta</th>
-       <th>Descanso Pré-Semana (1-5)</th>
-       <th>% Pede Melhoria</th>
-       <th>Principais Motivos Marcados (12 opções)</th>
-      </tr>
-     </thead>
-     <tbody id="tblRhSectorsBody"></tbody>
-    </table>
-   </div>
-   <div class="grid-two">
+    <button class="btn btn-purple" onclick="openAppInSandbox()">🚀 Abrir App Colaborador Sem Travas</button>
+</div>
+
+<!-- CARDS GERAIS -->
+<div class="cards-grid no-print">
+    <div class="card-metric"><div class="lbl">Check-ins no Período</div><div class="val" style="color:var(--accent);" id="mTotal">0</div><div class="subtext">Agregados no servidor</div></div>
+    <div class="card-metric"><div class="lbl">Setores com Quórum (N ≥ 5)</div><div class="val" style="color:var(--green);" id="mQuorumOk">0</div><div class="subtext">Blindagem LGPD ativa</div></div>
+    <div class="card-metric"><div class="lbl">Alerta Médio Setorial</div><div class="val" style="color:var(--yellow);" id="mAvgAlert">--</div><div class="subtext">% fora de equilíbrio</div></div>
+    <div class="card-metric"><div class="lbl">Planos 5W2H Pendentes/Vencidos</div><div class="val" style="color:var(--red);" id="mOverdue">0</div><div class="subtext">Cobrança semanal ativa</div></div>
+    <div class="card-metric"><div class="lbl">Relatos NR-05 Abertos</div><div class="val" style="color:var(--purple);" id="mOpenWhistle">0</div><div class="subtext">Base isolada Comitê</div></div>
+</div>
+
+<!-- NAVEGAÇÃO -->
+<div class="nav-tabs no-print">
+    <button class="tab-btn active" onclick="switchTab('visao-geral', this)">📊 People Analytics & Réguas</button>
+    <button class="tab-btn" onclick="switchTab('saude-ocupacional', this)">🛡️ Telemetria Preventiva & PCMSO</button>
+    <button class="tab-btn" onclick="switchTab('mapa-calor', this)">🔥 Mapa de Calor (Dia Anterior) & Tendência</button>
+    <button class="tab-btn" onclick="switchTab('matriz-contagio', this)">👑 Matriz Contágio C-Level (360°)</button>
+    <button class="tab-btn" onclick="switchTab('hub-easy', this)">🧠 Hub E.A.S.Y., 5W2H, Ouvidoria, ROI & Benefícios</button>
+    <button class="tab-btn" onclick="switchTab('laudos', this)">📄 Central de Relatórios & Compliance</button>
+    <button class="tab-btn" onclick="switchTab('gerenciador-setores', this)">⚙️ Setores, Horários, WhatsApp & Links</button>
+</div>
+
+<!-- ABA 1: PEOPLE ANALYTICS, DELTA 8H->17H, RÉGUAS SEMANAIS E UX PILOTO -->
+<div id="tab-visao-geral" class="tab-content active">
     <div class="panel">
-     <div class="panel-header">
-      <div>
-       <div class="panel-title">Comparativo Entrada 8h vs. Saída 17h (Origem da Carga)</div>
-       <div class="panel-subtitle">Separa carga pré-jornada de desgaste gerado durante o trabalho</div>
-      </div>
-     </div>
-     <table>
-      <thead>
-       <tr>
-        <th>Setor / Turno</th>
-        <th>N (8h / 17h)</th>
-        <th>Latência Δ</th>
-        <th>Alerta 8h → 17h</th>
-        <th>Classificação</th>
-       </tr>
-      </thead>
-      <tbody id="tblDeltaBody"></tbody>
-     </table>
+        <div class="panel-header">
+            <div>
+                <div class="panel-title">Visão Setorial Agregada (Trava LGPD N ≥ 5 no Servidor)</div>
+                <div class="panel-subtitle">Métricas organizacionais e recomendações exclusivas para decisão do RH (colaborador não recebe sugestões no celular)</div>
+            </div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Setor (GHE)</th>
+                    <th>Participações</th>
+                    <th>Latência Média</th>
+                    <th>VSI Válido</th>
+                    <th>% Alerta</th>
+                    <th>Descanso Pré-Semana (1-5)</th>
+                    <th>% Pede Melhoria</th>
+                    <th>Principais Motivos Marcados (12 opções)</th>
+                </tr>
+            </thead>
+            <tbody id="tblRhSectorsBody"></tbody>
+        </table>
     </div>
-    <div class="panel">
-     <div class="panel-header">
-      <div>
-       <div class="panel-title">Média das 4 Réguas Organizacionais (NR-1 / MTE)</div>
-       <div class="panel-subtitle">Escala de 1 (crítico) a 5 (equilibrado) • Somente setores com N ≥ 5</div>
-      </div>
-     </div>
-     <table>
-      <thead>
-       <tr>
-        <th>Setor</th>
-        <th>Demandas</th>
-        <th>Autonomia</th>
-        <th>Clareza</th>
-        <th>Apoio Liderança</th>
-       </tr>
-      </thead>
-      <tbody id="tblOrgRulersBody"></tbody>
-     </table>
-    </div>
-   </div>
-   <div class="panel">
-    <div class="panel-header">
-     <div class="panel-title">🧪 Indicadores de Usabilidade e Confiança do Piloto (Agregado)</div>
-    </div>
-    <div id="pilotUxBox" style="font-size:12px; color:var(--muted);">Carregando métricas de experiência...</div>
-   </div>
-   <div class="panel" id="sandboxLogPanel" style="display:none; border-color:#a855f7;">
-    <div class="panel-header">
-     <div>
-      <div class="panel-title" style="color:#e9d5ff;">🧪 Conferência Direta dos Testes em Sandbox (Exclusivo Modo Teste — N ≥ 1)</div>
-      <div class="panel-subtitle">
-       Exibe exclusivamente registros de teste (<code>SANDBOX</code>) para validar imediatamente suas aferições, réguas e tags. Nunca exibe dados reais de Produção.
-      </div>
-     </div>
-    </div>
-    <table>
-     <thead>
-      <tr>
-       <th>Data / Empresa</th>
-       <th>Setor / Janela</th>
-       <th>Latência / Erros</th>
-       <th>Voz (VSI)</th>
-       <th>Status</th>
-       <th>Réguas (Descanso / NR-1)</th>
-       <th>Melhoria &amp; Tags</th>
-      </tr>
-     </thead>
-     <tbody id="tblSandboxLogsBody"></tbody>
-    </table>
-   </div>
-  </div>
-  <!-- ABA 2: INDICADORES TELEMÉTRICOS PREVENTIVOS + PCMSO (ZERO ATO MÉDICO) -->
-  <div id="tab-saude-ocupacional" class="tab-content">
-   <div class="panel">
-    <div class="panel-header">
-     <div>
-      <div class="panel-title">Indicadores Telemétricos Preventivos &amp; Cruzamento com PCMSO / AEP (N ≥ 5)</div>
-      <div class="panel-subtitle">Acompanhamento estritamente agregado por setor. Sem prontuário individual, sem diagnóstico médico e sem atos privativos da NR-07.</div>
-     </div>
-     <span class="badge b-purple">🛡️ Apenas Telemetria Agregada</span>
-    </div>
-    <table>
-     <thead>
-      <tr>
-       <th>Setor / GHE</th>
-       <th>Check-ins</th>
-       <th>Estabilidade Vocal (VSI Válido)</th>
-       <th>Carga Visuomotora (ms)</th>
-       <th>Documentos SST Vinculados (PCMSO/AEP/PGR)</th>
-       <th>Apoio Preventivo Sugerido ao RH</th>
-      </tr>
-     </thead>
-     <tbody id="tblPreventiveBody"></tbody>
-    </table>
-   </div>
-  </div>
-  <!-- ABA 3: MAPA DE CALOR (MÉDIA DO DIA ANTERIOR) + TENDÊNCIA TEMPORAL -->
-  <div id="tab-mapa-calor" class="tab-content">
-   <div class="panel">
-    <div class="panel-header">
-     <div>
-      <div class="panel-title">🔥 Mapa de Calor Setorial — Média Consolidada do Dia Anterior (N ≥ 5)</div>
-      <div class="panel-subtitle">Resumo fechado do expediente de ontem para ação imediata do RH na abertura de hoje</div>
-     </div>
-     <span style="font-size:11px; color:var(--accent); font-weight:800;">🟢 ≥ 4.2 | 🟡 3.0-4.1 | 🟣 2.0-2.9 | 🔴 &lt; 2.0</span>
-    </div>
-    <div class="heatmap-cards" id="heatmapYesterdayGrid"></div>
-   </div>
-   <div class="panel">
-    <div class="panel-header">
-     <div>
-      <div class="panel-title">📈 Tendência Temporal Diária (Apenas Dias com N ≥ 5)</div>
-      <div class="panel-subtitle">Evolução da latência média de reação por dia consolidado</div>
-     </div>
-     <select class="select-box" style="width:auto;" id="selChartSector" onchange="loadTrendChart()"> <option value="ALL">Todos os Setores</option> </select>
-    </div>
-    <div style="height:260px; position:relative;">
-     <canvas id="trendChartCanvas"></canvas>
-    </div>
-   </div>
-  </div>
-  <!-- ABA 4: MATRIZ DE CONTÁGIO C-LEVEL (360° PROJETO ARISTÓTELES) -->
-  <div id="tab-matriz-contagio" class="tab-content">
-   <div class="panel">
-    <div class="panel-header">
-     <div>
-      <div class="panel-title">👑 Matriz de Contágio C-Level &amp; Auditoria 360° (Projeto Aristóteles)</div>
-      <div class="panel-subtitle">Cruza liderança (C, I, R), equipe anônima (N ≥ 5), pares, autoavaliação e desgaste 17h do setor gerenciado</div>
-     </div>
-    </div>
-    <table>
-     <thead>
-      <tr>
-       <th>Líder / Cargo</th>
-       <th>Setor Liderado</th>
-       <th>ES-360° (C/I/R)</th>
-       <th>Seg. Psicológica / Confiabilidade</th>
-       <th>Alerta 17h da Área</th>
-       <th>Detector de Contradições</th>
-      </tr>
-     </thead>
-     <tbody id="tblContagioBody"></tbody>
-    </table>
-   </div>
-  </div>
-  <!-- ABA 5: HUB MOTOR E.A.S.Y., COBRANÇA SEMANAL, 5W2H, OUVIDORIA, ROI & BENEFÍCIOS -->
-  <div id="tab-hub-easy" class="tab-content">
-   <div class="panel">
-    <div class="panel-header">
-     <div>
-      <div class="panel-title">🧠 Motor E.A.S.Y. com IA Viva (Gemini + Livro ExcelSilience Corporate OS)</div>
-      <div class="panel-subtitle">Cruza telemetria 8h→17h, dia anterior, réguas semanais, Ouvidoria NR-05 e PCMSO/AEP/PGR, cobrando ações da semana passada</div>
-     </div>
-     <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-      <select class="select-box" id="selEasyCadence" style="width:auto;"> <option value="SEXTA">Fechamento Sexta-feira</option> <option value="SEGUNDA">Abertura Segunda-feira</option> <option value="SEMANAL">Consolidado Semanal</option> <option value="MENSAL">Fechamento Mensal</option> <option value="SOB_DEMANDA">Análise Sob Demanda</option> </select> <label style="font-size:11px; display:flex; align-items:center; gap:5px;"> <input type="checkbox" id="chkAutoPlans" checked> Gerar rascunhos 5W2H </label> <button class="btn btn-purple" id="btnRunEasyGemini" onclick="runEasyGemini()">⚡ Rodar E.A.S.Y. (IA Gemini)</button>
-     </div>
-    </div>
-    <div id="easyAiOutputBox">
-     <div class="easy-card">
-      Clique em <b>Rodar E.A.S.Y. (IA Gemini)</b> ou consulte as rodadas automáticas salvas abaixo.
-     </div>
-    </div>
-    <div id="easyHistoryBox" style="margin-top:12px;"></div>
-   </div>
-   <!-- COBRANÇA DA SEMANA PASSADA + CRIAR PLANO 5W2H -->
-   <div class="grid-two">
-    <div class="panel">
-     <div class="panel-header">
-      <div>
-       <div class="panel-title">⏰ Cobrança Semanal — Planos Pendentes / Vencidos</div>
-       <div class="panel-subtitle">Auditados automaticamente toda sexta-feira no fechamento E.A.S.Y.</div>
-      </div>
-     </div>
-     <table>
-      <thead>
-       <tr>
-        <th>Setor</th>
-        <th>Ação 5W2H</th>
-        <th>Responsável</th>
-        <th>Vencimento</th>
-        <th>Status</th>
-       </tr>
-      </thead>
-      <tbody id="tblOverdueBody"></tbody>
-     </table>
-    </div>
-    <div class="panel">
-     <div class="panel-header">
-      <div class="panel-title">📋 Criar Plano de Ação 5W2H Interno</div>
-     </div>
-     <div class="form-row">
-      <input class="input-box" id="planSector" placeholder="Setor / GHE"> <input class="input-box" id="planWho" placeholder="Gestor responsável">
-     </div>
-     <div class="form-row">
-      <input class="input-box" id="planWhat" placeholder="O que será feito (What)"> <input class="input-box" id="planWhy" placeholder="Causa-raiz (Why)">
-     </div>
-     <div class="form-row">
-      <input class="input-box" id="planHow" placeholder="Metodologia (How)"> <input class="input-box" id="planDue" type="date">
-     </div>
-     <button class="btn btn-green" onclick="createActionPlan5W2H()">➕ Salvar Plano 5W2H na Plataforma</button>
-    </div>
-   </div>
-   <div class="panel">
-    <div class="panel-header">
-     <div class="panel-title">📌 Planos 5W2H, Anuência / Contraproposta do Gestor &amp; Yardstick (30 dias)</div>
-    </div>
-    <table>
-     <thead>
-      <tr>
-       <th>Setor</th>
-       <th>Ação &amp; Contraproposta / Evidência</th>
-       <th>Responsável &amp; Prazo</th>
-       <th>Anuência</th>
-       <th>Yardstick</th>
-       <th>Ações</th>
-      </tr>
-     </thead>
-     <tbody id="tblAllPlansBody"></tbody>
-    </table>
-   </div>
-   <!-- DOCUMENTOS SST + OUVIDORIA NR-05 COMPLETA -->
-   <div class="grid-two">
-    <div class="panel">
-     <div class="panel-header">
-      <div class="panel-title">📎 Cadastrar Documento SST (PCMSO / AEP / PGR)</div>
-     </div>
-     <div class="form-row">
-      <select class="select-box" id="docType"> <option value="PCMSO_ANALITICO_NR07">PCMSO Analítico (NR-07)</option> <option value="AEP_NR17">AEP (NR-17)</option> <option value="AET_NR17">AET (NR-17)</option> <option value="PGR_NR01">PGR (NR-01)</option> </select> <input class="input-box" id="docSector" placeholder="Setor ou GERAL">
-     </div>
-     <div class="form-row">
-      <input class="input-box" id="docTitle" placeholder="Título do documento"> <input class="input-box" id="docOwner" placeholder="Responsável Técnico (CRM/CREA/CRP)">
-     </div>
-     <textarea id="docSummary" rows="2" placeholder="Principais achados ou riscos para cruzar no Motor E.A.S.Y."></textarea> <button class="btn btn-accent" style="margin-top:8px;" onclick="saveComplianceDoc()">💾 Salvar Documento no Hub</button>
-     <div id="docsListBox" style="margin-top:10px; font-size:11px;"></div>
-    </div>
-    <div class="panel">
-     <div class="panel-header">
-      <div class="panel-title">🛡️ Ouvidoria / Canal de Denúncias NR-05 (Comitê de Ética)</div>
-     </div>
-     <div id="whistleSummaryBox" style="font-size:11px; margin-bottom:10px;"></div>
-     <div style="display:flex; gap:8px; margin-bottom:10px;">
-      <input class="input-box" type="password" id="inpCommitteePin" placeholder="PIN do Comitê de Ética (padrão inicial: EXCELSILIENCE2026)"> <button class="btn btn-purple" style="white-space:nowrap;" onclick="unlockCommitteeReports()">🔓 Abrir &amp; Tratar Fila</button>
-     </div>
-     <div id="committeeQueueBox" style="font-size:11px;"></div>
-    </div>
-   </div>
-   <!-- ROI REAL (CADASTRO HISTÓRICO PASSADO VS ATUAL + DEFESAS TRABALHISTAS) -->
-   <div class="panel">
-    <div class="panel-header">
-     <div class="panel-title">💰 ROI Real (Passado vs. Atual em R$ e % + Defesas Trabalhistas &amp; Autuações)</div>
-     <span class="panel-subtitle">Sem multas hipotéticas: apenas economia operacional medida e defesas reais registradas</span>
-    </div>
-    <div id="roiSummaryBox" style="font-size:12px; margin-bottom:14px;"></div>
+
     <div class="grid-two">
-     <div class="easy-card">
-      <b>📊 Lançar Histórico (Baseline Passado ou Fechamento Mensal):</b>
-      <div class="form-row" style="margin-top:8px;">
-       <input class="input-box" id="roiSector" placeholder="Setor"> <select class="select-box" id="roiType"> <option value="BASELINE_PASSADO">BASELINE_PASSADO</option> <option value="FECHAMENTO_MENSAL">FECHAMENTO_MENSAL</option> </select>
-      </div>
-      <div class="form-row">
-       <input class="input-box" id="roiMonth" type="date"> <input class="input-box" id="roiHeadcount" type="number" placeholder="Headcount (ex: 40)"> <input class="input-box" id="roiAbs" type="number" step="0.1" placeholder="Absenteísmo %">
-      </div>
-      <div class="form-row">
-       <input class="input-box" id="roiDaysLost" type="number" placeholder="Dias perdidos"> <input class="input-box" id="roiHourly" type="number" step="0.1" placeholder="Custo hora R$"> <input class="input-box" id="roiInvest" type="number" step="0.1" placeholder="Investimento ações R$">
-      </div>
-      <button class="btn btn-green" onclick="saveRoiHistory()">💾 Salvar Histórico ROI</button>
-     </div>
-     <div class="easy-card">
-      <b>⚖️ Registrar Autuação / Ação Trabalhista Real:</b>
-      <div class="form-row" style="margin-top:8px;">
-       <select class="select-box" id="legType"> <option value="ACAO_TRABALHISTA_ESTRESSE">Ação Trabalhista (Estresse/Sobrecarga)</option> <option value="AUTUACAO_FISCALIZACAO">Autuação / Fiscalização MTE</option> </select> <input class="input-box" id="legRef" placeholder="Nº Processo / Auto">
-      </div>
-      <div class="form-row">
-       <input class="input-box" id="legClaim" type="number" placeholder="Valor pedido/autuado R$"> <input class="input-box" id="legSettled" type="number" placeholder="Valor pago/condenado R$"> <select class="select-box" id="legStatus"> <option value="GANHO_CONTABILIZADO">GANHO_CONTABILIZADO</option> <option value="ENCERRADO">ENCERRADO</option> <option value="EM_ANDAMENTO">EM_ANDAMENTO</option> </select>
-      </div>
-      <input class="input-box" id="legSummary" placeholder="Resumo da defesa / prova usada" style="margin-bottom:8px;"> <button class="btn btn-accent" onclick="saveLegalDefense()">💾 Registrar Defesa Real</button>
-     </div>
+        <div class="panel">
+            <div class="panel-header">
+                <div>
+                    <div class="panel-title">Comparativo Entrada 8h vs. Saída 17h (Origem da Carga)</div>
+                    <div class="panel-subtitle">Separa carga pré-jornada de desgaste gerado durante o trabalho</div>
+                </div>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Setor / Turno</th>
+                        <th>N (8h / 17h)</th>
+                        <th>Latência Δ</th>
+                        <th>Alerta 8h → 17h</th>
+                        <th>Classificação</th>
+                    </tr>
+                </thead>
+                <tbody id="tblDeltaBody"></tbody>
+            </table>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <div>
+                    <div class="panel-title">Média das 4 Réguas Organizacionais (NR-1 / MTE)</div>
+                    <div class="panel-subtitle">Escala de 1 (crítico) a 5 (equilibrado) • Somente setores com N ≥ 5</div>
+                </div>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Setor</th>
+                        <th>Demandas</th>
+                        <th>Autonomia</th>
+                        <th>Clareza</th>
+                        <th>Apoio Liderança</th>
+                    </tr>
+                </thead>
+                <tbody id="tblOrgRulersBody"></tbody>
+            </table>
+        </div>
     </div>
-   </div>
-   <!-- BENEFÍCIOS CORPORATIVOS (CADASTRO + ADOÇÃO ANÔNIMA N >= 5) -->
-   <div class="panel">
-    <div class="panel-header">
-     <div class="panel-title">🎁 Benefícios Corporativos &amp; Adoção Anônima (N ≥ 5)</div>
-    </div>
-    <div class="grid-two">
-     <div>
-      <div class="form-row">
-       <input class="input-box" id="benName" placeholder="Nome do benefício (ex: Apoio Psicológico)"> <input class="input-box" id="benProvider" placeholder="Parceiro / Provedor">
-      </div>
-      <div class="form-row">
-       <select class="select-box" id="benCategory"> <option value="SAUDE_MENTAL_EAP">SAUDE_MENTAL_EAP</option> <option value="SONO_RECUPERACAO">SONO_RECUPERACAO</option> <option value="ATIVIDADE_FISICA">ATIVIDADE_FISICA</option> <option value="TELEMEDICINA">TELEMEDICINA</option> <option value="NUTRICAO">NUTRICAO</option> <option value="FLEXIBILIDADE_PAUSAS">FLEXIBILIDADE_PAUSAS</option> </select> <input class="input-box" id="benUrl" placeholder="URL de acesso (opcional)">
-      </div>
-      <input class="input-box" id="benDesc" placeholder="Descrição breve para o colaborador" style="margin-bottom:8px;"> <button class="btn btn-green" onclick="saveCompanyBenefit()">➕ Cadastrar Benefício</button>
-     </div>
-     <div id="benefitsAdoptionBox" style="font-size:12px;">Carregando adoção...</div>
-    </div>
-   </div>
-  </div>
-  <!-- ABA 6: CENTRAL DE RELATÓRIOS & COMPLIANCE (NR-01, NR-17 E APOIO AO PCMSO) -->
-  <div id="tab-laudos" class="tab-content">
-   <div class="panel">
-    <div class="panel-header">
-     <div>
-      <div class="panel-title">📄 Central de Relatórios de Apoio &amp; Compliance Trabalhista</div>
-      <div class="panel-subtitle">Cruza dados da plataforma + Motor E.A.S.Y. Exige avaliação e assinatura de profissional habilitado, com log imutável de revisões.</div>
-     </div>
-    </div>
-    <div class="grid-two">
-     <div style="display:flex; flex-direction:column; gap:10px;">
-      <select class="select-box" id="selReportSector" onchange="buildSupportReport(currentReportType)"> <option value="GERAL">Escopo: Todos os Setores (GERAL)</option> </select> <button class="btn btn-green" onclick="buildSupportReport('RELATORIO_APOIO_NR01_PGR')">📄 Relatório de Apoio NR-01 (PGR — Fatores Organizacionais)</button> <button class="btn btn-accent" onclick="buildSupportReport('RELATORIO_APOIO_NR17_AEP')">📋 Relatório de Apoio NR-17 (AEP — Carga Cognitiva)</button> <button class="btn btn-purple" onclick="buildSupportReport('RELATORIO_APOIO_PCMSO_NR07')">🛡️ Subsídio Agregado ao PCMSO (NR-07 — Sem Ato Médico)</button> <button class="btn" onclick="buildSupportReport('RELATORIO_EXECUTIVO_EASY')">📊 Relatório Executivo E.A.S.Y. (Decisão RH)</button>
-      <hr style="border-color:var(--border); margin:6px 0;">
-      <div class="panel-title" style="font-size:12px;">✍️ Validação Obrigatória de Profissional Regularizado</div>
-      <input class="input-box" id="profName" placeholder="Nome completo do profissional (CRM / CRP / CREA / SST)">
-      <div class="form-row">
-       <input class="input-box" id="profCouncil" placeholder="Conselho (ex.: CRM-SP, CRP-06, CREA)"> <input class="input-box" id="profReg" placeholder="Nº Registro">
-      </div>
-      <input class="input-box" id="profReason" placeholder="Motivo da criação / revisão (gravado no log imutável)"> <button class="btn btn-green" onclick="saveAndValidateReport()">✅ Registrar &amp; Validar no Log Imutável</button>
-     </div>
-     <div>
-      <div class="report-preview-box" id="laudoPreviewText">Selecione um relatório à esquerda para cruzar os dados vivos do setor...</div>
-      <button class="btn btn-accent no-print" style="margin-top:10px; width:100%; justify-content:center;" onclick="printReportPdf()">🖨️ Imprimir / Salvar PDF Limpo</button>
-      <div id="revisionLogsBox" style="margin-top:10px; font-size:11px; color:var(--muted);"></div>
-     </div>
-    </div>
-   </div>
-  </div>
-  <!-- ABA 7: GERADOR DE SETORES, HORÁRIOS, WHATSAPP DO CLIENTE & LINKS -->
-  <div id="tab-gerenciador-setores" class="tab-content">
-   <div class="grid-two">
+
     <div class="panel">
-     <div class="panel-header">
-      <div class="panel-title">⏰ Regras de Horário (Bloqueio no Servidor) &amp; WhatsApp do Cliente</div>
-     </div>
-     <label style="font-size:11px; display:flex; align-items:center; gap:8px; margin-bottom:10px;"> <input type="checkbox" id="cfgEnforceWindow" checked> Bloquear check-in fora dos horários em Produção </label>
-     <div class="form-row">
-      <div>
-       <small style="color:var(--muted);">Janela Manhã Início</small><input class="input-box" type="time" id="cfgMornStart" value="07:30">
-      </div>
-      <div>
-       <small style="color:var(--muted);">Janela Manhã Fim</small><input class="input-box" type="time" id="cfgMornEnd" value="09:30">
-      </div>
-      <div>
-       <small style="color:var(--muted);">Janela Tarde Início</small><input class="input-box" type="time" id="cfgEveStart" value="16:30">
-      </div>
-      <div>
-       <small style="color:var(--muted);">Janela Tarde Fim</small><input class="input-box" type="time" id="cfgEveEnd" value="18:30">
-      </div>
-     </div>
-     <div class="form-row">
-      <div>
-       <small style="color:var(--muted);">Dia das Réguas Semanais</small> <select class="select-box" id="cfgWeeklyDow"> <option value="5" selected>Sexta-feira</option> <option value="1">Segunda-feira</option> </select>
-      </div>
-      <div>
-       <small style="color:var(--muted);">Janela Semanal Início</small><input class="input-box" type="time" id="cfgWeekStart" value="16:30">
-      </div>
-      <div>
-       <small style="color:var(--muted);">Janela Semanal Fim</small><input class="input-box" type="time" id="cfgWeekEnd" value="18:30">
-      </div>
-     </div>
-     <hr style="border-color:var(--border); margin:12px 0;">
-     <label style="font-size:11px; display:flex; align-items:center; gap:8px; margin-bottom:6px;"> <input type="checkbox" id="cfgWaEnabled"> Ativar Disparo Automático pelo WhatsApp do Cliente </label>
-     <div id="waSavedHint" style="font-size:11px; color:var(--muted); margin-bottom:8px;"></div>
-     <div class="form-row">
-      <select class="select-box" id="cfgWaProvider"> <option value="NONE">Manual / QR Code</option> <option value="ZAPI">Z-API (WhatsApp do Cliente)</option> <option value="META_CLOUD">Meta Cloud API Oficial</option> <option value="TWILIO">Twilio WhatsApp</option> </select> <input class="input-box" id="cfgWaSender" placeholder="Número remetente (DDI+DDD+Num)">
-     </div>
-     <div class="form-row">
-      <input class="input-box" id="cfgWaUrl" placeholder="Endpoint / Instance URL da API do cliente"> <input class="input-box" type="password" id="cfgWaToken" placeholder="Token / Secret (preencha apenas para alterar)">
-     </div>
-     <small style="color:var(--muted);">Grupos / Destinos por Setor (JSON — link genérico do setor, nunca individual):</small> <textarea id="cfgWaTargets" rows="3" style="margin-top:4px;">[{"sector":"TI","phone":"5511999999999"}]</textarea>
-     <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
-      <button class="btn btn-green" onclick="saveScheduleAndWhatsapp()">💾 Salvar Horários &amp; WhatsApp</button> <button class="btn btn-accent" onclick="triggerWhatsappNow('ENTRADA_8H')">📲 Testar Disparo 8h Agora</button>
-     </div>
+        <div class="panel-header">
+            <div class="panel-title">🧪 Indicadores de Usabilidade e Confiança do Piloto (Agregado)</div>
+        </div>
+        <div id="pilotUxBox" style="font-size:12px; color:var(--muted);">Carregando métricas de experiência...</div>
     </div>
+
+    <div class="panel" id="sandboxLogPanel" style="display:none; border-color:#a855f7;">
+        <div class="panel-header">
+            <div>
+                <div class="panel-title" style="color:#e9d5ff;">🧪 Conferência Direta dos Testes em Sandbox (Exclusivo Modo Teste — N ≥ 1)</div>
+                <div class="panel-subtitle">Exibe exclusivamente registros de teste (<code>SANDBOX</code>) para validar imediatamente suas aferições, réguas e tags. Nunca exibe dados reais de Produção.</div>
+            </div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Data / Empresa</th>
+                    <th>Setor / Janela</th>
+                    <th>Latência / Erros</th>
+                    <th>Voz (VSI)</th>
+                    <th>Status</th>
+                    <th>Réguas (Descanso / NR-1)</th>
+                    <th>Melhoria &amp; Tags</th>
+                </tr>
+            </thead>
+            <tbody id="tblSandboxLogsBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ABA 2: INDICADORES TELEMÉTRICOS PREVENTIVOS + PCMSO (ZERO ATO MÉDICO) -->
+<div id="tab-saude-ocupacional" class="tab-content">
     <div class="panel">
-     <div class="panel-header">
-      <div class="panel-title">🏢 Setores &amp; Links Genéricos (Produção vs. Sandbox)</div>
-     </div>
-     <div style="display:flex; gap:8px; margin-bottom:12px;">
-      <input class="input-box" id="inpNovoSetor" placeholder="Novo setor (ex.: Operações, Vendas)"> <button class="btn btn-accent" onclick="cadastrarNovoSetor()">+ Adicionar</button>
-     </div>
-     <div id="link-generator-list" style="max-height:380px; overflow-y:auto;"></div>
+        <div class="panel-header">
+            <div>
+                <div class="panel-title">Indicadores Telemétricos Preventivos & Cruzamento com PCMSO / AEP (N ≥ 5)</div>
+                <div class="panel-subtitle">Acompanhamento estritamente agregado por setor. Sem prontuário individual, sem diagnóstico médico e sem atos privativos da NR-07.</div>
+            </div>
+            <span class="badge b-purple">🛡️ Apenas Telemetria Agregada</span>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Setor / GHE</th>
+                    <th>Check-ins</th>
+                    <th>Estabilidade Vocal (VSI Válido)</th>
+                    <th>Carga Visuomotora (ms)</th>
+                    <th>Documentos SST Vinculados (PCMSO/AEP/PGR)</th>
+                    <th>Apoio Preventivo Sugerido ao RH</th>
+                </tr>
+            </thead>
+            <tbody id="tblPreventiveBody"></tbody>
+        </table>
     </div>
-   </div>
-  </div>
-  <script>
+</div>
+
+<!-- ABA 3: MAPA DE CALOR (MÉDIA DO DIA ANTERIOR) + TENDÊNCIA TEMPORAL -->
+<div id="tab-mapa-calor" class="tab-content">
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <div class="panel-title">🔥 Mapa de Calor Setorial — Média Consolidada do Dia Anterior (N ≥ 5)</div>
+                <div class="panel-subtitle">Resumo fechado do expediente de ontem para ação imediata do RH na abertura de hoje</div>
+            </div>
+            <span style="font-size:11px; color:var(--accent); font-weight:800;">🟢 ≥ 4.2 | 🟡 3.0-4.1 | 🟣 2.0-2.9 | 🔴 &lt; 2.0</span>
+        </div>
+        <div class="heatmap-cards" id="heatmapYesterdayGrid"></div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <div class="panel-title">📈 Tendência Temporal Diária (Apenas Dias com N ≥ 5)</div>
+                <div class="panel-subtitle">Evolução da latência média de reação por dia consolidado</div>
+            </div>
+            <select class="select-box" style="width:auto;" id="selChartSector" onchange="loadTrendChart()">
+                <option value="ALL">Todos os Setores</option>
+            </select>
+        </div>
+        <div style="height:260px; position:relative;">
+            <canvas id="trendChartCanvas"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- ABA 4: MATRIZ DE CONTÁGIO C-LEVEL (360° PROJETO ARISTÓTELES) -->
+<div id="tab-matriz-contagio" class="tab-content">
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <div class="panel-title">👑 Matriz de Contágio C-Level & Auditoria 360° (Projeto Aristóteles)</div>
+                <div class="panel-subtitle">Cruza liderança (C, I, R), equipe anônima (N ≥ 5), pares, autoavaliação e desgaste 17h do setor gerenciado</div>
+            </div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Líder / Cargo</th>
+                    <th>Setor Liderado</th>
+                    <th>ES-360° (C/I/R)</th>
+                    <th>Seg. Psicológica / Confiabilidade</th>
+                    <th>Alerta 17h da Área</th>
+                    <th>Detector de Contradições</th>
+                </tr>
+            </thead>
+            <tbody id="tblContagioBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ABA 5: HUB MOTOR E.A.S.Y., COBRANÇA SEMANAL, 5W2H, OUVIDORIA, ROI & BENEFÍCIOS -->
+<div id="tab-hub-easy" class="tab-content">
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <div class="panel-title">🧠 Motor E.A.S.Y. com IA Viva (Gemini + Livro ExcelSilience Corporate OS)</div>
+                <div class="panel-subtitle">Cruza telemetria 8h→17h, dia anterior, réguas semanais, Ouvidoria NR-05 e PCMSO/AEP/PGR, cobrando ações da semana passada</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <select class="select-box" id="selEasyCadence" style="width:auto;">
+                    <option value="SEXTA">Fechamento Sexta-feira</option>
+                    <option value="SEGUNDA">Abertura Segunda-feira</option>
+                    <option value="SEMANAL">Consolidado Semanal</option>
+                    <option value="MENSAL">Fechamento Mensal</option>
+                    <option value="SOB_DEMANDA">Análise Sob Demanda</option>
+                </select>
+                <label style="font-size:11px; display:flex; align-items:center; gap:5px;">
+                    <input type="checkbox" id="chkAutoPlans" checked> Gerar rascunhos 5W2H
+                </label>
+                <button class="btn btn-purple" id="btnRunEasyGemini" onclick="runEasyGemini()">⚡ Rodar E.A.S.Y. (IA Gemini)</button>
+            </div>
+        </div>
+        <div id="easyAiOutputBox">
+            <div class="easy-card">Clique em <b>Rodar E.A.S.Y. (IA Gemini)</b> ou consulte as rodadas automáticas salvas abaixo.</div>
+        </div>
+        <div id="easyHistoryBox" style="margin-top:12px;"></div>
+    </div>
+
+    <!-- COBRANÇA DA SEMANA PASSADA + CRIAR PLANO 5W2H -->
+    <div class="grid-two">
+        <div class="panel">
+            <div class="panel-header">
+                <div>
+                    <div class="panel-title">⏰ Cobrança Semanal — Planos Pendentes / Vencidos</div>
+                    <div class="panel-subtitle">Auditados automaticamente toda sexta-feira no fechamento E.A.S.Y.</div>
+                </div>
+            </div>
+            <table>
+                <thead><tr><th>Setor</th><th>Ação 5W2H</th><th>Responsável</th><th>Vencimento</th><th>Status</th></tr></thead>
+                <tbody id="tblOverdueBody"></tbody>
+            </table>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header"><div class="panel-title">📋 Criar Plano de Ação 5W2H Interno</div></div>
+            <div class="form-row">
+                <input class="input-box" id="planSector" placeholder="Setor / GHE">
+                <input class="input-box" id="planWho" placeholder="Gestor responsável">
+            </div>
+            <div class="form-row">
+                <input class="input-box" id="planWhat" placeholder="O que será feito (What)">
+                <input class="input-box" id="planWhy" placeholder="Causa-raiz (Why)">
+            </div>
+            <div class="form-row">
+                <input class="input-box" id="planHow" placeholder="Metodologia (How)">
+                <input class="input-box" id="planDue" type="date">
+            </div>
+            <button class="btn btn-green" onclick="createActionPlan5W2H()">➕ Salvar Plano 5W2H na Plataforma</button>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header"><div class="panel-title">📌 Planos 5W2H, Anuência / Contraproposta do Gestor & Yardstick (30 dias)</div></div>
+        <table>
+            <thead><tr><th>Setor</th><th>Ação & Contraproposta / Evidência</th><th>Responsável & Prazo</th><th>Anuência</th><th>Yardstick</th><th>Ações</th></tr></thead>
+            <tbody id="tblAllPlansBody"></tbody>
+        </table>
+    </div>
+
+    <!-- DOCUMENTOS SST + OUVIDORIA NR-05 COMPLETA -->
+    <div class="grid-two">
+        <div class="panel">
+            <div class="panel-header"><div class="panel-title">📎 Cadastrar Documento SST (PCMSO / AEP / PGR)</div></div>
+            <div class="form-row">
+                <select class="select-box" id="docType">
+                    <option value="PCMSO_ANALITICO_NR07">PCMSO Analítico (NR-07)</option>
+                    <option value="AEP_NR17">AEP (NR-17)</option>
+                    <option value="AET_NR17">AET (NR-17)</option>
+                    <option value="PGR_NR01">PGR (NR-01)</option>
+                </select>
+                <input class="input-box" id="docSector" placeholder="Setor ou GERAL">
+            </div>
+            <div class="form-row">
+                <input class="input-box" id="docTitle" placeholder="Título do documento">
+                <input class="input-box" id="docOwner" placeholder="Responsável Técnico (CRM/CREA/CRP)">
+            </div>
+            <textarea id="docSummary" rows="2" placeholder="Principais achados ou riscos para cruzar no Motor E.A.S.Y."></textarea>
+            <button class="btn btn-accent" style="margin-top:8px;" onclick="saveComplianceDoc()">💾 Salvar Documento no Hub</button>
+            <div id="docsListBox" style="margin-top:10px; font-size:11px;"></div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header"><div class="panel-title">🛡️ Ouvidoria / Canal de Denúncias NR-05 (Comitê de Ética)</div></div>
+            <div id="whistleSummaryBox" style="font-size:11px; margin-bottom:10px;"></div>
+            <div style="display:flex; gap:8px; margin-bottom:10px;">
+                <input class="input-box" type="password" id="inpCommitteePin" placeholder="PIN do Comitê de Ética (padrão inicial: EXCELSILIENCE2026)">
+                <button class="btn btn-purple" style="white-space:nowrap;" onclick="unlockCommitteeReports()">🔓 Abrir & Tratar Fila</button>
+            </div>
+            <div id="committeeQueueBox" style="font-size:11px;"></div>
+        </div>
+    </div>
+
+    <!-- ROI REAL (CADASTRO HISTÓRICO PASSADO VS ATUAL + DEFESAS TRABALHISTAS) -->
+    <div class="panel">
+        <div class="panel-header">
+            <div class="panel-title">💰 ROI Real (Passado vs. Atual em R$ e % + Defesas Trabalhistas & Autuações)</div>
+            <span class="panel-subtitle">Sem multas hipotéticas: apenas economia operacional medida e defesas reais registradas</span>
+        </div>
+        <div id="roiSummaryBox" style="font-size:12px; margin-bottom:14px;"></div>
+        <div class="grid-two">
+            <div class="easy-card">
+                <b>📊 Lançar Histórico (Baseline Passado ou Fechamento Mensal):</b>
+                <div class="form-row" style="margin-top:8px;">
+                    <input class="input-box" id="roiSector" placeholder="Setor">
+                    <select class="select-box" id="roiType">
+                        <option value="BASELINE_PASSADO">BASELINE_PASSADO</option>
+                        <option value="FECHAMENTO_MENSAL">FECHAMENTO_MENSAL</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <input class="input-box" id="roiMonth" type="date">
+                    <input class="input-box" id="roiHeadcount" type="number" placeholder="Headcount (ex: 40)">
+                    <input class="input-box" id="roiAbs" type="number" step="0.1" placeholder="Absenteísmo %">
+                </div>
+                <div class="form-row">
+                    <input class="input-box" id="roiDaysLost" type="number" placeholder="Dias perdidos">
+                    <input class="input-box" id="roiHourly" type="number" step="0.1" placeholder="Custo hora R$">
+                    <input class="input-box" id="roiInvest" type="number" step="0.1" placeholder="Investimento ações R$">
+                </div>
+                <button class="btn btn-green" onclick="saveRoiHistory()">💾 Salvar Histórico ROI</button>
+            </div>
+            <div class="easy-card">
+                <b>⚖️ Registrar Autuação / Ação Trabalhista Real:</b>
+                <div class="form-row" style="margin-top:8px;">
+                    <select class="select-box" id="legType">
+                        <option value="ACAO_TRABALHISTA_ESTRESSE">Ação Trabalhista (Estresse/Sobrecarga)</option>
+                        <option value="AUTUACAO_FISCALIZACAO">Autuação / Fiscalização MTE</option>
+                    </select>
+                    <input class="input-box" id="legRef" placeholder="Nº Processo / Auto">
+                </div>
+                <div class="form-row">
+                    <input class="input-box" id="legClaim" type="number" placeholder="Valor pedido/autuado R$">
+                    <input class="input-box" id="legSettled" type="number" placeholder="Valor pago/condenado R$">
+                    <select class="select-box" id="legStatus">
+                        <option value="GANHO_CONTABILIZADO">GANHO_CONTABILIZADO</option>
+                        <option value="ENCERRADO">ENCERRADO</option>
+                        <option value="EM_ANDAMENTO">EM_ANDAMENTO</option>
+                    </select>
+                </div>
+                <input class="input-box" id="legSummary" placeholder="Resumo da defesa / prova usada" style="margin-bottom:8px;">
+                <button class="btn btn-accent" onclick="saveLegalDefense()">💾 Registrar Defesa Real</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BENEFÍCIOS CORPORATIVOS (CADASTRO + ADOÇÃO ANÔNIMA N >= 5) -->
+    <div class="panel">
+        <div class="panel-header"><div class="panel-title">🎁 Benefícios Corporativos & Adoção Anônima (N ≥ 5)</div></div>
+        <div class="grid-two">
+            <div>
+                <div class="form-row">
+                    <input class="input-box" id="benName" placeholder="Nome do benefício (ex: Apoio Psicológico)">
+                    <input class="input-box" id="benProvider" placeholder="Parceiro / Provedor">
+                </div>
+                <div class="form-row">
+                    <select class="select-box" id="benCategory">
+                        <option value="SAUDE_MENTAL_EAP">SAUDE_MENTAL_EAP</option>
+                        <option value="SONO_RECUPERACAO">SONO_RECUPERACAO</option>
+                        <option value="ATIVIDADE_FISICA">ATIVIDADE_FISICA</option>
+                        <option value="TELEMEDICINA">TELEMEDICINA</option>
+                        <option value="NUTRICAO">NUTRICAO</option>
+                        <option value="FLEXIBILIDADE_PAUSAS">FLEXIBILIDADE_PAUSAS</option>
+                    </select>
+                    <input class="input-box" id="benUrl" placeholder="URL de acesso (opcional)">
+                </div>
+                <input class="input-box" id="benDesc" placeholder="Descrição breve para o colaborador" style="margin-bottom:8px;">
+                <button class="btn btn-green" onclick="saveCompanyBenefit()">➕ Cadastrar Benefício</button>
+            </div>
+            <div id="benefitsAdoptionBox" style="font-size:12px;">Carregando adoção...</div>
+        </div>
+    </div>
+</div>
+
+<!-- ABA 6: CENTRAL DE RELATÓRIOS & COMPLIANCE (NR-01, NR-17 E APOIO AO PCMSO) -->
+<div id="tab-laudos" class="tab-content">
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <div class="panel-title">📄 Central de Relatórios de Apoio & Compliance Trabalhista</div>
+                <div class="panel-subtitle">Cruza dados da plataforma + Motor E.A.S.Y. Exige avaliação e assinatura de profissional habilitado, com log imutável de revisões.</div>
+            </div>
+        </div>
+        <div class="grid-two">
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <select class="select-box" id="selReportSector" onchange="buildSupportReport(currentReportType)">
+                    <option value="GERAL">Escopo: Todos os Setores (GERAL)</option>
+                </select>
+                <button class="btn btn-green" onclick="buildSupportReport('RELATORIO_APOIO_NR01_PGR')">📄 Relatório de Apoio NR-01 (PGR — Fatores Organizacionais)</button>
+                <button class="btn btn-accent" onclick="buildSupportReport('RELATORIO_APOIO_NR17_AEP')">📋 Relatório de Apoio NR-17 (AEP — Carga Cognitiva)</button>
+                <button class="btn btn-purple" onclick="buildSupportReport('RELATORIO_APOIO_PCMSO_NR07')">🛡️ Subsídio Agregado ao PCMSO (NR-07 — Sem Ato Médico)</button>
+                <button class="btn" onclick="buildSupportReport('RELATORIO_EXECUTIVO_EASY')">📊 Relatório Executivo E.A.S.Y. (Decisão RH)</button>
+
+                <hr style="border-color:var(--border); margin:6px 0;">
+                <div class="panel-title" style="font-size:12px;">✍️ Validação Obrigatória de Profissional Regularizado</div>
+                <input class="input-box" id="profName" placeholder="Nome completo do profissional (CRM / CRP / CREA / SST)">
+                <div class="form-row">
+                    <input class="input-box" id="profCouncil" placeholder="Conselho (ex.: CRM-SP, CRP-06, CREA)">
+                    <input class="input-box" id="profReg" placeholder="Nº Registro">
+                </div>
+                <input class="input-box" id="profReason" placeholder="Motivo da criação / revisão (gravado no log imutável)">
+                <button class="btn btn-green" onclick="saveAndValidateReport()">✅ Registrar & Validar no Log Imutável</button>
+            </div>
+            <div>
+                <div class="report-preview-box" id="laudoPreviewText">Selecione um relatório à esquerda para cruzar os dados vivos do setor...</div>
+                <button class="btn btn-accent no-print" style="margin-top:10px; width:100%; justify-content:center;" onclick="printReportPdf()">🖨️ Imprimir / Salvar PDF Limpo</button>
+                <div id="revisionLogsBox" style="margin-top:10px; font-size:11px; color:var(--muted);"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ABA 7: GERADOR DE SETORES, HORÁRIOS, WHATSAPP DO CLIENTE & LINKS -->
+<div id="tab-gerenciador-setores" class="tab-content">
+    <div class="grid-two">
+        <div class="panel">
+            <div class="panel-header">
+                <div class="panel-title">⏰ Regras de Horário (Bloqueio no Servidor) & WhatsApp do Cliente</div>
+            </div>
+            <label style="font-size:11px; display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+                <input type="checkbox" id="cfgEnforceWindow" checked> Bloquear check-in fora dos horários em Produção
+            </label>
+            <div class="form-row">
+                <div><small style="color:var(--muted);">Janela Manhã Início</small><input class="input-box" type="time" id="cfgMornStart" value="07:30"></div>
+                <div><small style="color:var(--muted);">Janela Manhã Fim</small><input class="input-box" type="time" id="cfgMornEnd" value="09:30"></div>
+                <div><small style="color:var(--muted);">Janela Tarde Início</small><input class="input-box" type="time" id="cfgEveStart" value="16:30"></div>
+                <div><small style="color:var(--muted);">Janela Tarde Fim</small><input class="input-box" type="time" id="cfgEveEnd" value="18:30"></div>
+            </div>
+            <div class="form-row">
+                <div><small style="color:var(--muted);">Dia das Réguas Semanais</small>
+                    <select class="select-box" id="cfgWeeklyDow">
+                        <option value="5" selected>Sexta-feira</option>
+                        <option value="1">Segunda-feira</option>
+                    </select>
+                </div>
+                <div><small style="color:var(--muted);">Janela Semanal Início</small><input class="input-box" type="time" id="cfgWeekStart" value="16:30"></div>
+                <div><small style="color:var(--muted);">Janela Semanal Fim</small><input class="input-box" type="time" id="cfgWeekEnd" value="18:30"></div>
+            </div>
+
+            <hr style="border-color:var(--border); margin:12px 0;">
+            <label style="font-size:11px; display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <input type="checkbox" id="cfgWaEnabled"> Ativar Disparo Automático pelo WhatsApp do Cliente
+            </label>
+            <div id="waSavedHint" style="font-size:11px; color:var(--muted); margin-bottom:8px;"></div>
+            <div class="form-row">
+                <select class="select-box" id="cfgWaProvider">
+                    <option value="NONE">Manual / QR Code</option>
+                    <option value="ZAPI">Z-API (WhatsApp do Cliente)</option>
+                    <option value="META_CLOUD">Meta Cloud API Oficial</option>
+                    <option value="TWILIO">Twilio WhatsApp</option>
+                </select>
+                <input class="input-box" id="cfgWaSender" placeholder="Número remetente (DDI+DDD+Num)">
+            </div>
+            <div class="form-row">
+                <input class="input-box" id="cfgWaUrl" placeholder="Endpoint / Instance URL da API do cliente">
+                <input class="input-box" type="password" id="cfgWaToken" placeholder="Token / Secret (preencha apenas para alterar)">
+            </div>
+            <small style="color:var(--muted);">Grupos / Destinos por Setor (JSON — link genérico do setor, nunca individual):</small>
+            <textarea id="cfgWaTargets" rows="3" style="margin-top:4px;">[{"sector":"TI","phone":"5511999999999"}]</textarea>
+            <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+                <button class="btn btn-green" onclick="saveScheduleAndWhatsapp()">💾 Salvar Horários & WhatsApp</button>
+                <button class="btn btn-accent" onclick="triggerWhatsappNow('ENTRADA_8H')">📲 Testar Disparo 8h Agora</button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header"><div class="panel-title">🏢 Setores & Links Genéricos (Produção vs. Sandbox)</div></div>
+            <div style="display:flex; gap:8px; margin-bottom:12px;">
+                <input class="input-box" id="inpNovoSetor" placeholder="Novo setor (ex.: Operações, Vendas)">
+                <button class="btn btn-accent" onclick="cadastrarNovoSetor()">+ Adicionar</button>
+            </div>
+            <div id="link-generator-list" style="max-height:380px; overflow-y:auto;"></div>
+        </div>
+    </div>
+</div>
+
+<script>
     const SUPABASE_URL = "https://uywfcrhryrzmhrukxgaf.supabase.co";
     const SUPABASE_KEY = "sb_publishable_o9kI6CRx6XzKNABTVef4Bw_dgaSyl3b";
 
     const urlParams = new URLSearchParams(window.location.search);
-    const currentCompany = (urlParams.get('company') || 'EXCELSILIENCE').toUpperCase();
+    let currentCompany = (urlParams.get('company') || 'ALL').toUpperCase();
     const envMode = 'SANDBOX';
     let currentDays = 30;
     let setoresCadastrados = ["TI", "Comercial / Vendas", "Financeiro", "Operações / Logística", "Recursos Humanos"];
@@ -586,25 +634,8 @@
         RUIDO_ILUMINACAO_EQUIP: 'Ruído/Ilum./Equip.', COMUNICACAO_APOIO: 'Comunicação', OUTRO_OUVIDORIA: 'Outro (NR-05)'
     };
 
-    function applyCompanyFilter() {
-        const val = document.getElementById('inpHeaderCompany').value.trim().toUpperCase();
-        if (val) {
-            window.location.search = `?company=${encodeURIComponent(val)}`;
-        }
-    }
-
-    function clearCompanyFilter() {
-        window.location.search = '?company=ALL';
-    }
-
     window.addEventListener('DOMContentLoaded', () => {
-        document.getElementById('companyBadgeLabel').innerText = currentCompany;
-        const inpComp = document.getElementById('inpHeaderCompany');
-        if (inpComp) inpComp.value = (currentCompany === 'ALL' || currentCompany === 'TODAS') ? '' : currentCompany;
-        // Ativa o botão de 30 Dias por padrão para cobrir os testes desde 24/11
-        document.getElementById('pBtnDay').classList.remove('active');
-        document.getElementById('pBtnWeek').classList.remove('active');
-        document.getElementById('pBtnMonth').classList.add('active');
+        document.getElementById('companyBadgeLabel').innerText = (currentCompany === 'ALL' || currentCompany === 'TODAS') ? 'TODAS AS EMPRESAS' : currentCompany; if(currentCompany !== 'ALL' && currentCompany !== 'TODAS') { const inp = document.getElementById('inpHeaderCompany'); if(inp) inp.value = currentCompany; }
         updateEnvBadge();
         populateSectorSelectors();
         renderLinksGenerator();
@@ -621,6 +652,20 @@
         });
         if (!res.ok) throw new Error(await res.text());
         return res.json();
+    }
+
+
+    function applyCompanyFilter() {
+        const val = document.getElementById('inpHeaderCompany').value.trim();
+        currentCompany = val ? val.toUpperCase() : 'ALL';
+        document.getElementById('companyBadgeLabel').innerText = (currentCompany === 'ALL' || currentCompany === 'TODAS') ? 'TODAS AS EMPRESAS' : currentCompany;
+        refreshAll();
+    }
+    function clearCompanyFilter() {
+        document.getElementById('inpHeaderCompany').value = '';
+        currentCompany = 'ALL';
+        document.getElementById('companyBadgeLabel').innerText = 'TODAS AS EMPRESAS';
+        refreshAll();
     }
 
     function updateEnvBadge() {
@@ -717,18 +762,7 @@
 
             renderHeaderMetrics(overviewCache, overdueCache, wList);
             renderOverviewTables(overviewCache, deltaCache);
-            let sbLogs = sbLogsRes.status === 'fulfilled' && Array.isArray(sbLogsRes.value) ? sbLogsRes.value : [];
-            if (!sbLogs.length) {
-                try {
-                    const fallbackRes = await fetch(`${SUPABASE_URL}/rest/v1/srt_rh_checkins?select=*&order=id.desc&limit=100`, { headers: sbHeaders() });
-                    if (fallbackRes.ok) {
-                        const directRows = await fallbackRes.json();
-                        if (Array.isArray(directRows) && directRows.length) {
-                            sbLogs = directRows;
-                        }
-                    }
-                } catch (_) {}
-            }
+            const sbLogs = sbLogsRes.status === 'fulfilled' && Array.isArray(sbLogsRes.value) ? sbLogsRes.value : [];
             renderSandboxLogs(sbLogs);
             renderPilotUx(uxRows[0]);
             renderPreventiveTelemetry(overviewCache, docsCache);
@@ -812,7 +846,7 @@
             tbOrg.innerHTML = `<tr><td colspan="5" style="color:var(--muted); text-align:center;">Aguardando quórum N ≥ 5.</td></tr>`;
         } else {
             ov.forEach(r => {
-                if (!r.quorum_lgpd_ok) {
+                if (!r.quorum_lgpd_ok && envMode !== 'SANDBOX') {
                     tb.innerHTML += `<tr><td><b>${r.sector}</b></td><td>${r.total_checkins}</td><td colspan="6"><span class="badge b-lock">🔒 Coleta em andamento (N &lt; 5)</span></td></tr>`;
                     return;
                 }
@@ -851,8 +885,8 @@
                 tbDl.innerHTML += `<tr>
                     <td><b>${d.sector}</b> (${d.shift_name})</td>
                     <td>${d.n_8h} / ${d.n_17h}</td>
-                    <td>${d.quorum_lgpd_ok ? (d.delta_latency_ms + ' ms') : '🔒 N < 5'}</td>
-                    <td>${d.quorum_lgpd_ok ? (d.pct_alerta_8h + '% → ' + d.pct_alerta_17h + '%') : '—'}</td>
+                    <td>${(d.quorum_lgpd_ok || envMode === 'SANDBOX') ? (d.delta_latency_ms + ' ms') : '🔒 N < 5'}</td>
+                    <td>${(d.quorum_lgpd_ok || envMode === 'SANDBOX') ? (d.pct_alerta_8h + '% → ' + d.pct_alerta_17h + '%') : '—'}</td>
                     <td><span class="badge ${d.classificacao_origem_carga === 'DESGASTE_GERADO_NO_TRABALHO' ? 'b-red' : 'b-green'}">${d.classificacao_origem_carga}</span></td>
                 </tr>`;
             });
@@ -867,7 +901,7 @@
             return;
         }
         ov.forEach(r => {
-            if (!r.quorum_lgpd_ok) {
+            if (!r.quorum_lgpd_ok && envMode !== 'SANDBOX') {
                 tb.innerHTML += `<tr><td><b>${r.sector}</b></td><td>${r.total_checkins}</td><td colspan="4"><span class="badge b-lock">🔒 Protegido até atingir N ≥ 5</span></td></tr>`;
                 return;
             }
@@ -896,7 +930,7 @@
             return;
         }
         ym.forEach(y => {
-            if (!y.quorum_lgpd_ok) {
+            if (!y.quorum_lgpd_ok && envMode !== 'SANDBOX') {
                 grid.innerHTML += `<div class="hm-card"><b>${y.sector}</b><br><small>Ontem (${y.yesterday_date}): ${y.yesterday_n} envios</small><br><span class="badge b-lock" style="margin-top:6px;">🔒 N &lt; 5</span></div>`;
                 return;
             }
@@ -1419,5 +1453,5 @@ ${docsCache.filter(d => targetSec === 'GERAL' || d.target_sector.toUpperCase() =
         }).join('');
     }
 </script>
- </body>
+</body>
 </html>
