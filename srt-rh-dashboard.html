@@ -583,6 +583,17 @@
     let currentDays = 7;
     let setoresCadastrados = ["TI", "Comercial / Vendas", "Financeiro", "Operações / Logística", "Recursos Humanos"];
 
+    let isQuorumUnlocked = false;
+    function toggleQuorumLock() {
+        isQuorumUnlocked = !isQuorumUnlocked;
+        const b = document.getElementById('btnToggleQuorum');
+        if (b) {
+            b.innerText = isQuorumUnlocked ? '🔒 Ativar Trava N ≥ 5' : '🔓 Destravar N ≥ 1';
+            b.className = isQuorumUnlocked ? 'btn btn-accent' : 'btn btn-purple';
+        }
+        renderOverviewTables(overviewCache, deltaCache);
+        renderYesterdayHeatmap(yesterdayCache);
+    }
     let overviewCache = [];
     let deltaCache = [];
     let yesterdayCache = [];
@@ -738,7 +749,7 @@
             tbOrg.innerHTML = `<tr><td colspan="5" style="color:var(--muted); text-align:center;">Aguardando quórum N ≥ 5.</td></tr>`;
         } else {
             ov.forEach(r => {
-                if (!r.quorum_lgpd_ok) {
+                if (!r.quorum_lgpd_ok && !isQuorumUnlocked) {
                     tb.innerHTML += `<tr><td><b>${r.sector}</b></td><td>${r.total_checkins}</td><td colspan="6"><span class="badge b-lock">🔒 Coleta em andamento (N &lt; 5)</span></td></tr>`;
                     return;
                 }
