@@ -104,15 +104,18 @@
     </div>
 
     <div class="header-actions">
-        <input type="text" id="inpHeaderCompany" class="input-box" placeholder="Filtrar Empresa (vazio = Todas)" style="width:160px; padding:6px 10px; font-size:11px;">
-        <button class="btn btn-accent" onclick="applyCompanyFilter()">Filtrar</button>
-        <button class="btn" onclick="clearCompanyFilter()">Ver Todas</button>
+        <div style="display:flex; align-items:center; gap:6px; background:#0d1527; padding:4px 8px; border-radius:8px; border:1px solid var(--border);">
+            <label style="font-size:11px; color:var(--muted); font-weight:700;">Empresa:</label>
+            <input id="inpHeaderCompany" class="input-box" style="width:170px; padding:4px 8px; font-size:11px; text-transform:uppercase;" placeholder="EX: COCRIARSE_PATRICIA">
+            <button class="btn btn-accent" style="padding:4px 8px; font-size:10px;" onclick="applyCompanyFilter()">Filtrar</button>
+            <button class="btn" style="padding:4px 8px; font-size:10px;" onclick="clearCompanyFilter()">Ver Todas</button>
+        </div>
         <div class="period-selector">
             <button class="period-btn" id="pBtnDay" onclick="setPeriod(1)">Dia</button>
             <button class="period-btn" id="pBtnWeek" onclick="setPeriod(7)">7 Dias</button>
             <button class="period-btn active" id="pBtnMonth" onclick="setPeriod(30)">30 Dias</button>
         </div>
-        <button class="btn btn-accent" onclick="refreshAll()">🔄 Atualizar Dados</button>
+        <button class="btn btn-accent" onclick="refreshAll()">🔄 Atualizar</button>
     </div>
 </div>
 
@@ -220,7 +223,7 @@
         <div id="pilotUxBox" style="font-size:12px; color:var(--muted);">Carregando métricas de experiência...</div>
     </div>
 
-    <div class="panel" id="sandboxLogPanel" style="display:none; border-color:#a855f7;">
+    <div class="panel" id="sandboxLogPanel" style="display:block; border-color:#a855f7; margin-top:20px;">
         <div class="panel-header">
             <div>
                 <div class="panel-title" style="color:#e9d5ff;">🧪 Conferência Direta dos Testes em Sandbox (Exclusivo Modo Teste — N ≥ 1)</div>
@@ -614,8 +617,8 @@
     const SUPABASE_KEY = "sb_publishable_o9kI6CRx6XzKNABTVef4Bw_dgaSyl3b";
 
     const urlParams = new URLSearchParams(window.location.search);
-    let currentCompany = (urlParams.get('company') || 'ALL').toUpperCase();
-    const envMode = 'SANDBOX';
+    const currentCompany = (urlParams.get('company') || 'EXCELSILIENCE').toUpperCase();
+    let envMode = 'SANDBOX';
     let currentDays = 30;
     let setoresCadastrados = ["TI", "Comercial / Vendas", "Financeiro", "Operações / Logística", "Recursos Humanos"];
 
@@ -634,8 +637,25 @@
         RUIDO_ILUMINACAO_EQUIP: 'Ruído/Ilum./Equip.', COMUNICACAO_APOIO: 'Comunicação', OUTRO_OUVIDORIA: 'Outro (NR-05)'
     };
 
+    function applyCompanyFilter() {
+        const val = document.getElementById('inpHeaderCompany').value.trim().toUpperCase();
+        if (val) {
+            window.location.search = `?company=${encodeURIComponent(val)}`;
+        }
+    }
+
+    function clearCompanyFilter() {
+        window.location.search = '?company=ALL';
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
-        document.getElementById('companyBadgeLabel').innerText = (currentCompany === 'ALL' || currentCompany === 'TODAS') ? 'TODAS AS EMPRESAS' : currentCompany; if(currentCompany !== 'ALL' && currentCompany !== 'TODAS') { const inp = document.getElementById('inpHeaderCompany'); if(inp) inp.value = currentCompany; }
+        document.getElementById('companyBadgeLabel').innerText = currentCompany;
+        const inpComp = document.getElementById('inpHeaderCompany');
+        if (inpComp) inpComp.value = (currentCompany === 'ALL' || currentCompany === 'TODAS') ? '' : currentCompany;
+        // Ativa o botão de 30 Dias por padrão para cobrir os testes desde 24/11
+        document.getElementById('pBtnDay').classList.remove('active');
+        document.getElementById('pBtnWeek').classList.remove('active');
+        document.getElementById('pBtnMonth').classList.add('active');
         updateEnvBadge();
         populateSectorSelectors();
         renderLinksGenerator();
@@ -652,20 +672,6 @@
         });
         if (!res.ok) throw new Error(await res.text());
         return res.json();
-    }
-
-
-    function applyCompanyFilter() {
-        const val = document.getElementById('inpHeaderCompany').value.trim();
-        currentCompany = val ? val.toUpperCase() : 'ALL';
-        document.getElementById('companyBadgeLabel').innerText = (currentCompany === 'ALL' || currentCompany === 'TODAS') ? 'TODAS AS EMPRESAS' : currentCompany;
-        refreshAll();
-    }
-    function clearCompanyFilter() {
-        document.getElementById('inpHeaderCompany').value = '';
-        currentCompany = 'ALL';
-        document.getElementById('companyBadgeLabel').innerText = 'TODAS AS EMPRESAS';
-        refreshAll();
     }
 
     function updateEnvBadge() {
@@ -846,7 +852,7 @@
             tbOrg.innerHTML = `<tr><td colspan="5" style="color:var(--muted); text-align:center;">Aguardando quórum N ≥ 5.</td></tr>`;
         } else {
             ov.forEach(r => {
-                if (!r.quorum_lgpd_ok && envMode !== 'SANDBOX') {
+                if (!r.quorum_lgpd_ok) {
                     tb.innerHTML += `<tr><td><b>${r.sector}</b></td><td>${r.total_checkins}</td><td colspan="6"><span class="badge b-lock">🔒 Coleta em andamento (N &lt; 5)</span></td></tr>`;
                     return;
                 }
@@ -858,8 +864,8 @@
                 tb.innerHTML += `<tr>
                     <td><b>${r.sector}</b></td>
                     <td><span class="badge b-green">${r.total_checkins}</span></td>
-                    <td>${r.avg_latency_ms ?? '--'} ms</td>
-                    <td>${r.avg_vsi_valid ?? '--'}</td>
+                    <td>${(r.avg_latency_ms != null ? r.avg_latency_ms + ' ms' : (r.sector_avg_lat ? r.sector_avg_lat + ' ms' : '-- ms'))}</td>
+                    <td>${(r.avg_vsi_valid != null ? r.avg_vsi_valid : (r.sector_avg_vsi ? r.sector_avg_vsi : '--'))}</td>
                     <td><b>${r.pct_alerta_total ?? 0}%</b></td>
                     <td>${r.avg_pre_week_rest ?? '--'} / 5</td>
                     <td>${r.pct_can_improve != null ? r.pct_can_improve + '%' : '--'}</td>
@@ -885,8 +891,8 @@
                 tbDl.innerHTML += `<tr>
                     <td><b>${d.sector}</b> (${d.shift_name})</td>
                     <td>${d.n_8h} / ${d.n_17h}</td>
-                    <td>${(d.quorum_lgpd_ok || envMode === 'SANDBOX') ? (d.delta_latency_ms + ' ms') : '🔒 N < 5'}</td>
-                    <td>${(d.quorum_lgpd_ok || envMode === 'SANDBOX') ? (d.pct_alerta_8h + '% → ' + d.pct_alerta_17h + '%') : '—'}</td>
+                    <td>${d.quorum_lgpd_ok ? (d.delta_latency_ms + ' ms') : '🔒 N < 5'}</td>
+                    <td>${d.quorum_lgpd_ok ? (d.pct_alerta_8h + '% → ' + d.pct_alerta_17h + '%') : '—'}</td>
                     <td><span class="badge ${d.classificacao_origem_carga === 'DESGASTE_GERADO_NO_TRABALHO' ? 'b-red' : 'b-green'}">${d.classificacao_origem_carga}</span></td>
                 </tr>`;
             });
@@ -901,7 +907,7 @@
             return;
         }
         ov.forEach(r => {
-            if (!r.quorum_lgpd_ok && envMode !== 'SANDBOX') {
+            if (!r.quorum_lgpd_ok) {
                 tb.innerHTML += `<tr><td><b>${r.sector}</b></td><td>${r.total_checkins}</td><td colspan="4"><span class="badge b-lock">🔒 Protegido até atingir N ≥ 5</span></td></tr>`;
                 return;
             }
@@ -915,7 +921,7 @@
                 <td><b>${r.sector}</b></td>
                 <td>${r.total_checkins}</td>
                 <td>${r.avg_vsi_valid ?? 'Sem áudio válido'}</td>
-                <td>${r.avg_latency_ms ?? '--'} ms</td>
+                <td>${(r.avg_latency_ms != null ? r.avg_latency_ms + ' ms' : (r.sector_avg_lat ? r.sector_avg_lat + ' ms' : '-- ms'))}</td>
                 <td>${docsStr}</td>
                 <td>${apoio}</td>
             </tr>`;
@@ -930,7 +936,7 @@
             return;
         }
         ym.forEach(y => {
-            if (!y.quorum_lgpd_ok && envMode !== 'SANDBOX') {
+            if (!y.quorum_lgpd_ok) {
                 grid.innerHTML += `<div class="hm-card"><b>${y.sector}</b><br><small>Ontem (${y.yesterday_date}): ${y.yesterday_n} envios</small><br><span class="badge b-lock" style="margin-top:6px;">🔒 N &lt; 5</span></div>`;
                 return;
             }
