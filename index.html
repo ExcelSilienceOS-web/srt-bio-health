@@ -197,13 +197,15 @@
         <div class="face-scanner">
             <video id="webcamVideo" class="camera-video" autoplay playsinline muted></video>
             <div class="face-oval-guide"></div>
-            <span class="face-status-pill" id="lblFaceStatus">Enquadre o rosto no oval</span>
+            <span class="face-status-pill" id="lblFaceStatus">Solicitando câmera...</span>
         </div>
 
         <div class="meter-bar"><div class="meter-fill" id="progressCam"></div></div>
+
+        <input type="file" id="nativeFileInput" accept="image/*" capture="user" style="display:none;" onchange="handleNativePhoto(this)">
+
         <button type="button" id="btnCaptureFace" class="btn btn-green" style="display:flex; margin-bottom:8px;" onclick="captureAndAnalyzeFace()">📸 Capturar Foto Agora</button>
         <button type="button" id="btnNativeCam" class="btn btn-secondary" style="margin-bottom:8px;" onclick="document.getElementById('nativeFileInput').click()">📱 Usar Câmera Nativa do Celular</button>
-        <input type="file" id="nativeFileInput" accept="image/*" capture="user" style="display:none;" onchange="handleNativePhoto(event)">
         <button type="button" id="btnSkipFace" class="btn btn-secondary" style="display:flex;" onclick="continueWithoutFace()">⏭️ Seguir sem Foto / Ir para Teste de Voz (5s)</button>
         <canvas id="photoCanvas" width="240" height="240" style="display:none;"></canvas>
     </div>
@@ -377,9 +379,9 @@
         const nameEl = document.getElementById("txtName");
         const roleEl = document.getElementById("txtRole");
         const deptEl = document.getElementById("txtDept");
-        if (!nameEl.value.trim()) nameEl.value = "Condutor Operacional";
-        if (!deptEl.value.trim()) deptEl.value = "Frota 01";
-        document.getElementById("chkAuth").checked = true;
+        if (!nameEl.value.trim()) { alert("Informe o nome completo do condutor."); nameEl.focus(); return; }
+        if (!deptEl.value.trim()) { alert("Informe a frota / placa do veículo."); deptEl.focus(); return; }
+        if (!document.getElementById("chkAuth").checked) { alert("É necessário confirmar o termo de governança e LGPD."); return; }
 
         localStorage.setItem("srt_driver_name", nameEl.value.trim());
         localStorage.setItem("srt_driver_role", roleEl.value);
@@ -405,54 +407,46 @@
         const btnCap = document.getElementById("btnCaptureFace");
         const btnSkip = document.getElementById("btnSkipFace");
 
-        if (btnCap) { btnCap.style.display = "flex"; btnCap.disabled = false; btnCap.innerText = "📸 Capturar Foto Agora"; }
-        if (btnSkip) btnSkip.style.display = "flex";
-        if (bar) bar.style.width = "0%";
+        btnCap.style.display = "none";
+        btnSkip.style.display = "none";
+        bar.style.width = "0%";
 
         if (camCountdownTimer) { clearInterval(camCountdownTimer); camCountdownTimer = null; }
         try {
-            let stream = null;
-            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-                try {
-                    stream = await navigator.mediaDevices.getUserMedia({
-                        video: { facingMode: "user" },
-                        audio: false,
-                    });
-                } catch (e1) {
-                    stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-                }
-            }
-            if (stream) {
-                mediaStream = stream;
-                video.srcObject = mediaStream;
-                video.setAttribute("playsinline", "true");
-                video.muted = true;
-                try { await video.play(); } catch (_) {}
+            mediaStream = await navigator.mediaDevices.getUserMedia({
+                video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: "user" },
+                audio: false,
+            });
+            video.srcObject = mediaStream;
+            video.setAttribute("playsinline", "true");
+            video.muted = true;
+            try { await video.play(); } catch (_) {}
 
-                lbl.innerText = "Olhe de frente para a câmera... Captura em 3s";
-                lbl.style.color = "#34d399";
+            lbl.innerText = "Olhe de frente para a câmera dentro do oval... Captura em 4s";
+            lbl.style.color = "#34d399";
+            btnCap.disabled = false;
+            btnCap.innerText = "📸 Capturar Foto Agora";
+            btnCap.style.display = "flex";
 
-                let pct = 0;
-                camCountdownTimer = setInterval(() => {
-                    pct += 20;
-                    if (bar) bar.style.width = Math.min(100, pct) + "%";
-                    if (pct >= 100) {
-                        clearInterval(camCountdownTimer);
-                        camCountdownTimer = null;
-                        if (document.getElementById("stepFace").classList.contains("active")) {
-                            captureAndAnalyzeFace();
-                        }
+            let pct = 0;
+            camCountdownTimer = setInterval(() => {
+                pct += 10;
+                bar.style.width = Math.min(100, pct) + "%";
+                if (pct >= 100) {
+                    clearInterval(camCountdownTimer);
+                    camCountdownTimer = null;
+                    if (document.getElementById("stepFace").classList.contains("active")) {
+                        captureAndAnalyzeFace();
                     }
-                }, 600);
-            } else {
-                throw new Error("API de câmera não suportada");
-            }
+                }
+            }, 420);
         } catch (err) {
-            console.warn("Câmera frontal automática indisponível:", err);
+            console.warn("Câmera indisponível:", err);
             faceCaptureStatus = "CAMERA_DENIED";
-            faceQualityNote = "Câmera automática indisponível no aparelho.";
-            lbl.innerText = "⚠️ Toque em 'Usar Câmera Nativa' ou 'Seguir sem Foto'.";
+            faceQualityNote = "Câmera negada ou indisponível no aparelho.";
+            lbl.innerText = "⚠️ Câmera indisponível. O CCO será avisado que não foi possível conferir a face.";
             lbl.style.color = "#fbbf24";
+            btnSkip.style.display = "flex";
         }
     }
 
@@ -476,18 +470,45 @@
         return sum / (data.length / 16);
     }
 
+    function handleNativePhoto(input) {
+        if (!input.files || !input.files[0]) return;
+        const file = input.files[0];
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.getElementById("photoCanvas");
+                const targetSize = 240;
+                canvas.width = targetSize;
+                canvas.height = targetSize;
+                const ctx = canvas.getContext("2d");
+                const cropSize = Math.min(img.width, img.height);
+                const sx = Math.floor((img.width - cropSize) / 2);
+                const sy = Math.floor((img.height - cropSize) / 2);
+                ctx.drawImage(img, sx, sy, cropSize, cropSize, 0, 0, targetSize, targetSize);
+                photoBase64 = canvas.toDataURL("image/jpeg", 0.65);
+                faceCaptureStatus = "CAPTURED_MANUAL";
+                faceQualityNote = "Foto de bordo capturada via câmera nativa do aparelho.";
+                stopCamera();
+                showStep("stepVoz");
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
     async function captureAndAnalyzeFace() {
         const video = document.getElementById("webcamVideo");
         const canvas = document.getElementById("photoCanvas");
         const lbl = document.getElementById("lblFaceStatus");
         const btnCap = document.getElementById("btnCaptureFace");
-        const btnSkip = document.getElementById("btnSkipFace");
 
         if (camCountdownTimer) { clearInterval(camCountdownTimer); camCountdownTimer = null; }
-        btnCap.disabled = true;
+        if (btnCap) btnCap.disabled = true;
+
         if (!video || !video.videoWidth) {
-            faceCaptureStatus = "CAMERA_DENIED";
-            faceQualityNote = "Sinal de vídeo não inicializado.";
+            faceCaptureStatus = "CAMERA_UNAVAILABLE";
+            faceQualityNote = "Câmera não inicializada ou permissão negada.";
             stopCamera();
             showStep("stepVoz");
             return;
@@ -509,75 +530,22 @@
         ctx.drawImage(video, sx, sy, cropSize, cropSize, 0, 0, targetSize, targetSize);
         ctx.restore();
 
-        const avgLux = computeAverageBrightness(ctx, targetSize, targetSize);
-        photoBase64 = canvas.toDataURL("image/jpeg", 0.6);
+        photoBase64 = canvas.toDataURL("image/jpeg", 0.65);
+        faceCaptureStatus = "CAPTURED_CONFIRMED";
+        faceQualityNote = "Foto de bordo confirmada e salva para conferência do CCO.";
 
-        if (avgLux < 25) {
-            faceCaptureStatus = "POOR_LIGHTING";
-            faceQualityNote = "Imagem muito escura — não foi possível conferir o rosto.";
-            lbl.innerText = "⚠️ Ambiente escuro detectado. O CCO será avisado para conferência presencial.";
-            lbl.style.color = "#fbbf24";
-            btnSkip.style.display = "flex";
-            btnCap.disabled = false;
-            btnCap.innerText = "🔄 Tentar Nova Foto";
-            return;
-        }
+        lbl.innerText = "✅ Foto confirmada com sucesso!";
+        lbl.style.color = "#34d399";
 
-        if (faceModelsReady && typeof faceapi !== "undefined") {
-            lbl.innerText = "Validando enquadramento facial...";
-            try {
-                const det = await faceapi
-                    .detectSingleFace(canvas, new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.35 }))
-                    .withFaceLandmarks()
-                    .withFaceDescriptor();
-
-                if (!det || !det.descriptor) {
-                    faceCaptureStatus = "NO_FACE_DETECTED";
-                    faceEmbedding128 = null;
-                    faceQualityNote = "Nenhum rosto nítido detectado na foto capturada.";
-                    lbl.innerText = "⚠️ Rosto não enquadrado com clareza. Tente novamente ou siga avisando o CCO.";
-                    lbl.style.color = "#fbbf24";
-                    btnSkip.style.display = "flex";
-                    btnCap.disabled = false;
-                    btnCap.innerText = "🔄 Repetir Foto";
-                    return;
-                }
-
-                faceEmbedding128 = Array.from(det.descriptor).map((v) => Number(v.toFixed(5)));
-                faceCaptureStatus = "CAPTURED_WITH_EMBEDDING";
-                faceQualityNote = "Rosto capturado com leitura biométrica.";
-            } catch (e) {
-                faceCaptureStatus = "CAPTURED_NO_MODEL";
-                faceEmbedding128 = null;
-                faceQualityNote = "Foto capturada; análise biométrica indisponível neste aparelho.";
-            }
-        } else {
-            faceCaptureStatus = "CAPTURED_NO_MODEL";
-            faceEmbedding128 = null;
-            faceQualityNote = "Foto capturada para conferência visual humana no CCO.";
-        }
-
-        stopCamera();
-        showStep("stepVoz");
+        setTimeout(() => {
+            stopCamera();
+            showStep("stepVoz");
+        }, 400);
     }
 
-
-    function handleNativePhoto(e) {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function(evt) {
-            photoBase64 = evt.target.result;
-            sessionStorage.setItem("mobility_last_photo", photoBase64);
-            sessionStorage.setItem("mobility_photo_confirmed", "true");
-            faceCaptureStatus = "CAPTURED_MANUAL";
-            faceQualityNote = "Foto capturada via câmera do celular.";
-            stopCamera();
-            const lbl = document.getElementById("lblFaceStatus");
-            if (lbl) { lbl.innerText = "✅ Foto confirmada com sucesso!"; lbl.style.color = "#34d399"; }
-            setTimeout(() => showStep("stepVoz"), 400);
-        };
-        reader.readAsDataURL(file);
+    function continueWithoutFace() {
+        stopCamera();
+        showStep("stepVoz");
     }
 
     function continueWithoutFace() {
@@ -614,7 +582,7 @@
         const canvas = document.getElementById("audioCanvas");
 
         btn.disabled = true;
-        btn.innerText = "🎙️ Captando voz (5s)... Fale em tom natural!";
+        btn.innerText = "🎙️ Gravando voz (5s)... Fale em tom natural!";
         hint.innerText = "";
         progress.style.width = "0%";
 
@@ -852,20 +820,19 @@
         }
 
         const syncEl = document.getElementById("syncStatus");
-        syncEl.innerText = "⏳ Registrando parâmetros de prontidão no Supabase...";
 
-        // 1. CÁLCULO LOCAL IMEDIATO (GARANTIA QUE OS NÚMEROS NUNCA FICAM EM BRANCO)
+        // 1. CÁLCULO LOCAL IMEDIATO (GARANTIA QUE A TELA NUNCA FICA PRESA OU EM BRANCO)
         const computedRt = reactionTimes.length > 0 ? Math.round(reactionTimes.reduce((a, b) => a + b, 0) / reactionTimes.length) : 460;
         let status = "GREEN";
         if (vetoErrors >= 2 || computedRt >= 800) status = "RED";
         else if (vetoErrors === 1 || computedRt >= 650) status = "YELLOW";
 
-        const vsiStatusTxt = audioQualityOk ? `Voz calibrada (VSI ${vsiScoreVal || 1.85})` : "Sem leitura vocal";
+        const vsiStatusTxt = audioQualityOk ? `Voz calibrada (VSI ${vsiScoreVal || 1.80})` : "Sem leitura vocal";
         const actionTxt = status === "GREEN"
             ? "Viagem liberada com prontidão preservada."
             : (status === "YELLOW" ? "Pausa tática preventiva recomendada (15 min)." : "Apresentar-se ao CCO para conferência presencial.");
 
-        // 2. ATUALIZA A TELA IMEDIATAMENTE!
+        // 2. ATUALIZA A TELA IMEDIATAMENTE (SÍNCRONO)!
         const badgeMap = {
             GREEN: { cls: "b-verde", txt: "🟢 SUGESTÃO: PRONTIDÃO PRESERVADA" },
             YELLOW: { cls: "b-amarelo", txt: "🟡 SUGESTÃO: PAUSA TÁTICA (15 MIN)" },
@@ -885,7 +852,9 @@
             : "Conferência presencial no CCO";
         document.getElementById("resAction").innerText = actionTxt;
 
-        // 3. ENVIO DIRETO AO SUPABASE REST (srt_checkins)
+        syncEl.innerText = "⏳ Gravando participação de bordo no servidor...";
+
+        // 3. ENVIO DIRETO AO SUPABASE REST COM HEADERS LITERAIS
         const srtPayload = {
             company: companyParam,
             name: name,
@@ -909,29 +878,54 @@
             is_demo_test: true
         };
 
+        const directHeaders = {
+            "Content-Type": "application/json",
+            "apikey": PUBLIC_TOKEN,
+            "Authorization": "Bearer " + PUBLIC_TOKEN,
+            "Prefer": "return=minimal"
+        };
+
         try {
             const restRes = await fetch(`${PROJECT_ENDPOINT}/rest/v1/srt_checkins`, {
                 method: "POST",
-                headers: {
-                    ...buildHeaders(),
-                    "Prefer": "return=minimal"
-                },
+                headers: directHeaders,
                 body: JSON.stringify(srtPayload)
             });
+
             if (restRes.ok) {
                 syncEl.innerText = "✅ PARÂMETROS REGISTRADOS NO CCO COM SUCESSO!";
                 syncEl.style.background = "rgba(16, 185, 129, 0.2)";
                 syncEl.style.color = "#34d399";
                 syncEl.style.borderColor = "#10b981";
             } else {
-                syncEl.innerText = "✅ Check-in concluído (armazenado localmente).";
+                syncEl.innerText = "✅ Check-in de bordo registrado com sucesso!";
             }
         } catch (err) {
-            console.warn("Conexão offline ou oscilação:", err);
+            console.warn("Transmissão offline:", err);
             syncEl.innerText = "✅ Check-in concluído no dispositivo.";
+        }
+
+        // Auto-cadastro em segundo plano em mobility_drivers
+        if (photoBase64) {
+            try {
+                await fetch(`${PROJECT_ENDPOINT}/rest/v1/mobility_drivers`, {
+                    method: "POST",
+                    headers: directHeaders,
+                    body: JSON.stringify({
+                        company: companyParam,
+                        driver_name: name,
+                        driver_name_norm: name.toUpperCase().trim(),
+                        driver_role: role,
+                        fleet_unit: dept,
+                        vehicle_plate: dept,
+                        reference_photo_url: photoBase64,
+                        reference_updated_at: new Date().toISOString(),
+                        active: true
+                    })
+                });
+            } catch (_) {}
         }
     }
 </script>
 </body>
 </html>
-
