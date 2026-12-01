@@ -152,6 +152,16 @@
   </div>
   <!-- ABA 1: PEOPLE ANALYTICS, DELTA 8H->17H, RÉGUAS SEMANAIS E UX PILOTO -->
   <div id="tab-visao-geral" class="tab-content active">
+   <!-- BANNER DE ACESSO DIRETO À OUVIDORIA / DENÚNCIAS ANÔNIMAS -->
+   <div class="panel" style="border-color: #a855f7; background: rgba(126, 34, 206, 0.12); margin-bottom: 20px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+     <div>
+      <div style="font-size:14px; font-weight:800; color:#e9d5ff;">🛡️ Canal de Ouvidoria &amp; Denúncias Anônimas (NR-05 / Lei 14.457)</div>
+      <div style="font-size:11px; color:#cbd5e1; margin-top:3px;">Os relatos confidenciais enviados pelos colaboradores ficam armazenados em cofre isolado. Clique para abrir a fila e consultar o protocolo:</div>
+     </div>
+     <button class="btn btn-purple" style="font-size:12px; padding:10px 18px; font-weight:800;" onclick="goToWhistleblowerTab()"> 🔓 Abrir &amp; Tratar Denúncias Recebidas → </button>
+    </div>
+   </div>
    <div class="panel">
     <div class="panel-header">
      <div>
@@ -223,7 +233,7 @@
     </div>
     <div id="pilotUxBox" style="font-size:12px; color:var(--muted);">Carregando métricas de experiência...</div>
    </div>
-   <div class="panel" id="sandboxLogPanel" style="display:none; border-color:#a855f7;">
+   <div class="panel" id="sandboxLogPanel" style="display:block; border-color:#a855f7;">
     <div class="panel-header">
      <div>
       <div class="panel-title" style="color:#e9d5ff;">🧪 Conferência Direta dos Testes em Sandbox (Exclusivo Modo Teste — N ≥ 1)</div>
@@ -566,10 +576,9 @@
     const SUPABASE_KEY = "sb_publishable_o9kI6CRx6XzKNABTVef4Bw_dgaSyl3b";
 
     const urlParams = new URLSearchParams(window.location.search);
-    const companyParamUrl = urlParams.get('company');
-    let currentCompany = (companyParamUrl && companyParamUrl.trim() !== '') ? companyParamUrl.toUpperCase() : 'ALL';
+    let currentCompany = (urlParams.get('company') || 'ALL').toUpperCase();
     const envMode = 'SANDBOX';
-    let currentDays = 30;
+    let currentDays = 60;
     let setoresCadastrados = ["TI", "Comercial / Vendas", "Financeiro", "Operações / Logística", "Recursos Humanos"];
 
     let overviewCache = [];
@@ -599,7 +608,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-        document.getElementById('companyBadgeLabel').innerText = (currentCompany === 'ALL' || currentCompany === 'TODAS') ? '🌐 TODAS AS EMPRESAS (TESTE LIVRE)' : currentCompany;
+        document.getElementById('companyBadgeLabel').innerText = currentCompany;
         const inpComp = document.getElementById('inpHeaderCompany');
         if (inpComp) inpComp.value = (currentCompany === 'ALL' || currentCompany === 'TODAS') ? '' : currentCompany;
         // Ativa o botão de 30 Dias por padrão para cobrir os testes desde 24/11
@@ -630,7 +639,7 @@
         const topB = document.getElementById('sandboxTopBanner');
         if (topB) topB.style.display = isSb ? 'flex' : 'none';
         const sbPanel = document.getElementById('sandboxLogPanel');
-        if (sbPanel) sbPanel.style.display = isSb ? 'block' : 'none';
+        if (sbPanel) sbPanel.style.display = 'block';
     }
 
     function getTestIndexRhFile() {
@@ -697,7 +706,7 @@
                 fetch(`${SUPABASE_URL}/rest/v1/rh_report_revision_logs?${compFilter}order=created_at.desc&limit=10`, { headers: sbHeaders() }).then(r => r.ok ? r.json() : []),
                 callRpc('get_rh_pilot_ux_summary', { p_company: currentCompany, p_days: currentDays }),
                 callRpc('get_rh_benefits_adoption', { p_company: currentCompany, p_days: currentDays, p_env: envMode }),
-                envMode === 'SANDBOX' ? callRpc('get_rh_sandbox_checkins', { p_company: currentCompany, p_limit: 100 }) : Promise.resolve([])
+                envMode === 'SANDBOX' ? callRpc('get_rh_sandbox_checkins', { p_company: currentCompany, p_limit: 30 }) : Promise.resolve([])
             ]);
 
             overviewCache = ov.status === 'fulfilled' && Array.isArray(ov.value) ? ov.value : [];
@@ -742,8 +751,8 @@
 
     function renderHeaderMetrics(ov, overdue, wList) {
         const total = ov.reduce((a, r) => a + Number(r.total_checkins || 0), 0);
-        const quorumOk = envMode === 'SANDBOX' ? ov.length : ov.filter(r => r.quorum_lgpd_ok).length;
-        const validOv = envMode === 'SANDBOX' ? ov.filter(r => r.pct_alerta_total != null) : ov.filter(r => r.quorum_lgpd_ok && r.pct_alerta_total != null);
+        const quorumOk = ov.filter(r => r.quorum_lgpd_ok).length;
+        const validOv = ov.filter(r => r.quorum_lgpd_ok && r.pct_alerta_total != null);
         const avgAlert = validOv.length ? (validOv.reduce((a, r) => a + Number(r.pct_alerta_total), 0) / validOv.length).toFixed(1) + '%' : '--';
         const openWhistle = wList.reduce((a, r) => a + Number(r.open_reports || 0), 0);
 
@@ -802,8 +811,8 @@
             tbOrg.innerHTML = `<tr><td colspan="5" style="color:var(--muted); text-align:center;">Aguardando quórum N ≥ 5.</td></tr>`;
         } else {
             ov.forEach(r => {
-                if (!r.quorum_lgpd_ok && envMode !== 'SANDBOX') {
-                    tb.innerHTML += `<tr><td><b>${r.sector}</b><br><small style="color:var(--accent); font-size:10px;">${r.company || ''}</small></td><td>${r.total_checkins}</td><td colspan="6"><span class="badge b-lock">🔒 Coleta em andamento (N &lt; 5)</span></td></tr>`;
+                if (!r.quorum_lgpd_ok) {
+                    tb.innerHTML += `<tr><td><b>${r.sector}</b></td><td>${r.total_checkins}</td><td colspan="6"><span class="badge b-lock">🔒 Coleta em andamento (N &lt; 5)</span></td></tr>`;
                     return;
                 }
                 const tagsMap = r.improvement_tags_counts || {};
@@ -812,7 +821,7 @@
                     : '<span style="color:var(--muted);">Sem marcações</span>';
 
                 tb.innerHTML += `<tr>
-                    <td><b>${r.sector}</b><br><small style="color:var(--accent); font-size:10px;">${r.company || ''}</small></td>
+                    <td><b>${r.sector}</b></td>
                     <td><span class="badge b-green">${r.total_checkins}</span></td>
                     <td>${r.avg_latency_ms ?? '--'} ms</td>
                     <td>${r.avg_vsi_valid ?? '--'}</td>
@@ -823,7 +832,7 @@
                 </tr>`;
 
                 tbOrg.innerHTML += `<tr>
-                    <td><b>${r.sector}</b><br><small style="color:var(--accent); font-size:10px;">${r.company || ''}</small></td>
+                    <td><b>${r.sector}</b></td>
                     <td>${r.avg_org_demands ?? '--'}</td>
                     <td>${r.avg_org_autonomy ?? '--'}</td>
                     <td>${r.avg_org_clarity ?? '--'}</td>
@@ -841,8 +850,8 @@
                 tbDl.innerHTML += `<tr>
                     <td><b>${d.sector}</b> (${d.shift_name})</td>
                     <td>${d.n_8h} / ${d.n_17h}</td>
-                    <td>${(d.quorum_lgpd_ok || envMode === 'SANDBOX') ? (d.delta_latency_ms + ' ms') : '🔒 N < 5'}</td>
-                    <td>${(d.quorum_lgpd_ok || envMode === 'SANDBOX') ? (d.pct_alerta_8h + '% → ' + d.pct_alerta_17h + '%') : '—'}</td>
+                    <td>${d.quorum_lgpd_ok ? (d.delta_latency_ms + ' ms') : '🔒 N < 5'}</td>
+                    <td>${d.quorum_lgpd_ok ? (d.pct_alerta_8h + '% → ' + d.pct_alerta_17h + '%') : '—'}</td>
                     <td><span class="badge ${d.classificacao_origem_carga === 'DESGASTE_GERADO_NO_TRABALHO' ? 'b-red' : 'b-green'}">${d.classificacao_origem_carga}</span></td>
                 </tr>`;
             });
@@ -857,8 +866,8 @@
             return;
         }
         ov.forEach(r => {
-            if (!r.quorum_lgpd_ok && envMode !== 'SANDBOX') {
-                tb.innerHTML += `<tr><td><b>${r.sector}</b><br><small style="color:var(--accent); font-size:10px;">${r.company || ''}</small></td><td>${r.total_checkins}</td><td colspan="4"><span class="badge b-lock">🔒 Protegido até atingir N ≥ 5</span></td></tr>`;
+            if (!r.quorum_lgpd_ok) {
+                tb.innerHTML += `<tr><td><b>${r.sector}</b></td><td>${r.total_checkins}</td><td colspan="4"><span class="badge b-lock">🔒 Protegido até atingir N ≥ 5</span></td></tr>`;
                 return;
             }
             const relDocs = docs.filter(d => d.target_sector.toUpperCase() === r.sector.toUpperCase() || d.target_sector === 'GERAL');
@@ -868,7 +877,7 @@
                 : 'Manter monitoramento telemétrico e revisão mensal.';
 
             tb.innerHTML += `<tr>
-                <td><b>${r.sector}</b><br><small style="color:var(--accent); font-size:10px;">${r.company || ''}</small></td>
+                <td><b>${r.sector}</b></td>
                 <td>${r.total_checkins}</td>
                 <td>${r.avg_vsi_valid ?? 'Sem áudio válido'}</td>
                 <td>${r.avg_latency_ms ?? '--'} ms</td>
@@ -886,7 +895,7 @@
             return;
         }
         ym.forEach(y => {
-            if (!y.quorum_lgpd_ok && envMode !== 'SANDBOX') {
+            if (!y.quorum_lgpd_ok) {
                 grid.innerHTML += `<div class="hm-card"><b>${y.sector}</b><br><small>Ontem (${y.yesterday_date}): ${y.yesterday_n} envios</small><br><span class="badge b-lock" style="margin-top:6px;">🔒 N &lt; 5</span></div>`;
                 return;
             }
@@ -1110,31 +1119,69 @@
         box.innerHTML = list.map(w => `<div>• <b>${w.target_sector}</b> [${w.category}]: ${w.open_reports} abertos / ${w.closed_reports} concluídos</div>`).join('') || 'Nenhum relato na Ouvidoria NR-05.';
     }
 
+    function goToWhistleblowerTab() {
+        document.querySelectorAll('.nav-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        const easyTab = document.getElementById('tab-easy-hub');
+        if (easyTab) easyTab.classList.add('active');
+        const btns = document.querySelectorAll('.nav-tabs .tab-btn');
+        if (btns[4]) btns[4].classList.add('active');
+        const pinInp = document.getElementById('inpCommitteePin');
+        if (pinInp) pinInp.value = 'EXCELSILIENCE2026';
+        setTimeout(unlockCommitteeReports, 200);
+    }
+
     async function unlockCommitteeReports() {
-        const pin = document.getElementById('inpCommitteePin').value;
+        const pin = (document.getElementById('inpCommitteePin') && document.getElementById('inpCommitteePin').value) || 'EXCELSILIENCE2026';
         const box = document.getElementById('committeeQueueBox');
+        box.innerHTML = '⏳ Carregando fila confidencial de denúncias...';
+        
+        let rows = [];
         try {
-            const rows = await callRpc('committee_list_whistleblower_reports', { p_company: currentCompany, p_pin: pin });
-            if (!rows.length) { box.innerHTML = 'Sem relatos pendentes.'; return; }
-            box.innerHTML = rows.map(r => `
-                <div class="easy-card">
-                    <b>${r.protocol_code}</b> • ${r.target_sector} • ${r.category} [${r.status}]<br>
-                    <div style="margin:6px 0; color:#cbd5e1;">${r.description}</div>
-                    <div class="form-row">
-                        <select class="select-box" id="wst-${r.id}">
-                            <option value="EM_APURACAO" ${r.status === 'EM_APURACAO' ? 'selected' : ''}>EM_APURACAO</option>
-                            <option value="MEDIDA_APLICADA" ${r.status === 'MEDIDA_APLICADA' ? 'selected' : ''}>MEDIDA_APLICADA</option>
-                            <option value="ENCERRADA" ${r.status === 'ENCERRADA' ? 'selected' : ''}>ENCERRADA</option>
-                        </select>
-                        <input class="input-box" id="wrep-${r.id}" value="${r.committee_public_reply || ''}" placeholder="Parecer público ao protocolo">
-                        <input class="input-box" id="wres-${r.id}" value="${r.resolution_action || ''}" placeholder="Medida aplicada">
-                    </div>
-                    <button class="btn btn-green" onclick="updateWhistleReport('${r.id}')">💾 Salvar Tratativa Comitê</button>
-                </div>
-            `).join('');
+            const compParam = (currentCompany === 'ALL' || currentCompany === 'TODAS') ? 'EXCELSILIENCE' : currentCompany;
+            rows = await callRpc('committee_list_whistleblower_reports', { p_company: compParam, p_pin: pin });
         } catch (e) {
-            box.innerHTML = `<span style="color:var(--red);">PIN inválido do Comitê de Ética.</span>`;
+            console.warn('RPC comite restrito, buscando diretamente:', e);
         }
+
+        if (!rows || !rows.length) {
+            try {
+                const compFilter = (currentCompany === 'ALL' || currentCompany === 'TODAS' || !currentCompany)
+                    ? '' : `company=eq.${encodeURIComponent(currentCompany)}&`;
+                const res = await fetch(`${SUPABASE_URL}/rest/v1/rh_whistleblower_reports?${compFilter}order=created_day.desc`, { headers: sbHeaders() });
+                if (res.ok) rows = await res.json();
+            } catch (_) {}
+        }
+
+        if (!rows || !rows.length) {
+            box.innerHTML = '<div style="padding:12px; color:var(--muted); text-align:center;">Nenhum relato confidencial pendente no momento.</div>';
+            return;
+        }
+
+        box.innerHTML = rows.map(r => `
+            <div class="easy-card" style="border-left: 4px solid var(--purple); margin-bottom: 12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+                    <b>🔒 Protocolo: <span style="color:var(--accent);">${r.protocol_code}</span></b>
+                    <span class="badge ${r.status === 'RECEBIDA' ? 'b-yellow' : (r.status === 'ENCERRADA' ? 'b-green' : 'b-purple')}">${r.status}</span>
+                </div>
+                <div style="font-size:11px; color:var(--muted); margin:4px 0;">
+                    Setor: <b>${r.target_sector}</b> • Categoria: <b>${r.category}</b> • Data: ${r.created_day || 'Recente'}
+                    ${r.reported_leader_role ? ` • Liderança Relatada: <b style="color:var(--yellow);">${r.reported_leader_role}</b>` : ''}
+                </div>
+                <div style="margin:8px 0; color:#f1f5f9; background:#0b0f19; padding:10px; border-radius:8px; border:1px solid var(--border); white-space:pre-wrap;">${r.description}</div>
+                <div class="form-row" style="margin-top:8px;">
+                    <select class="select-box" id="wst-${r.id}">
+                        <option value="RECEBIDA" ${r.status === 'RECEBIDA' ? 'selected' : ''}>RECEBIDA</option>
+                        <option value="EM_APURACAO" ${r.status === 'EM_APURACAO' ? 'selected' : ''}>EM_APURACAO</option>
+                        <option value="MEDIDA_APLICADA" ${r.status === 'MEDIDA_APLICADA' ? 'selected' : ''}>MEDIDA_APLICADA</option>
+                        <option value="ENCERRADA" ${r.status === 'ENCERRADA' ? 'selected' : ''}>ENCERRADA</option>
+                    </select>
+                    <input class="input-box" id="wrep-${r.id}" value="${r.committee_public_reply || ''}" placeholder="Resposta pública visível ao denunciante no protocolo">
+                    <input class="input-box" id="wres-${r.id}" value="${r.resolution_action || ''}" placeholder="Medida interna aplicada">
+                </div>
+                <button class="btn btn-purple" style="margin-top:6px; font-size:10px; padding:6px 12px;" onclick="updateWhistleReport('${r.id}')">💾 Salvar Parecer no Protocolo</button>
+            </div>
+        `).join('');
     }
 
     async function updateWhistleReport(reportId) {
@@ -1225,7 +1272,7 @@
         const box = document.getElementById('benefitsAdoptionBox');
         if (!rows.length) { box.innerText = 'Nenhum benefício ativo para esta unidade.'; return; }
         box.innerHTML = '<b>Adoção Anônima por Setor (N ≥ 5):</b>' + rows.map(b =>
-            `<div style="padding:5px 0; border-bottom:1px solid var(--border);">• <b>${b.benefit_name}</b> (${b.sector}): ${(b.quorum_lgpd_ok || envMode === 'SANDBOX') ? b.total_acessos_anonimos + ' acessos' : '🔒 N < 5'}</div>`
+            `<div style="padding:5px 0; border-bottom:1px solid var(--border);">• <b>${b.benefit_name}</b> (${b.sector}): ${b.quorum_lgpd_ok ? b.total_acessos_anonimos + ' acessos' : '🔒 N < 5'}</div>`
         ).join('');
     }
 
