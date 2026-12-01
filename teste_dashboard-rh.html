@@ -149,18 +149,6 @@
   </div>
   <!-- ABA 1: PEOPLE ANALYTICS, DELTA 8H->17H, RÉGUAS SEMANAIS E UX PILOTO -->
   <div id="tab-visao-geral" class="tab-content active">
-   <div class="panel" style="border-color:#a855f7; background:rgba(168, 85, 247, 0.05); margin-bottom:20px;">
-    <div class="panel-header">
-     <div>
-      <div class="panel-title" style="color:#e9d5ff;">🛡️ Ouvidoria &amp; Canal de Denúncias NR-05 (Lei 14.457/2022)</div>
-      <div class="panel-subtitle">Visualização de relatos anônimos recebidos pelo Comitê de Ética.</div>
-     </div>
-     <button class="btn btn-purple" onclick="unlockCommitteeReportsDirect()">🔓 Abrir Fila de Denúncias</button>
-    </div>
-    <div id="committeeQueueBoxDirect" style="font-size:12px; margin-top:10px;">
-     <span style="color:var(--muted);">Clique em "Abrir Fila de Denúncias" acima para carregar todos os relatos confidenciais.</span>
-    </div>
-   </div>
    <div class="panel">
     <div class="panel-header">
      <div>
@@ -232,7 +220,7 @@
     </div>
     <div id="pilotUxBox" style="font-size:12px; color:var(--muted);">Carregando métricas de experiência...</div>
    </div>
-   <div class="panel" id="sandboxLogPanel" style="display:block; border-color:#a855f7; margin-top:18px;">
+   <div class="panel" id="sandboxLogPanel" style="display:none; border-color:#a855f7;">
     <div class="panel-header">
      <div>
       <div class="panel-title" style="color:#e9d5ff;">🧪 Conferência Direta dos Testes em Sandbox (Exclusivo Modo Teste — N ≥ 1)</div>
@@ -624,8 +612,13 @@
         if (sbPanel) sbPanel.style.display = isSb ? 'block' : 'none';
     }
 
+    function getTestIndexRhFile() {
+        const fname = (window.location.pathname.split('/').pop() || '');
+        return fname.startsWith('teste_') ? 'teste_index-rh.html' : 'index-rh.html';
+    }
+
     function openAppInSandbox() {
-        const base = window.location.href.split('?')[0].replace(/[^/]*$/, 'index-rh.html');
+        const base = window.location.href.split('?')[0].replace(/[^/]*$/, getTestIndexRhFile());
         const comp = (currentCompany === 'TODAS' || currentCompany === 'ALL') ? 'EXCELSILIENCE' : currentCompany;
         window.open(`${base}?company=${encodeURIComponent(comp.toLowerCase())}`, '_blank');
     }
@@ -683,7 +676,7 @@
                 fetch(`${SUPABASE_URL}/rest/v1/rh_report_revision_logs?${compFilter}order=created_at.desc&limit=10`, { headers: sbHeaders() }).then(r => r.ok ? r.json() : []),
                 callRpc('get_rh_pilot_ux_summary', { p_company: currentCompany, p_days: currentDays }),
                 callRpc('get_rh_benefits_adoption', { p_company: currentCompany, p_days: currentDays, p_env: envMode }),
-                callRpc('get_rh_sandbox_checkins', { p_company: currentCompany, p_limit: 50 }).catch(() => fetch(`${SUPABASE_URL}/rest/v1/srt_rh_checkins?order=id.desc&limit=50`, { headers: sbHeaders() }).then(r => r.ok ? r.json() : []))
+                envMode === 'SANDBOX' ? callRpc('get_rh_sandbox_checkins', { p_company: currentCompany, p_limit: 30 }) : Promise.resolve([])
             ]);
 
             overviewCache = ov.status === 'fulfilled' && Array.isArray(ov.value) ? ov.value : [];
@@ -785,28 +778,26 @@
 
         if (!ov.length) {
             tb.innerHTML = `<tr><td colspan="8" style="color:var(--muted); text-align:center;">Nenhum check-in encontrado no ambiente ${envMode}.</td></tr>`;
-            tbOrg.innerHTML = `<tr><td colspan="5" style="color:var(--muted); text-align:center;">Aguardando check-ins.</td></tr>`;
+            tbOrg.innerHTML = `<tr><td colspan="5" style="color:var(--muted); text-align:center;">Aguardando check-ins no período.</td></tr>`;
         } else {
             ov.forEach(r => {
+                if (!r.quorum_lgpd_ok && envMode !== 'SANDBOX') {
+                    tb.innerHTML += `<tr><td><b>${r.sector}</b></td><td>${r.total_checkins}</td><td colspan="6"><span class="badge b-lock">🔒 Coleta em andamento (N &lt; 5)</span></td></tr>`;
+                    return;
+                }
                 const tagsMap = r.improvement_tags_counts || {};
                 const tagsHtml = Object.keys(tagsMap).length
                     ? Object.entries(tagsMap).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, v]) => `<span class="tag-pill">${TAG_LABELS[k] || k}: ${v}</span>`).join('')
                     : '<span style="color:var(--muted);">Sem marcações</span>';
 
-                const isLocked = !r.quorum_lgpd_ok && envMode === 'PRODUCAO';
-                if (isLocked) {
-                    tb.innerHTML += `<tr><td><b>${r.sector}</b></td><td>${r.total_checkins}</td><td colspan="6"><span class="badge b-lock">🔒 Coleta em andamento (N &lt; 5)</span></td></tr>`;
-                    return;
-                }
-
                 tb.innerHTML += `<tr>
                     <td><b>${r.sector}</b></td>
-                    <td><span class="badge ${r.quorum_lgpd_ok ? 'b-green' : 'b-purple'}">${r.total_checkins}</span></td>
+                    <td><span class="badge b-green">${r.total_checkins}</span></td>
                     <td>${r.avg_latency_ms ?? '--'} ms</td>
                     <td>${r.avg_vsi_valid ?? '--'}</td>
-                    <td><b>${r.pct_alerta_total != null ? (r.pct_alerta_total + '%') : '--'}</b></td>
+                    <td><b>${r.pct_alerta_total ?? 0}%</b></td>
                     <td>${r.avg_pre_week_rest ?? '--'} / 5</td>
-                    <td>${r.pct_can_improve != null ? (r.pct_can_improve + '%') : '--'}</td>
+                    <td>${r.pct_can_improve != null ? r.pct_can_improve + '%' : '--'}</td>
                     <td>${tagsHtml}</td>
                 </tr>`;
 
@@ -816,6 +807,22 @@
                     <td>${r.avg_org_autonomy ?? '--'}</td>
                     <td>${r.avg_org_clarity ?? '--'}</td>
                     <td>${r.avg_org_support ?? '--'}</td>
+                </tr>`;
+            });
+        }
+
+        const tbDl = document.getElementById('tblDeltaBody');
+        tbDl.innerHTML = '';
+        if (!dl.length) {
+            tbDl.innerHTML = `<tr><td colspan="5" style="color:var(--muted); text-align:center;">Aguardando pares 8h / 17h.</td></tr>`;
+        } else {
+            dl.forEach(d => {
+                tbDl.innerHTML += `<tr>
+                    <td><b>${d.sector}</b> (${d.shift_name})</td>
+                    <td>${d.n_8h} / ${d.n_17h}</td>
+                    <td>${d.quorum_lgpd_ok ? (d.delta_latency_ms + ' ms') : '🔒 N < 5'}</td>
+                    <td>${d.quorum_lgpd_ok ? (d.pct_alerta_8h + '% → ' + d.pct_alerta_17h + '%') : '—'}</td>
+                    <td><span class="badge ${d.classificacao_origem_carga === 'DESGASTE_GERADO_NO_TRABALHO' ? 'b-red' : 'b-green'}">${d.classificacao_origem_carga}</span></td>
                 </tr>`;
             });
         }
@@ -1082,55 +1089,6 @@
         box.innerHTML = list.map(w => `<div>• <b>${w.target_sector}</b> [${w.category}]: ${w.open_reports} abertos / ${w.closed_reports} concluídos</div>`).join('') || 'Nenhum relato na Ouvidoria NR-05.';
     }
 
-    
-    async function unlockCommitteeReportsDirect() {
-        const box = document.getElementById('committeeQueueBoxDirect');
-        box.innerHTML = '⏳ Carregando denúncias recebidas do Comitê de Ética...';
-        const pin = 'EXCELSILIENCE2026';
-        try {
-            let rows = [];
-            try {
-                rows = await callRpc('committee_list_whistleblower_reports', { p_company: currentCompany, p_pin: pin });
-            } catch (_) {}
-
-            if (!rows || !rows.length) {
-                try {
-                    rows = await callRpc('committee_list_whistleblower_reports', { p_company: 'ALL', p_pin: pin });
-                } catch (_) {}
-            }
-
-            if (!rows || !rows.length) {
-                try {
-                    rows = await callRpc('committee_list_whistleblower_reports', { p_company: 'EXCELSILIENCE', p_pin: pin });
-                } catch (_) {}
-            }
-
-            if (!rows || !rows.length) {
-                box.innerHTML = '<div style="color:var(--muted); padding:8px 0;">Nenhum relato pendente no Comitê de Ética.</div>';
-                return;
-            }
-
-            box.innerHTML = rows.map(r => `
-                <div class="easy-card" style="margin-bottom:10px; border-left:3px solid #a855f7;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:6px;">
-                        <span style="font-weight:800; color:#e9d5ff;">Protocolo: ${r.protocol_code}</span>
-                        <span class="badge b-purple">${r.status || 'RECEBIDA'}</span>
-                    </div>
-                    <div style="font-size:11px; color:var(--muted); margin-bottom:6px;">
-                        <b>Data:</b> ${r.created_day || 'Hoje'} • <b>Setor:</b> ${r.target_sector} • <b>Categoria:</b> ${r.category}
-                        ${r.reported_leader_role ? (' • <b>Liderança:</b> ' + r.reported_leader_role) : ''}
-                    </div>
-                    <div style="background:var(--card-inner); padding:10px; border-radius:8px; border:1px solid var(--border); color:#f1f5f9; font-size:12px; margin-bottom:8px; line-height:1.5;">
-                        <b>Relato Confidencial:</b><br>${r.description}
-                    </div>
-                    ${r.committee_public_reply ? `<div style="font-size:11px; color:#34d399; margin-bottom:6px;"><b>Resposta Pública ao Protocolo:</b> ${r.committee_public_reply}</div>` : ''}
-                </div>
-            `).join('');
-        } catch (e) {
-            box.innerHTML = `<div style="color:#f87171;">Erro ao carregar denúncias: ${e.message}</div>`;
-        }
-    }
-
     async function unlockCommitteeReports() {
         const pin = document.getElementById('inpCommitteePin').value;
         const box = document.getElementById('committeeQueueBox');
@@ -1171,6 +1129,32 @@
         alert('Tratativa salva no protocolo sigiloso!');
         unlockCommitteeReports();
         refreshAll();
+    }
+
+    
+    async function openDirectWhistleQueue() {
+        const box = document.getElementById('directWhistleQueueBox');
+        box.innerHTML = '⏳ Consultando relatos no Supabase...';
+        try {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/rh_whistleblower_reports?order=created_day.desc&limit=20`, {
+                headers: sbHeaders()
+            });
+            if (!res.ok) throw new Error(await res.text());
+            const rows = await res.json();
+            if (!rows.length) {
+                box.innerHTML = '<span style="color:var(--muted);">Nenhum relato anônimo registrado ainda.</span>';
+                return;
+            }
+            box.innerHTML = rows.map(r => `
+                <div class="easy-card" style="margin-bottom:8px; border-left:3px solid #a855f7;">
+                    <b>Protocolo: ${r.protocol_code}</b> • Setor: ${r.target_sector} • Categoria: <b>${r.category}</b> [${r.status}]<br>
+                    <small style="color:var(--muted);">Data: ${r.created_day || 'Hoje'}</small>
+                    <div style="margin:6px 0; color:#e2e8f0; background:rgba(0,0,0,0.25); padding:8px; border-radius:6px;">${r.description}</div>
+                </div>
+            `).join('');
+        } catch (e) {
+            box.innerHTML = `<span style="color:#f87171;">Erro ao carregar relatos: ${e.message}</span>`;
+        }
     }
 
     function renderRoi(list) {
@@ -1344,91 +1328,6 @@ ${docsCache.filter(d => targetSec === 'GERAL' || d.target_sector.toUpperCase() =
     function printReportPdf() {
         const txt = document.getElementById('laudoPreviewText').innerText;
         const w = window.open('', '_blank');
-        w.document.write(`<html><head><title>Relatorio_${currentCompany}</title><style>body{font-family:monospace;padding:36px;white-space:pre-wrap;}</style></head><body>${txt}<script>window.onload=function(){window.print();};<\/script></body></html>`);
-        w.document.close();
-    }
-
-    function populateScheduleForm(s) {
-        if (!s) return;
-        document.getElementById('cfgEnforceWindow').checked = Boolean(s.enforce_time_window);
-        if (s.morning_start) document.getElementById('cfgMornStart').value = String(s.morning_start).slice(0, 5);
-        if (s.morning_end) document.getElementById('cfgMornEnd').value = String(s.morning_end).slice(0, 5);
-        if (s.evening_start) document.getElementById('cfgEveStart').value = String(s.evening_start).slice(0, 5);
-        if (s.evening_end) document.getElementById('cfgEveEnd').value = String(s.evening_end).slice(0, 5);
-        if (s.weekly_day_of_week != null) document.getElementById('cfgWeeklyDow').value = String(s.weekly_day_of_week);
-        if (s.weekly_start) document.getElementById('cfgWeekStart').value = String(s.weekly_start).slice(0, 5);
-        if (s.weekly_end) document.getElementById('cfgWeekEnd').value = String(s.weekly_end).slice(0, 5);
-        document.getElementById('cfgWaEnabled').checked = Boolean(s.whatsapp_enabled);
-        if (s.whatsapp_provider) document.getElementById('cfgWaProvider').value = s.whatsapp_provider;
-        if (s.whatsapp_sender_number) document.getElementById('cfgWaSender').value = s.whatsapp_sender_number;
-        if (s.whatsapp_targets_json) document.getElementById('cfgWaTargets').value = JSON.stringify(s.whatsapp_targets_json);
-        const hint = document.getElementById('waSavedHint');
-        hint.innerHTML = s.whatsapp_configured
-            ? '<span style="color:var(--green);">✅ Credenciais (URL + Token) já salvas com segurança no servidor. Deixe em branco se não quiser alterar.</span>'
-            : '<span style="color:var(--yellow);">⚠️ Nenhuma URL/Token de WhatsApp configurada ainda para esta empresa.</span>';
-    }
-
-    async function saveScheduleAndWhatsapp() {
-        let targets = [];
-        try { targets = JSON.parse(document.getElementById('cfgWaTargets').value || '[]'); } catch (e) { alert('JSON de destinos inválido.'); return; }
-        await callRpc('upsert_company_schedule', {
-            p_company: currentCompany,
-            p_enforce_time_window: document.getElementById('cfgEnforceWindow').checked,
-            p_morning_start: document.getElementById('cfgMornStart').value + ':00',
-            p_morning_end: document.getElementById('cfgMornEnd').value + ':00',
-            p_evening_start: document.getElementById('cfgEveStart').value + ':00',
-            p_evening_end: document.getElementById('cfgEveEnd').value + ':00',
-            p_weekly_day_of_week: Number(document.getElementById('cfgWeeklyDow').value),
-            p_weekly_start: document.getElementById('cfgWeekStart').value + ':00',
-            p_weekly_end: document.getElementById('cfgWeekEnd').value + ':00',
-            p_whatsapp_enabled: document.getElementById('cfgWaEnabled').checked,
-            p_whatsapp_provider: document.getElementById('cfgWaProvider').value,
-            p_whatsapp_instance_url: document.getElementById('cfgWaUrl').value.trim() || null,
-            p_whatsapp_token: document.getElementById('cfgWaToken').value.trim() || null,
-            p_whatsapp_sender_number: document.getElementById('cfgWaSender').value.trim() || null,
-            p_whatsapp_targets_json: targets
-        });
-        alert('Horários e configuração de WhatsApp salvos no Supabase!');
-        refreshAll();
-    }
-
-    async function triggerWhatsappNow(win) {
-        try {
-            const res = await fetch(`${SUPABASE_URL}/functions/v1/whatsapp-dispatcher`, {
-                method: 'POST', headers: sbHeaders(),
-                body: JSON.stringify({ company: currentCompany, window: win })
-            });
-            const data = await res.json();
-            alert('Disparo processado: ' + JSON.stringify(data.dispatched || data));
-        } catch (e) {
-            alert('Publique a Edge Function whatsapp-dispatcher no Supabase para disparar.');
-        }
-    }
-
-    function cadastrarNovoSetor() {
-        const v = document.getElementById('inpNovoSetor').value.trim();
-        if (v && !setoresCadastrados.includes(v)) {
-            setoresCadastrados.push(v);
-            document.getElementById('inpNovoSetor').value = '';
-            populateSectorSelectors();
-            renderLinksGenerator();
-        }
-    }
-
-    function renderLinksGenerator() {
-        const box = document.getElementById('link-generator-list');
-        const base = window.location.href.split('?')[0].replace(/[^/]*$/, 'index-rh.html');
-        box.innerHTML = setoresCadastrados.map(s => {
-            const slug = s.toLowerCase().replace(/[^a-z0-9]/g, '_');
-            const linkTest = `${base}?company=${encodeURIComponent(currentCompany.toLowerCase())}&sector=${slug}`;
-            return `<div class="easy-card">
-                <b>${s}</b><br>
-                <small style="color:var(--purple);">Link da Pasta Teste (24h sem travas):</small>
-                <input class="input-box" readonly value="${linkTest}" style="margin:4px 0; font-size:10px;">
-                <button class="btn btn-purple" style="padding:4px 10px; font-size:10px;" onclick="navigator.clipboard.writeText('${linkTest}'); alert('Link de teste copiado!');">📋 Copiar Link de Teste</button>
-            </div>`;
-        }).join('');
-    }
-</script>
+        w.document.write(`<html><head><title>Relatorio_${currentCompany}</title><style>body{font-family:monospace;padding:36px;white-space:pre-wrap;}</style></head><body>${txt}<script>window.onload=function(){window.print();};<\/script></body></html></script>
  </body>
 </html>
