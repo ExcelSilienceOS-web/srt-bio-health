@@ -168,7 +168,6 @@
         <button type="button" class="btn btn-ethics" style="background: #7e22ce !important; color: #ffffff !important; border: 2px solid #a855f7 !important; margin-top: 10px !important; font-weight: 800 !important; padding: 14px !important; box-shadow: 0 0 18px rgba(168, 85, 247, 0.45) !important; text-transform: uppercase !important;" onclick="openWhistleModal()">
             🛡️ Canal de Denúncias &amp; Escuta Segura (NR-05) — 24h
         </button>
-        <button class="btn btn-ethics" onclick="openWhistleModal()">🛡️ Canal de Denúncias & Escuta Segura (NR-05) — 24h</button>
         <button class="btn btn-secondary" onclick="openModal('helpModal')">❓ Como funciona o anonimato e seus direitos?</button>
     </div>
 
@@ -322,6 +321,12 @@
                 <span class="ruler-val">5</span>
             </div>
             <button id="btnSendUx" class="btn btn-secondary" onclick="submitPilotFeedback()">Enviar Avaliação Opcional</button>
+        </div>
+
+        <div class="info-card" id="cardWeeklyPrompt" style="border-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.06); margin-top: 10px;">
+            <h4 style="color:var(--accent-cyan); margin-bottom:6px;">📏 Avaliação Semanal do Trabalho (Opcional — 1 min)</h4>
+            <p style="margin-bottom:10px; font-size:11.5px; color:var(--text-sub);">Deseja avaliar o descanso antes desta semana e sugerir melhorias no ambiente?</p>
+            <button type="button" class="btn btn-secondary" style="border-color: var(--accent-cyan); color: #fff; font-weight:700;" onclick="openWeeklyRulers()">Responder Avaliação Semanal →</button>
         </div>
 
         <button class="btn" onclick="location.reload()">Concluir</button>
@@ -534,8 +539,7 @@
             audioQualityOk = false;
             vsiScoreVal = null;
             computedRt = 480;
-            if (showWeeklyQuestions) showStep('stepWeeklyQuestions');
-            else submitTelemetryFinal();
+            submitTelemetryFinal();
             return;
         }
         showStep('stepVoz');
@@ -744,12 +748,11 @@
         computedRt = reactionTimes.length > 0
             ? Math.round(reactionTimes.reduce((a, b) => a + b, 0) / reactionTimes.length)
             : 480;
+        submitTelemetryFinal();
+    }
 
-        if (showWeeklyQuestions) {
-            showStep('stepWeeklyQuestions');
-        } else {
-            submitTelemetryFinal();
-        }
+    function openWeeklyRulers() {
+        showStep('stepWeeklyQuestions');
     }
 
     function setImproveChoice(canImprove) {
@@ -760,6 +763,9 @@
     }
 
     function submitWeeklyAndFinish() {
+        checkinSubmitted = false;
+        const promptCard = document.getElementById('cardWeeklyPrompt');
+        if (promptCard) promptCard.style.display = 'none';
         submitTelemetryFinal();
     }
 
@@ -1033,3 +1039,4 @@ function openWhistleModal() {
 </script>
 </body>
 </html>
+
