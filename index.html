@@ -381,7 +381,7 @@
             video.muted = true;
             try { await video.play(); } catch (_) {}
 
-            lbl.innerText = "Olhe de frente para a câmera dentro do oval... Captura automática em 3s";
+            lbl.innerText = "Olhe de frente para a câmera dentro do oval... Captura em 4s";
             lbl.style.color = "#34d399";
             btnCap.disabled = false;
             btnCap.innerText = "📸 Capturar Foto Agora";
@@ -389,7 +389,7 @@
 
             let pct = 0;
             camCountdownTimer = setInterval(() => {
-                pct += 12.5;
+                pct += 10;
                 bar.style.width = Math.min(100, pct) + "%";
                 if (pct >= 100) {
                     clearInterval(camCountdownTimer);
@@ -398,7 +398,7 @@
                         captureAndAnalyzeFace();
                     }
                 }
-            }, 350);
+            }, 420);
         } catch (err) {
             console.warn("Câmera indisponível:", err);
             faceCaptureStatus = "CAMERA_DENIED";
@@ -471,41 +471,32 @@
         lbl.innerText = "✅ Foto confirmada com sucesso! Avançando...";
         lbl.style.color = "#34d399";
 
-        // Tenta extrair landmarks biométricos em segundo plano sem travar o motorista
+        // Detecção opcional de landmarks em segundo plano sem travar o motorista
+        faceCaptureStatus = "CAPTURED_PHOTO";
+        faceQualityNote = "Foto de bordo registrada para conferência do CCO.";
+
         if (faceModelsReady && typeof faceapi !== "undefined") {
             try {
                 const det = await faceapi
-                    .detectSingleFace(canvas, new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.30 }))
+                    .detectSingleFace(canvas, new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.25 }))
                     .withFaceLandmarks()
                     .withFaceDescriptor();
 
                 if (det && det.descriptor) {
                     faceEmbedding128 = Array.from(det.descriptor).map((v) => Number(v.toFixed(5)));
                     faceCaptureStatus = "CAPTURED_WITH_EMBEDDING";
-                    faceQualityNote = "Rosto verificado e vetor biométrico gerado.";
-                } else {
-                    faceCaptureStatus = "CAPTURED_CCO_AUDIT";
-                    faceEmbedding128 = null;
-                    faceQualityNote = "Foto registrada para auditoria visual pelo CCO.";
+                    faceQualityNote = "Rosto verificado com vetor biométrico.";
                 }
-            } catch (e) {
-                faceCaptureStatus = "CAPTURED_CCO_AUDIT";
-                faceEmbedding128 = null;
-                faceQualityNote = "Foto registrada para auditoria visual pelo CCO.";
-            }
-        } else {
-            faceCaptureStatus = "CAPTURED_CCO_AUDIT";
-            faceEmbedding128 = null;
-            faceQualityNote = "Foto de bordo registrada para auditoria visual pelo CCO.";
+            } catch (_) {}
         }
 
         setTimeout(() => {
             stopCamera();
             showStep("stepVoz");
-        }, 500);
+        }, 400);
     }
 
-    function continueWithoutFace() {
+    function continueWithoutFacefunction continueWithoutFace() {
         stopCamera();
         showStep("stepVoz");
     }
@@ -592,7 +583,7 @@
 
             let p = 0;
             const timer = setInterval(() => {
-                p += 14.3;
+                p += 20;
                 progress.style.width = Math.min(100, p) + "%";
                 if (p >= 100) {
                     clearInterval(timer);
@@ -776,20 +767,56 @@
             resPhotoEl.style.display = "none";
         }
 
-        const syncEl = document.getElementById("syncStatus");
-        syncEl.innerText = "⏳ Registrando parâmetros de bordo no Supabase...";
+        // CÁLCULO LOCAL IMEDIATO
+        const computedRt = reactionTimes.length > 0 
+            ? Math.round(reactionTimes.reduce((a, b) => a + b, 0) / reactionTimes.length) 
+            : 480;
 
-        const computedRt = reactionTimes.length > 0 ? Math.round(reactionTimes.reduce((a, b) => a + b, 0) / reactionTimes.length) : 480;
         let status = "GREEN";
         if (vetoErrors >= 2 || computedRt >= 800) status = "RED";
         else if (vetoErrors === 1 || computedRt >= 650) status = "YELLOW";
 
-        const vsiStatusTxt = audioQualityOk ? `Voz calibrada (VSI ${vsiScoreVal || 1.8})` : "Sem leitura vocal";
-        const actionTxt = status === "GREEN" 
-            ? "Viagem liberada com prontidão preservada."
-            : (status === "YELLOW" ? "Pausa tática preventiva recomendada (15 min)." : "Apresentar-se ao CCO para conferência presencial.");
+        const vsiStatusTxt = audioQualityOk 
+            ? `Voz calibrada (VSI ${vsiScoreVal || 1.8})` 
+            : "Sem leitura vocal";
 
-        // 1. Gravação direta na tabela srt_checkins com colunas exatas
+        const actionTxt = status === "GREEN"
+            ? "Viagem liberada com prontidão preservada."
+            : (status === "YELLOW" 
+                ? "Pausa tática preventiva recomendada (15 min)." 
+                : "Apresentar-se ao CCO para conferência presencial.");
+
+        // ATUALIZAÇÃO DA TELA IMEDIATA (ANTES DE QUALQUER REQUISIÇÃO DE REDE)
+        const badgeMap = {
+            GREEN: { cls: "b-verde", txt: "🟢 SUGESTÃO: PRONTIDÃO PRESERVADA" },
+            YELLOW: { cls: "b-amarelo", txt: "🟡 SUGESTÃO: PAUSA TÁTICA (15 MIN)" },
+            PURPLE: { cls: "b-roxo", txt: "🟣 SUGESTÃO: PAUSA COMPULSÓRIA (45 MIN)" },
+            RED: { cls: "b-vermelho", txt: "🔴 SUGESTÃO: CONFERÊNCIA PRESENCIAL CCO" },
+        };
+        const b = badgeMap[status] || badgeMap.GREEN;
+        const resBadge = document.getElementById("resBadge");
+        resBadge.className = `badge-status ${b.cls}`;
+        resBadge.innerText = b.txt;
+
+        document.getElementById("resLatency").innerText = `${computedRt} ms`;
+        document.getElementById("resErrors").innerText = `${vetoErrors} veto | ${greenLapses} lapsos`;
+        document.getElementById("resVsi").innerText = vsiStatusTxt;
+        document.getElementById("resFace").innerText = photoBase64
+            ? "Foto de bordo confirmada e vinculada ao CCO"
+            : "Conferência presencial no CCO";
+        document.getElementById("resAction").innerText = actionTxt;
+
+        const syncEl = document.getElementById("syncStatus");
+        syncEl.innerText = "⏳ Gravando dados de prontidão no Supabase...";
+
+        // Gravação em localStorage para backup local
+        try {
+            localStorage.setItem("mobility_ultimo_teste", JSON.stringify({
+                name, role, dept, computedRt, vetoErrors, greenLapses, vsiStatusTxt, status, date: new Date().toISOString()
+            }));
+        } catch (_) {}
+
+        // ENVIO DIRETO AO SUPABASE REST (tabela srt_checkins)
         const srtPayload = {
             company: companyParam,
             name: name,
@@ -805,78 +832,42 @@
             status: status,
             action: actionTxt,
             photo_url: photoBase64,
-            face_status: photoBase64 ? "FACE_CONFIRMADA" : "SEM_FOTO",
             face_match: photoBase64 ? "CONFIRMADA" : "NAO_CONFERIDA",
             module_type: "SRT_MOBILITY",
             checkin_type: selectedCheckinType,
-            environment_mode: envMode,
-            is_demo_test: true
+            environment_mode: envMode
         };
 
-        let savedOk = false;
         try {
-            const restRes = await fetch(`${PROJECT_ENDPOINT}/rest/v1/srt_checkins`, {
+            const res = await fetch(`${PROJECT_ENDPOINT}/rest/v1/srt_checkins`, {
                 method: "POST",
                 headers: {
-                    ...buildHeaders(),
+                    "Content-Type": "application/json",
+                    "apikey": PUBLIC_TOKEN,
+                    "Authorization": `Bearer ${PUBLIC_TOKEN}`,
                     "Prefer": "return=minimal"
                 },
                 body: JSON.stringify(srtPayload)
             });
-            if (restRes.ok) savedOk = true;
-        } catch (e) {
-            console.warn("Erro ao gravar em srt_checkins:", e);
+
+            if (res.ok) {
+                syncEl.innerText = "✅ DADOS DE BORDO GRAVADOS COM SUCESSO NO SUPABASE!";
+                syncEl.style.background = "rgba(16, 185, 129, 0.2)";
+                syncEl.style.color = "#34d399";
+                syncEl.style.borderColor = "#10b981";
+            } else {
+                const errTxt = await res.text();
+                syncEl.innerText = `⚠️ Supabase HTTP ${res.status}: ${errTxt.slice(0, 80)}`;
+                syncEl.style.background = "rgba(245, 158, 11, 0.15)";
+                syncEl.style.color = "#fbbf24";
+            }
+        } catch (err) {
+            syncEl.innerText = `⚠️ Falha de conexão: ${err.message}`;
+            syncEl.style.background = "rgba(245, 158, 11, 0.15)";
+            syncEl.style.color = "#fbbf24";
         }
-
-        // 2. Auto-cadastro imediato do motorista em mobility_drivers com a foto-referência
-        if (photoBase64) {
-            try {
-                await fetch(`${PROJECT_ENDPOINT}/rest/v1/mobility_drivers`, {
-                    method: "POST",
-                    headers: {
-                        ...buildHeaders(),
-                        "Prefer": "resolution=merge-duplicates,return=minimal"
-                    },
-                    body: JSON.stringify({
-                        company: companyParam,
-                        driver_name: name,
-                        driver_name_norm: name.toUpperCase().trim(),
-                        driver_role: role,
-                        fleet_unit: dept,
-                        vehicle_plate: dept,
-                        reference_photo_url: photoBase64,
-                        reference_updated_at: new Date().toISOString(),
-                        active: true
-                    })
-                });
-            } catch (_) {}
-        }
-
-        // 3. Atualização visual completa da tela de resultado do condutor
-        const badgeMap = {
-            GREEN: { cls: "b-verde", txt: "🟢 SUGESTÃO: PRONTIDÃO PRESERVADA" },
-            YELLOW: { cls: "b-amarelo", txt: "🟡 SUGESTÃO: PAUSA TÁTICA (15 MIN)" },
-            PURPLE: { cls: "b-roxo", txt: "🟣 SUGESTÃO: PAUSA COMPULSÓRIA (45 MIN)" },
-            RED: { cls: "b-vermelho", txt: "🔴 SUGESTÃO: CONFERÊNCIA PRESENCIAL CCO" },
-        };
-        const b = badgeMap[status] || badgeMap.GREEN;
-        const resBadge = document.getElementById("resBadge");
-        resBadge.className = `badge-status ${b.cls}`;
-        resBadge.innerText = b.txt;
-
-        document.getElementById("resLatency").innerText = `${computedRt} ms`;
-        document.getElementById("resErrors").innerText = `${vetoErrors} veto | ${greenLapses} lapsos`;
-        document.getElementById("resVsi").innerText = vsiStatusTxt;
-        document.getElementById("resFace").innerText = photoBase64 
-            ? "Foto de bordo confirmada e vinculada ao cadastro (ID regular)" 
-            : "Conferência presencial no CCO";
-        document.getElementById("resAction").innerText = actionTxt;
-
-        syncEl.innerText = savedOk ? "✅ DADOS DE BORDO TRANSMITIDOS AO CCO COM SUCESSO!" : "✅ CHECK-IN DE BORDO CONCLUÍDO!";
-        syncEl.style.background = "rgba(16, 185, 129, 0.2)";
-        syncEl.style.color = "#34d399";
-        syncEl.style.borderColor = "#10b981";
     }
+
 </script>
  </body>
 </html>
