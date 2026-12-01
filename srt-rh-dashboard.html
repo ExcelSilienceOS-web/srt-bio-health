@@ -583,17 +583,6 @@
     let currentDays = 7;
     let setoresCadastrados = ["TI", "Comercial / Vendas", "Financeiro", "Operações / Logística", "Recursos Humanos"];
 
-    let isQuorumUnlocked = false;
-    function toggleQuorumLock() {
-        isQuorumUnlocked = !isQuorumUnlocked;
-        const b = document.getElementById('btnToggleQuorum');
-        if (b) {
-            b.innerText = isQuorumUnlocked ? '🔒 Ativar Trava N ≥ 5' : '🔓 Destravar N ≥ 1';
-            b.className = isQuorumUnlocked ? 'btn btn-accent' : 'btn btn-purple';
-        }
-        renderOverviewTables(overviewCache, deltaCache);
-        renderYesterdayHeatmap(yesterdayCache);
-    }
     let overviewCache = [];
     let deltaCache = [];
     let yesterdayCache = [];
@@ -749,7 +738,7 @@
             tbOrg.innerHTML = `<tr><td colspan="5" style="color:var(--muted); text-align:center;">Aguardando quórum N ≥ 5.</td></tr>`;
         } else {
             ov.forEach(r => {
-                if (!r.quorum_lgpd_ok && !isQuorumUnlocked) {
+                if (!r.quorum_lgpd_ok) {
                     tb.innerHTML += `<tr><td><b>${r.sector}</b></td><td>${r.total_checkins}</td><td colspan="6"><span class="badge b-lock">🔒 Coleta em andamento (N &lt; 5)</span></td></tr>`;
                     return;
                 }
@@ -1270,4 +1259,91 @@ ${docsCache.filter(d => targetSec === 'GERAL' || d.target_sector.toUpperCase() =
     function printReportPdf() {
         const txt = document.getElementById('laudoPreviewText').innerText;
         const w = window.open('', '_blank');
-        w.document.write(`<html><head><title>Relatorio_${currentCompany}</title><style>body{font-family:monospace;padding:36px;white-space:pre-wrap;}</style></head><body>${txt}<script>window.onload=function(){window.print();};<\/script></body></html>
+        w.document.write(`<html><head><title>Relatorio_${currentCompany}</title><style>body{font-family:monospace;padding:36px;white-space:pre-wrap;}</style></head><body>${txt}<script>window.onload=function(){window.print();};<" + "/script></body></html>`);
+        w.document.close();
+    }
+
+    function populateScheduleForm(s) {
+        if (!s) return;
+        document.getElementById('cfgEnforceWindow').checked = Boolean(s.enforce_time_window);
+        if (s.morning_start) document.getElementById('cfgMornStart').value = String(s.morning_start).slice(0, 5);
+        if (s.morning_end) document.getElementById('cfgMornEnd').value = String(s.morning_end).slice(0, 5);
+        if (s.evening_start) document.getElementById('cfgEveStart').value = String(s.evening_start).slice(0, 5);
+        if (s.evening_end) document.getElementById('cfgEveEnd').value = String(s.evening_end).slice(0, 5);
+        if (s.weekly_day_of_week != null) document.getElementById('cfgWeeklyDow').value = String(s.weekly_day_of_week);
+        if (s.weekly_start) document.getElementById('cfgWeekStart').value = String(s.weekly_start).slice(0, 5);
+        if (s.weekly_end) document.getElementById('cfgWeekEnd').value = String(s.weekly_end).slice(0, 5);
+        document.getElementById('cfgWaEnabled').checked = Boolean(s.whatsapp_enabled);
+        if (s.whatsapp_provider) document.getElementById('cfgWaProvider').value = s.whatsapp_provider;
+        if (s.whatsapp_sender_number) document.getElementById('cfgWaSender').value = s.whatsapp_sender_number;
+        if (s.whatsapp_targets_json) document.getElementById('cfgWaTargets').value = JSON.stringify(s.whatsapp_targets_json);
+        const hint = document.getElementById('waSavedHint');
+        hint.innerHTML = s.whatsapp_configured
+            ? '<span style="color:var(--green);">✅ Credenciais (URL + Token) já salvas com segurança no servidor. Deixe em branco se não quiser alterar.</span>'
+            : '<span style="color:var(--yellow);">⚠️ Nenhuma URL/Token de WhatsApp configurada ainda para esta empresa.</span>';
+    }
+
+    async function saveScheduleAndWhatsapp() {
+        let targets = [];
+        try { targets = JSON.parse(document.getElementById('cfgWaTargets').value || '[]'); } catch (e) { alert('JSON de destinos inválido.'); return; }
+        await callRpc('upsert_company_schedule', {
+            p_company: currentCompany,
+            p_enforce_time_window: document.getElementById('cfgEnforceWindow').checked,
+            p_morning_start: document.getElementById('cfgMornStart').value + ':00',
+            p_morning_end: document.getElementById('cfgMornEnd').value + ':00',
+            p_evening_start: document.getElementById('cfgEveStart').value + ':00',
+            p_evening_end: document.getElementById('cfgEveEnd').value + ':00',
+            p_weekly_day_of_week: Number(document.getElementById('cfgWeeklyDow').value),
+            p_weekly_start: document.getElementById('cfgWeekStart').value + ':00',
+            p_weekly_end: document.getElementById('cfgWeekEnd').value + ':00',
+            p_whatsapp_enabled: document.getElementById('cfgWaEnabled').checked,
+            p_whatsapp_provider: document.getElementById('cfgWaProvider').value,
+            p_whatsapp_instance_url: document.getElementById('cfgWaUrl').value.trim() || null,
+            p_whatsapp_token: document.getElementById('cfgWaToken').value.trim() || null,
+            p_whatsapp_sender_number: document.getElementById('cfgWaSender').value.trim() || null,
+            p_whatsapp_targets_json: targets
+        });
+        alert('Horários e configuração de WhatsApp salvos no Supabase!');
+        refreshAll();
+    }
+
+    async function triggerWhatsappNow(win) {
+        try {
+            const res = await fetch(`${SUPABASE_URL}/functions/v1/whatsapp-dispatcher`, {
+                method: 'POST', headers: sbHeaders(),
+                body: JSON.stringify({ company: currentCompany, window: win })
+            });
+            const data = await res.json();
+            alert('Disparo processado: ' + JSON.stringify(data.dispatched || data));
+        } catch (e) {
+            alert('Publique a Edge Function whatsapp-dispatcher no Supabase para disparar.');
+        }
+    }
+
+    function cadastrarNovoSetor() {
+        const v = document.getElementById('inpNovoSetor').value.trim();
+        if (v && !setoresCadastrados.includes(v)) {
+            setoresCadastrados.push(v);
+            document.getElementById('inpNovoSetor').value = '';
+            populateSectorSelectors();
+            renderLinksGenerator();
+        }
+    }
+
+    function renderLinksGenerator() {
+        const box = document.getElementById('link-generator-list');
+        const base = window.location.href.split('?')[0].replace(/[^/]*$/, 'index-rh.html');
+        box.innerHTML = setoresCadastrados.map(s => {
+            const slug = s.toLowerCase().replace(/[^a-z0-9]/g, '_');
+            const linkProd = `${base}?company=${encodeURIComponent(currentCompany.toLowerCase())}&sector=${slug}`;
+            return `<div class="easy-card">
+                <b>${s}</b><br>
+                <small style="color:var(--muted);">Link oficial do setor (Produção):</small>
+                <input class="input-box" readonly value="${linkProd}" style="margin:4px 0; font-size:10px;">
+                <button class="btn btn-green" style="padding:4px 10px; font-size:10px;" onclick="navigator.clipboard.writeText('${linkProd}'); alert('Link do setor copiado!');">📋 Copiar Link</button>
+            </div>`;
+        }).join('');
+    }
+</script>
+</body>
+</html>
