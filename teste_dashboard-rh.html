@@ -104,12 +104,18 @@
     </div>
 
     <div class="header-actions">
+        <div style="display:flex; align-items:center; gap:6px; background:#0d1527; padding:4px 8px; border-radius:8px; border:1px solid var(--border);">
+            <label style="font-size:11px; color:var(--muted); font-weight:700;">Empresa:</label>
+            <input id="inpHeaderCompany" class="input-box" style="width:170px; padding:4px 8px; font-size:11px; text-transform:uppercase;" placeholder="EX: COCRIARSE_PATRICIA">
+            <button class="btn btn-accent" style="padding:4px 8px; font-size:10px;" onclick="applyCompanyFilter()">Filtrar</button>
+            <button class="btn" style="padding:4px 8px; font-size:10px;" onclick="clearCompanyFilter()">Ver Todas</button>
+        </div>
         <div class="period-selector">
             <button class="period-btn" id="pBtnDay" onclick="setPeriod(1)">Dia</button>
-            <button class="period-btn active" id="pBtnWeek" onclick="setPeriod(7)">7 Dias</button>
-            <button class="period-btn" id="pBtnMonth" onclick="setPeriod(30)">30 Dias</button>
+            <button class="period-btn" id="pBtnWeek" onclick="setPeriod(7)">7 Dias</button>
+            <button class="period-btn active" id="pBtnMonth" onclick="setPeriod(30)">30 Dias</button>
         </div>
-        <button class="btn btn-accent" onclick="refreshAll()">🔄 Atualizar Dados</button>
+        <button class="btn btn-accent" onclick="refreshAll()">🔄 Atualizar</button>
     </div>
 </div>
 
@@ -142,19 +148,6 @@
 
 <!-- ABA 1: PEOPLE ANALYTICS, DELTA 8H->17H, RÉGUAS SEMANAIS E UX PILOTO -->
 <div id="tab-visao-geral" class="tab-content active">
-    <!-- PAINEL DIRETO DE OUVIDORIA / DENÚNCIAS NR-05 -->
-    <div class="panel" style="border-color:#a855f7; background: rgba(168, 85, 247, 0.04);">
-        <div class="panel-header">
-            <div>
-                <div class="panel-title" style="color:#e9d5ff;">🛡️ Canal de Ouvidoria & Denúncias NR-05 (Lei 14.457/2022)</div>
-                <div class="panel-subtitle">Acesso direto ao tratamento de relatos sigilosos recebidos pelo canal de escuta.</div>
-            </div>
-            <button class="btn btn-purple" onclick="unlockCommitteeReportsDirect()">🔓 Abrir Fila de Denúncias</button>
-        </div>
-        <div id="committeeQueueBoxDirect" style="font-size:11px; margin-top:8px;">
-            <p style="color:var(--muted);">Clique no botão acima para carregar as denúncias recebidas.</p>
-        </div>
-    </div>
     <div class="panel">
         <div class="panel-header">
             <div>
@@ -230,7 +223,7 @@
         <div id="pilotUxBox" style="font-size:12px; color:var(--muted);">Carregando métricas de experiência...</div>
     </div>
 
-    <div class="panel" id="sandboxLogPanel" style="display:block; border-color:#a855f7;">
+    <div class="panel" id="sandboxLogPanel" style="display:none; border-color:#a855f7;">
         <div class="panel-header">
             <div>
                 <div class="panel-title" style="color:#e9d5ff;">🧪 Conferência Direta dos Testes em Sandbox (Exclusivo Modo Teste — N ≥ 1)</div>
@@ -624,9 +617,9 @@
     const SUPABASE_KEY = "sb_publishable_o9kI6CRx6XzKNABTVef4Bw_dgaSyl3b";
 
     const urlParams = new URLSearchParams(window.location.search);
-    const currentCompany = (urlParams.get('company') || 'EXCELSILIENCE').toUpperCase();
+    const currentCompany = (urlParams.get('company') || 'ALL').toUpperCase();
     const envMode = 'SANDBOX';
-    let currentDays = 60;
+    let currentDays = 30;
     let setoresCadastrados = ["TI", "Comercial / Vendas", "Financeiro", "Operações / Logística", "Recursos Humanos"];
 
     let overviewCache = [];
@@ -644,8 +637,25 @@
         RUIDO_ILUMINACAO_EQUIP: 'Ruído/Ilum./Equip.', COMUNICACAO_APOIO: 'Comunicação', OUTRO_OUVIDORIA: 'Outro (NR-05)'
     };
 
+    function applyCompanyFilter() {
+        const val = document.getElementById('inpHeaderCompany').value.trim().toUpperCase();
+        if (val) {
+            window.location.search = `?company=${encodeURIComponent(val)}`;
+        }
+    }
+
+    function clearCompanyFilter() {
+        window.location.search = '?company=ALL';
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
-        document.getElementById('companyBadgeLabel').innerText = currentCompany;
+        document.getElementById('companyBadgeLabel').innerText = (currentCompany === 'ALL' || currentCompany === 'TODAS') ? 'TODAS AS EMPRESAS' : currentCompany;
+        const inpComp = document.getElementById('inpHeaderCompany');
+        if (inpComp) inpComp.value = (currentCompany === 'ALL' || currentCompany === 'TODAS') ? '' : currentCompany;
+        // Ativa o botão de 30 Dias por padrão para cobrir os testes desde 24/11
+        document.getElementById('pBtnDay').classList.remove('active');
+        document.getElementById('pBtnWeek').classList.remove('active');
+        document.getElementById('pBtnMonth').classList.add('active');
         updateEnvBadge();
         populateSectorSelectors();
         renderLinksGenerator();
@@ -839,15 +849,18 @@
 
         if (!ov.length) {
             tb.innerHTML = `<tr><td colspan="8" style="color:var(--muted); text-align:center;">Nenhum check-in encontrado no ambiente ${envMode}.</td></tr>`;
-            tbOrg.innerHTML = `<tr><td colspan="5" style="color:var(--muted); text-align:center;">Aguardando check-ins no período.</td></tr>`;
+            tbOrg.innerHTML = `<tr><td colspan="5" style="color:var(--muted); text-align:center;">Aguardando quórum N ≥ 5.</td></tr>`;
         } else {
             ov.forEach(r => {
+                if (!r.quorum_lgpd_ok) {
+                    tb.innerHTML += `<tr><td><b>${r.sector}</b></td><td>${r.total_checkins}</td><td colspan="6"><span class="badge b-lock">🔒 Coleta em andamento (N &lt; 5)</span></td></tr>`;
+                    return;
+                }
                 const tagsMap = r.improvement_tags_counts || {};
                 const tagsHtml = Object.keys(tagsMap).length
                     ? Object.entries(tagsMap).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, v]) => `<span class="tag-pill">${TAG_LABELS[k] || k}: ${v}</span>`).join('')
                     : '<span style="color:var(--muted);">Sem marcações</span>';
 
-                // NO MODO SANDBOX NÃO HÁ CADEADOS: MOSTRA OS DADOS MESMO COM N < 5!
                 tb.innerHTML += `<tr>
                     <td><b>${r.sector}</b></td>
                     <td><span class="badge b-green">${r.total_checkins}</span></td>
@@ -878,9 +891,9 @@
                 tbDl.innerHTML += `<tr>
                     <td><b>${d.sector}</b> (${d.shift_name})</td>
                     <td>${d.n_8h} / ${d.n_17h}</td>
-                    <td>${(d.delta_latency_ms != null ? d.delta_latency_ms + ' ms' : '--')}</td>
-                    <td>${(d.pct_alerta_8h != null ? d.pct_alerta_8h + '% → ' + d.pct_alerta_17h + '%' : '—')}</td>
-                    <td><span class="badge ${d.classificacao_origem_carga === 'DESGASTE_GERADO_NO_TRABALHO' ? 'b-red' : 'b-green'}">${d.classificacao_origem_carga || 'NORMAL'}</span></td>
+                    <td>${d.quorum_lgpd_ok ? (d.delta_latency_ms + ' ms') : '🔒 N < 5'}</td>
+                    <td>${d.quorum_lgpd_ok ? (d.pct_alerta_8h + '% → ' + d.pct_alerta_17h + '%') : '—'}</td>
+                    <td><span class="badge ${d.classificacao_origem_carga === 'DESGASTE_GERADO_NO_TRABALHO' ? 'b-red' : 'b-green'}">${d.classificacao_origem_carga}</span></td>
                 </tr>`;
             });
         }
@@ -1147,32 +1160,6 @@
         box.innerHTML = list.map(w => `<div>• <b>${w.target_sector}</b> [${w.category}]: ${w.open_reports} abertos / ${w.closed_reports} concluídos</div>`).join('') || 'Nenhum relato na Ouvidoria NR-05.';
     }
 
-    async
-    async function unlockCommitteeReportsDirect() {
-        const box = document.getElementById('committeeQueueBoxDirect');
-        box.innerHTML = '⏳ Carregando relatos sigilosos...';
-        try {
-            const rows = await callRpc('committee_list_whistleblower_reports', { p_company: currentCompany, p_pin: 'EXCELSILIENCE2026' });
-            if (!rows || !rows.length) {
-                box.innerHTML = '<p style="color:var(--green);">✅ Nenhum relato pendente no momento.</p>';
-                return;
-            }
-            box.innerHTML = rows.map(r => `
-                <div class="easy-card" style="margin-bottom:10px; border-left:3px solid var(--purple);">
-                    <div style="display:flex; justify-content:space-between;">
-                        <b>Protocolo: ${r.protocol_code}</b>
-                        <span class="badge b-purple">${r.category} [${r.status}]</span>
-                    </div>
-                    <div style="font-size:11px; color:var(--muted); margin:4px 0;">Setor: <b>${r.target_sector}</b> • Liderança citada: <b>${r.reported_leader_role || 'Não mencionada'}</b></div>
-                    <div style="margin:8px 0; color:#cbd5e1; background:#0b0f19; padding:8px; border-radius:6px;">"${r.description}"</div>
-                </div>
-            `).join('');
-        } catch (e) {
-            box.innerHTML = `<p style="color:var(--red);">Erro ao consultar fila: ${e.message}</p>`;
-        }
-    }
-
-
     async function unlockCommitteeReports() {
         const pin = document.getElementById('inpCommitteePin').value;
         const box = document.getElementById('committeeQueueBox');
@@ -1386,7 +1373,7 @@ ${docsCache.filter(d => targetSec === 'GERAL' || d.target_sector.toUpperCase() =
     function printReportPdf() {
         const txt = document.getElementById('laudoPreviewText').innerText;
         const w = window.open('', '_blank');
-        w.document.write(`<html><head><title>Relatorio_${currentCompany}</title><style>body{font-family:monospace;padding:36px;white-space:pre-wrap;}</style></head><body>${txt}<script>window.onload=function(){window.print();};<" + "/script></body></html>`);
+        w.document.write(`<html><head><title>Relatorio_${currentCompany}</title><style>body{font-family:monospace;padding:36px;white-space:pre-wrap;}</style></head><body>${txt}<script>window.onload=function(){window.print();};<\/script></body></html>`);
         w.document.close();
     }
 
