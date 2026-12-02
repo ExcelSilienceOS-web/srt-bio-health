@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ExcelSilience ES-CRISIS — Cockpit Executivo & Governança C-Suite</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         :root {
             --bg-dark: #070b14;
@@ -14,6 +15,7 @@
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
             --accent-cyan: #38bdf8;
+            --accent-cyan-hover: #0284c7;
             --accent-green: #34d399;
             --accent-yellow: #fbbf24;
             --accent-purple: #c084fc;
@@ -22,11 +24,11 @@
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-        body { background: var(--bg-dark); color: var(--text-main); min-height: 100vh; padding: 16px 20px; line-height: 1.45; }
+        body { background: var(--bg-dark); color: var(--text-main); min-height: 100vh; padding: 14px 18px; line-height: 1.45; }
 
-        .container { max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+        .container { max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
 
-        /* HEADER */
+        /* HEADER DE GOVERNANÇA */
         .header-bar {
             background: var(--panel-bg);
             border: 1px solid var(--border);
@@ -37,7 +39,7 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 12px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
         }
 
         .header-title h1 {
@@ -91,9 +93,10 @@
             outline: none;
             width: 170px;
         }
+        .input-filter:focus { border-color: var(--accent-cyan); }
 
         .btn-action {
-            background: #0284c7;
+            background: var(--accent-cyan-hover);
             color: #fff;
             border: none;
             border-radius: 10px;
@@ -102,10 +105,17 @@
             font-weight: 700;
             cursor: pointer;
             transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
         .btn-action:hover { background: #0369a1; }
         .btn-secondary { background: #1e293b; color: var(--text-muted); border: 1px solid var(--border); }
         .btn-secondary:hover { color: #fff; border-color: var(--accent-cyan); }
+        .btn-purple { background: rgba(192, 132, 252, 0.2); color: var(--accent-purple); border: 1px solid var(--accent-purple); }
+        .btn-purple:hover { background: rgba(192, 132, 252, 0.35); }
+        .btn-green { background: #059669; }
+        .btn-green:hover { background: #047857; }
 
         .period-group {
             display: flex;
@@ -125,12 +135,12 @@
             border-radius: 7px;
             cursor: pointer;
         }
-        .period-btn.active { background: #0284c7; color: #fff; }
+        .period-btn.active { background: var(--accent-cyan-hover); color: #fff; }
 
-        /* KPI GRID */
+        /* KPI RIBBON */
         .kpi-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 12px;
         }
 
@@ -141,18 +151,16 @@
             padding: 16px;
             position: relative;
             overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.25);
         }
 
         .kpi-card::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 4px;
-            height: 100%;
+            top: 0; left: 0;
+            width: 4px; height: 100%;
             background: var(--accent-cyan);
         }
-
         .kpi-card.green::before { background: var(--accent-green); }
         .kpi-card.yellow::before { background: var(--accent-yellow); }
         .kpi-card.purple::before { background: var(--accent-purple); }
@@ -161,25 +169,64 @@
         .kpi-value { font-size: 26px; font-weight: 900; color: #fff; margin: 6px 0 2px 0; }
         .kpi-sub { font-size: 11px; color: var(--text-muted); }
 
-        /* TRIADE CIR VISUALIZER */
         .triad-box {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
             gap: 8px;
             margin-top: 8px;
             padding-top: 8px;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
             text-align: center;
         }
-        .triad-item { font-size: 11px; }
+        .triad-item { font-size: 10.5px; }
         .triad-item b { font-size: 14px; display: block; color: #fff; }
 
-        /* CONTENT SECTIONS */
+        /* NAV TABS */
+        .nav-tabs {
+            display: flex;
+            gap: 6px;
+            background: var(--panel-bg);
+            padding: 6px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 10px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.03); }
+        .tab-btn.active {
+            background: #0284c7;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+        }
+
+        /* TAB PANES */
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; animation: fadeIn 0.2s ease-in-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* SECTION BOX */
         .section-box {
             background: var(--panel-bg);
             border: 1px solid var(--border);
             border-radius: 16px;
             padding: 18px 20px;
+            margin-bottom: 14px;
         }
 
         .section-header {
@@ -189,6 +236,8 @@
             margin-bottom: 14px;
             border-bottom: 1px solid var(--border);
             padding-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .section-header h2 {
@@ -207,7 +256,7 @@
             background: #151f33;
             color: var(--text-muted);
             text-align: left;
-            padding: 10px 12px;
+            padding: 11px 12px;
             font-weight: 700;
             border-bottom: 1px solid var(--border);
             white-space: nowrap;
@@ -232,12 +281,37 @@
 
         .vector-pill {
             font-size: 10.5px;
-            padding: 2px 6px;
-            border-radius: 4px;
+            padding: 2px 7px;
+            border-radius: 6px;
             background: var(--input-bg);
             border: 1px solid var(--border);
             font-weight: 700;
         }
+
+        /* SECTOR CARDS GRID */
+        .sector-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .sector-card {
+            background: var(--panel-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .sector-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 6px;
+        }
+        .sector-card-header h3 { font-size: 13.5px; color: #fff; }
 
         /* MODAL */
         .modal-backdrop {
@@ -249,16 +323,17 @@
             align-items: center;
             justify-content: center;
             padding: 16px;
+            overflow-y: auto;
         }
         .modal-backdrop.active { display: flex; }
         .modal-box {
             background: var(--panel-bg);
             border: 1px solid var(--border);
             border-radius: 16px;
-            max-width: 600px;
+            max-width: 650px;
             width: 100%;
-            padding: 20px;
-            max-height: 90vh;
+            padding: 22px;
+            max-height: 92vh;
             overflow-y: auto;
         }
         .modal-header {
@@ -266,11 +341,11 @@
             justify-content: space-between;
             align-items: center;
             border-bottom: 1px solid var(--border);
-            padding-bottom: 10px;
+            padding-bottom: 12px;
             margin-bottom: 14px;
         }
         .modal-header h3 { font-size: 16px; color: var(--accent-cyan); }
-        .modal-close { background: none; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer; }
+        .modal-close { background: none; border: none; color: var(--text-muted); font-size: 22px; cursor: pointer; }
 
         .easy-step {
             background: var(--panel-card);
@@ -282,23 +357,25 @@
         }
         .easy-step b { color: #fff; font-size: 12.5px; display: block; margin-bottom: 2px; }
 
-        .footer-note {
-            text-align: center;
-            font-size: 11px;
-            color: var(--text-muted);
-            padding: 10px 0;
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 11px; font-weight: 700; color: var(--accent-cyan); margin-bottom: 4px; text-transform: uppercase; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; color: #fff; font-size: 13px; outline: none;
         }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent-cyan); }
+
+        .footer-note { text-align: center; font-size: 11px; color: var(--text-muted); padding: 16px 0; }
     </style>
 </head>
 <body>
 
 <div class="container">
 
-    <!-- HEADER DE GOVERNANÇA -->
+    <!-- 1. HEADER DE GOVERNANÇA -->
     <div class="header-bar">
         <div class="header-title">
             <h1>ExcelSilience <span>ES-CRISIS</span></h1>
-            <p>Cockpit de Governança Executiva • Tríade C-I-R &amp; Soberania sob Pressão</p>
+            <p>Cockpit de Governança Executiva &amp; Conselho de Administração • Tríade C-I-R &amp; Projeto Aristóteles</p>
         </div>
 
         <div class="header-controls">
@@ -311,21 +388,22 @@
                 <button class="period-btn" onclick="setDays(90)" id="btn90d">90D</button>
             </div>
 
-            <input type="text" id="inpCompany" class="input-filter" placeholder="Filtrar empresa..." onkeydown="if(event.key==='Enter') filterCompany()">
+            <input type="text" id="inpCompany" class="input-filter" placeholder="Buscar empresa..." onkeydown="if(event.key==='Enter') filterCompany()">
             <button class="btn-action" onclick="filterCompany()">Buscar</button>
             <button class="btn-action btn-secondary" onclick="clearCompany()">Ver Todas</button>
+            <button class="btn-action btn-purple" onclick="openAppExecutive()">🚀 Abrir App Executivo</button>
         </div>
     </div>
 
-    <!-- CARDS DE KPIS EXECUTIVOS -->
+    <!-- 2. KPI RIBBON -->
     <div class="kpi-grid">
         <div class="kpi-card">
             <div class="kpi-label">Índice Geral ES-CRISIS C-I-R</div>
             <div class="kpi-value" id="kpiEsScore">--</div>
-            <div class="kpi-sub">Fórmula Oficial: ((C + I + R) + MIN(C,I,R)) / 4</div>
+            <div class="kpi-sub">((C + I + R) + MIN(C,I,R)) / 4</div>
             <div class="triad-box">
                 <div class="triad-item"><span style="color:var(--accent-cyan);">Controle (C)</span><b id="kpiScoreC">--</b></div>
-                <div class="triad-item"><span style="color:var(--accent-yellow);">Intencionalidade (I)</span><b id="kpiScoreI">--</b></div>
+                <div class="triad-item"><span style="color:var(--accent-yellow);">Intenção (I)</span><b id="kpiScoreI">--</b></div>
                 <div class="triad-item"><span style="color:var(--accent-green);">Resiliência (R)</span><b id="kpiScoreR">--</b></div>
             </div>
         </div>
@@ -342,84 +420,257 @@
         </div>
 
         <div class="kpi-card yellow">
-            <div class="kpi-label">Vetor Mais Frágil (Gargalo Decisório)</div>
+            <div class="kpi-label">Vetor Mais Frágil (Gargalo de Crise)</div>
             <div class="kpi-value" id="kpiWeakestVector">--</div>
-            <div class="kpi-sub" id="kpiWeakestSub">Ponto de maior tensão cognitiva sob crise</div>
+            <div class="kpi-sub" id="kpiWeakestSub">Ponto de maior vulnerabilidade sob estresse</div>
         </div>
 
         <div class="kpi-card purple">
             <div class="kpi-label">Auditoria 360° Anti-Conluio</div>
             <div class="kpi-value" id="kpi360Cycles">--</div>
-            <div class="kpi-sub">Ciclos de liderança ativos (Proj. Aristóteles)</div>
+            <div class="kpi-sub">Ciclos de liderança (Projeto Aristóteles)</div>
             <div style="margin-top:8px; font-size:11px; color:var(--accent-purple);" id="kpi360Contradictions">
                 0 contradições detectadas
             </div>
         </div>
     </div>
 
-    <!-- SEÇÃO 1: TABELA DE SESSÕES EXECUTIVAS EM TEMPO REAL -->
-    <div class="section-box">
-        <div class="section-header">
-            <h2>⚡ Sessões Executivas &amp; Telemetria de Prontidão (Tempo Real)</h2>
-            <button class="btn-action btn-secondary" onclick="loadData()">🔄 Atualizar Dados</button>
-        </div>
+    <!-- 3. NAVEGAÇÃO EM ABAS -->
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('tabCockpit')">👑 Cockpit C-Suite &amp; Diretorias</button>
+        <button class="tab-btn" onclick="switchTab('tabTelemetria')">⚡ Telemetria Decisória &amp; Sessões</button>
+        <button class="tab-btn" onclick="switchTab('tabTendencia')">📈 Tendência Temporal &amp; Curva de Fadiga</button>
+        <button class="tab-btn" onclick="switchTab('tab360')">🧭 Matriz 360° Anti-Conluio (Aristóteles)</button>
+        <button class="tab-btn" onclick="switchTab('tabEasy')">🧠 Hub E.A.S.Y. &amp; Planos 5W2H</button>
+        <button class="tab-btn" onclick="switchTab('tabRelatorios')">📄 Central de Relatórios &amp; Laudos Conselho</button>
+        <button class="tab-btn" onclick="switchTab('tabLinks')">⚙️ Links, QR Code &amp; Disparador WhatsApp</button>
+    </div>
 
-        <div class="table-responsive">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Data/Hora</th>
-                        <th>Empresa</th>
-                        <th>Líder Executivo</th>
-                        <th>Cargo &amp; Diretoria</th>
-                        <th>Contexto da Decisão</th>
-                        <th>Vetor C</th>
-                        <th>Vetor I</th>
-                        <th>Vetor R</th>
-                        <th>Índice C-I-R</th>
-                        <th>Status Tático</th>
-                        <th>Ações</th>
-                    </tr>
-                </thead>
-                <tbody id="tblCheckinsBody">
-                    <tr><td colspan="11" style="text-align:center; color:var(--text-muted); padding:20px;">Carregando sessões executivas...</td></tr>
-                </tbody>
-            </table>
+    <!-- ABA 1: COCKPIT C-SUITE & DIRETORIAS -->
+    <div id="tabCockpit" class="tab-pane active">
+        <div class="section-box">
+            <div class="section-header">
+                <h2>👑 Panorama Decisório por Diretoria &amp; Comitê Executivo</h2>
+                <button class="btn-action btn-secondary" onclick="loadAllData()">🔄 Atualizar Panorama</button>
+            </div>
+            <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
+                Mapeamento das diretorias com menor índice de Controle Inibitório e maior risco de decisões impulsivas sob pressão.
+            </p>
+            <div class="sector-grid" id="gridSectors">
+                <div style="color:var(--text-muted); padding:20px;">Carregando panorama por diretoria...</div>
+            </div>
         </div>
     </div>
 
-    <!-- SEÇÃO 2: MATRIZ 360° ANTI-CONLUIO & AUDITORIA DE LIDERANÇA -->
-    <div class="section-box">
-        <div class="section-header">
-            <h2>🧭 Matriz 360° de Contágio &amp; Auditoria de Liderança (Projeto Aristóteles)</h2>
-            <span style="font-size:11px; color:var(--text-muted);">Avaliação da Equipe Protegida (Anti-Outlier) vs Autoavaliação do Líder</span>
-        </div>
+    <!-- ABA 2: TELEMETRIA DECISÓRIA & SESSÕES AO VIVO -->
+    <div id="tabTelemetria" class="tab-pane">
+        <div class="section-box">
+            <div class="section-header">
+                <h2>⚡ Sessões Executivas &amp; Aferição Neurocognitiva (Tempo Real)</h2>
+                <div style="display:flex; gap:8px;">
+                    <select id="selFilterContext" class="input-filter" onchange="filterSessionsByContext()" style="width:160px;">
+                        <option value="ALL">Todos os Contextos</option>
+                        <option value="CRISIS_COMMITTEE">Comitê de Crise</option>
+                        <option value="BOARD_MEETING">Conselho de Administração</option>
+                        <option value="MA_NEGOTIATION">Fusões &amp; Aquisições (M&amp;A)</option>
+                        <option value="COLLECTIVE_BARGAINING">Negociação Sindical</option>
+                        <option value="ROUTINE">Rotina Executiva</option>
+                    </select>
+                    <button class="btn-action btn-secondary" onclick="loadSessions()">🔄 Recarregar Sessões</button>
+                </div>
+            </div>
 
-        <div class="table-responsive">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Ciclo / Empresa</th>
-                        <th>Líder Avaliado</th>
-                        <th>Diretoria</th>
-                        <th>Score 360°</th>
-                        <th>Vetor Frágil</th>
-                        <th>Equipe (N)</th>
-                        <th>Média Equipe</th>
-                        <th>Autoavaliação</th>
-                        <th>Segurança Psicológica</th>
-                        <th>Detector de Contradições</th>
-                    </tr>
-                </thead>
-                <tbody id="tbl360Body">
-                    <tr><td colspan="10" style="text-align:center; color:var(--text-muted); padding:20px;">Carregando auditoria 360°...</td></tr>
-                </tbody>
-            </table>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data / Hora</th>
+                            <th>Empresa</th>
+                            <th>Executivo (Líder)</th>
+                            <th>Diretoria / Área</th>
+                            <th>Contexto Decisório</th>
+                            <th>Latência (ms)</th>
+                            <th>Voz (VSI)</th>
+                            <th>Vetor C</th>
+                            <th>Vetor I</th>
+                            <th>Vetor R</th>
+                            <th>Score C-I-R</th>
+                            <th>Status Tático</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tblCheckinsBody">
+                        <tr><td colspan="13" style="text-align:center; color:var(--text-muted); padding:20px;">Carregando telemetria executiva...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABA 3: TENDÊNCIA TEMPORAL & CURVA DE FADIGA -->
+    <div id="tabTendencia" class="tab-pane">
+        <div class="section-box">
+            <div class="section-header">
+                <h2>📈 Curva de Fadiga Decisória &amp; Evolução Temporal</h2>
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <select id="selChartSector" class="input-filter" onchange="renderTrendChart()">
+                        <option value="ALL">Todas as Diretorias</option>
+                        <option value="Presidência">Presidência / CEO</option>
+                        <option value="Financeiro">Financeiro / CFO</option>
+                        <option value="Operações">Operações / COO</option>
+                        <option value="Jurídico">Jurídico &amp; Governança</option>
+                        <option value="Recursos Humanos">Gente &amp; Gestão (CHRO)</option>
+                    </select>
+                </div>
+            </div>
+            <div style="height:320px; width:100%;">
+                <canvas id="trendChartCanvas"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABA 4: MATRIZ 360° ANTI-CONLUIO (PROJETO ARISTÓTELES) -->
+    <div id="tab360" class="tab-pane">
+        <div class="section-box">
+            <div class="section-header">
+                <h2>🧭 Matriz 360° Anti-Conluio &amp; Governança de Liderança</h2>
+                <div style="display:flex; gap:8px;">
+                    <button class="btn-action btn-purple" onclick="openModal('modalCreateCycle')">➕ Criar Novo Ciclo 360°</button>
+                    <button class="btn-action btn-secondary" onclick="load360Audit()">🔄 Atualizar Ciclos</button>
+                </div>
+            </div>
+            <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
+                Auditoria de conformidade com os 5 Pilares do Google Aristóteles: expurgo de preenchimento acelerado (&lt; 8s) e isolamento anti-conluio.
+            </p>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ciclo / Empresa</th>
+                            <th>Líder Avaliado</th>
+                            <th>Diretoria</th>
+                            <th>Score 360°</th>
+                            <th>Vetor Frágil</th>
+                            <th>Avaliadores (N)</th>
+                            <th>Equipe Protegida</th>
+                            <th>Autoavaliação</th>
+                            <th>Segurança Psicológica</th>
+                            <th>Detector de Contradições</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbl360Body">
+                        <tr><td colspan="11" style="text-align:center; color:var(--text-muted); padding:20px;">Carregando auditoria 360°...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABA 5: HUB E.A.S.Y. & PLANOS 5W2H -->
+    <div id="tabEasy" class="tab-pane">
+        <div class="section-box">
+            <div class="section-header">
+                <h2>🧠 Planos de Ação Tática E.A.S.Y. &amp; Matriz 5W2H de Crise</h2>
+                <button class="btn-action btn-green" onclick="openModal('modalCreatePlan')">➕ Novo Plano 5W2H</button>
+            </div>
+            <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">
+                Rastreabilidade de contramedidas preventivas de governança aprovadas para mitigar esgotamento e sobrecarga executiva.
+            </p>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Empresa / Diretoria</th>
+                            <th>Origem</th>
+                            <th>Título da Ação (What)</th>
+                            <th>Responsável (Who)</th>
+                            <th>Prazo (When)</th>
+                            <th>Status de Execução</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tblPlansBody">
+                        <tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:20px;">Carregando planos de ação...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABA 6: CENTRAL DE RELATÓRIOS & LAUDOS CONSELHO -->
+    <div id="tabRelatorios" class="tab-pane">
+        <div class="section-box">
+            <div class="section-header">
+                <h2>📄 Central de Relatórios Oficiais de Governança &amp; Laudos Antifrágeis</h2>
+                <button class="btn-action" onclick="generateExecutiveReport()">⚙️ Gerar Novo Laudo</button>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 280px 1fr; gap:16px;">
+                <div style="background:var(--panel-card); padding:14px; border-radius:12px; border:1px solid var(--border);">
+                    <h4 style="color:var(--accent-cyan); font-size:12px; margin-bottom:10px;">SELECIONE O TIPO DE LAUDO:</h4>
+                    <select id="selReportType" class="input-filter" style="width:100%; margin-bottom:12px;">
+                        <option value="RELATORIO_EXECUTIVO_EASY">Laudo Governança Conselho (E.A.S.Y.)</option>
+                        <option value="RELATORIO_ES_CRISIS_360">Dossiê Aristóteles 360° de Liderança</option>
+                        <option value="RELATORIO_APOIO_NR01_PGR">Laudo Riscos Psicossociais C-Suite (NR-01)</option>
+                    </select>
+
+                    <h4 style="color:var(--accent-cyan); font-size:12px; margin-bottom:6px;">DIRETORIA ALVO:</h4>
+                    <input type="text" id="inpReportSector" class="input-filter" value="Presidência & Diretoria Geral" style="width:100%; margin-bottom:14px;">
+
+                    <button class="btn-action" style="width:100%; justify-content:center;" onclick="generateExecutiveReport()">📄 Elaborar Documento</button>
+                    <button class="btn-action btn-secondary" style="width:100%; justify-content:center; margin-top:8px;" onclick="printActiveReport()">🖨️ Imprimir / PDF</button>
+                </div>
+
+                <div style="background:#070b14; border:1px solid var(--border); border-radius:12px; padding:20px; min-height:360px; font-family:monospace; font-size:12px; white-space:pre-wrap; color:#e2e8f0; overflow-y:auto;" id="boxReportOutput">
+Selecione o modelo ao lado e clique em 'Elaborar Documento' para consolidar os dados das sessões executivas e da Matriz 360°.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABA 7: LINKS, QR CODE & DISPARADOR WHATSAPP -->
+    <div id="tabLinks" class="tab-pane">
+        <div class="section-box">
+            <div class="section-header">
+                <h2>⚙️ Gerador de Links Executivos, QR Code &amp; Disparador WhatsApp</h2>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+                <!-- Link App Executivo -->
+                <div style="background:var(--panel-card); padding:16px; border-radius:12px; border:1px solid var(--border);">
+                    <h3 style="color:var(--accent-cyan); font-size:14px; margin-bottom:6px;">🚀 Link do Check-in Executivo (Prontidão C-I-R)</h3>
+                    <p style="font-size:11.5px; color:var(--text-muted); margin-bottom:10px;">
+                        Envie para o Diretor antes de comitês de crise ou reuniões decisórias.
+                    </p>
+                    <input type="text" id="linkAppExec" class="input-filter" style="width:100%; margin-bottom:10px;" readonly>
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn-action" onclick="copyInput('linkAppExec')">📋 Copiar Link</button>
+                        <button class="btn-action btn-green" onclick="sendWhatsAppExec()">📱 Disparar WhatsApp</button>
+                    </div>
+                </div>
+
+                <!-- Link Avaliação 360 -->
+                <div style="background:var(--panel-card); padding:16px; border-radius:12px; border:1px solid var(--border);">
+                    <h3 style="color:var(--accent-purple); font-size:14px; margin-bottom:6px;">🧭 Link da Avaliação 360° (Projeto Aristóteles)</h3>
+                    <p style="font-size:11.5px; color:var(--text-muted); margin-bottom:10px;">
+                        Envie para a equipe e pares responderem a avaliação sigilosa do líder.
+                    </p>
+                    <input type="text" id="linkApp360" class="input-filter" style="width:100%; margin-bottom:10px;" readonly>
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn-action btn-purple" onclick="copyInput('linkApp360')">📋 Copiar Link 360°</button>
+                        <button class="btn-action btn-green" onclick="sendWhatsApp360()">📱 Disparar WhatsApp</button>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
     <div class="footer-note">
-        Plataforma <b>ExcelSilience ES-CRISIS</b> &copy; 2026 — Antifragile Operating System for Thriving in Crisis. Decisões soberanas do C-Suite e Conselho de Administração.
+        Plataforma <b>ExcelSilience ES-CRISIS</b> &copy; 2026 — Antifragile Operating System for Thriving in Crisis • Governança C-Suite.
     </div>
 
 </div>
@@ -431,12 +682,91 @@
             <h3 id="mdlTitle">Dossiê Executivo Antifrágil</h3>
             <button class="modal-close" onclick="closeModal('modalDossier')">&times;</button>
         </div>
-
         <div id="mdlContent"></div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+            <button class="btn-action btn-secondary" onclick="window.print()">🖨️ Imprimir / PDF</button>
+            <button class="btn-action" onclick="closeModal('modalDossier')">Fechar</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL CRIAR CICLO 360° -->
+<div id="modalCreateCycle" class="modal-backdrop">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>🧭 Cadastrar Novo Ciclo de Liderança 360°</h3>
+            <button class="modal-close" onclick="closeModal('modalCreateCycle')">&times;</button>
+        </div>
+
+        <div class="form-group">
+            <label>Título do Ciclo:</label>
+            <input type="text" id="inpCycLabel" placeholder="Ex.: Ciclo Q4 2026 — Diretoria Estratégica">
+        </div>
+
+        <div class="form-group">
+            <label>Empresa:</label>
+            <input type="text" id="inpCycCompany" placeholder="Ex.: EXCELSILIENCE">
+        </div>
+
+        <div class="form-group">
+            <label>Nome do Líder Avaliado:</label>
+            <input type="text" id="inpCycLeaderName" placeholder="Ex.: Flavio Verissimo">
+        </div>
+
+        <div class="form-group">
+            <label>Cargo do Líder:</label>
+            <input type="text" id="inpCycLeaderRole" placeholder="Ex.: CEO / Diretor Presidente">
+        </div>
+
+        <div class="form-group">
+            <label>Diretoria / Setor Gerenciado:</label>
+            <input type="text" id="inpCycSector" placeholder="Ex.: Presidência">
+        </div>
 
         <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
-            <button class="btn-action btn-secondary" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
-            <button class="btn-action" onclick="closeModal('modalDossier')">Fechar</button>
+            <button class="btn-action btn-secondary" onclick="closeModal('modalCreateCycle')">Cancelar</button>
+            <button class="btn-action btn-purple" onclick="saveNewCycle()">Salvar Ciclo 360° ✅</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL NOVO PLANO 5W2H -->
+<div id="modalCreatePlan" class="modal-backdrop">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>🧠 Novo Plano de Ação Tática 5W2H</h3>
+            <button class="modal-close" onclick="closeModal('modalCreatePlan')">&times;</button>
+        </div>
+
+        <div class="form-group">
+            <label>Diretoria / Setor Alvo:</label>
+            <input type="text" id="inpPlanSector" placeholder="Ex.: Presidência / Operações">
+        </div>
+
+        <div class="form-group">
+            <label>O Que Será Feito (What):</label>
+            <input type="text" id="inpPlanWhat" placeholder="Ex.: Instituir protocolo de pausa tática pré-votações críticas">
+        </div>
+
+        <div class="form-group">
+            <label>Por Que Será Feito (Why):</label>
+            <textarea id="inpPlanWhy" rows="2" placeholder="Ex.: Mitigar oscilação de controle inibitório detectada na telemetria"></textarea>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+            <div class="form-group">
+                <label>Quem Fará (Who):</label>
+                <input type="text" id="inpPlanWho" placeholder="Ex.: Diretoria Executiva">
+            </div>
+            <div class="form-group">
+                <label>Prazo de Conclusão (When):</label>
+                <input type="date" id="inpPlanWhen">
+            </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+            <button class="btn-action btn-secondary" onclick="closeModal('modalCreatePlan')">Cancelar</button>
+            <button class="btn-action btn-green" onclick="saveNewPlan()">Registrar Plano 5W2H ✅</button>
         </div>
     </div>
 </div>
@@ -457,11 +787,17 @@
     let currentCompany = (urlParams.get('company') || 'ALL').toUpperCase();
     let currentDays = 30;
 
+    let cachedCheckins = [];
+    let cached360 = [];
+    let cachedPlans = [];
+    let trendChartInstance = null;
+
     window.addEventListener('DOMContentLoaded', () => {
         updateCompanyBadge();
         const inp = document.getElementById('inpCompany');
         if (inp) inp.value = (currentCompany === 'ALL' || currentCompany === 'TODAS') ? '' : currentCompany;
-        loadData();
+        updateDynamicLinks();
+        loadAllData();
     });
 
     function updateCompanyBadge() {
@@ -473,6 +809,21 @@
         }
     }
 
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
+
+        const targetPane = document.getElementById(tabId);
+        if (targetPane) targetPane.classList.add('active');
+
+        const btns = document.querySelectorAll('.tab-btn');
+        btns.forEach(btn => {
+            if (btn.getAttribute('onclick').includes(tabId)) btn.classList.add('active');
+        });
+
+        if (tabId === 'tabTendencia') setTimeout(renderTrendChart, 100);
+    }
+
     function setDays(d) {
         currentDays = d;
         ['btn7d', 'btn30d', 'btn90d'].forEach(id => {
@@ -481,36 +832,75 @@
         });
         const activeBtn = document.getElementById(`btn${d}d`);
         if (activeBtn) activeBtn.classList.add('active');
-        loadData();
+        loadAllData();
     }
 
     function filterCompany() {
         const val = document.getElementById('inpCompany').value.trim();
         currentCompany = val ? val.toUpperCase() : 'ALL';
         updateCompanyBadge();
-        loadData();
+        updateDynamicLinks();
+        loadAllData();
     }
 
     function clearCompany() {
         currentCompany = 'ALL';
         document.getElementById('inpCompany').value = '';
         updateCompanyBadge();
-        loadData();
+        updateDynamicLinks();
+        loadAllData();
     }
 
     function openModal(id) { document.getElementById(id).classList.add('active'); }
     function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
-    let cachedCheckins = [];
+    function updateDynamicLinks() {
+        const base = window.location.origin + window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/'));
+        const comp = (currentCompany === 'ALL' || currentCompany === 'TODAS') ? 'EXCELSILIENCE' : currentCompany;
+        
+        document.getElementById('linkAppExec').value = `${base}/teste_index-es-crisis.html?company=${encodeURIComponent(comp)}`;
+        document.getElementById('linkApp360').value = `${base}/teste_index-es-crisis.html?mode=360&company=${encodeURIComponent(comp)}`;
+        document.getElementById('inpCycCompany').value = comp;
+    }
 
-    async function loadData() {
-        const tbCheckins = document.getElementById('tblCheckinsBody');
-        const tb360 = document.getElementById('tbl360Body');
-        tbCheckins.innerHTML = '<tr><td colspan="11" style="text-align:center; color:var(--text-muted); padding:20px;">Carregando sessões...</td></tr>';
+    function copyInput(id) {
+        const el = document.getElementById(id);
+        el.select();
+        document.execCommand('copy');
+        alert('Link copiado para a área de transferência!');
+    }
 
-        // 1. CARREGA SESSÕES EXECUTIVAS
+    function sendWhatsAppExec() {
+        const link = document.getElementById('linkAppExec').value;
+        const msg = encodeURIComponent(`Olá, segue seu link exclusivo de aferição de prontidão executiva pré-decisão (ES-CRISIS C-I-R):\n\n${link}`);
+        window.open(`https://api.whatsapp.com/send?text=${msg}`, '_blank');
+    }
+
+    function sendWhatsApp360() {
+        const link = document.getElementById('linkApp360').value;
+        const msg = encodeURIComponent(`Olá, sua participação anônima e confidencial na Avaliação 360° de Liderança (Projeto Aristóteles) está aberta:\n\n${link}`);
+        window.open(`https://api.whatsapp.com/send?text=${msg}`, '_blank');
+    }
+
+    function openAppExecutive() {
+        window.open(document.getElementById('linkAppExec').value, '_blank');
+    }
+
+    async function loadAllData() {
+        await Promise.all([
+            loadSessions(),
+            load360Audit(),
+            loadActionPlans()
+        ]);
+    }
+
+    // 1. CARREGAMENTO DE SESSÕES
+    async function loadSessions() {
+        const tb = document.getElementById('tblCheckinsBody');
+        tb.innerHTML = '<tr><td colspan="13" style="text-align:center; color:var(--text-muted); padding:20px;">Carregando sessões...</td></tr>';
+
         try {
-            let url = `${SUPABASE_URL}/rest/v1/es_crisis_exec_checkins?select=*&order=created_at.desc&limit=100`;
+            let url = `${SUPABASE_URL}/rest/v1/es_crisis_exec_checkins?select=*&order=created_at.desc&limit=150`;
             if (currentCompany !== 'ALL' && currentCompany !== 'TODAS' && currentCompany) {
                 url += `&company=ilike.*${encodeURIComponent(currentCompany)}*`;
             }
@@ -518,38 +908,25 @@
             const res = await fetch(url, { headers: sbHeaders() });
             if (res.ok) {
                 cachedCheckins = await res.json();
-                renderCheckins(cachedCheckins);
+                renderSessions(cachedCheckins);
                 calculateKpis(cachedCheckins);
+                renderSectorCards(cachedCheckins);
+                renderTrendChart();
             } else {
-                tbCheckins.innerHTML = '<tr><td colspan="11" style="text-align:center; color:var(--accent-red);">Erro ao consultar sessões.</td></tr>';
+                tb.innerHTML = '<tr><td colspan="13" style="text-align:center; color:var(--accent-red);">Erro ao consultar sessões.</td></tr>';
             }
         } catch (e) {
-            tbCheckins.innerHTML = '<tr><td colspan="11" style="text-align:center; color:var(--accent-red);">Falha de conexão com o Supabase.</td></tr>';
+            tb.innerHTML = '<tr><td colspan="13" style="text-align:center; color:var(--accent-red);">Falha de conexão com o servidor.</td></tr>';
         }
+    }
 
-        // 2. CARREGA MATRIZ 360
-        try {
-            const auditRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_es_crisis_360_audit`, {
-                method: 'POST',
-                headers: sbHeaders(),
-                body: JSON.stringify({ p_company: currentCompany === 'ALL' ? 'ALL' : currentCompany })
-            });
-
-            if (auditRes.ok) {
-                const audits = await auditRes.json();
-                render360Matrix(audits);
-            } else {
-                // Fallback para cycles direto
-                const cycRes = await fetch(`${SUPABASE_URL}/rest/v1/es_crisis_360_cycles?select=*&order=created_at.desc&limit=20`, { headers: sbHeaders() });
-                if (cycRes.ok) {
-                    const cycs = await cycRes.json();
-                    render360Fallback(cycs);
-                } else {
-                    tb360.innerHTML = '<tr><td colspan="10" style="text-align:center; color:var(--text-muted);">Nenhum ciclo 360° registrado.</td></tr>';
-                }
-            }
-        } catch (e) {
-            tb360.innerHTML = '<tr><td colspan="10" style="text-align:center; color:var(--text-muted);">Nenhum ciclo 360° registrado.</td></tr>';
+    function filterSessionsByContext() {
+        const ctx = document.getElementById('selFilterContext').value;
+        if (ctx === 'ALL') {
+            renderSessions(cachedCheckins);
+        } else {
+            const filtered = cachedCheckins.filter(s => (s.context_type || '') === ctx);
+            renderSessions(filtered);
         }
     }
 
@@ -580,7 +957,7 @@
 
             sumC += c; sumI += i; sumR += r; sumEs += es;
 
-            const st = (item.tactical_status || item.status || '').toUpperCase();
+            const st = (item.status || item.tactical_status || 'GREEN').toUpperCase();
             if (st === 'SOBERANO' || st === 'GREEN') cSoberano++;
             else if (st === 'ALERTA_TENSIONADO' || st === 'YELLOW' || st === 'PURPLE') cAlerta++;
             else cSobrecarga++;
@@ -617,11 +994,11 @@
         document.getElementById('kpiWeakestSub').innerText = `Gargalo identificado em ${Math.max(weakCount.C, weakCount.I, weakCount.R)} de ${total} testes`;
     }
 
-    function renderCheckins(list) {
+    function renderSessions(list) {
         const tb = document.getElementById('tblCheckinsBody');
         tb.innerHTML = '';
         if (!list.length) {
-            tb.innerHTML = '<tr><td colspan="11" style="text-align:center; color:var(--text-muted); padding:20px;">Nenhuma sessão executiva encontrada para os filtros selecionados.</td></tr>';
+            tb.innerHTML = '<tr><td colspan="13" style="text-align:center; color:var(--text-muted); padding:20px;">Nenhuma sessão executiva encontrada.</td></tr>';
             return;
         }
 
@@ -633,13 +1010,15 @@
             const r = Number(item.score_r || 3.0).toFixed(1);
             const es = Number(item.es_crisis_score || 3.0).toFixed(2);
 
-            const st = (item.tactical_status || item.status || 'GREEN').toUpperCase();
+            const st = (item.status || item.tactical_status || 'GREEN').toUpperCase();
             let bClass = 'b-soberano', bText = '🟢 SOBERANO';
             if (st === 'ALERTA_TENSIONADO' || st === 'YELLOW') { bClass = 'b-alerta'; bText = '🟡 ALERTA'; }
             else if (st === 'PURPLE') { bClass = 'b-alerta'; bText = '🟣 TENSÃO VOCAL'; }
             else if (st === 'SOBRECARGA_CRITICA' || st === 'RED') { bClass = 'b-sobrecarga'; bText = '🔴 SOBRECARGA'; }
 
             const ctx = item.context_type ? item.context_type.replace(/_/g, ' ') : 'Rotina';
+            const rt = item.reaction_time_ms ? `${item.reaction_time_ms} ms` : '--';
+            const vsi = item.vsi_score ? `${Number(item.vsi_score).toFixed(2)}` : '--';
 
             tr.innerHTML = `
                 <td><b>${dt}</b></td>
@@ -647,6 +1026,8 @@
                 <td><b>${item.exec_name || 'Executivo'}</b></td>
                 <td>${item.exec_role || 'Liderança'} • ${item.managed_sector || 'Geral'}</td>
                 <td><span class="vector-pill">${ctx}</span></td>
+                <td>${rt}</td>
+                <td>${vsi}</td>
                 <td><span style="color:var(--accent-cyan); font-weight:700;">${c}</span></td>
                 <td><span style="color:var(--accent-yellow); font-weight:700;">${i}</span></td>
                 <td><span style="color:var(--accent-green); font-weight:700;">${r}</span></td>
@@ -658,11 +1039,91 @@
         });
     }
 
+    function renderSectorCards(list) {
+        const grid = document.getElementById('gridSectors');
+        grid.innerHTML = '';
+        if (!list.length) {
+            grid.innerHTML = '<div style="color:var(--text-muted); padding:20px;">Nenhuma sessão para consolidar diretorias.</div>';
+            return;
+        }
+
+        const sectors = {};
+        list.forEach(item => {
+            const sec = item.managed_sector || 'Geral';
+            if (!sectors[sec]) {
+                sectors[sec] = { name: sec, total: 0, c: 0, i: 0, r: 0, es: 0, soberano: 0 };
+            }
+            sectors[sec].total++;
+            sectors[sec].c += Number(item.score_c || 3.0);
+            sectors[sec].i += Number(item.score_i || 3.0);
+            sectors[sec].r += Number(item.score_r || 3.0);
+            sectors[sec].es += Number(item.es_crisis_score || 3.0);
+            const st = (item.status || '').toUpperCase();
+            if (st === 'GREEN' || st === 'SOBERANO') sectors[sec].soberano++;
+        });
+
+        Object.values(sectors).forEach(s => {
+            const card = document.createElement('div');
+            card.className = 'sector-card';
+            const avgEs = (s.es / s.total).toFixed(2);
+            const avgC = (s.c / s.total).toFixed(1);
+            const avgI = (s.i / s.total).toFixed(1);
+            const avgR = (s.r / s.total).toFixed(1);
+            const pct = Math.round((s.soberano / s.total) * 100);
+
+            card.innerHTML = `
+                <div class="sector-card-header">
+                    <h3>${s.name}</h3>
+                    <span class="vector-pill">${s.total} testes</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin:8px 0;">
+                    <div>Score C-I-R Médio: <b style="font-size:15px; color:var(--accent-cyan);">${avgEs}</b></div>
+                    <div>Soberania: <b style="color:var(--accent-green);">${pct}%</b></div>
+                </div>
+                <div class="triad-box" style="margin-top:4px;">
+                    <div class="triad-item">Controle <b>${avgC}</b></div>
+                    <div class="triad-item">Intenção <b>${avgI}</b></div>
+                    <div class="triad-item">Resiliência <b>${avgR}</b></div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    // 2. CARREGAMENTO DA MATRIZ 360
+    async function load360Audit() {
+        const tb = document.getElementById('tbl360Body');
+        tb.innerHTML = '<tr><td colspan="11" style="text-align:center; color:var(--text-muted); padding:20px;">Carregando auditoria 360°...</td></tr>';
+
+        try {
+            const auditRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_es_crisis_360_audit`, {
+                method: 'POST',
+                headers: sbHeaders(),
+                body: JSON.stringify({ p_company: currentCompany === 'ALL' ? 'ALL' : currentCompany })
+            });
+
+            if (auditRes.ok) {
+                cached360 = await auditRes.json();
+                render360Matrix(cached360);
+            } else {
+                const cycRes = await fetch(`${SUPABASE_URL}/rest/v1/es_crisis_360_cycles?select=*&order=created_at.desc&limit=30`, { headers: sbHeaders() });
+                if (cycRes.ok) {
+                    cached360 = await cycRes.json();
+                    render360Fallback(cached360);
+                } else {
+                    tb.innerHTML = '<tr><td colspan="11" style="text-align:center; color:var(--text-muted);">Nenhum ciclo 360° registrado.</td></tr>';
+                }
+            }
+        } catch (e) {
+            tb.innerHTML = '<tr><td colspan="11" style="text-align:center; color:var(--text-muted);">Nenhum ciclo 360° registrado.</td></tr>';
+        }
+    }
+
     function render360Matrix(list) {
         const tb = document.getElementById('tbl360Body');
         tb.innerHTML = '';
         if (!list || !list.length) {
-            tb.innerHTML = '<tr><td colspan="10" style="text-align:center; color:var(--text-muted); padding:20px;">Nenhum ciclo 360° registrado no período.</td></tr>';
+            tb.innerHTML = '<tr><td colspan="11" style="text-align:center; color:var(--text-muted); padding:20px;">Nenhum ciclo 360° registrado no período.</td></tr>';
             return;
         }
 
@@ -689,6 +1150,7 @@
                 <td>${Number(c.media_auto || 0).toFixed(2)}</td>
                 <td><span style="color:var(--accent-green); font-weight:700;">${Number(c.media_psych_safety || 0).toFixed(1)}/5</span></td>
                 <td>${badgeContra}</td>
+                <td><button class="btn-action" style="padding:4px 8px; font-size:11px;" onclick="alert('Ciclo 360° ID: ${c.cycle_id}')">🔍 Detalhes</button></td>
             `;
             tb.appendChild(tr);
         });
@@ -700,7 +1162,7 @@
         const tb = document.getElementById('tbl360Body');
         tb.innerHTML = '';
         if (!list || !list.length) {
-            tb.innerHTML = '<tr><td colspan="10" style="text-align:center; color:var(--text-muted); padding:20px;">Nenhum ciclo 360° registrado.</td></tr>';
+            tb.innerHTML = '<tr><td colspan="11" style="text-align:center; color:var(--text-muted); padding:20px;">Nenhum ciclo registrado.</td></tr>';
             return;
         }
         document.getElementById('kpi360Cycles').innerText = list.length;
@@ -717,11 +1179,255 @@
                 <td>--</td>
                 <td>--</td>
                 <td><span class="badge-status b-soberano">${c.status || 'ABERTO'}</span></td>
+                <td>--</td>
             `;
             tb.appendChild(tr);
         });
     }
 
+    async function saveNewCycle() {
+        const lbl = document.getElementById('inpCycLabel').value.trim();
+        const comp = document.getElementById('inpCycCompany').value.trim() || 'EXCELSILIENCE';
+        const name = document.getElementById('inpCycLeaderName').value.trim();
+        const role = document.getElementById('inpCycLeaderRole').value.trim() || 'Diretoria';
+        const sec = document.getElementById('inpCycSector').value.trim() || 'Presidência';
+
+        if (!lbl || !name) { alert('Informe o título do ciclo e o nome do líder.'); return; }
+
+        try {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/es_crisis_360_cycles`, {
+                method: 'POST',
+                headers: { ...sbHeaders(), 'Prefer': 'return=representation' },
+                body: JSON.stringify({
+                    company: comp,
+                    cycle_label: lbl,
+                    leader_name: name,
+                    leader_role: role,
+                    managed_sector: sec,
+                    status: 'ABERTO'
+                })
+            });
+
+            if (res.ok) {
+                alert('Ciclo 360° cadastrado com sucesso!');
+                closeModal('modalCreateCycle');
+                load360Audit();
+            } else {
+                alert('Erro ao cadastrar ciclo.');
+            }
+        } catch (e) {
+            alert('Falha de conexão.');
+        }
+    }
+
+    // 3. HUB E.A.S.Y. & PLANOS 5W2H
+    async function loadActionPlans() {
+        const tb = document.getElementById('tblPlansBody');
+        tb.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:20px;">Carregando planos...</td></tr>';
+
+        try {
+            let url = `${SUPABASE_URL}/rest/v1/easy_action_plans?order=created_at.desc&limit=50`;
+            if (currentCompany !== 'ALL' && currentCompany !== 'TODAS' && currentCompany) {
+                url += `&company=eq.${encodeURIComponent(currentCompany)}`;
+            }
+
+            const res = await fetch(url, { headers: sbHeaders() });
+            if (res.ok) {
+                cachedPlans = await res.json();
+                renderActionPlans(cachedPlans);
+            } else {
+                tb.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">Nenhum plano de ação 5W2H registrado.</td></tr>';
+            }
+        } catch (e) {
+            tb.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">Nenhum plano de ação 5W2H registrado.</td></tr>';
+        }
+    }
+
+    function renderActionPlans(list) {
+        const tb = document.getElementById('tblPlansBody');
+        tb.innerHTML = '';
+        if (!list || !list.length) {
+            tb.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:20px;">Nenhum plano 5W2H registrado ainda. Clique em "Novo Plano 5W2H" para registrar.</td></tr>';
+            return;
+        }
+
+        list.forEach(p => {
+            const tr = document.createElement('tr');
+            const dt = p.created_at ? new Date(p.created_at).toLocaleDateString('pt-BR') : '--';
+            const when = p.action_when ? new Date(p.action_when).toLocaleDateString('pt-BR') : 'A definir';
+            const st = p.status || 'EM_ANDAMENTO';
+            const bCls = st === 'CONCLUIDO' ? 'b-soberano' : (st === 'ATRASADO' ? 'b-sobrecarga' : 'b-alerta');
+
+            tr.innerHTML = `
+                <td><b>${dt}</b></td>
+                <td><span class="badge-company">${p.company}</span><br>${p.target_sector}</td>
+                <td><span class="vector-pill">${p.origin_source || 'ES_CRISIS_360'}</span></td>
+                <td><b>${p.action_what || 'Plano de Mitigação'}</b></td>
+                <td>${p.action_who || 'Diretoria'}</td>
+                <td>${when}</td>
+                <td><span class="badge-status ${bCls}">${st}</span></td>
+                <td><button class="btn-action" style="padding:4px 8px; font-size:11px;" onclick="alert('Plano: ${p.action_what}\\nPor quê: ${p.action_why || ''}')">📋 Ver</button></td>
+            `;
+            tb.appendChild(tr);
+        });
+    }
+
+    async function saveNewPlan() {
+        const sec = document.getElementById('inpPlanSector').value.trim() || 'Presidência';
+        const what = document.getElementById('inpPlanWhat').value.trim();
+        const why = document.getElementById('inpPlanWhy').value.trim();
+        const who = document.getElementById('inpPlanWho').value.trim() || 'Diretoria C-Suite';
+        const when = document.getElementById('inpPlanWhen').value || null;
+
+        if (!what) { alert('Descreva o que será feito (What).'); return; }
+
+        try {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/easy_action_plans`, {
+                method: 'POST',
+                headers: { ...sbHeaders(), 'Prefer': 'return=minimal' },
+                body: JSON.stringify({
+                    company: (currentCompany === 'ALL' || currentCompany === 'TODAS') ? 'EXCELSILIENCE' : currentCompany,
+                    target_sector: sec,
+                    origin_source: 'ES_CRISIS_360',
+                    action_what: what,
+                    action_why: why,
+                    action_who: who,
+                    action_when: when,
+                    status: 'EM_ANDAMENTO'
+                })
+            });
+
+            if (res.ok) {
+                alert('Plano 5W2H registrado com sucesso!');
+                closeModal('modalCreatePlan');
+                loadActionPlans();
+            } else {
+                alert('Erro ao registrar plano.');
+            }
+        } catch (e) {
+            alert('Falha de conexão.');
+        }
+    }
+
+    // 4. GRÁFICO CHART.JS
+    function renderTrendChart() {
+        const ctx = document.getElementById('trendChartCanvas').getContext('2d');
+        if (trendChartInstance) trendChartInstance.destroy();
+
+        const filtered = cachedCheckins.slice(0, 30).reverse();
+        const labels = filtered.length ? filtered.map(item => new Date(item.created_at).toLocaleDateString('pt-BR')) : ['Sem dados'];
+        const dataEs = filtered.length ? filtered.map(item => Number(item.es_crisis_score || 3.0)) : [3.0];
+        const dataRt = filtered.length ? filtered.map(item => item.reaction_time_ms ? (item.reaction_time_ms / 100) : 4.5) : [4.5];
+
+        trendChartInstance = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Índice ES-CRISIS C-I-R (1-5)',
+                        data: dataEs,
+                        borderColor: '#38bdf8',
+                        backgroundColor: 'rgba(56, 189, 248, 0.15)',
+                        fill: true,
+                        tension: 0.35,
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Latência Relativa (ms/100)',
+                        data: dataRt,
+                        borderColor: '#f87171',
+                        borderDash: [1],
+                        fill: false,
+                        tension: 0.2,
+                        borderWidth: 1.5
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        min: 1,
+                        max: 5,
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: { color: '#94a3b8' }
+                    },
+                    x: {
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: { color: '#94a3b8' }
+                    }
+                },
+                plugins: {
+                    legend: { labels: { color: '#f8fafc' } }
+                }
+            }
+        });
+    }
+
+    // 5. RELATÓRIOS E LAUDOS
+    function generateExecutiveReport() {
+        const type = document.getElementById('selReportType').value;
+        const sec = document.getElementById('inpReportSector').value;
+        const comp = (currentCompany === 'ALL' || currentCompany === 'TODAS') ? 'EXCELSILIENCE' : currentCompany;
+        const dt = new Date().toLocaleDateString('pt-BR');
+
+        const kpiEs = document.getElementById('kpiEsScore').innerText;
+        const kpiSov = document.getElementById('kpiSovereignty').innerText;
+        const kpiWeak = document.getElementById('kpiWeakestVector').innerText;
+
+        const body = `================================================================================
+EXCELSILIENCE CORPORATE OS — LAUDO EXECUTIVO DE GOVERNANÇA & CONSELHO
+EMPRESA: ${comp} | DIRETORIA: ${sec} | DATA DE EMISSÃO: ${dt}
+TIPO DE DOCUMENTO: ${type}
+================================================================================
+
+1. SUMÁRIO EXECUTIVO DE SOBERANIA DECISÓRIA:
+--------------------------------------------------------------------------------
+- Índice Geral ES-CRISIS C-I-R: ${kpiEs} / 5.00
+- Taxa de Soberania Decisória do C-Suite: ${kpiSov}
+- Gargalo Cognitivo Predominante: ${kpiWeak}
+- Amostragem Analisada: ${cachedCheckins.length} sessões executivas registradas
+
+2. DIAGNÓSTICO DOS VETORES ORTOGONAIS (TRÍADE C-I-R):
+--------------------------------------------------------------------------------
+* CONTROLE INIBITÓRIO (C): Média ${document.getElementById('kpiScoreC').innerText} / 5.0
+  Avalia a capacidade do córtex pré-frontal em vetar impulsos sob provocação.
+* INTENCIONALIDADE (I): Média ${document.getElementById('kpiScoreI').innerText} / 5.0
+  Mede o foco na tese central da crise, evitando desvios periféricos e perda de tempo.
+* RESILIÊNCIA / REDUNDÂNCIA (R): Média ${document.getElementById('kpiScoreR').innerText} / 5.0
+  Capacidade de sustentação de alto rendimento sem esgotamento autonômico.
+
+3. AUDITORIA 360° PROJETO ARISTÓTELES (GOOGLE):
+--------------------------------------------------------------------------------
+* Ciclos de Liderança Registrados: ${cached360.length} ciclos
+* Alertas de Contradição Líder vs. Equipe: ${document.getElementById('kpi360Contradictions').innerText}
+* Clima de Segurança Psicológica: Preservado com filtro anti-outlier de respostas rápidas.
+
+4. DIRETRIZES TÁTICAS DO MOTOR E.A.S.Y. (AÇÃO IMEDIATA):
+--------------------------------------------------------------------------------
+[E] Enquadramento: Estabelecer pauta única e tempo de fala equilibrado nas reuniões.
+[A] Alinhamento: Vetar respostas a ataques pessoais em negociações sindicais ou de crise.
+[S] Sustentação: Impor pausa tática obrigatória de 10 minutos se a reunião exceder 90 min.
+[Y] Yield Antifrágil: Registrar as decisões no livro corporativo de governança.
+
+Documento gerado automaticamente pelo ExcelSilience ES-CRISIS Cockpit.
+Validade jurídica e de governança nos termos da LGPD e Diretrizes de Compliance C-Suite.
+`;
+
+        document.getElementById('boxReportOutput').innerText = body;
+    }
+
+    function printActiveReport() {
+        const content = document.getElementById('boxReportOutput').innerText;
+        const win = window.open('', '_blank');
+        win.document.write(`<html><head><title>Laudo_Executivo</title><style>body{font-family:monospace;padding:30px;white-space:pre-wrap;}</style></head><body>${content}</body></html>`);
+        win.document.close();
+        win.print();
+    }
+
+    // 6. DOSSIÊ DETALHADO
     function showDossier(idx) {
         const item = cachedCheckins[idx];
         if (!item) return;
@@ -734,7 +1440,7 @@
         const r = Number(item.score_r || 3.0).toFixed(1);
         const es = Number(item.es_crisis_score || 3.0).toFixed(2);
         const rt = item.reaction_time_ms ? `${item.reaction_time_ms} ms` : 'Normal';
-        const vsi = item.vsi_score ? `VSI ${item.vsi_score}` : 'Estável';
+        const vsi = item.vsi_score ? `VSI ${Number(item.vsi_score).toFixed(2)}` : 'Estável';
 
         content.innerHTML = `
             <div style="background:var(--panel-card); padding:12px; border-radius:10px; margin-bottom:12px;">
@@ -757,11 +1463,11 @@
             <h4 style="color:var(--accent-cyan); font-size:13px; margin-bottom:8px;">📋 Diretrizes Táticas do Motor E.A.S.Y. (Ação Imediata):</h4>
             <div class="easy-step">
                 <b>E — Enquadramento da Decisão (Frame):</b>
-                ${item.tactical_action || 'Manter o protocolo padrão de governança decisória com pauta clara e tempo de fala equilibrado.'}
+                ${item.easy_recommendation || 'Manter o protocolo padrão de governança decisória com pauta clara e tempo de fala equilibrado.'}
             </div>
             <div class="easy-step">
                 <b>A — Alinhamento de Foco &amp; Inibição de Impulso:</b>
-                Vetor de Controle em ${c}/5. Evitar respostas reativas a provocações ou escaladas de conflito na mesa.
+                Vetor de Controle em ${c}/5. Evitar respostas reativas a provocações ou escaladas de conflito na mesa de crise.
             </div>
             <div class="easy-step">
                 <b>S — Sustentação Energética &amp; Resiliência:</b>
