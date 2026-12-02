@@ -528,10 +528,11 @@
     const FACE_MODELS_URL = "https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model";
 
     function buildHeaders() {
-        const h = new Headers({ "Content-Type": "application/json" });
-        h.set("apikey", PUBLIC_TOKEN);
-        h.set("Authorization", `Bearer ${PUBLIC_TOKEN}`);
-        return h;
+        return {
+            "Content-Type": "application/json",
+            "apikey": PUBLIC_TOKEN,
+            "Authorization": "Bearer " + PUBLIC_TOKEN
+        };
     }
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -1056,7 +1057,7 @@
         }
 
         const syncEl = document.getElementById("syncStatus");
-        syncEl.innerText = "⏳ Registrando parâmetros de prontidão no Supabase...";
+        syncEl.innerText = "⏳ Transmitindo ao servidor seguro...";
 
         // 1. CÁLCULO LOCAL IMEDIATO
         const computedRt = reactionTimes.length > 0 ? Math.round(reactionTimes.reduce((a, b) => a + b, 0) / reactionTimes.length) : 460;
@@ -1074,7 +1075,7 @@
             ? "Viagem liberada com prontidão preservada."
             : (status === "YELLOW" ? "Pausa tática preventiva recomendada (15 min)." : "Apresentar-se ao CCO para conferência presencial.");
 
-        // 2. ATUALIZA A TELA IMEDIATAMENTE (NUNCA FICA EM BRANCO)
+        // 2. DESENHO INSTANTÂNEO NA TELA
         const badgeMap = {
             GREEN: { cls: "b-verde", txt: "🟢 SUGESTÃO: PRONTIDÃO PRESERVADA" },
             YELLOW: { cls: "b-amarelo", txt: "🟡 SUGESTÃO: PAUSA TÁTICA (15 MIN)" },
@@ -1094,28 +1095,65 @@
             : "Conferência presencial no CCO";
         document.getElementById("resAction").innerText = actionTxt;
 
-        // 3. ENVIO DIRETO E BLINDADO À TABELA OFICIAL DE FROTAS DO CCO (srt_checkins)
-        const srtPayload = {
+        // 3. TENTATIVA 1: EDGE FUNCTION OFICIAL DO MOBILITY
+        const efPayload = {
+            company: companyParam,
+            environment_mode: envMode,
+            checkin_type: selectedCheckinType,
+            trigger_source: triggerType ? "TELEMETRIA_EXTERNA" : "MANUAL_APP",
+            trigger_event_id: triggerEventId,
+            driver_name: name,
+            role: role,
+            department: dept,
+            reaction_times_ms: reactionTimes,
+            veto_errors: vetoErrors,
+            green_lapses: greenLapses,
+            anticipation_count: anticipationCount,
+            audio_quality_ok: audioQualityOk,
+            audio_retries: audioRetries,
+            audio_metrics: audioMetricsPayload,
+            photo_url: photoBase64,
+            face_capture_status: faceCaptureStatus,
+            face_embedding_128: faceEmbedding128,
+            face_quality_note: faceQualityNote
+        };
+
+        try {
+            const efRes = await fetch(`${PROJECT_ENDPOINT}/functions/v1/mobility-checkin-engine`, {
+                method: "POST",
+                headers: buildHeaders(),
+                body: JSON.stringify(efPayload)
+            });
+
+            if (efRes.ok) {
+                syncEl.innerText = "✅ PARÂMETROS REGISTRADOS NO CCO COM SUCESSO!";
+                syncEl.style.background = "rgba(16, 185, 129, 0.2)";
+                syncEl.style.color = "#34d399";
+                syncEl.style.borderColor = "#10b981";
+                return;
+            }
+        } catch (_) {}
+
+        // 4. TENTATIVA 2 (FALLBACK SE A EDGE FUNCTION NÃO RESPONDER): REST DIRETO COM COLUNAS ESTUPIDAMENTE EXATAS
+        const directPayload = {
             company: companyParam,
             name: name,
             role: role,
             department: dept,
             reaction_time_ms: computedRt,
-            latency_ms: computedRt,
             veto_errors: vetoErrors,
             green_lapses: greenLapses,
+            anticipation_count: anticipationCount,
             audio_quality_ok: audioQualityOk,
             vsi_score: calculatedVsi,
             vsi_status: vsiStatusTxt,
             status: status,
             action: actionTxt,
             photo_url: photoBase64,
-            face_status: photoBase64 ? "FACE_CONFIRMADA" : "SEM_FOTO",
             face_match: photoBase64 ? "CONFIRMADA" : "NAO_CONFERIDA",
             module_type: "SRT_MOBILITY",
             checkin_type: selectedCheckinType,
-            environment_mode: envMode,
-            is_demo_test: true
+            environment_mode: envMode
         };
 
         try {
@@ -1125,19 +1163,26 @@
                     ...buildHeaders(),
                     "Prefer": "return=minimal"
                 },
-                body: JSON.stringify(srtPayload)
+                body: JSON.stringify(directPayload)
             });
+
             if (restRes.ok) {
                 syncEl.innerText = "✅ PARÂMETROS REGISTRADOS NO CCO COM SUCESSO!";
                 syncEl.style.background = "rgba(16, 185, 129, 0.2)";
                 syncEl.style.color = "#34d399";
                 syncEl.style.borderColor = "#10b981";
             } else {
-                syncEl.innerText = "✅ Check-in concluído (armazenado localmente).";
+                const errTxt = await restRes.text();
+                syncEl.innerText = `⚠️ Supabase HTTP ${restRes.status}: ${errTxt}`;
+                syncEl.style.background = "rgba(239, 68, 68, 0.2)";
+                syncEl.style.color = "#f87171";
+                syncEl.style.borderColor = "#ef4444";
             }
         } catch (err) {
-            console.warn("Transmissão offline:", err);
-            syncEl.innerText = "✅ Check-in concluído no dispositivo.";
+            syncEl.innerText = `⚠️ Falha de rede: ${err.message}`;
+            syncEl.style.background = "rgba(239, 68, 68, 0.2)";
+            syncEl.style.color = "#f87171";
+            syncEl.style.borderColor = "#ef4444";
         }
     }
 </script>
