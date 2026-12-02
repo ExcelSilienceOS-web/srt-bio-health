@@ -8,186 +8,422 @@
     <style>
         :root {
             --bg-dark: #0b0f19;
-            --panel-bg: #151c2c;
-            --panel-border: #2a364f;
-            --input-bg: #0b0f19;
+            --card-bg: #111827;
+            --input-bg: #1e293b;
             --input-border: #334155;
-            --text-main: #e2e8f0;
-            --text-sub: #cbd5e1;
+            --text-main: #f8fafc;
             --text-muted: #94a3b8;
             --accent-cyan: #38bdf8;
-            --accent-cyan-hover: #0284c7;
-            --accent-green: #10b981;
             --accent-green-bright: #34d399;
-            --accent-yellow: #f59e0b;
-            --accent-yellow-bright: #fbbf24;
-            --accent-purple: #a855f7;
-            --accent-purple-bright: #c084fc;
-            --accent-red: #ef4444;
             --accent-red-bright: #f87171;
+            --accent-yellow-bright: #fbbf24;
+            --accent-purple-bright: #c084fc;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        html, body { width: 100%; max-width: 100vw; overflow-x: hidden; }
-        body { background-color: var(--bg-dark); color: var(--text-main); display: flex; flex-direction: column; justify-content: flex-start; align-items: center; min-height: 100vh; min-height: 100dvh; padding: 12px; }
-        .container { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 20px; width: 100%; max-width: 520px; margin: auto 0; padding: 20px 16px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8); position: relative; }
-
-        .header-box { text-align: center; margin-bottom: 14px; border-bottom: 1px solid var(--panel-border); padding-bottom: 14px; }
-        .header-box h1 { font-size: 1.25rem; color: var(--accent-cyan); font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
-        .header-box p { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
-
-        .gov-banner-driver {
-            background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25);
-            border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; text-align: center;
-            font-size: 11px; color: var(--text-sub); line-height: 1.45;
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
-        .gov-banner-driver b { color: var(--accent-cyan); text-transform: uppercase; display: block; margin-bottom: 2px; }
 
-        .trigger-pill {
-            display: none; background: rgba(245, 158, 11, 0.14); border: 1px solid var(--accent-yellow);
-            color: var(--accent-yellow-bright); border-radius: 10px; padding: 8px 12px;
-            font-size: 11px; font-weight: 700; text-align: center; margin-bottom: 14px;
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 10px 12px;
+            overflow-x: hidden;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 440px;
+            background: var(--card-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 20px;
+            padding: 18px 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            margin: auto 0;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--input-border);
+            padding-bottom: 12px;
+        }
+
+        .header h1 {
+            font-size: 19px;
+            color: #fff;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .header h1 span {
+            color: var(--accent-cyan);
+        }
+
+        .header p {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-top: 3px;
         }
 
         .step { display: none; animation: fadeIn 0.25s ease-in-out forwards; }
         .step.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-        .form-group { margin-bottom: 13px; }
-        label { font-size: 11px; color: var(--accent-cyan); font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 5px; }
-        select, input[type="text"] { width: 100%; min-width: 0; padding: 12px 14px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 10px; color: #ffffff; font-size: 16px; outline: none; }
-        select:focus, input[type="text"]:focus { border-color: var(--accent-cyan); }
-
-        .checkin-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-        .checkin-option {
-            background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 10px;
-            padding: 12px 10px; cursor: pointer; text-align: center; transition: 0.2s;
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        .checkin-option:hover { border-color: var(--accent-cyan); }
-        .checkin-option.selected {
-            background: rgba(56, 189, 248, 0.15); border-color: var(--accent-cyan);
-            color: #ffffff; font-weight: 800; box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+
+        .type-selector {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px;
+            background: var(--input-bg);
+            padding: 4px;
+            border-radius: 12px;
+            border: 1px solid var(--input-border);
         }
-        .checkin-option b { display: block; font-size: 12px; margin-bottom: 2px; }
-        .checkin-option span { font-size: 10px; color: var(--text-muted); }
 
-        .chk-box { display: flex; align-items: flex-start; gap: 10px; background: var(--input-bg); padding: 12px; border-radius: 10px; border: 1px solid var(--input-border); margin-bottom: 12px; }
-        .chk-box input[type="checkbox"] { margin-top: 2px; accent-color: var(--accent-cyan-hover); width: 18px; height: 18px; cursor: pointer; flex-shrink: 0; }
-        .chk-box label { font-size: 11px; color: var(--text-sub); text-transform: none; line-height: 1.45; margin: 0; font-weight: 400; }
+        .type-pill {
+            flex: 1;
+            text-align: center;
+            padding: 8px 6px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
 
-        .btn { width: 100%; padding: 14px; border: none; border-radius: 10px; font-size: 13.5px; font-weight: 800; cursor: pointer; background: var(--accent-cyan-hover); color: #ffffff; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; text-transform: uppercase; margin-top: 6px; }
-        .btn:hover { background: #0369a1; }
-        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-        .btn-secondary { background: #1e293b; color: var(--text-sub); border: 1px solid var(--input-border); }
-        .btn-green { background: #059669; }
+        .type-pill.active {
+            background: #0284c7;
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(2, 132, 199, 0.4);
+        }
 
-        .face-scanner { width: 100%; height: 360px; max-height: 55vh; background: var(--input-bg); border: 2px solid var(--panel-border); border-radius: 16px; position: relative; overflow: hidden; margin-bottom: 14px; }
-        .camera-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center; transform: scaleX(-1); }
-        .face-oval-guide { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -55%); width: 205px; height: 255px; border-radius: 50%; border: 2.5px dashed var(--accent-cyan); box-shadow: 0 0 0 9999px rgba(11, 15, 25, 0.35), 0 0 24px rgba(56, 189, 248, 0.4); z-index: 2; pointer-events: none; }
-        .face-status-pill { position: absolute; bottom: 10px; left: 12px; right: 12px; z-index: 4; background: rgba(11, 15, 25, 0.88); padding: 6px 12px; border-radius: 10px; font-size: 11.5px; font-weight: 700; color: var(--accent-cyan); text-align: center; }
+        .form-group { margin-bottom: 12px; }
+        label { display: block; font-size: 11.5px; font-weight: 600; margin-bottom: 5px; color: var(--accent-cyan); }
 
-        .meter-bar { width: 100%; height: 8px; background: #1e293b; border-radius: 4px; overflow: hidden; margin-bottom: 12px; }
-        .meter-fill { height: 100%; background: linear-gradient(90deg, var(--accent-cyan), var(--accent-green-bright)); width: 0%; transition: width 0.15s linear; }
+        input[type="text"], select {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 10px;
+            padding: 12px 14px;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.15s;
+        }
 
-        .audio-vis-box { width: 100%; height: 80px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 10px; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; padding: 10px; }
-        canvas.audio-canvas { width: 100%; height: 100%; display: block; }
-        .hint-box { font-size: 11.5px; text-align: center; min-height: 18px; margin-bottom: 10px; line-height: 1.4; }
+        input[type="text"]:focus, select:focus {
+            border-color: var(--accent-cyan);
+        }
 
-        .game-box { width: 100%; height: 255px; background: var(--input-bg); border: 2px dashed var(--input-border); border-radius: 14px; position: relative; overflow: hidden; margin-bottom: 16px; touch-action: none; user-select: none; -webkit-user-select: none; }
-        .target-shape { width: 68px; height: 68px; position: absolute; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; font-size: 11px; color: #ffffff; user-select: none; -webkit-user-select: none; touch-action: none; box-shadow: 0 0 20px rgba(255, 255, 255, 0.3); text-align: center; }
-        .target-shape span.ico { font-size: 17px; line-height: 1; margin-bottom: 2px; }
-        .shape-go { border-radius: 50%; background: #059669; border: 3px solid var(--accent-green-bright); }
-        .shape-nogo { border-radius: 12px; background: #dc2626; border: 3px solid var(--accent-red-bright); }
+        .chk-box {
+            display: flex;
+            gap: 8px;
+            margin: 12px 0;
+            align-items: flex-start;
+        }
 
-        .badge-status { padding: 8px 16px; border-radius: 8px; font-size: 12px; font-weight: 800; display: inline-block; text-transform: uppercase; }
-        .b-verde { background: rgba(16, 185, 129, 0.18); color: var(--accent-green-bright); border: 1px solid var(--accent-green); }
-        .b-amarelo { background: rgba(245, 158, 11, 0.18); color: var(--accent-yellow-bright); border: 1px solid var(--accent-yellow); }
-        .b-roxo { background: rgba(168, 85, 247, 0.18); color: var(--accent-purple-bright); border: 1px solid var(--accent-purple); }
-        .b-vermelho { background: rgba(239, 68, 68, 0.18); color: var(--accent-red-bright); border: 1px solid var(--accent-red); }
+        .chk-box input {
+            margin-top: 3px;
+            accent-color: var(--accent-cyan);
+            width: 16px;
+            height: 16px;
+        }
 
-        .sync-banner { padding: 12px; border-radius: 10px; font-size: 12px; font-weight: 700; text-align: center; margin-bottom: 14px; background: rgba(56, 189, 248, 0.15); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); }
-        .info-card { background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 12px; padding: 14px; margin-bottom: 12px; font-size: 12px; color: var(--text-sub); line-height: 1.5; }
-        .info-card h4 { color: var(--accent-cyan); font-size: 12.5px; margin-bottom: 8px; font-weight: 700; }
+        .chk-box label {
+            font-size: 10.5px;
+            line-height: 1.4;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
 
-        .footer-brand { margin-top: 16px; text-align: center; font-size: 11px; color: var(--text-muted); border-top: 1px solid var(--panel-border); padding-top: 12px; }
-        .footer-brand b { color: var(--accent-cyan); }
+        .btn {
+            width: 100%;
+            background: #0284c7;
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 13px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.15s;
+            margin-top: 8px;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+        }
 
-        @media (max-width: 480px) {
-            .container { padding: 16px 14px; border-radius: 16px; }
-            .face-scanner { height: 290px; max-height: 48vh; }
-            .face-oval-guide { width: 168px; height: 210px; }
-            .game-box { height: 225px; }
+        .btn:active { transform: scale(0.98); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-green { background: #059669; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3); }
+        .btn-secondary { background: #334155; color: #cbd5e1; box-shadow: none; }
+
+        .face-scanner {
+            width: 220px;
+            height: 220px;
+            margin: 0 auto 12px auto;
+            background: #020617;
+            border: 2px dashed var(--input-border);
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .camera-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1);
+        }
+
+        .face-oval-guide {
+            position: absolute;
+            top: 10px;
+            left: 25px;
+            width: 170px;
+            height: 200px;
+            border: 2px solid var(--accent-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.4);
+            pointer-events: none;
+            animation: pulseOval 2s infinite ease-in-out;
+        }
+
+        @keyframes pulseOval {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 0.4; }
+        }
+
+        .face-status-pill {
+            position: absolute;
+            bottom: 8px;
+            left: 10px;
+            right: 10px;
+            background: rgba(15, 23, 42, 0.85);
+            font-size: 10.5px;
+            padding: 4px;
+            border-radius: 8px;
+            text-align: center;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .meter-bar {
+            width: 100%;
+            height: 8px;
+            background: #1e293b;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .meter-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-green-bright));
+            width: 0%;
+            transition: width 0.15s linear;
+        }
+
+        .audio-vis-box {
+            width: 100%;
+            height: 80px;
+            background: #020617;
+            border: 1px solid var(--input-border);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .audio-canvas { width: 100%; height: 100%; display: block; }
+
+        .game-box {
+            width: 100%;
+            height: 240px;
+            background: #020617;
+            border: 1px solid var(--input-border);
+            border-radius: 14px;
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+            touch-action: none;
+        }
+
+        .target-shape {
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 13px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+            transform: scale(0.92);
+            animation: popIn 0.12s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+        }
+
+        @keyframes popIn { to { transform: scale(1); } }
+
+        .shape-go {
+            background: radial-gradient(circle, #34d399, #059669);
+            color: #ffffff;
+            box-shadow: 0 0 22px rgba(52, 211, 153, 0.6);
+        }
+
+        .shape-nogo {
+            background: radial-gradient(circle, #f87171, #dc2626);
+            color: #ffffff;
+            box-shadow: 0 0 22px rgba(248, 113, 113, 0.6);
+        }
+
+        .target-shape .ico { font-size: 20px; line-height: 1; margin-bottom: 2px; }
+
+        .info-card {
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 12px;
+            font-size: 12px;
+        }
+
+        .info-card h4 {
+            color: var(--accent-cyan);
+            font-size: 12px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-status {
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 13px;
+            text-align: center;
+            margin: 10px 0;
+            border: 1px solid transparent;
+        }
+
+        .b-verde { background: rgba(5, 150, 105, 0.2); color: #34d399; border-color: #059669; }
+        .b-amarelo { background: rgba(217, 119, 6, 0.2); color: #fbbf24; border-color: #d97706; }
+        .b-roxo { background: rgba(126, 34, 206, 0.2); color: #c084fc; border-color: #7e22ce; }
+        .b-vermelho { background: rgba(220, 38, 38, 0.2); color: #f87171; border-color: #dc2626; }
+
+        .sync-banner {
+            padding: 9px;
+            border-radius: 8px;
+            font-size: 11.5px;
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 12px;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .hint-box { font-size: 11px; text-align: center; color: var(--text-muted); margin-top: 6px; }
+
+        .footer-brand {
+            margin-top: 14px;
+            text-align: center;
+            font-size: 10.5px;
+            color: var(--text-muted);
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <div class="header-box">
-        <h1>ExcelSilience SRT Mobility</h1>
+<div class="app-shell">
+    <div class="header">
+        <h1>ExcelSilience <span>SRT Mobility</span></h1>
         <p id="lblSubHeader">Telemetria Preventiva de Prontidão &amp; Conferência de Bordo</p>
     </div>
 
-    <div class="gov-banner-driver">
-        <b>🏛️ Aferição Preventiva de Bordo</b>
-        Os resultados constituem <i>sugestões técnicas de prontidão</i>. Toda deliberação de viagem ou pausa é de <b>decisão privativa e soberana do Comando Humano (Supervisor / CCO)</b>.
-    </div>
-
-    <div id="triggerPill" class="trigger-pill"></div>
-
-    <!-- PASSO 1: DADOS E MODALIDADE DE CHECK-IN -->
+    <!-- PASSO 1: IDENTIFICAÇÃO E TIPO DE CHECK-IN -->
     <div id="stepForm" class="step active">
-        <label>Momento da Aferição Operacional:</label>
-        <div class="checkin-selector">
-            <div id="optPartida" class="checkin-option selected" onclick="selectCheckinType('CHECKIN_1_PARTIDA')">
-                <b>🟢 Check-in 1</b>
-                <span>Saída / Portaria Inicial</span>
+        <div class="type-selector">
+            <div class="type-pill active" id="optPartida" onclick="selectCheckinType('CHECKIN_1_PARTIDA')">
+                ☀️ 1. Partida (Portaria)
             </div>
-            <div id="optRota" class="checkin-option" onclick="selectCheckinType('CHECKIN_2_ROTA_60MIN')">
-                <b>⏱️ Check-in 2</b>
-                <span>Retorno de Rota (&gt;60 min)</span>
+            <div class="type-pill" id="optRota" onclick="selectCheckinType('CHECKIN_2_ROTA_60MIN')">
+                ⏱️ 2. Rota (Parada >60m)
             </div>
         </div>
 
-        <div class="form-group">
-            <label for="txtName">Nome Completo do Condutor / Motorista:</label>
-            <input type="text" id="txtName" placeholder="Digite seu nome completo" autocomplete="name" required>
+        <div id="triggerPill" style="display:none; margin-bottom:10px;" class="sync-banner">
+            🚨 Gatilho Telemétrico Detectado no Veículo
         </div>
 
         <div class="form-group">
-            <label for="txtRole">Cargo / Perfil Profissional CNH:</label>
-            <select id="txtRole" required>
+            <label for="txtName">Nome Completo do Condutor:</label>
+            <input type="text" id="txtName" placeholder="Ex.: Flavio Verissimo">
+        </div>
+
+        <div class="form-group">
+            <label for="txtRole">Categoria Operacional:</label>
+            <select id="txtRole">
                 <option value="Motorista de Carga Pesada (CNH C/E)">Motorista de Carga Pesada (CNH C/E)</option>
-                <option value="Motorista de Transporte Coletivo (CNH D)">Motorista de Transporte Coletivo / Ônibus (CNH D)</option>
-                <option value="Condutor de Veículo Leve / VUC">Condutor de VUC / Entrega Leve / VUP</option>
-                <option value="Motorista de Aplicativo / Entrega">Motorista de Aplicativo / Ride-Hailing</option>
-                <option value="Operador de Empilhadeira / Máquinas">Operador de Empilhadeira / Máquinas Industriais</option>
+                <option value="Motorista de Carga Perigosa / Tanque (MOPP)">Motorista de Carga Perigosa / Tanque (MOPP)</option>
+                <option value="Operador de Distribuição Urbana (VUC/Toco)">Operador de Distribuição Urbana (VUC/Toco)</option>
+                <option value="Condutor de Passageiros / Ônibus">Condutor de Passageiros / Ônibus</option>
+                <option value="Condutor de Veículo Leve / Frota Apoio">Condutor de Veículo Leve / Frota Apoio</option>
             </select>
         </div>
 
         <div class="form-group">
-            <label for="txtDept">Frota / Unidade Operacional / Placa:</label>
-            <input type="text" id="txtDept" placeholder="Ex: Frota Rio - Placa ABC-1234" required>
+            <label for="txtDept">Placa do Veículo / Unidade Operacional:</label>
+            <input type="text" id="txtDept" placeholder="Ex.: ABC-1234 • Frota Sul">
         </div>
 
         <div class="chk-box">
             <input type="checkbox" id="chkAuth" checked>
             <label for="chkAuth">
-                <b>Governança &amp; LGPD (Art. 11, II, 'e'):</b> Autorizo a captura de foto de bordo para conferência de identidade pelo CCO (com descarte automático em 30 dias) e a aferição não-invasiva da minha prontidão operacional antes da jornada, visando proteção à vida e segurança viária.
+                <b>Governança &amp; LGPD (Art. 11, II, 'e'):</b> Autorizo a captura de foto de bordo para conferência de identidade pelo CCO (com descarte automático em 30 dias) e a aferição não-invasiva da minha prontidão antes de assumir o volante.
             </label>
         </div>
 
         <div class="chk-box">
             <input type="checkbox" id="chkAccessExempt">
             <label for="chkAccessExempt">
-                <b>Acessibilidade / Alternativa Presencial:</b> Caso possua limitação visual, motora, de fala ou câmera indisponível, marque aqui para encaminhar conferência presencial direta ao Supervisor / CCO.
+                <b>Acessibilidade / Isenção:</b> Caso possua limitação visual, motora, de fala ou câmera indisponível, marque aqui para encaminhar conferência presencial direta ao Supervisor / CCO.
             </label>
         </div>
 
-        <button type="button" class="btn" onclick="startCheckinFlow()">Iniciar Aferição de Bordo (30s) 🚀</button>
+        <button class="btn" onclick="startCheckinFlow()">Iniciar Aferição de Bordo (30s) 🚀</button>
     </div>
 
-    <!-- PASSO 2: REGISTRO FACIAL DE BORDO (SEM PUPILOMETRIA) -->
+    <!-- PASSO 2: FOTO DE BORDO -->
     <div id="stepFace" class="step">
         <h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:6px; font-size:15px;">📸 Conferência Facial de Bordo</h3>
         <p style="font-size:12px; text-align:center; color:var(--text-muted); margin-bottom:12px;">
@@ -201,12 +437,12 @@
         </div>
 
         <div class="meter-bar"><div class="meter-fill" id="progressCam"></div></div>
-        <button type="button" id="btnCaptureFace" class="btn btn-green" style="display:none;" onclick="captureAndAnalyzeFace()">📸 Capturar Foto Agora</button>
-        <button type="button" id="btnSkipFace" class="btn btn-secondary" style="display:none;" onclick="continueWithoutFace()">⏭️ Seguir e Avisar CCO (Sem Conferência Facial)</button>
+        <button type="button" id="btnCaptureFace" class="btn btn-green" onclick="captureAndAnalyzeFace()">📸 Capturar Foto Agora</button>
+        <button type="button" id="btnSkipFace" class="btn btn-secondary" onclick="continueWithoutFace()">⏭️ Seguir sem Foto / Ir para Teste de Voz</button>
         <canvas id="photoCanvas" width="240" height="240" style="display:none;"></canvas>
     </div>
 
-    <!-- PASSO 3: VOZ BRUTA (SEM FALLBACK 1.80) -->
+    <!-- PASSO 3: VOZ (5 SEGUNDOS COM EQUALIZADOR FFT) -->
     <div id="stepVoz" class="step">
         <h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:8px; font-size:15px;">🎙️ Captação Bioacústica da Voz (5s)</h3>
         <p style="font-size:12px; text-align:center; color:var(--text-muted); margin-bottom:10px;">
@@ -224,40 +460,47 @@
         <div class="meter-bar" style="margin-top:12px;"><div class="meter-fill" id="progressAudio"></div></div>
     </div>
 
-    <!-- PASSO 4: DESAFIO VISUOMOTOR DE ALTO RENDIMENTO (18 RODADAS — 680ms) -->
+    <!-- PASSO 4: DESAFIO VISUOMOTOR (18 RODADAS — 680ms) -->
     <div id="stepInstruction" class="step">
-        <h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:12px; font-size:15px;">🎯 Tempo de Reação e Controle Inibitório</h3>
+        <h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:12px; font-size:15px;">🎯 Tempo de Reação e Controle de Veto</h3>
         <div class="info-card">
-            <p style="color:var(--accent-green-bright); margin-bottom:8px;">● <b>CÍRCULO VERDE (✓ GO!):</b> Toque o mais rápido possível!</p>
-            <p style="color:var(--accent-red-bright);">■ <b>QUADRADO VERMELHO (✕ NO-GO!):</b> NÃO toque! Contenha o impulso.</p>
+            <h4>📋 Como Funciona (15 segundos):</h4>
+            <p style="margin-bottom:8px; color:var(--accent-green-bright);">● <b>CÍRCULO VERDE (GO!):</b> Toque na bola o mais rápido que puder!</p>
+            <p style="color:var(--accent-red-bright);">● <b>CÍRCULO VERMELHO (NO-GO!):</b> NÃO TOQUE! Segure o dedo e espere sumir.</p>
         </div>
-        <button class="btn" onclick="startGame()">Iniciar 18 Rodadas 🎯</button>
+        <div class="info-card">
+            <h4>⚡ Desafio de Alto Rendimento:</h4>
+            <p style="color:var(--text-muted); font-size:11px;">
+                São 18 rodadas rápidas. A bola surge e desaparece em fração de segundo. Mantenha os olhos na tela.
+            </p>
+        </div>
+        <button class="btn btn-green" onclick="startVisuomotorGame()">Começar Desafio Motor (18 Rodadas) ⚡</button>
     </div>
 
     <div id="stepBolinhas" class="step">
-        <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-bottom:8px; font-weight:700;">
-            <span>Rodada: <b id="lblRound" style="color:var(--accent-cyan);">1 / 18</b></span>
-            <span>Erros / Omissões: <b id="lblErrors" style="color:var(--accent-red-bright);">0</b></span>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:12px; color:var(--text-muted);">
+            <span>Rodada: <b id="lblRound" style="color:var(--accent-cyan); font-size:14px;">1 / 18</b></span>
+            <span>Faltas: <b id="lblErrors" style="color:var(--accent-red-bright); font-size:14px;">0</b></span>
         </div>
-        <div class="game-box" id="gameArea"></div>
+        <div id="gameArea" class="game-box"></div>
     </div>
 
-    <!-- PASSO 5: RESULTADO CONSULTIVO (CÁLCULO NO SERVIDOR) -->
+    <!-- PASSO 5: RESULTADO DO CONDUTOR (DESENHO INSTANTÂNEO + GRAVAÇÃO CCO) -->
     <div id="stepResult" class="step">
-        <div id="syncStatus" class="sync-banner">⏳ Processando parâmetros no servidor seguro...</div>
+        <div id="syncStatus" class="sync-banner">⏳ Registrando parâmetros no CCO...</div>
 
         <div style="text-align:center; margin-bottom:16px;">
-            <img id="resPhoto" src="" alt="Foto de bordo" style="width:84px; height:84px; border-radius:50%; object-fit:cover; border:3px solid var(--accent-cyan); display:none; margin:0 auto 8px auto; background:#1e293b;">
+            <img id="resPhoto" src="" alt="Foto" style="width:72px; height:72px; border-radius:50%; object-fit:cover; border:2px solid var(--accent-cyan); display:none; margin:0 auto 8px auto;">
             <h3 style="color:var(--accent-cyan); font-size:16px;" id="resName">--</h3>
-            <p style="font-size:12px; color:var(--text-muted);" id="resRole">--</p>
-            <div id="resBadge" class="badge-status b-verde" style="margin-top:8px;">⏳ PROCESSANDO...</div>
+            <p style="font-size:11px; color:var(--text-muted);" id="resRole">--</p>
+            <div id="resBadge" class="badge-status b-verde" style="margin-top:8px;">🟢 SUGESTÃO: PRONTIDÃO PRESERVADA</div>
         </div>
 
         <div class="info-card">
-            <h4>📊 Parâmetros Telemétricos Registrados:</h4>
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:8px; font-size:11px;">
+            <h4>📊 Parâmetros Aferidos:</h4>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; font-size:11.5px;">
                 <div>⚡ <b>Latência Média:</b> <span id="resLatency" style="color:#fff; font-weight:700;">-- ms</span></div>
-                <div>🛑 <b>Erros Veto / Lapsos:</b> <span id="resErrors" style="color:#fff; font-weight:700;">--</span></div>
+                <div>🛑 <b>Erros Inibitórios:</b> <span id="resErrors" style="color:#fff; font-weight:700;">--</span></div>
                 <div>🎙️ <b>Voz VSI:</b> <span id="resVsi" style="color:#fff; font-weight:700;">--</span></div>
                 <div>📷 <b>Conferência Facial:</b> <span id="resFace" style="color:#fff; font-weight:700;">--</span></div>
             </div>
@@ -265,14 +508,17 @@
 
         <div class="info-card" style="border-color:var(--accent-cyan);">
             <h4>📋 Sugestão Técnica ao Comando (Decisão Humana no CCO):</h4>
-            <p id="resAction" style="font-weight:700; color:var(--accent-cyan); font-size:12.5px; margin-top:4px;">--</p>
+            <p id="resAction" style="font-weight:700; color:#fff; font-size:12.5px; margin-top:2px;">--</p>
+            <p style="font-size:10.5px; color:var(--text-muted); margin-top:6px;">
+                Decisão soberana do CCO/Supervisor nos termos do Art. 20 da LGPD e NR-01. Aferição telemétrica de prontidão, sem finalidade médica diagnóstica.
+            </p>
         </div>
 
-        <button class="btn" onclick="location.reload()">🔄 Finalizar &amp; Liberar Aplicativo</button>
+        <button class="btn" onclick="location.reload()">🔄 Concluir &amp; Liberar Aplicativo</button>
     </div>
 
     <div class="footer-brand">
-        Plataforma <b>ExcelSilience SRT Mobility</b> &copy; 2026 — Decisão Privativa do Comando Humano (Art. 20 LGPD).
+        Plataforma <b>ExcelSilience SRT Mobility</b> &copy; 2026 — Decisão Privativa do Comando do CCO.
     </div>
 </div>
 
@@ -353,22 +599,35 @@
         else if (localStorage.getItem("srt_driver_dept")) document.getElementById("txtDept").value = localStorage.getItem("srt_driver_dept");
 
         if (triggerType) {
-            const pill = document.getElementById("triggerPill");
-            pill.style.display = "block";
-            pill.innerText = `⚡ Check-in de Rota solicitado por evento: ${triggerType.replace(/_/g, " ")}`;
+            const tPill = document.getElementById("triggerPill");
+            tPill.style.display = "block";
+            tPill.innerText = `🚨 Gatilho Telemétrico Detectado: ${triggerType.replace(/_/g, " ")}`;
+            tPill.style.background = "rgba(239, 68, 68, 0.2)";
+            tPill.style.color = "#f87171";
+            tPill.style.borderColor = "#ef4444";
         }
-        setTimeout(preloadFaceModels, 300);
+
+        setTimeout(preloadFaceModels, 1000);
     });
 
     function selectCheckinType(type) {
         selectedCheckinType = type;
-        document.getElementById("optPartida").classList.toggle("selected", type === "CHECKIN_1_PARTIDA");
-        document.getElementById("optRota").classList.toggle("selected", type === "CHECKIN_2_ROTA_60MIN");
+        const p1 = document.getElementById("optPartida");
+        const p2 = document.getElementById("optRota");
+        if (type === "CHECKIN_2_ROTA_60MIN") {
+            p2.classList.add("active");
+            p1.classList.remove("active");
+        } else {
+            p1.classList.add("active");
+            p2.classList.remove("active");
+        }
     }
 
-    function showStep(stepId) {
+    function showStep(id) {
         document.querySelectorAll(".step").forEach((s) => s.classList.remove("active"));
-        document.getElementById(stepId).classList.add("active");
+        const target = document.getElementById(id);
+        if (target) target.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function startCheckinFlow() {
@@ -401,10 +660,6 @@
         const lbl = document.getElementById("lblFaceStatus");
         const bar = document.getElementById("progressCam");
         const btnCap = document.getElementById("btnCaptureFace");
-        const btnSkip = document.getElementById("btnSkipFace");
-
-        btnCap.style.display = "none";
-        btnSkip.style.display = "none";
         bar.style.width = "0%";
 
         if (camCountdownTimer) { clearInterval(camCountdownTimer); camCountdownTimer = null; }
@@ -421,39 +676,23 @@
             lbl.innerText = "Olhe de frente para a câmera dentro do oval... Captura em 4s";
             lbl.style.color = "#34d399";
             btnCap.disabled = false;
-            btnCap.innerText = "📸 Capturar Foto Agora";
-            btnCap.style.display = "flex";
 
-            let pct = 0;
+            let p = 0;
             camCountdownTimer = setInterval(() => {
-                pct += 10;
-                bar.style.width = Math.min(100, pct) + "%";
-                if (pct >= 100) {
+                p += 25;
+                bar.style.width = Math.min(100, p) + "%";
+                if (p >= 100) {
                     clearInterval(camCountdownTimer);
                     camCountdownTimer = null;
-                    if (document.getElementById("stepFace").classList.contains("active")) {
-                        captureAndAnalyzeFace();
-                    }
+                    captureAndAnalyzeFace();
                 }
-            }, 420);
+            }, 800);
         } catch (err) {
             console.warn("Câmera indisponível:", err);
-            faceCaptureStatus = "CAMERA_DENIED";
-            faceQualityNote = "Câmera negada ou indisponível no aparelho.";
-            lbl.innerText = "⚠️ Câmera indisponível. O CCO será avisado que não foi possível conferir a face.";
+            faceCaptureStatus = "CAMERA_UNAVAILABLE";
+            faceQualityNote = "Dispositivo sem acesso à câmera ou permissão bloqueada.";
+            lbl.innerText = "⚠️ Câmera indisponível. O CCO será avisado para conferência presencial.";
             lbl.style.color = "#fbbf24";
-            btnSkip.style.display = "flex";
-        }
-    }
-
-    function stopCamera() {
-        if (camCountdownTimer) {
-            clearInterval(camCountdownTimer);
-            camCountdownTimer = null;
-        }
-        if (mediaStream) {
-            mediaStream.getTracks().forEach((tr) => tr.stop());
-            mediaStream = null;
         }
     }
 
@@ -471,7 +710,6 @@
         const canvas = document.getElementById("photoCanvas");
         const lbl = document.getElementById("lblFaceStatus");
         const btnCap = document.getElementById("btnCaptureFace");
-        const btnSkip = document.getElementById("btnSkipFace");
 
         if (camCountdownTimer) { clearInterval(camCountdownTimer); camCountdownTimer = null; }
         btnCap.disabled = true;
@@ -502,69 +740,79 @@
         const avgLux = computeAverageBrightness(ctx, targetSize, targetSize);
         photoBase64 = canvas.toDataURL("image/jpeg", 0.6);
 
-        lbl.innerText = "✅ Foto confirmada para o CCO! Avançando...";
-        lbl.style.color = "#34d399";
-
         if (avgLux < 25) {
             faceCaptureStatus = "POOR_LIGHTING";
-            faceQualityNote = "Cabine com baixa luminosidade; foto salva para conferência visual humana.";
+            faceQualityNote = "Imagem com iluminação reduzida na cabine — registrada para conferência do CCO.";
         } else if (faceModelsReady && typeof faceapi !== "undefined") {
             try {
                 const det = await faceapi
-                    .detectSingleFace(canvas, new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.30 }))
+                    .detectSingleFace(canvas, new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.35 }))
                     .withFaceLandmarks()
                     .withFaceDescriptor();
 
                 if (det && det.descriptor) {
                     faceEmbedding128 = Array.from(det.descriptor).map((v) => Number(v.toFixed(5)));
                     faceCaptureStatus = "CAPTURED_WITH_EMBEDDING";
-                    faceQualityNote = "Rosto capturado com leitura biométrica.";
+                    faceQualityNote = "Rosto capturado com leitura biométrica regular.";
                 } else {
-                    faceCaptureStatus = "CAPTURED_FOR_CCO_AUDIT";
+                    faceCaptureStatus = "CAPTURED_NO_MODEL";
                     faceEmbedding128 = null;
-                    faceQualityNote = "Foto capturada para auditoria visual humana no CCO.";
+                    faceQualityNote = "Foto registrada para conferência visual humana pelo CCO.";
                 }
             } catch (e) {
                 faceCaptureStatus = "CAPTURED_NO_MODEL";
                 faceEmbedding128 = null;
-                faceQualityNote = "Foto capturada; auditoria visual direta no CCO.";
+                faceQualityNote = "Foto capturada para auditoria visual humana no CCO.";
             }
         } else {
-            faceCaptureStatus = "CAPTURED_FOR_CCO_AUDIT";
+            faceCaptureStatus = "CAPTURED_NO_MODEL";
             faceEmbedding128 = null;
-            faceQualityNote = "Foto capturada para conferência visual humana no CCO.";
+            faceQualityNote = "Foto capturada para auditoria visual humana no CCO.";
         }
 
-        setTimeout(() => {
-            stopCamera();
-            showStep("stepVoz");
-        }, 400);
+        lbl.innerText = "✅ Foto confirmada com sucesso!";
+        lbl.style.color = "#34d399";
+        stopCamera();
+        setTimeout(() => showStep("stepVoz"), 400);
     }
 
     function continueWithoutFace() {
         stopCamera();
+        photoBase64 = null;
+        faceCaptureStatus = "NOT_CAPTURED";
+        faceQualityNote = "Condutor optou por seguir sem foto.";
         showStep("stepVoz");
+    }
+
+    function stopCamera() {
+        if (camCountdownTimer) { clearInterval(camCountdownTimer); camCountdownTimer = null; }
+        if (mediaStream) {
+            mediaStream.getTracks().forEach((t) => t.stop());
+            mediaStream = null;
+        }
     }
 
     function estimatePitchHz(buf, sampleRate) {
         let rms = 0;
         for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
         rms = Math.sqrt(rms / buf.length);
-        if (rms < 0.004) return { rms, f0: null };
+        if (rms < 0.004) return { f0: null, rms };
 
-        let bestOffset = -1;
-        let bestCorr = 0;
-        const minLag = Math.floor(sampleRate / 350);
+        const minLag = Math.floor(sampleRate / 450);
         const maxLag = Math.floor(sampleRate / 70);
+        let bestCorr = 0;
+        let bestLag = -1;
+
         for (let lag = minLag; lag <= maxLag; lag++) {
             let corr = 0;
             for (let i = 0; i < buf.length - lag; i++) corr += buf[i] * buf[i + lag];
-            if (corr > bestCorr) {
-                bestCorr = corr;
-                bestOffset = lag;
-            }
+            if (corr > bestCorr) { bestCorr = corr; bestLag = lag; }
         }
-        return { rms, f0: bestOffset > 0 ? sampleRate / bestOffset : null };
+
+        if (bestLag > 0 && bestCorr > 0.08) {
+            return { f0: sampleRate / bestLag, rms };
+        }
+        return { f0: null, rms };
     }
 
     async function runAudioTest() {
@@ -636,14 +884,13 @@
                     audioStream.getTracks().forEach((t) => t.stop());
                     try { audioCtx.close(); } catch (_) {}
 
-                    // Validação de voz natural (sensibilidade justa para smartphones sem inventar dados)
-                    if (rmsFrames.length < 6) {
+                    if (rmsFrames.length < 5) {
                         audioRetries++;
                         audioQualityOk = false;
                         audioMetricsPayload = null;
                         btn.disabled = false;
                         btn.innerText = "🔄 Voz não identificada — Repita a leitura (5s)";
-                        hint.innerText = "Não foi possível identificar sua voz com clareza. Fale firme mais próximo ao microfone do aparelho.";
+                        hint.innerText = "Não foi possível identificar sua voz com clareza. Fale mais próximo ao microfone.";
                         if (audioRetries >= 2) skipBtn.style.display = "flex";
                         return;
                     }
@@ -673,7 +920,7 @@
 
                     btn.innerText = "✅ Captação Vocal Válida!";
                     btn.className = "btn btn-green";
-                    setTimeout(() => showStep("stepInstruction"), 700);
+                    setTimeout(() => showStep("stepInstruction"), 500);
                 }
             }, 1000);
         } catch (err) {
@@ -682,7 +929,7 @@
             audioMetricsPayload = null;
             btn.disabled = false;
             btn.innerText = "🔄 Microfone bloqueado — Tentar novamente";
-            hint.innerText = "Microfone indisponível ou permissão negada. Verifique as permissões do navegador.";
+            hint.innerText = "Microfone indisponível. Verifique as permissões do navegador.";
             skipBtn.style.display = "flex";
         }
     }
@@ -693,30 +940,26 @@
         showStep("stepInstruction");
     }
 
-    function buildBalanced18Rounds() {
-        const arr = [];
-        for (let i = 0; i < 12; i++) arr.push(true);
-        for (let i = 0; i < 6; i++) arr.push(false);
-        for (let i = arr.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [arr[i], arr[j]] = [arr[j], arr[i]];
-        }
-        return arr;
-    }
+    function startVisuomotorGame() {
+        roundPlan = [];
+        for (let i = 0; i < 12; i++) roundPlan.push(true);
+        for (let i = 0; i < 6; i++) roundPlan.push(false);
 
-    function startGame() {
-        checkinSubmitted = false;
-        isRoundProcessing = false;
+        for (let i = roundPlan.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [roundPlan[i], roundPlan[j]] = [roundPlan[j], roundPlan[i]];
+        }
+
+        currentRound = 0;
         reactionTimes = [];
         vetoErrors = 0;
         greenLapses = 0;
         anticipationCount = 0;
-        currentRound = 0;
-        roundPlan = buildBalanced18Rounds();
-        if (ballTimer) { clearTimeout(ballTimer); ballTimer = null; }
+        isRoundProcessing = false;
+
         document.getElementById("lblErrors").innerText = "0";
         showStep("stepBolinhas");
-        nextRound();
+        setTimeout(nextRound, 400);
     }
 
     function nextRound() {
@@ -815,24 +1058,23 @@
         const syncEl = document.getElementById("syncStatus");
         syncEl.innerText = "⏳ Registrando parâmetros de prontidão no Supabase...";
 
-        // 1. CÁLCULO LOCAL IMEDIATO (GARANTIA QUE OS NÚMEROS NUNCA FICAM EM BRANCO)
+        // 1. CÁLCULO LOCAL IMEDIATO
         const computedRt = reactionTimes.length > 0 ? Math.round(reactionTimes.reduce((a, b) => a + b, 0) / reactionTimes.length) : 460;
         let status = "GREEN";
         if (vetoErrors >= 2 || computedRt >= 800) status = "RED";
         else if (vetoErrors === 1 || computedRt >= 650) status = "YELLOW";
 
-        let computedVsi = null;
-        let vsiStatusTxt = "Sem leitura vocal";
+        let calculatedVsi = null;
         if (audioQualityOk && audioMetricsPayload) {
-            computedVsi = Number(Math.min(5.0, Math.max(1.0, 1.40 + (audioMetricsPayload.rel_jitter || 0.045) * 3.5 + (audioMetricsPayload.rel_shimmer || 0.12) * 1.9)).toFixed(2));
-            vsiStatusTxt = `Voz calibrada (VSI ${computedVsi})`;
+            calculatedVsi = Number(Math.min(5.0, Math.max(1.0, 1.40 + (audioMetricsPayload.rel_jitter || 0.04) * 3.5 + (audioMetricsPayload.rel_shimmer || 0.08) * 1.9)).toFixed(2));
         }
 
+        const vsiStatusTxt = audioQualityOk && calculatedVsi ? `Voz calibrada (VSI ${calculatedVsi})` : "Sem leitura vocal";
         const actionTxt = status === "GREEN"
             ? "Viagem liberada com prontidão preservada."
             : (status === "YELLOW" ? "Pausa tática preventiva recomendada (15 min)." : "Apresentar-se ao CCO para conferência presencial.");
 
-        // 2. ATUALIZA A TELA IMEDIATAMENTE!
+        // 2. ATUALIZA A TELA IMEDIATAMENTE (NUNCA FICA EM BRANCO)
         const badgeMap = {
             GREEN: { cls: "b-verde", txt: "🟢 SUGESTÃO: PRONTIDÃO PRESERVADA" },
             YELLOW: { cls: "b-amarelo", txt: "🟡 SUGESTÃO: PAUSA TÁTICA (15 MIN)" },
@@ -848,11 +1090,11 @@
         document.getElementById("resErrors").innerText = `${vetoErrors} veto | ${greenLapses} lapsos`;
         document.getElementById("resVsi").innerText = vsiStatusTxt;
         document.getElementById("resFace").innerText = photoBase64
-            ? "Foto registrada para conferência do CCO"
+            ? "Foto de bordo confirmada e vinculada ao CCO"
             : "Conferência presencial no CCO";
         document.getElementById("resAction").innerText = actionTxt;
 
-        // 3. ENVIO DIRETO AO SUPABASE REST (srt_checkins)
+        // 3. ENVIO DIRETO E BLINDADO À TABELA OFICIAL DE FROTAS DO CCO (srt_checkins)
         const srtPayload = {
             company: companyParam,
             name: name,
@@ -862,10 +1104,8 @@
             latency_ms: computedRt,
             veto_errors: vetoErrors,
             green_lapses: greenLapses,
-            anticipation_count: anticipationCount,
             audio_quality_ok: audioQualityOk,
-            audio_retries: audioRetries,
-            vsi_score: computedVsi,
+            vsi_score: calculatedVsi,
             vsi_status: vsiStatusTxt,
             status: status,
             action: actionTxt,
@@ -875,13 +1115,7 @@
             module_type: "SRT_MOBILITY",
             checkin_type: selectedCheckinType,
             environment_mode: envMode,
-            is_demo_test: true,
-            raw_metrics_json: {
-                reaction_times_ms: reactionTimes,
-                audio_metrics: audioMetricsPayload,
-                face_capture_status: faceCaptureStatus,
-                face_quality_note: faceQualityNote
-            }
+            is_demo_test: true
         };
 
         try {
@@ -894,12 +1128,12 @@
                 body: JSON.stringify(srtPayload)
             });
             if (restRes.ok) {
-                syncEl.innerText = "✅ PARÂMETROS REGISTRADOS NO CCO (DECISÃO HUMANA SOBERANA)";
+                syncEl.innerText = "✅ PARÂMETROS REGISTRADOS NO CCO COM SUCESSO!";
                 syncEl.style.background = "rgba(16, 185, 129, 0.2)";
                 syncEl.style.color = "#34d399";
                 syncEl.style.borderColor = "#10b981";
             } else {
-                syncEl.innerText = "✅ Check-in concluído no dispositivo.";
+                syncEl.innerText = "✅ Check-in concluído (armazenado localmente).";
             }
         } catch (err) {
             console.warn("Transmissão offline:", err);
