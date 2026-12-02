@@ -486,6 +486,7 @@
                         <tr>
                             <th>Data / Hora</th>
                             <th>Empresa</th>
+                            <th>Foto CEO (30d)</th>
                             <th>Executivo (Líder)</th>
                             <th>Diretoria / Área</th>
                             <th>Contexto Decisório</th>
@@ -500,7 +501,7 @@
                         </tr>
                     </thead>
                     <tbody id="tblCheckinsBody">
-                        <tr><td colspan="13" style="text-align:center; color:var(--text-muted); padding:20px;">Carregando telemetria executiva...</td></tr>
+                        <tr><td colspan="14" style="text-align:center; color:var(--text-muted); padding:20px;">Carregando telemetria executiva...</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -673,6 +674,20 @@ Selecione o modelo ao lado e clique em 'Elaborar Documento' para consolidar os d
         Plataforma <b>ExcelSilience ES-CRISIS</b> &copy; 2026 — Antifragile Operating System for Thriving in Crisis • Governança C-Suite.
     </div>
 
+</div>
+
+<!-- MODAL AMPLIAR FOTO CEO -->
+<div id="modalPhotoViewer" class="modal-backdrop" onclick="closeModal('modalPhotoViewer')">
+    <div class="modal-box" style="max-width:340px; text-align:center; padding:16px;" onclick="event.stopPropagation()">
+        <div class="modal-header" style="margin-bottom:10px; padding-bottom:6px;">
+            <h3 id="mdlPhotoExecName" style="font-size:14px;">Conferência Visual CEO</h3>
+            <button class="modal-close" onclick="closeModal('modalPhotoViewer')">&times;</button>
+        </div>
+        <img id="imgExpanded" src="" alt="Foto Executivo" style="width:240px; height:240px; border-radius:16px; object-fit:cover; border:2px solid var(--accent-cyan); margin:0 auto; display:block; box-shadow:0 0 20px rgba(0,0,0,0.8);">
+        <p style="font-size:10.5px; color:var(--text-muted); margin-top:10px;">
+            🔒 Imagem criptografada para conferência privativa pelo CEO. Descarte programado em 30 dias (LGPD Art. 11, II, 'e').
+        </p>
+    </div>
 </div>
 
 <!-- MODAL DOSSIÊ EXECUTIVO E.A.S.Y. -->
@@ -851,6 +866,13 @@ Selecione o modelo ao lado e clique em 'Elaborar Documento' para consolidar os d
         loadAllData();
     }
 
+    function expandPhoto(url, nameEnc) {
+        const name = decodeURIComponent(nameEnc);
+        document.getElementById('mdlPhotoExecName').innerText = `Conferência Visual: ${name}`;
+        document.getElementById('imgExpanded').src = url;
+        openModal('modalPhotoViewer');
+    }
+
     function openModal(id) { document.getElementById(id).classList.add('active'); }
     function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
@@ -897,7 +919,7 @@ Selecione o modelo ao lado e clique em 'Elaborar Documento' para consolidar os d
     // 1. CARREGAMENTO DE SESSÕES
     async function loadSessions() {
         const tb = document.getElementById('tblCheckinsBody');
-        tb.innerHTML = '<tr><td colspan="13" style="text-align:center; color:var(--text-muted); padding:20px;">Carregando sessões...</td></tr>';
+        tb.innerHTML = '<tr><td colspan="14" style="text-align:center; color:var(--text-muted); padding:20px;">Carregando sessões...</td></tr>';
 
         try {
             let url = `${SUPABASE_URL}/rest/v1/es_crisis_exec_checkins?select=*&order=created_at.desc&limit=150`;
@@ -913,10 +935,10 @@ Selecione o modelo ao lado e clique em 'Elaborar Documento' para consolidar os d
                 renderSectorCards(cachedCheckins);
                 renderTrendChart();
             } else {
-                tb.innerHTML = '<tr><td colspan="13" style="text-align:center; color:var(--accent-red);">Erro ao consultar sessões.</td></tr>';
+                tb.innerHTML = '<tr><td colspan="14" style="text-align:center; color:var(--accent-red);">Erro ao consultar sessões.</td></tr>';
             }
         } catch (e) {
-            tb.innerHTML = '<tr><td colspan="13" style="text-align:center; color:var(--accent-red);">Falha de conexão com o servidor.</td></tr>';
+            tb.innerHTML = '<tr><td colspan="14" style="text-align:center; color:var(--accent-red);">Falha de conexão com o servidor.</td></tr>';
         }
     }
 
@@ -998,7 +1020,7 @@ Selecione o modelo ao lado e clique em 'Elaborar Documento' para consolidar os d
         const tb = document.getElementById('tblCheckinsBody');
         tb.innerHTML = '';
         if (!list.length) {
-            tb.innerHTML = '<tr><td colspan="13" style="text-align:center; color:var(--text-muted); padding:20px;">Nenhuma sessão executiva encontrada.</td></tr>';
+            tb.innerHTML = '<tr><td colspan="14" style="text-align:center; color:var(--text-muted); padding:20px;">Nenhuma sessão executiva encontrada.</td></tr>';
             return;
         }
 
@@ -1020,9 +1042,17 @@ Selecione o modelo ao lado e clique em 'Elaborar Documento' para consolidar os d
             const rt = item.reaction_time_ms ? `${item.reaction_time_ms} ms` : '--';
             const vsi = item.vsi_score ? `${Number(item.vsi_score).toFixed(2)}` : '--';
 
+            const photoCell = item.photo_url 
+                ? `<div style="position:relative; display:inline-block;">
+                     <img src="${item.photo_url}" alt="Foto" style="width:40px; height:40px; border-radius:50%; object-fit:cover; border:2px solid var(--accent-cyan); display:block; cursor:pointer;" onclick="expandPhoto('${item.photo_url}', '${encodeURIComponent(item.exec_name || 'Executivo')}')">
+                     <span style="position:absolute; bottom:-4px; right:-4px; background:#059669; color:#fff; font-size:9px; border-radius:50%; width:14px; height:14px; display:flex; align-items:center; justify-content:center;" title="Foto auditada pelo CEO (Descarte 30d)">✓</span>
+                   </div>`
+                : `<div style="width:40px; height:40px; border-radius:50%; background:#1e293b; border:1px dashed #475569; display:flex; align-items:center; justify-content:center; font-size:16px; color:#94a3b8;" title="Sem captura facial">👤</div>`;
+
             tr.innerHTML = `
                 <td><b>${dt}</b></td>
                 <td><span class="badge-company">${item.company || 'EXCELSILIENCE'}</span></td>
+                <td style="text-align:center;">${photoCell}</td>
                 <td><b>${item.exec_name || 'Executivo'}</b></td>
                 <td>${item.exec_role || 'Liderança'} • ${item.managed_sector || 'Geral'}</td>
                 <td><span class="vector-pill">${ctx}</span></td>
@@ -1337,7 +1367,7 @@ Selecione o modelo ao lado e clique em 'Elaborar Documento' para consolidar os d
                         label: 'Latência Relativa (ms/100)',
                         data: dataRt,
                         borderColor: '#f87171',
-                        borderDash: [1],
+                        borderDash: [5, 5],
                         fill: false,
                         tension: 0.2,
                         borderWidth: 1.5
@@ -1427,7 +1457,7 @@ Validade jurídica e de governança nos termos da LGPD e Diretrizes de Complianc
         win.print();
     }
 
-    // 6. DOSSIÊ DETALHADO
+    // 6. DOSSIÊ DETALHADO COM FOTO DO EXECUTIVO
     function showDossier(idx) {
         const item = cachedCheckins[idx];
         if (!item) return;
@@ -1442,14 +1472,27 @@ Validade jurídica e de governança nos termos da LGPD e Diretrizes de Complianc
         const rt = item.reaction_time_ms ? `${item.reaction_time_ms} ms` : 'Normal';
         const vsi = item.vsi_score ? `VSI ${Number(item.vsi_score).toFixed(2)}` : 'Estável';
 
+        const dossierPhoto = item.photo_url
+            ? `<div style="text-align:center; margin-right:14px;">
+                 <img src="${item.photo_url}" alt="Foto" style="width:58px; height:58px; border-radius:50%; object-fit:cover; border:2px solid var(--accent-cyan); box-shadow:0 0 10px rgba(56,189,248,0.4);">
+                 <div style="font-size:9.5px; color:#34d399; margin-top:2px; font-weight:700;">CONFIRMADA</div>
+               </div>`
+            : `<div style="text-align:center; margin-right:14px;">
+                 <div style="width:58px; height:58px; border-radius:50%; background:#1e293b; border:1px dashed #475569; display:flex; align-items:center; justify-content:center; font-size:24px; color:#94a3b8;">👤</div>
+                 <div style="font-size:9.5px; color:#94a3b8; margin-top:2px;">SEM FOTO</div>
+               </div>`;
+
         content.innerHTML = `
-            <div style="background:var(--panel-card); padding:12px; border-radius:10px; margin-bottom:12px;">
-                <div style="display:flex; justify-content:space-between;">
-                    <div><b>${item.exec_name || 'Executivo'}</b> (${item.exec_role || 'Liderança'})</div>
-                    <div style="color:var(--accent-cyan); font-weight:800;">Score C-I-R: ${es}</div>
-                </div>
-                <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">
-                    Diretoria: ${item.managed_sector || 'Geral'} • Empresa: ${item.company || 'EXCELSILIENCE'}
+            <div style="background:var(--panel-card); padding:14px; border-radius:12px; margin-bottom:14px; display:flex; align-items:center; border:1px solid var(--border);">
+                ${dossierPhoto}
+                <div style="flex:1;">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <div style="font-size:14.5px;"><b>${item.exec_name || 'Executivo'}</b> <span style="font-size:12px; color:var(--text-muted);">(${item.exec_role || 'Liderança'})</span></div>
+                        <div style="color:var(--accent-cyan); font-weight:800; font-size:15px;">Score C-I-R: ${es}</div>
+                    </div>
+                    <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">
+                        Diretoria: ${item.managed_sector || 'Geral'} • Empresa: ${item.company || 'EXCELSILIENCE'}
+                    </div>
                 </div>
             </div>
 
