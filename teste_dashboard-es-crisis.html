@@ -1145,7 +1145,7 @@
      </div>
     </div>
     <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-     <button class="btn-action btn-purple" onclick="loadRealCaseTemplate('ma_hostil')">⚡ Caso 1: M&amp;A Hostil</button> <button class="btn-action btn-yellow" onclick="loadRealCaseTemplate('divida_25m')">⚡ Caso 2: Dívida R$ 25M</button> <button class="btn-action btn-red" onclick="loadRealCaseTemplate('parada_fabrica')">⚡ Caso 3: Parada de Fábrica</button> <button class="btn-action btn-green" onclick="loadRealCaseTemplate('lider_soberano')">⚡ Caso 4: Líder Soberano</button> <button class="btn-action btn-secondary" onclick="scrollToRealCasesDatabase()">🗄️ Ver Banco de Dados</button>
+     <button class="btn-action btn-purple" onclick="loadRealCaseTemplate('patricia_cocriarse')">⚡ Patrícia Gonçalves (Cocriarse)</button> <button class="btn-action btn-cyan" onclick="loadRealCaseTemplate('flavio_excelsilience')">⚡ Flavio Veríssimo (Excelsilience)</button> <button class="btn-action btn-red" onclick="loadRealCaseTemplate('roberto_operacoes')">⚡ Roberto Silva (Operações)</button> <button class="btn-action btn-green" onclick="loadRealCaseTemplate('aleff_grou')">⚡ Aleff Lazaroti (Conselho Grou)</button> <button class="btn-action btn-secondary" onclick="scrollToRealCasesDatabase()">🗄️ Ver Banco de Dados</button>
     </div>
    </div>
    <!-- SIMULADOR INTERATIVO DE CASOS REAIS (GRID 2 COLUNAS) -->
@@ -1288,9 +1288,20 @@
       </div>
      </div>
     </div>
+    <!-- DOWNLOAD DIRETO DO LAUDO (SEM POP-UPS, SEM IMPRESSÃO) -->
+    <div style="background:linear-gradient(90deg, rgba(2,132,199,0.2) 0%, rgba(16,185,129,0.2) 100%); border:1px solid var(--accent-cyan); border-radius:10px; padding:16px 20px; margin-top:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; box-shadow:0 0 20px rgba(56,189,248,0.2);">
+     <div>
+      <div style="display:inline-flex; align-items:center; gap:6px; background:rgba(34,197,94,0.2); border:1px solid var(--accent-green); padding:3px 10px; border-radius:12px; font-size:10.5px; font-weight:800; color:var(--accent-green); text-transform:uppercase;">✓ Zero Papel &amp; Salvamento Instantâneo</div>
+      <h4 style="font-size:15px; color:#fff; margin-top:5px; margin-bottom:2px;">📥 Salvar Arquivo do Laudo no seu Computador</h4>
+      <div style="color:var(--text-muted); font-size:12px;">Clique no botão abaixo para baixar o arquivo diretamente para sua pasta de Downloads com 1 clique (funciona offline).</div>
+     </div>
+     <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn-action btn-green" onclick="directDownloadRealCaseHtml()" style="font-weight:800; font-size:13px; padding:10px 18px; box-shadow:0 0 20px rgba(34,197,94,0.4);"> 💾 Baixar Arquivo Digital (.HTML) </button> <button class="btn-action btn-purple" onclick="directDownloadRealCaseText()" style="font-weight:800; font-size:13px; padding:10px 18px;"> 📄 Baixar Resumo Executivo (.DOC) </button> <button class="btn-action btn-cyan" onclick="printCurrentRealCasePDF()" style="font-weight:700; font-size:12px; padding:10px 14px;"> 🖨️ Abrir Visualização A4 </button>
+     </div>
+    </div>
     <!-- BARRA DE AÇÕES DO CASO -->
-    <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap; border-top:1px solid rgba(255,255,255,0.08); padding-top:14px;">
-     <button class="btn-action btn-green" onclick="saveCurrentRealCaseToDatabase()" style="font-weight:800; font-size:12px; padding:8px 16px;"> 💾 Salvar este Caso no Banco de Dados </button> <button class="btn-action btn-cyan" onclick="printCurrentRealCasePDF()" style="font-weight:800; font-size:12px; padding:8px 16px;"> 📑 Emitir Laudo PDF Completo do Caso Real </button> <button class="btn-action btn-secondary" onclick="transferCurrentRealCaseTo5W2HHub()" style="font-size:12px; padding:8px 16px;"> 📥 Injetar Plano no Hub Oficial 5W2H (Aba 5) </button>
+    <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap; border-top:1px solid rgba(255,255,255,0.08); padding-top:14px; margin-top:14px;">
+     <button class="btn-action btn-secondary" onclick="saveCurrentRealCaseToDatabase()" style="font-size:12px; padding:8px 16px;"> 🗄️ Registrar no Banco de Casos </button> <button class="btn-action btn-secondary" onclick="transferCurrentRealCaseTo5W2HHub()" style="font-size:12px; padding:8px 16px;"> 📥 Injetar Plano no Hub 5W2H (Aba 5) </button>
     </div>
    </div>
    <!-- SEÇÃO 2: BANCO DE DADOS DE CASOS REAIS REGISTRADOS -->
@@ -3506,6 +3517,7 @@ Validade jurídica e de governança nos termos da LGPD e Diretrizes de Complianc
         const r = Number(item.score_r || (document.getElementById('demoSliderR') ? document.getElementById('demoSliderR').value : 3.0)).toFixed(1);
         const minVal = Math.min(Number(c), Number(i), Number(r)).toFixed(1);
         const esScore = (((Number(c) + Number(i) + Number(r)) + Number(minVal)) / 4).toFixed(2);
+        const es = esScore;
         const avgScore = ((Number(c) + Number(i) + Number(r)) / 3).toFixed(2);
 
         let minName = 'Vetor C (Controle / DLPFC)';
@@ -4297,8 +4309,8 @@ Validade jurídica e de governança nos termos da LGPD e Diretrizes de Complianc
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
-                        'apikey': SUPABASE_ANON_KEY,
-                        'Authorization': 'Bearer ' + SUPABASE_ANON_KEY
+                        'apikey': SUPABASE_KEY,
+                        'Authorization': 'Bearer ' + SUPABASE_KEY
                     },
                     body: JSON.stringify({
                         leader_name: params.name,
@@ -4617,7 +4629,12 @@ Retorne RIGOROSAMENTE apenas um JSON válido com o formato:
         renderVerdictCard(currentEvaluatedCase);
 
         const verdictBox = document.getElementById('boxRealCaseVerdict');
-        if (verdictBox) verdictBox.scrollIntoView({ behavior: 'smooth' });
+        if (verdictBox) {
+            verdictBox.scrollIntoView({ behavior: 'smooth' });
+            verdictBox.style.outline = '2px solid var(--accent-green)';
+            setTimeout(() => { verdictBox.style.outline = 'none'; }, 2500);
+        }
+        alert(`✅ Diagnóstico E.A.S.Y. processado com sucesso!\n\nVeredito do Conselho: ${currentEvaluatedCase.verdict_badge}\n\nVocê já pode baixar o arquivo oficial do laudo nos botões abaixo.`);
     }
 
     function renderVerdictCard(item) {
@@ -4742,12 +4759,229 @@ Retorne RIGOROSAMENTE apenas um JSON válido com o formato:
         }
     }
 
-    function loadRealCaseTemplate(key) {
+    
+    // ========================================================
+    // DOWNLOAD DIRETO DE ARQUIVOS (ZERO POP-UPS, ZERO IMPRESSÃO)
+    // ========================================================
+
+    function directDownloadRealCaseHtml() {
+        if (!currentEvaluatedCase) {
+            alert('Por favor, processe o diagnóstico antes de baixar o arquivo.');
+            return;
+        }
+        const htmlContent = buildStandaloneRealCaseHtmlDoc(currentEvaluatedCase);
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        const cleanName = (currentEvaluatedCase.exec_name || 'Executivo').replace(/[^a-zA-Z0-9_\-]/g, '_');
+        a.download = `Laudo_Conselho_${cleanName}_ExcelSilience.html`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        alert(`✅ Sucesso! O arquivo "Laudo_Conselho_${cleanName}_ExcelSilience.html" foi baixado diretamente na sua pasta de Downloads!`);
+    }
+
+    function directDownloadRealCaseText() {
+        if (!currentEvaluatedCase) {
+            alert('Por favor, processe o diagnóstico antes de baixar o arquivo.');
+            return;
+        }
+        const item = currentEvaluatedCase;
+        const summary = `====================================================================\n` +
+            `EXCELSILIENCE® — LAUDO DE GOVERNANÇA & AUDITORIA DECISÓRIA\n` +
+            `Exoesqueleto Cognitivo C-Suite (Capítulo 11 & Tool 1.2)\n` +
+            `Emissão: ${new Date().toLocaleString('pt-BR')}\n` +
+            `====================================================================\n\n` +
+            `1. IDENTIFICAÇÃO:\n` +
+            `- Líder Avaliado: ${item.exec_name} (${item.exec_role})\n` +
+            `- Organização: ${item.company}\n` +
+            `- Contexto Decisório: ${item.context_label}\n\n` +
+            `2. PERGUNTA ÚNICA DO CONSELHO ("Qual é o problema e confirme com dados?"):\n` +
+            `"${item.problem_text}"\n` +
+            `Auditoria de Dados: ${item.has_data ? 'DADOS AUDITÁVEIS IDENTIFICADOS' : 'ALERTA: NARRATIVA SEM DADOS CONCRETOS'}\n\n` +
+            `3. TELEMETRIA NEUROFUNCIONAL (Fórmula Mestra Kobasa & Maddi):\n` +
+            `- Vetor C (Controle Inibitório / DLPFC): ${Number(item.c).toFixed(1)} / 5.0\n` +
+            `- Vetor I (Intencionalidade / Latência Go): ${Number(item.i).toFixed(1)} / 5.0\n` +
+            `- Vetor R (Resiliência Vagal / Voz 7s): ${Number(item.r).toFixed(1)} / 5.0\n` +
+            `- Elo Mais Frágil (MIN): Vetor ${item.min_vector} (${Number(item.min_val).toFixed(1)})\n` +
+            `- Score Mestre ES-CRISIS: ${Number(item.es).toFixed(2)} / 5.0\n\n` +
+            `4. VEREDITO DO CONSELHO (O problema será resolvido por esta pessoa?):\n` +
+            `[${item.verdict_badge}]\n` +
+            `${(item.resolvability_summary || '').replace(/<[^>]*>?/gm, '')}\n\n` +
+            `5. PLANO TÁTICO 5W2H (Sprint Mandatório de 7 Dias):\n` +
+            `- Protocolo: ${item.protocol_badge}\n` +
+            `- WHAT (O quê): ${item.w_what}\n` +
+            `- WHY (Por quê): ${item.w_why}\n` +
+            `- WHO (Quem): ${item.w_who}\n` +
+            `- WHERE (Onde): ${item.w_where}\n` +
+            `- WHEN (Quando): ${item.w_when}\n` +
+            `- HOW (Como): ${item.w_how}\n` +
+            `- HOW MUCH (Risco/Custo): ${item.w_howMuch}\n\n` +
+            `6. PROTOCOLO TOOL 1.2 (Feedback Loop de 7 Dias):\n` +
+            `1. Ponto Cego: Validação de ruído emocional vs. ameaça real.\n` +
+            `2. ROI Tático: Mensuração de valuation preservado e custos evitados.\n` +
+            `3. Automação: Incorporação de salvaguarda nos manuais de risco.\n\n` +
+            `Certificação ExcelSilience SRT™ Human OS • ISO 31030\n`;
+
+        const blob = new Blob([summary], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        const cleanName = (item.exec_name || 'Executivo').replace(/[^a-zA-Z0-9_\-]/g, '_');
+        a.download = `Laudo_Executivo_${cleanName}_ExcelSilience.doc`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        alert(`✅ Resumo Executivo baixado! O arquivo "Laudo_Executivo_${cleanName}_ExcelSilience.doc" foi salvo na sua pasta de Downloads!`);
+    }
+
+    function buildStandaloneRealCaseHtmlDoc(item) {
+        const dtStr = item.created_at ? new Date(item.created_at).toLocaleString('pt-BR') : new Date().toLocaleString('pt-BR');
+        const c = Number(item.c).toFixed(1);
+        const i = Number(item.i).toFixed(1);
+        const r = Number(item.r).toFixed(1);
+        const es = Number(item.es).toFixed(2);
+        const minVal = Number(item.min_val).toFixed(1);
+        const mediaSimples = ((Number(c) + Number(i) + Number(r)) / 3).toFixed(2);
+
+        return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Laudo_Auditoria_Governança_${(item.exec_name || 'Líder').replace(/\s+/g, '_')}</title>
+    <style>
+        @page { size: A4; margin: 15mm; }
+        * { box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: #0f172a; line-height: 1.45; font-size: 11pt; padding: 20px; margin: 0; background: #fff; }
+        .header { border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: flex-start; }
+        .header-title { font-size: 15pt; font-weight: 800; color: #0f172a; text-transform: uppercase; margin: 0; }
+        .header-sub { font-size: 9.5pt; color: #475569; margin-top: 3px; }
+        .confidential-tag { background: #fee2e2; color: #b91c1c; border: 1px solid #f87171; font-weight: 800; font-size: 8pt; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+        .card-title { font-size: 10.5pt; font-weight: 800; color: #0f172a; text-transform: uppercase; margin-bottom: 8px; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .verdict-box { border-left: 5px solid #0f172a; padding: 10px 14px; margin-bottom: 12px; border-radius: 0 8px 8px 0; }
+        .verdict-box.red { background: #fef2f2; border-left-color: #ef4444; }
+        .verdict-box.yellow { background: #fefce8; border-left-color: #eab308; }
+        .verdict-box.orange { background: #fff7ed; border-left-color: #f97316; }
+        .verdict-box.green { background: #f0fdf4; border-left-color: #22c55e; }
+        table.w5h2-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 9.5pt; }
+        table.w5h2-table th, table.w5h2-table td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
+        table.w5h2-table th { background: #f1f5f9; font-weight: 800; width: 18%; text-transform: uppercase; }
+        .formula-box { font-family: "Courier New", monospace; background: #0f172a; color: #38bdf8; padding: 8px 12px; border-radius: 6px; font-weight: 800; font-size: 10pt; margin: 6px 0; }
+        .signatures { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-top: 25px; padding-top: 15px; border-top: 1px solid #94a3b8; text-align: center; font-size: 8.5pt; }
+        .sig-block { padding-top: 30px; border-top: 1px solid #0f172a; }
+        @media print {
+            body { padding: 0; }
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="no-print" style="position:sticky; top:0; z-index:9999; background:#0f172a; color:#fff; padding:10px 16px; border-radius:8px; margin-bottom:15px; display:flex; justify-content:space-between; align-items:center;">
+        <div><b>🛡️ Laudo Oficial ExcelSilience OS</b> — Arquivo Digital Salvo</div>
+        <div>
+            <button onclick="window.print()" style="background:#0284c7; color:#fff; border:none; padding:6px 12px; border-radius:4px; font-weight:700; cursor:pointer;">🖨️ Imprimir / Salvar PDF</button>
+        </div>
+    </div>
+
+    <div class="header">
+        <div>
+            <h1 class="header-title">EXCELSILIENCE® — ANTIFRAGILE CRISIS OS</h1>
+            <div class="header-sub">Laudo Prescritivo de Soberania Executiva &amp; Aptidão para Resolução de Crises (Tool 1.2)</div>
+            <div style="font-size:8.5pt; color:#64748b; margin-top:3px;">Emissão Oficial: ${dtStr} • ID Auditoria: ${item.id}</div>
+        </div>
+        <div>
+            <span class="confidential-tag">ESTRITAMENTE CONFIDENCIAL / CONSELHO</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">1. Identificação do Caso &amp; Liderança Auditada</div>
+        <div class="grid-2" style="font-size:10pt;">
+            <div><b>Executivo Avaliado:</b> ${item.exec_name}</div>
+            <div><b>Cargo / Função:</b> ${item.exec_role}</div>
+            <div><b>Empresa / Organização:</b> ${item.company}</div>
+            <div><b>Contexto Decisório:</b> ${item.context_label}</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title" style="color:#b45309;">2. Pergunta Única de Auditoria de Governança</div>
+        <div style="font-size:9.5pt; color:#475569; margin-bottom:4px;"><b>"Qual é o problema da crise agora e confirme com dados concretos?"</b></div>
+        <div style="background:#fff; border:1px solid #cbd5e1; padding:8px 10px; border-radius:6px; font-size:10pt; font-style:italic;">
+            "${item.problem_text}"
+        </div>
+        <div style="font-size:9pt; margin-top:5px; color:#0f172a;">
+            Auditoria da IA: <b>${item.has_data ? '✓ DADOS AUDITÁVEIS IDENTIFICADOS' : '⚠️ ALERTA: NARRATIVA SEM MÉTRICAS'}</b>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">3. Telemetria Neurofuncional (Fórmula Mestra Kobasa &amp; Maddi)</div>
+        <div class="grid-2" style="font-size:9.5pt; margin-bottom:6px;">
+            <div><b>Vetor C (Controle Inibitório / DLPFC):</b> ${c} / 5.0</div>
+            <div><b>Vetor I (Intencionalidade / Latência Go):</b> ${i} / 5.0</div>
+            <div><b>Vetor R (Resiliência Vagal / Voz 7s):</b> ${r} / 5.0</div>
+            <div><b>Elo Mais Frágil (MIN):</b> Vetor ${item.min_vector} (${minVal})</div>
+        </div>
+        <div class="formula-box">
+            ES-CRISIS = [ (C:${c} + I:${i} + R:${r}) + MIN(${minVal}) ] / 4 = ${es}
+        </div>
+    </div>
+
+    <div class="verdict-box ${(item.verdict_status || 'green').toLowerCase()}">
+        <div style="font-size:11pt; font-weight:800; text-transform:uppercase; margin-bottom:4px; color:#0f172a;">
+            4. Veredito do Conselho: O problema será resolvido por esta pessoa?
+        </div>
+        <div style="font-size:10.5pt; font-weight:700; line-height:1.5;">
+            ${item.resolvability_summary}
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">5. Plano Tático de Salvaguarda 5W2H (Sprint Mandatório de 7 Dias)</div>
+        <div style="font-size:9pt; color:#0369a1; font-weight:800; margin-bottom:4px;">${item.protocol_badge}</div>
+        <table class="w5h2-table">
+            <tr><th>WHAT (O quê)</th><td>${item.w_what}</td></tr>
+            <tr><th>WHY (Por quê)</th><td>${item.w_why}</td></tr>
+            <tr><th>WHO (Quem)</th><td>${item.w_who}</td></tr>
+            <tr><th>WHERE (Onde)</th><td>${item.w_where}</td></tr>
+            <tr><th>WHEN (Quando)</th><td>${item.w_when}</td></tr>
+            <tr><th>HOW (Como)</th><td>${item.w_how}</td></tr>
+            <tr><th>HOW MUCH (Risco)</th><td>${item.w_howMuch}</td></tr>
+        </table>
+    </div>
+
+    <div class="signatures">
+        <div class="sig-block">
+            <b>${item.exec_name}</b><br>
+            ${item.exec_role}<br>
+            Líder Avaliado
+        </div>
+        <div class="sig-block">
+            <b>Presidente do Conselho / Lead Director</b><br>
+            Comitê de Governança &amp; Risco<br>
+            Co-piloto Homologador
+        </div>
+        <div class="sig-block">
+            <b>ExcelSilience SRT™ Human OS</b><br>
+            Certificação C-I-R &amp; Algoritmo E.A.S.Y.<br>
+            ISO 31030 / Compliance Corporativo
+        </div>
+    </div>
+</body>
+</html>`;
+    }
+function loadRealCaseTemplate(key) {
         let template = null;
-        if (key === 'ma_hostil') template = DEFAULT_REAL_CASES[0];
-        else if (key === 'divida_25m') template = DEFAULT_REAL_CASES[1];
-        else if (key === 'parada_fabrica') template = DEFAULT_REAL_CASES[2];
-        else if (key === 'lider_soberano') template = DEFAULT_REAL_CASES[3];
+        if (key === 'patricia_cocriarse' || key === 'ma_hostil') template = DEFAULT_REAL_CASES[0];
+        else if (key === 'flavio_excelsilience' || key === 'divida_25m') template = DEFAULT_REAL_CASES[1];
+        else if (key === 'roberto_operacoes' || key === 'parada_fabrica') template = DEFAULT_REAL_CASES[2];
+        else if (key === 'aleff_grou' || key === 'lider_soberano') template = DEFAULT_REAL_CASES[3];
 
         if (!template) return;
 
