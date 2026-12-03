@@ -3574,8 +3574,28 @@ Validade jurídica e de governança nos termos da LGPD e Diretrizes de Complianc
 </head>
 <body>
 
-    <div style="display:flex; justify-content:flex-end; margin-bottom:10px;" class="btn-print">
-        <button onclick="window.print()" style="background:#0284c7; color:#fff; border:none; padding:8px 16px; border-radius:4px; font-weight:700; cursor:pointer;">🖨️ Imprimir / Salvar como PDF</button>
+    <div class="no-print btn-print" style="position:sticky; top:0; z-index:9999; background:#0f172a; color:#fff; padding:12px 18px; border-radius:8px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; box-shadow:0 6px 18px rgba(0,0,0,0.3); border:1px solid #1e293b;">
+        <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-size:22px;">🛡️</span>
+            <div>
+                <b style="font-size:13px; color:#38bdf8; text-transform:uppercase; letter-spacing:0.5px;">Plano Tático 5W2H — ExcelSilience OS</b>
+                <div style="font-size:11px; color:#94a3b8; margin-top:2px;">Zero papel: Salve como PDF, baixe o arquivo digital ou envie direto no WhatsApp.</div>
+            </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button onclick="actionSaveAsPdf()" style="background:#0284c7; color:#fff; border:none; padding:8px 15px; border-radius:6px; font-weight:800; font-size:11.5px; cursor:pointer; display:flex; align-items:center; gap:6px;">
+                📥 Salvar como PDF
+            </button>
+            <button onclick="actionDownloadHtmlFile()" style="background:#10b981; color:#fff; border:none; padding:8px 15px; border-radius:6px; font-weight:800; font-size:11.5px; cursor:pointer; display:flex; align-items:center; gap:6px;">
+                💾 Baixar Arquivo Digital (.HTML)
+            </button>
+            <button onclick="actionCopyExecutiveText()" style="background:#6366f1; color:#fff; border:none; padding:8px 15px; border-radius:6px; font-weight:800; font-size:11.5px; cursor:pointer; display:flex; align-items:center; gap:6px;">
+                📋 Copiar Resumo
+            </button>
+            <button onclick="actionShareWhatsApp()" style="background:#22c55e; color:#fff; border:none; padding:8px 15px; border-radius:6px; font-weight:800; font-size:11.5px; cursor:pointer; display:flex; align-items:center; gap:6px;">
+                💬 Enviar no WhatsApp
+            </button>
+        </div>
     </div>
 
     <!-- CABEÇALHO EXECUTIVO -->
@@ -3744,11 +3764,57 @@ Validade jurídica e de governança nos termos da LGPD e Diretrizes de Complianc
     </div>
 
     <script>
-        window.onload = function() {
-            setTimeout(function() {
-                window.print();
-            }, 500);
-        };
+        function actionSaveAsPdf() {
+            alert("💡 DICA: Na janela que abrir agora, no campo 'Destino' (ou 'Impressora'), escolha 'Salvar como PDF' para guardar o arquivo digitalmente no seu computador ou celular sem gastar papel!");
+            window.print();
+        }
+
+        function actionDownloadHtmlFile() {
+            try {
+                const clone = document.documentElement.cloneNode(true);
+                const bar = clone.querySelector('.no-print');
+                if (bar) bar.remove();
+                const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'Plano_5W2H_${leaderName.replace(/\s+/g, '_')}.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            } catch(e) {
+                alert('Erro ao baixar arquivo: ' + e.message);
+            }
+        }
+
+        function actionCopyExecutiveText() {
+            const summary = "EXCELSILIENCE® — PLANO TÁTICO 5W2H (Tool 1.2)\n" +
+                "Líder: " + ("${leaderName}") + " (" + ("${leaderRole}") + ")\n" +
+                "Organização: " + ("${companyName}") + "\n" +
+                "Score Mestre C-I-R: " + ("${es}") + " (C=" + ("${c}") + ", I=" + ("${i}") + ", R=" + ("${r}") + " | Elo MIN=" + ("${minVal}") + ")\n" +
+                "Título: " + ("${(plan.title || 'Mitigação Tática').replace(/"/g, '')}") + "\n" +
+                "WHAT: " + ("${(plan.what || '').replace(/"/g, '')}") + "\n" +
+                "WHY: " + ("${(plan.why || '').replace(/"/g, '')}") + "\n" +
+                "WHO: " + ("${(plan.who || '').replace(/"/g, '')}") + "\n" +
+                "WHEN: " + ("${(plan.when || '').replace(/"/g, '')}");
+            navigator.clipboard.writeText(summary).then(() => {
+                alert('✅ Resumo Executivo copiado para a área de transferência!');
+            }).catch(() => {
+                alert('Copie o texto: \n' + summary);
+            });
+        }
+
+        function actionShareWhatsApp() {
+            const msg = "*EXCELSILIENCE® — PLANO TÁTICO 5W2H (Tool 1.2)*\n" +
+                "👤 *Líder:* " + ("${leaderName}") + " (" + ("${leaderRole}") + ")\n" +
+                "🏢 *Empresa:* " + ("${companyName}") + "\n" +
+                "⚡ *Score C-I-R:* " + ("${es}") + " / 5.0 (Elo Frágil: " + ("${minVal}") + ")\n" +
+                "📌 *Ação 5W2H:* " + ("${(plan.what || '').replace(/"/g, '')}") + "\n" +
+                "👤 *Responsável:* " + ("${(plan.who || '').replace(/"/g, '')}") + "\n" +
+                "⏳ *Prazo de Execução:* " + ("${(plan.when || '7 Dias').replace(/"/g, '')}");
+            window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(msg), '_blank');
+        }
     <\/script>
 </body>
 </html>`;
@@ -4858,6 +4924,31 @@ Retorne RIGOROSAMENTE apenas um JSON válido com o formato:
     </style>
 </head>
 <body>
+
+    <div class="no-print btn-print" style="position:sticky; top:0; z-index:9999; background:#0f172a; color:#fff; padding:12px 18px; border-radius:8px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; box-shadow:0 6px 18px rgba(0,0,0,0.3); border:1px solid #1e293b;">
+        <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-size:22px;">🛡️</span>
+            <div>
+                <b style="font-size:13px; color:#38bdf8; text-transform:uppercase; letter-spacing:0.5px;">Laudo Prescritivo do Conselho — ExcelSilience OS</b>
+                <div style="font-size:11px; color:#94a3b8; margin-top:2px;">Zero papel: Salve como PDF, baixe o arquivo digital ou envie direto no WhatsApp.</div>
+            </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button onclick="actionSaveAsPdf()" style="background:#0284c7; color:#fff; border:none; padding:8px 15px; border-radius:6px; font-weight:800; font-size:11.5px; cursor:pointer; display:flex; align-items:center; gap:6px;">
+                📥 Salvar como PDF
+            </button>
+            <button onclick="actionDownloadHtmlFile()" style="background:#10b981; color:#fff; border:none; padding:8px 15px; border-radius:6px; font-weight:800; font-size:11.5px; cursor:pointer; display:flex; align-items:center; gap:6px;">
+                💾 Baixar Arquivo Digital (.HTML)
+            </button>
+            <button onclick="actionCopyExecutiveText()" style="background:#6366f1; color:#fff; border:none; padding:8px 15px; border-radius:6px; font-weight:800; font-size:11.5px; cursor:pointer; display:flex; align-items:center; gap:6px;">
+                📋 Copiar Resumo
+            </button>
+            <button onclick="actionShareWhatsApp()" style="background:#22c55e; color:#fff; border:none; padding:8px 15px; border-radius:6px; font-weight:800; font-size:11.5px; cursor:pointer; display:flex; align-items:center; gap:6px;">
+                💬 Enviar no WhatsApp
+            </button>
+        </div>
+    </div>
+
     <div class="header">
         <div>
             <h1 class="header-title">EXCELSILIENCE® — ANTIFRAGILE CRISIS OS</h1>
@@ -4962,11 +5053,55 @@ Retorne RIGOROSAMENTE apenas um JSON válido com o formato:
     </div>
 
     <script>
-        window.onload = function() {
-            setTimeout(function() {
-                window.print();
-            }, 500);
-        };
+        function actionSaveAsPdf() {
+            alert("💡 DICA: Na janela que abrir agora, no campo 'Destino' (ou 'Impressora'), escolha 'Salvar como PDF' para guardar o arquivo digitalmente no seu computador ou celular sem gastar papel!");
+            window.print();
+        }
+
+        function actionDownloadHtmlFile() {
+            try {
+                const clone = document.documentElement.cloneNode(true);
+                const bar = clone.querySelector('.no-print');
+                if (bar) bar.remove();
+                const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'Laudo_Conselho_${item.exec_name.replace(/\s+/g, '_')}.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            } catch(e) {
+                alert('Erro ao baixar arquivo: ' + e.message);
+            }
+        }
+
+        function actionCopyExecutiveText() {
+            const summary = "EXCELSILIENCE® — LAUDO DO CONSELHO (Tool 1.2)\n" +
+                "Líder: " + ("${item.exec_name}") + " (" + ("${item.exec_role}") + ")\n" +
+                "Organização: " + ("${item.company}") + " | Contexto: " + ("${item.context_label}") + "\n" +
+                "Score Mestre C-I-R: " + ("${es}") + " (C=" + ("${c}") + ", I=" + ("${i}") + ", R=" + ("${r}") + " | Elo MIN=" + ("${minVal}") + ")\n" +
+                "Veredito: " + ("${item.resolvability_summary.replace(/<[^>]*>?/gm, '').replace(/"/g, '')}") + "\n" +
+                "Plano 5W2H (7 Dias): " + ("${item.w_what.replace(/"/g, '')}") + "\n" +
+                "Responsável: " + ("${item.w_who.replace(/"/g, '')}") + " | Prazo: " + ("${item.w_when.replace(/"/g, '')}");
+            navigator.clipboard.writeText(summary).then(() => {
+                alert('✅ Resumo Executivo copiado com sucesso! Pode colar no WhatsApp ou E-mail.');
+            }).catch(() => {
+                alert('Copie o texto manualmente: \n' + summary);
+            });
+        }
+
+        function actionShareWhatsApp() {
+            const msg = "*EXCELSILIENCE® — LAUDO DE GOVERNANÇA (Tool 1.2)*\n" +
+                "👤 *Líder:* " + ("${item.exec_name}") + " (" + ("${item.exec_role}") + ")\n" +
+                "🏢 *Organização:* " + ("${item.company}") + "\n" +
+                "⚡ *Score C-I-R:* " + ("${es}") + " / 5.0 (Elo Frágil: Vetor " + ("${item.min_vector}") + ")\n" +
+                "🎯 *Veredito:* " + ("${item.verdict_badge.replace(/"/g, '')}") + "\n" +
+                "📋 *Ação Imediata 5W2H:* " + ("${item.w_what.replace(/"/g, '')}") + "\n" +
+                "⏳ *Prazo de Intervenção:* 7 Dias";
+            window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(msg), '_blank');
+        }
     <\/script>
 </body>
 </html>`;
