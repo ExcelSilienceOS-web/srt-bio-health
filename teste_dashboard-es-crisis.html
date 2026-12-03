@@ -729,7 +729,7 @@
        <select id="selChartSector" class="input-filter" onchange="renderTrendChart()"> <option value="ALL">Todas as Diretorias</option> <option value="Presidência">Presidência / CEO</option> <option value="Financeiro">Financeiro / CFO</option> <option value="Operações">Operações / COO</option> <option value="Jurídico">Jurídico &amp; Governança</option> <option value="Recursos Humanos">Gente &amp; Gestão (CHRO)</option> </select>
       </div>
      </div>
-     <div style="height:320px; width:100%;">
+     <div style="position:relative; height:340px; width:100%;">
       <canvas id="trendChartCanvas"></canvas>
      </div>
     </div>
@@ -1492,8 +1492,12 @@
         const inp = document.getElementById('inpCompany');
         if (inp) inp.value = (currentCompany === 'ALL' || currentCompany === 'TODAS') ? '' : currentCompany;
         updateDynamicLinks();
+        if (typeof initRealCasesDatabase === 'function') initRealCasesDatabase();
         loadAllData();
-        setTimeout(() => { if (typeof applyDemoArchetype === 'function') applyDemoArchetype('ceo_limbic'); }, 200);
+        setTimeout(() => { 
+            if (typeof initRealCasesDatabase === 'function') initRealCasesDatabase();
+            if (typeof applyDemoArchetype === 'function') applyDemoArchetype('ceo_limbic'); 
+        }, 150);
     });
 
     function updateCompanyBadge() {
@@ -1518,7 +1522,10 @@
             if (btn.getAttribute('onclick').includes(tabId)) btn.classList.add('active');
         });
 
-        if (tabId === 'tabTendencia') setTimeout(renderTrendChart, 100);
+        if (tabId === 'tabTendencia') setTimeout(renderTrendChart, 80);
+        if (tabId === 'tabCasosReais') {
+            if (typeof initRealCasesDatabase === 'function') initRealCasesDatabase();
+        }
         if (tabId === 'tabDemoEasy') setTimeout(() => { if (typeof applyDemoArchetype === 'function' && !currentDemoPlan) applyDemoArchetype('ceo_limbic'); }, 50);
         if (tabId === 'tabCasosReais') setTimeout(() => { if (typeof renderRealCasesTable === 'function') renderRealCasesTable(); }, 50);
     }
@@ -2199,59 +2206,255 @@ ${link}`);
     }
 
     // 4. GRÁFICO CHART.JS
-    function renderTrendChart() {
-        const ctx = document.getElementById('trendChartCanvas').getContext('2d');
-        if (trendChartInstance) trendChartInstance.destroy();
+        function renderTrendChart() {
+        const canvas = document.getElementById('trendChartCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
 
-        const filtered = cachedCheckins.slice(0, 30).reverse();
-        const labels = filtered.length ? filtered.map(item => new Date(item.created_at).toLocaleDateString('pt-BR')) : ['Sem dados'];
-        const dataEs = filtered.length ? filtered.map(item => Number(item.es_crisis_score || 3.0)) : [3.0];
-        const dataRt = filtered.length ? filtered.map(item => item.reaction_time_ms ? (item.reaction_time_ms / 100) : 4.5) : [4.5];
+        // Filtro por setor
+        const secFilter = document.getElementById('selChartSector') ? document.getElementById('selChartSector').value : 'ALL';
+        let sourceList = (cachedCheckins && cachedCheckins.length) ? cachedCheckins : (typeof CONTINGENCY_CHECKINS !== 'undefined' ? CONTINGENCY_CHECKINS : []);
+        
+        let filtered = sourceList;
+        if (secFilter && secFilter !== 'ALL') {
+            filtered = sourceList.filter(item => (item.managed_sector || item.exec_role || '').toLowerCase().includes(secFilter.toLowerCase()));
+        }
+        if (!filtered.length) filtered = sourceList;
 
-        trendChartInstance = new Chart(ctx, {
-            type: 'line',
-            data: {
-                labels: labels,
-                datasets: [
-                    {
-                        label: 'Índice ES-CRISIS C-I-R (1-5)',
-                        data: dataEs,
-                        borderColor: '#38bdf8',
-                        backgroundColor: 'rgba(56, 189, 248, 0.15)',
-                        fill: true,
-                        tension: 0.35,
-                        borderWidth: 2
-                    },
-                    {
-                        label: 'Latência Relativa (ms/100)',
-                        data: dataRt,
-                        borderColor: '#f87171',
-                        borderDash: [5, 5],
-                        fill: false,
-                        tension: 0.2,
-                        borderWidth: 1.5
-                    }
-                ]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                    y: {
-                        min: 1,
-                        max: 5,
-                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
-                        ticks: { color: '#94a3b8' }
-                    },
-                    x: {
-                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
-                        ticks: { color: '#94a3b8' }
-                    }
-                },
-                plugins: {
-                    legend: { labels: { color: '#f8fafc' } }
-                }
+        const sliceData = filtered.slice(0, 15).reverse();
+        const labels = sliceData.length 
+            ? sliceData.map(item => {
+                const d = item.created_at ? new Date(item.created_at) : new Date();
+                return `${d.toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'})} (${(item.exec_name || 'Líder').split(' ')[0]})`;
+              })
+            : ['Início', 'Sessão 1', 'Sessão 2', 'Sessão 3', 'Atual'];
+
+        const dataEs = sliceData.length ? sliceData.map(item => Number(item.es_crisis_score || 3.0)) : [3.8, 3.2, 2.7, 2.9, 3.4];
+        const dataC = sliceData.length ? sliceData.map(item => Number(item.score_c || 3.0)) : [4.2, 3.5, 1.2, 3.0, 4.5];
+        const dataI = sliceData.length ? sliceData.map(item => Number(item.score_i || 3.0)) : [4.5, 3.8, 4.6, 1.3, 4.2];
+        const dataR = sliceData.length ? sliceData.map(item => Number(item.score_r || 3.0)) : [3.9, 3.0, 3.8, 3.5, 1.1];
+        const dataThreshold = labels.map(() => 2.5); // Limiar de Estol Neurofuncional
+
+        // Se Chart.js estiver disponível via CDN
+        if (typeof Chart !== 'undefined') {
+            if (trendChartInstance) {
+                try { trendChartInstance.destroy(); } catch(e){}
             }
+
+            trendChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: '⭐ Score Mestre ES-CRISIS',
+                            data: dataEs,
+                            borderColor: '#38bdf8',
+                            backgroundColor: 'rgba(56, 189, 248, 0.12)',
+                            fill: true,
+                            tension: 0.35,
+                            borderWidth: 3,
+                            pointRadius: 5,
+                            pointBackgroundColor: '#38bdf8',
+                            order: 1
+                        },
+                        {
+                            label: '🧠 Vetor C (Controle / DLPFC)',
+                            data: dataC,
+                            borderColor: '#818cf8',
+                            fill: false,
+                            tension: 0.3,
+                            borderWidth: 2,
+                            pointRadius: 3,
+                            pointBackgroundColor: '#818cf8',
+                            order: 2
+                        },
+                        {
+                            label: '⚡ Vetor I (Intencionalidade / Foco)',
+                            data: dataI,
+                            borderColor: '#fbbf24',
+                            fill: false,
+                            tension: 0.3,
+                            borderWidth: 2,
+                            pointRadius: 3,
+                            pointBackgroundColor: '#fbbf24',
+                            order: 3
+                        },
+                        {
+                            label: '🫀 Vetor R (Resiliência / Nervo Vago)',
+                            data: dataR,
+                            borderColor: '#34d399',
+                            fill: false,
+                            tension: 0.3,
+                            borderWidth: 2,
+                            pointRadius: 3,
+                            pointBackgroundColor: '#34d399',
+                            order: 4
+                        },
+                        {
+                            label: '⚠️ Limiar de Fadiga / Estol (2.50)',
+                            data: dataThreshold,
+                            borderColor: '#f87171',
+                            borderDash: [6, 6],
+                            fill: false,
+                            tension: 0,
+                            borderWidth: 2,
+                            pointRadius: 0,
+                            order: 5
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: { duration: 400 },
+                    scales: {
+                        y: {
+                            min: 1.0,
+                            max: 5.0,
+                            grid: { color: 'rgba(255, 255, 255, 0.07)' },
+                            ticks: { 
+                                color: '#94a3b8',
+                                callback: val => `${val.toFixed(1)} pts`
+                            }
+                        },
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                            ticks: { color: '#94a3b8', maxRotation: 45, minRotation: 0 }
+                        }
+                    },
+                    plugins: {
+                        legend: { 
+                            position: 'top',
+                            labels: { color: '#f8fafc', font: { size: 11, family: 'Inter, sans-serif' }, boxWidth: 14 } 
+                        },
+                        tooltip: {
+                            backgroundColor: '#0f172a',
+                            borderColor: '#334155',
+                            borderWidth: 1,
+                            titleColor: '#38bdf8',
+                            bodyColor: '#f8fafc'
+                        }
+                    }
+                }
+            });
+            return;
+        }
+
+        // FALLBACK ANTIFRÁGIL: Renderizador nativo HTML5 Canvas (caso Chart.js esteja offline)
+        drawNativeFatigueChart(canvas, ctx, labels, dataEs, dataC, dataI, dataR);
+    }
+
+    // Renderizador Nativo HTML5 Canvas 100% Offline (Sem Dependências)
+    function drawNativeFatigueChart(canvas, ctx, labels, dataEs, dataC, dataI, dataR) {
+        const w = canvas.parentElement.clientWidth || 800;
+        const h = canvas.parentElement.clientHeight || 340;
+        canvas.width = w;
+        canvas.height = h;
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, w, h);
+
+        const padLeft = 50, padRight = 30, padTop = 40, padBottom = 45;
+        const plotW = w - padLeft - padRight;
+        const plotH = h - padTop - padBottom;
+
+        // Linhas de Grade e Eixo Y (1.0 a 5.0)
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+        ctx.lineWidth = 1;
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '11px sans-serif';
+        ctx.textAlign = 'right';
+
+        for (let v = 1.0; v <= 5.0; v += 1.0) {
+            const y = padTop + plotH - ((v - 1.0) / 4.0) * plotH;
+            ctx.beginPath();
+            ctx.moveTo(padLeft, y);
+            ctx.lineTo(w - padRight, y);
+            ctx.stroke();
+            ctx.fillText(`${v.toFixed(1)} pts`, padLeft - 8, y + 4);
+        }
+
+        // Linha Crítica de Fadiga (2.5)
+        const yEstol = padTop + plotH - ((2.5 - 1.0) / 4.0) * plotH;
+        ctx.save();
+        ctx.strokeStyle = '#f87171';
+        ctx.setLineDash([6, 6]);
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(padLeft, yEstol);
+        ctx.lineTo(w - padRight, yEstol);
+        ctx.stroke();
+        ctx.fillStyle = '#f87171';
+        ctx.textAlign = 'left';
+        ctx.fillText('Limiar Crítico de Fadiga (2.5)', padLeft + 10, yEstol - 6);
+        ctx.restore();
+
+        // Função de mapeamento de pontos
+        const getX = idx => padLeft + (idx / Math.max(labels.length - 1, 1)) * plotW;
+        const getY = val => padTop + plotH - ((Math.min(Math.max(val, 1.0), 5.0) - 1.0) / 4.0) * plotH;
+
+        // Plot ES-CRISIS
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        dataEs.forEach((v, idx) => {
+            const x = getX(idx), y = getY(v);
+            if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        // Pontos ES-CRISIS
+        dataEs.forEach((v, idx) => {
+            const x = getX(idx), y = getY(v);
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath();
+            ctx.arc(x, y, 5, 0, Math.PI * 2);
+            ctx.fill();
+        });
+
+        // Plot Vetores C, I, R (Mais suaves)
+        const plotVector = (data, color) => {
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            data.forEach((v, idx) => {
+                const x = getX(idx), y = getY(v);
+                if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+        };
+        plotVector(dataC, '#818cf8');
+        plotVector(dataI, '#fbbf24');
+        plotVector(dataR, '#34d399');
+
+        // Labels X
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10.5px sans-serif';
+        ctx.textAlign = 'center';
+        labels.forEach((lbl, idx) => {
+            const x = getX(idx);
+            ctx.fillText(lbl, x, h - 12);
+        });
+
+        // Legenda Superior
+        ctx.textAlign = 'left';
+        ctx.font = '11px sans-serif';
+        const legends = [
+            { text: 'Score ES-CRISIS', color: '#38bdf8' },
+            { text: 'Vetor C (DLPFC)', color: '#818cf8' },
+            { text: 'Vetor I (Foco)', color: '#fbbf24' },
+            { text: 'Vetor R (Vago)', color: '#34d399' }
+        ];
+        let legX = padLeft;
+        legends.forEach(l => {
+            ctx.fillStyle = l.color;
+            ctx.fillRect(legX, 14, 12, 10);
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillText(l.text, legX + 16, 23);
+            legX += 135;
         });
     }
 
