@@ -364,6 +364,176 @@
         }
         .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent-cyan); }
 
+
+        /* ==========================================================================
+           PAINEL DE FUNDAMENTAÇÃO CIENTÍFICA & FÓRMULA MESTRA (HARVARD / U. CHICAGO)
+           ========================================================================== */
+        .science-panel {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(20, 30, 51, 0.98));
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 16px;
+            padding: 18px 22px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            margin-bottom: 4px;
+            transition: all 0.3s ease;
+        }
+        .science-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .science-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .science-title h2 {
+            font-size: 15px;
+            font-weight: 800;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: -0.2px;
+        }
+        .science-title h2 span {
+            color: var(--accent-cyan);
+        }
+        .badge-science {
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 20px;
+            padding: 3px 10px;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+        .toggle-icon {
+            font-size: 12px;
+            color: var(--accent-cyan);
+            background: rgba(56, 189, 248, 0.1);
+            padding: 6px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .toggle-icon:hover {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: var(--accent-cyan);
+        }
+        .science-body {
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            border-top: 1px solid rgba(36, 50, 77, 0.8);
+            padding-top: 16px;
+            transition: all 0.3s ease;
+        }
+        .science-body.collapsed {
+            display: none;
+        }
+        .formula-hero {
+            background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), transparent 70%), #0b1329;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            border-radius: 14px;
+            padding: 16px 20px;
+            display: grid;
+            grid-template-columns: 1.05fr 1.35fr;
+            gap: 18px;
+            align-items: center;
+        }
+        @media (max-width: 960px) {
+            .formula-hero { grid-template-columns: 1fr; }
+        }
+        .formula-box {
+            text-align: center;
+            background: rgba(7, 11, 20, 0.75);
+            border: 1px dashed rgba(56, 189, 248, 0.5);
+            border-radius: 12px;
+            padding: 16px 14px;
+        }
+        .formula-math {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 17.5px;
+            font-weight: 900;
+            color: #38bdf8;
+            letter-spacing: 0.5px;
+            margin: 10px 0;
+            text-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+        }
+        .vectors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 12px;
+        }
+        .vector-card {
+            background: var(--panel-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 15px 16px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+        }
+        .vector-card.card-c { border-left: 4px solid var(--accent-cyan); }
+        .vector-card.card-i { border-left: 4px solid var(--accent-yellow); }
+        .vector-card.card-r { border-left: 4px solid var(--accent-green); }
+        .vector-tag {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 4px;
+            display: inline-block;
+        }
+        .vector-title {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+        .vector-desc {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+        .vector-meta {
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            font-size: 11px;
+        }
+        .vector-meta span b { color: #fff; }
+        .citation-strip {
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 11px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            line-height: 1.5;
+        }
         .footer-note { text-align: center; font-size: 11px; color: var(--text-muted); padding: 16px 0; }
     </style>
 </head>
@@ -397,10 +567,13 @@
 
     <!-- 2. KPI RIBBON -->
     <div class="kpi-grid">
-        <div class="kpi-card">
-            <div class="kpi-label">Índice Geral ES-CRISIS C-I-R</div>
+        <div class="kpi-card" style="cursor:pointer;" onclick="expandAndScrollToScience()" title="Clique para consultar a Fundamentação Científica (Harvard / U. Chicago) e a Fórmula Mestra">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div class="kpi-label">Índice Geral ES-CRISIS C-I-R</div>
+                <span style="font-size:9.5px; color:var(--accent-cyan); font-weight:800; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.25); padding:2px 7px; border-radius:4px;">🏛️ HARVARD &amp; CHICAGO</span>
+            </div>
             <div class="kpi-value" id="kpiEsScore">--</div>
-            <div class="kpi-sub">((C + I + R) + MIN(C,I,R)) / 4</div>
+            <div class="kpi-sub" style="color:var(--accent-cyan); font-weight:700;">Fórmula Mestra: ((C + I + R) + MIN(C,I,R)) / 4 ▾</div>
             <div class="triad-box">
                 <div class="triad-item"><span style="color:var(--accent-cyan);">Controle (C)</span><b id="kpiScoreC">--</b></div>
                 <div class="triad-item"><span style="color:var(--accent-yellow);">Intenção (I)</span><b id="kpiScoreI">--</b></div>
@@ -435,6 +608,98 @@
         </div>
     </div>
 
+    <!-- 2.5 FUNDAMENTAÇÃO CIENTÍFICA & FÓRMULA MESTRA (HARVARD / U. CHICAGO & TRÍADE C-I-R) -->
+    <div class="science-panel" id="panelScience">
+        <div class="science-header" onclick="toggleSciencePanel()">
+            <div class="science-title">
+                <h2>🏛️ Fundamentação Científica &amp; Fórmula Mestra: <span>Hardiness Framework (Harvard &amp; U. Chicago)</span></h2>
+                <span class="badge-science">Kobasa &amp; Maddi (1982)</span>
+                <span class="badge-science" style="color:var(--accent-purple); border-color:rgba(192,132,252,0.3); background:rgba(192,132,252,0.1);">Regra do MIN(C, I, R)</span>
+            </div>
+            <div class="toggle-icon" id="btnToggleScience">
+                <span id="txtToggleScience">Recolher Fundamentação</span> ▾
+            </div>
+        </div>
+
+        <div class="science-body" id="bodyScience">
+            <!-- LINHA 1: A FÓRMULA MESTRA & ARMADILHA DA MÉDIA ARITMÉTICA -->
+            <div class="formula-hero">
+                <div class="formula-box">
+                    <div style="font-size:11px; text-transform:uppercase; font-weight:800; color:var(--text-muted); letter-spacing:0.5px;">Fórmula Mestra de Prontidão C-Suite</div>
+                    <div class="formula-math">ES-CRISIS = [ (C + I + R) + MIN(C, I, R) ] / 4</div>
+                    <div style="font-size:10.5px; color:var(--text-muted); margin-top:4px;">Ponderação de Vulnerabilidade Máxima &amp; Soberania sob Estresse</div>
+                </div>
+
+                <div>
+                    <h3 style="font-size:13px; color:#fff; font-weight:800; margin-bottom:6px; display:flex; align-items:center; gap:6px;">
+                        ⚠️ Por que a Média Aritmética Tradicional é uma Armadilha para o Conselho?
+                    </h3>
+                    <p style="font-size:11.5px; color:var(--text-muted); line-height:1.45; margin-bottom:8px;">
+                        Se um executivo apresentar <b style="color:var(--accent-yellow);">Intencionalidade I = 5.0</b> (visão lógica exemplar) e <b style="color:var(--accent-green);">Resiliência R = 4.8</b> (vigor físico estável), mas seu <b style="color:var(--accent-red);">Controle Inibitório desabar para C = 1.2</b> (fúria límbica / impulsividade em 3 erros de veto), a média aritmética simples seria <b>(5.0 + 4.8 + 1.2) / 3 = 3.66</b> (Selo Verde / Aprovado). O Conselho autorizaria um líder sob sequestro da amígdala a assinar distratos críticos ou fechar fusões hostis.
+                    </p>
+                    <div style="background:rgba(248,113,113,0.1); border-left:3px solid var(--accent-red); padding:8px 12px; border-radius:6px; font-size:11px; color:#fecaca; line-height:1.45;">
+                        🛡️ <b>A Blindagem pelo Elo Mais Fraco:</b> Pela Fórmula Mestra do ES-CRISIS, o cálculo incorpora a trava de vulnerabilidade:<br>
+                        <code>[(5.0 + 4.8 + 1.2) + 1.2] / 4 = <b>3.05</b> (Alerta Amarelo com Trava de Governança no Vetor C)</code>.<br>
+                        Em situação de crise severa, um conselho ou diretoria executiva é tão forte quanto o seu vetor mais vulnerável.
+                    </div>
+                </div>
+            </div>
+
+            <!-- LINHA 2: OS 3 VETORES BIOLÓGICOS ORTOGONAIS (C - I - R) -->
+            <div class="vectors-grid">
+                <!-- VETOR C -->
+                <div class="vector-card card-c">
+                    <span class="vector-tag" style="color:var(--accent-cyan);">Vetor C • Neurobiologia Pré-Frontal</span>
+                    <div class="vector-title">Controle Inibitório (DLPFC / Free Won't de Libet)</div>
+                    <div class="vector-desc">
+                        Avalia a integridade do freio neural do Córtex Pré-Frontal Dorsolateral contra o sequestro límbico da amígdala. Mede o poder de veto consciente sobre reações automáticas e impulsos agressivos.
+                    </div>
+                    <div class="vector-meta">
+                        <span>🎯 <b>Na Telemetria:</b> Contenção aos estímulos vermelhos (No-Go) e estabilidade de foco motor (PVT Jitter).</span>
+                        <span>🏛️ <b>Na Mesa de Crise:</b> Evita agressões verbais em audiências, concessões sob coação e assinaturas intempestivas de distratos.</span>
+                    </div>
+                </div>
+
+                <!-- VETOR I -->
+                <div class="vector-card card-i">
+                    <span class="vector-tag" style="color:var(--accent-yellow);">Vetor I • Discriminação &amp; Agilidade</span>
+                    <div class="vector-title">Intencionalidade &amp; Clareza Decisória</div>
+                    <div class="vector-desc">
+                        Mede a velocidade de discriminação neural e a manutenção do foco cirúrgico na tese central da crise, blindando a mente contra dispersões periféricas e sobrecarga de ruídos.
+                    </div>
+                    <div class="vector-meta">
+                        <span>🎯 <b>Na Telemetria:</b> Latência basal em milissegundos (avgRt) em resposta aos estímulos verdes (Go).</span>
+                        <span>🏛️ <b>Na Mesa de Crise:</b> Previne o estol cognitivo e impede reuniões paralisadas em debates circulares estéreis.</span>
+                    </div>
+                </div>
+
+                <!-- VETOR R -->
+                <div class="vector-card card-r">
+                    <span class="vector-tag" style="color:var(--accent-green);">Vetor R • Fisiologia Autonômica</span>
+                    <div class="vector-title">Resiliência Bioenergética (Nervo Vago NC X)</div>
+                    <div class="vector-desc">
+                        Avalia a capacidade de sustentação do tônus parassimpático e reserva somática sob estresse continuado, impedindo a exaustão física e a queda da autoridade executiva.
+                    </div>
+                    <div class="vector-meta">
+                        <span>🎯 <b>Na Telemetria:</b> Bioacústica vocal de 7s (DSP de micro-oscilações laríngeas, Jitter, Shimmer e VSI).</span>
+                        <span>🏛️ <b>Na Mesa de Crise:</b> Evita colapso pressórico, tremores na fala, fadiga extrema e esgotamento perante o Conselho.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LINHA 3: EMBASAMENTO CIENTÍFICO HARVARD & U. CHICAGO -->
+            <div class="citation-strip">
+                <div>
+                    <b>🏛️ Pesquisa de Hardiness (Harvard &amp; Universidade de Chicago — Kobasa &amp; Maddi, 1982):</b>
+                    Estudo longitudinal de 12 anos com executivos sob a desregulamentação da AT&amp;T que provou empiricamente que a resiliência sob crise decorre da tríade de Controle, Comprometimento e Desafio. O ES-CRISIS digitalizou e traduziu esse modelo clássico em biomarcadores objetivos (Controle Inibitório, Intencionalidade e Resiliência Vagal), eliminando a subjetividade de questionários autodeclarados.
+                </div>
+                <div style="color:var(--accent-cyan); font-weight:700; white-space:nowrap;">
+                    ✓ Tecnologia Registrada ExcelSilience Human OS
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- 3. NAVEGAÇÃO EM ABAS -->
     <div class="nav-tabs">
         <button class="tab-btn active" onclick="switchTab('tabCockpit')">👑 Cockpit C-Suite &amp; Diretorias</button>
@@ -442,6 +707,7 @@
         <button class="tab-btn" onclick="switchTab('tabTendencia')">📈 Tendência Temporal &amp; Curva de Fadiga</button>
         <button class="tab-btn" onclick="switchTab('tab360')">🧭 Matriz 360° Anti-Conluio (Aristóteles)</button>
         <button class="tab-btn" onclick="switchTab('tabEasy')">🧠 Hub E.A.S.Y. &amp; Planos 5W2H</button>
+        <button class="tab-btn" onclick="switchTab('tabDemoEasy')">🧠 Demonstração: IA Framework E.A.S.Y.</button>
         <button class="tab-btn" onclick="switchTab('tabRelatorios')">📄 Central de Relatórios &amp; Laudos Conselho</button>
         <button class="tab-btn" onclick="switchTab('tabLinks')">⚙️ Links, QR Code &amp; Disparador WhatsApp</button>
     </div>
@@ -486,7 +752,6 @@
                         <tr>
                             <th>Data / Hora</th>
                             <th>Empresa</th>
-                            <th>Foto CEO (30d)</th>
                             <th>Executivo (Líder)</th>
                             <th>Diretoria / Área</th>
                             <th>Contexto Decisório</th>
@@ -501,7 +766,7 @@
                         </tr>
                     </thead>
                     <tbody id="tblCheckinsBody">
-                        <tr><td colspan="14" style="text-align:center; color:var(--text-muted); padding:20px;">Carregando telemetria executiva...</td></tr>
+                        <tr><td colspan="13" style="text-align:center; color:var(--text-muted); padding:20px;">Carregando telemetria executiva...</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -602,7 +867,458 @@
         </div>
     </div>
 
-    <!-- ABA 6: CENTRAL DE RELATÓRIOS & LAUDOS CONSELHO -->
+
+    <!-- ABA DEMONSTRAÇÃO: FRAMEWORK DE IA E.A.S.Y. (CAPÍTULO 11 & TOOL 1.2) -->
+    <div id="tabDemoEasy" class="tab-pane">
+        <div class="section-box" style="border: 1px solid var(--accent-cyan); box-shadow: 0 0 30px rgba(56, 189, 248, 0.15);">
+            <!-- HEADER DA ABA -->
+            <div class="section-header" style="flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+                <div>
+                    <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(56,189,248,0.12); border:1px solid var(--accent-cyan); padding:4px 12px; border-radius:20px; font-size:11px; font-weight:800; color:var(--accent-cyan); text-transform:uppercase; margin-bottom:8px;">
+                        <span>🧠 O Exoesqueleto Cognitivo de Governança (Capítulo 11 &amp; Tool 1.2)</span>
+                    </div>
+                    <h2 style="font-size:22px; color:#fff; display:flex; align-items:center; gap:10px;">
+                        🧪 Demonstração: O Framework de IA E.A.S.Y. (Da Coleta ao Algoritmo Antifrágil)
+                    </h2>
+                    <p style="font-size:12.5px; color:var(--text-muted); margin-top:4px; max-width:1050px; line-height:1.5;">
+                        Veja como a Inteligência Artificial processa o desabafo bruto do executivo capturado no formulário através do princípio da <b style="color:#fff;">Fricção Invertida</b> — forçando a liderança a sair do <b style="color:var(--accent-red);">Modo Pânico (Amígdala)</b> e entrar no <b style="color:var(--accent-green);">Modo Arquiteto (Córtex Pré-Frontal)</b> para gerar protocolos antifrágeis e planos 5W2H auditáveis.
+                    </p>
+                </div>
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                    <button class="btn-action btn-purple" onclick="applyDemoArchetype('ceo_limbic')">⚡ Demo Rápida (CEO em Fúria)</button>
+                    <button class="btn-action btn-green" onclick="switchTab('tabEasy')">📋 Ver Matriz Oficial 5W2H</button>
+                </div>
+            </div>
+
+            <!-- BANNER DE SESSÃO AUDITADA CARREGADA (QUANDO ACIONADO VIA TELEMETRIA) -->
+            <div id="boxActiveEvaluationBanner" style="display:none; background:linear-gradient(90deg, rgba(56,189,248,0.2) 0%, rgba(168,85,247,0.2) 100%); border:1px solid var(--accent-cyan); border-radius:12px; padding:12px 18px; margin-bottom:18px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                    <div>
+                        <div style="font-size:10.5px; font-weight:800; color:var(--accent-cyan); text-transform:uppercase; letter-spacing:0.5px;">
+                            🎯 Sessão Auditada Carregada no Motor E.A.S.Y.:
+                        </div>
+                        <div style="font-size:15px; font-weight:800; color:#fff; margin-top:2px;" id="txtEvalLeaderName">
+                            Líder Avaliado
+                        </div>
+                        <div style="font-size:11.5px; color:#cbd5e1; margin-top:2px;" id="txtEvalLeaderMeta">
+                            Detalhes do Teste
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn-action btn-green" onclick="printActionPlanPDF()" style="padding:7px 12px; font-size:11.5px; font-weight:700;">📑 Gerar PDF do Plano 5W2H</button>
+                        <button class="btn-action btn-secondary" onclick="document.getElementById('boxActiveEvaluationBanner').style.display='none'" style="padding:7px 10px; font-size:11.5px;">Fechar Banner</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ARQUITETURA DE DADOS DO SISTEMA E.A.S.Y. -->
+            <div style="background:#070b14; border:1px solid rgba(56,189,248,0.25); border-radius:12px; padding:14px 18px; margin-bottom:20px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+                    <span style="font-size:11px; font-weight:800; color:var(--accent-cyan); text-transform:uppercase; letter-spacing:0.5px;">
+                        📐 Pipeline da Arquitetura de Software ExcelSilience E.A.S.Y.
+                    </span>
+                    <span style="font-size:11px; color:#94a3b8; font-family:monospace;">
+                        Premissa: A IA não substitui o julgamento humano; atua como exoesqueleto cognitivo.
+                    </span>
+                </div>
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:10px; text-align:center;">
+                    <div style="background:#0d1527; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.06);">
+                        <div style="font-size:10px; color:var(--text-muted); text-transform:uppercase; font-weight:700;">1. Entrada (Front-end)</div>
+                        <div style="font-size:13px; font-weight:800; color:#fff; margin-top:2px;">Google Forms / App</div>
+                        <div style="font-size:10.5px; color:#cbd5e1; margin-top:2px;">Fricção Invertida: desabafo + 4 perguntas</div>
+                    </div>
+                    <div style="background:#0d1527; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.06);">
+                        <div style="font-size:10px; color:var(--text-muted); text-transform:uppercase; font-weight:700;">2. Ingestão &amp; Banco</div>
+                        <div style="font-size:13px; font-weight:800; color:#fff; margin-top:2px;">Sheets / Supabase BD</div>
+                        <div style="font-size:10.5px; color:#cbd5e1; margin-top:2px;">Triangulação com Telemetria C-I-R</div>
+                    </div>
+                    <div style="background:#0d1527; padding:10px; border-radius:8px; border:1px solid var(--accent-cyan);">
+                        <div style="font-size:10px; color:var(--accent-cyan); text-transform:uppercase; font-weight:800;">3. Motor de Inteligência</div>
+                        <div style="font-size:13px; font-weight:800; color:#fff; margin-top:2px;">IA Framework E.A.S.Y.</div>
+                        <div style="font-size:10.5px; color:var(--accent-cyan); margin-top:2px;">Capítulo 11 &amp; Tool 1.2 (4 Fases)</div>
+                    </div>
+                    <div style="background:#0d1527; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.06);">
+                        <div style="font-size:10px; color:var(--text-muted); text-transform:uppercase; font-weight:700;">4. Saída Executiva</div>
+                        <div style="font-size:13px; font-weight:800; color:#fff; margin-top:2px;">Laudo PDF &amp; Matriz 5W2H</div>
+                        <div style="font-size:10.5px; color:#cbd5e1; margin-top:2px;">Sprint 7 dias + Feedback Loop</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 1: ARQUÉTIPOS DO FORMULÁRIO GOOGLE & SLIDERS C-I-R -->
+            <div style="background:var(--panel-card); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:20px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                    <div>
+                        <h3 style="font-size:14px; color:#fff; font-weight:800; text-transform:uppercase; letter-spacing:0.5px;">
+                            1. Selecione um Caso Real de Formulário ou Ajuste a Telemetria
+                        </h3>
+                        <p style="font-size:11.5px; color:var(--text-muted);">
+                            Veja as respostas reais fornecidas por executivos sob crise aguda e como o algoritmo da IA processa cada caso:
+                        </p>
+                    </div>
+                    <span style="font-size:11px; background:#1e293b; color:var(--accent-cyan); padding:4px 10px; border-radius:6px; border:1px solid var(--border);">
+                        ⚙️ Telemetria Biológica + Entradas de Texto
+                    </span>
+                </div>
+
+                <!-- CARDS DE ARQUÉTIPOS -->
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:12px; margin-bottom:20px;">
+                    <div onclick="applyDemoArchetype('ceo_limbic')" class="archetype-card" id="cardArchLimbic" style="cursor:pointer; background:rgba(248, 113, 113, 0.08); border:1px solid rgba(248, 113, 113, 0.3); border-radius:10px; padding:12px; transition:all 0.2s;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                            <span style="font-size:11px; font-weight:800; color:var(--accent-red);">🔴 CASO 1: M&amp;A HOSTIL</span>
+                            <span style="font-size:10px; background:rgba(248,113,113,0.2); color:#fca5a5; padding:2px 6px; border-radius:4px; font-weight:700;">Trava no Vetor C</span>
+                        </div>
+                        <div style="font-size:13px; font-weight:800; color:#fff;">CEO em Fúria Límbica</div>
+                        <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">Cláusula Abusiva / Agressão Iminente</div>
+                        <div style="font-size:10.5px; color:#cbd5e1; margin-top:6px; font-family:monospace;">Biometria: C:1.2 | I:4.9 | R:4.6</div>
+                    </div>
+
+                    <div onclick="applyDemoArchetype('cfo_stall')" class="archetype-card" id="cardArchStall" style="cursor:pointer; background:rgba(251, 191, 36, 0.08); border:1px solid rgba(251, 191, 36, 0.3); border-radius:10px; padding:12px; transition:all 0.2s;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                            <span style="font-size:11px; font-weight:800; color:var(--accent-yellow);">🟡 CASO 2: ROLAGEM DE DÍVIDA</span>
+                            <span style="font-size:10px; background:rgba(251,191,36,0.2); color:#fde68a; padding:2px 6px; border-radius:4px; font-weight:700;">Trava no Vetor I</span>
+                        </div>
+                        <div style="font-size:13px; font-weight:800; color:#fff;">CFO em Estol Cognitivo</div>
+                        <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">Rollover Travado / 40 Planilhas Abertas</div>
+                        <div style="font-size:10.5px; color:#cbd5e1; margin-top:6px; font-family:monospace;">Biometria: C:4.6 | I:1.3 | R:3.9</div>
+                    </div>
+
+                    <div onclick="applyDemoArchetype('coo_burnout')" class="archetype-card" id="cardArchBurnout" style="cursor:pointer; background:rgba(249, 115, 22, 0.08); border:1px solid rgba(249, 115, 22, 0.3); border-radius:10px; padding:12px; transition:all 0.2s;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                            <span style="font-size:11px; font-weight:800; color:#fb923c;">🟠 CASO 3: PARADA DE FÁBRICA</span>
+                            <span style="font-size:10px; background:rgba(249,115,22,0.2); color:#fed7aa; padding:2px 6px; border-radius:4px; font-weight:700;">Trava no Vetor R</span>
+                        </div>
+                        <div style="font-size:13px; font-weight:800; color:#fff;">COO em Exaustão Somática</div>
+                        <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">Pane Fornecedor / 2 Noites Sem Dormir</div>
+                        <div style="font-size:10.5px; color:#cbd5e1; margin-top:6px; font-family:monospace;">Biometria: C:4.3 | I:4.1 | R:1.1</div>
+                    </div>
+
+                    <div onclick="applyDemoArchetype('leader_antifragile')" class="archetype-card" id="cardArchAntifragile" style="cursor:pointer; background:rgba(52, 211, 153, 0.08); border:1px solid rgba(52, 211, 153, 0.3); border-radius:10px; padding:12px; transition:all 0.2s;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                            <span style="font-size:11px; font-weight:800; color:var(--accent-green);">🟢 CASO 4: VIRADA ESTRATÉGICA</span>
+                            <span style="font-size:10px; background:rgba(52,211,153,0.2); color:#a7f3d0; padding:2px 6px; border-radius:4px; font-weight:700;">Antifrágil</span>
+                        </div>
+                        <div style="font-size:13px; font-weight:800; color:#fff;">Líder Antifrágil &amp; Soberano</div>
+                        <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">Choque de IA no Mercado / Piloto 7 Dias</div>
+                        <div style="font-size:10.5px; color:#cbd5e1; margin-top:6px; font-family:monospace;">Biometria: C:4.8 | I:4.7 | R:4.9</div>
+                    </div>
+                </div>
+
+                <!-- FORMULÁRIO DE ENTRADA DO EXECUTIVO (A FRICÇÃO INVERTIDA) -->
+                <div style="background:#070b14; border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <span style="font-size:12px; font-weight:800; color:#fff; display:flex; align-items:center; gap:6px;">
+                            📝 O Que o Executivo Digitou no Google Forms (Modo Pânico / Amígdala)
+                        </span>
+                        <span style="font-size:10px; background:rgba(248,113,113,0.15); color:#fca5a5; padding:2px 8px; border-radius:4px; font-weight:700;">
+                            Ponto de Partida Bruto
+                        </span>
+                    </div>
+                    <div id="demoFormConfession" style="font-size:12px; color:#e2e8f0; font-style:italic; background:#0d1527; padding:12px 14px; border-radius:8px; border-left:3px solid var(--accent-red); line-height:1.5;">
+                        "Eles estão nos chantageando na mesa de M&amp;A! Mudaram a cláusula de indenidade sem aviso prévio. Vou romper tudo amanhã e processar a diretoria inteira..."
+                    </div>
+                </div>
+
+                <!-- TELEMETRIA BIOLÓGICA (SLIDERS C-I-R) & FÓRMULA MESTRA -->
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:14px; background:#0a0f1d; padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.05);">
+                    <!-- SLIDER C -->
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                            <label style="font-size:11.5px; font-weight:800; color:var(--accent-cyan);">🛑 Vetor C (DLPFC / Veto)</label>
+                            <span id="demoValC" style="font-size:13px; font-weight:900; color:#fff; background:#1e293b; padding:1px 7px; border-radius:5px; border:1px solid var(--border);">1.2</span>
+                        </div>
+                        <input type="range" id="demoSliderC" min="1.0" max="5.0" step="0.1" value="1.2" oninput="updateDemoFromSliders()" style="width:100%; accent-color:var(--accent-cyan); cursor:pointer;">
+                        <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--text-muted); margin-top:2px;">
+                            <span>1.0 (Sequestro)</span>
+                            <span id="demoStatusC" style="color:var(--accent-red); font-weight:700;">Falha de Veto</span>
+                            <span>5.0 (Veto Pleno)</span>
+                        </div>
+                    </div>
+
+                    <!-- SLIDER I -->
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                            <label style="font-size:11.5px; font-weight:800; color:var(--accent-purple);">🎯 Vetor I (Latência &amp; Foco)</label>
+                            <span id="demoValI" style="font-size:13px; font-weight:900; color:#fff; background:#1e293b; padding:1px 7px; border-radius:5px; border:1px solid var(--border);">4.9</span>
+                        </div>
+                        <input type="range" id="demoSliderI" min="1.0" max="5.0" step="0.1" value="4.9" oninput="updateDemoFromSliders()" style="width:100%; accent-color:var(--accent-purple); cursor:pointer;">
+                        <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--text-muted); margin-top:2px;">
+                            <span>1.0 (Estol)</span>
+                            <span id="demoStatusI" style="color:var(--accent-green); font-weight:700;">Foco Cirúrgico</span>
+                            <span>5.0 (&lt;250ms)</span>
+                        </div>
+                    </div>
+
+                    <!-- SLIDER R -->
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                            <label style="font-size:11.5px; font-weight:800; color:var(--accent-green);">🫀 Vetor R (Nervo Vago)</label>
+                            <span id="demoValR" style="font-size:13px; font-weight:900; color:#fff; background:#1e293b; padding:1px 7px; border-radius:5px; border:1px solid var(--border);">4.6</span>
+                        </div>
+                        <input type="range" id="demoSliderR" min="1.0" max="5.0" step="0.1" value="4.6" oninput="updateDemoFromSliders()" style="width:100%; accent-color:var(--accent-green); cursor:pointer;">
+                        <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--text-muted); margin-top:2px;">
+                            <span>1.0 (Colapso)</span>
+                            <span id="demoStatusR" style="color:var(--accent-green); font-weight:700;">Alta Reserva</span>
+                            <span>5.0 (Bioacústica OK)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOX FÓRMULA MESTRA ES-CRISIS -->
+                <div style="background:#070b14; border:1px solid var(--border); border-radius:10px; padding:10px 14px; margin-top:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                    <div>
+                        <span style="font-size:10px; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Auditoria da Fórmula Mestra:</span>
+                        <div style="font-size:13px; font-weight:900; color:#fff; font-family:monospace;">
+                            ES = [ (C + I + R) + <span style="color:var(--accent-yellow); text-decoration:underline;">MIN(C,I,R)</span> ] / 4
+                        </div>
+                    </div>
+                    <div id="demoFormulaMath" style="font-size:12.5px; color:var(--accent-cyan); font-weight:800; font-family:monospace;">
+                        [ (1.2 + 4.9 + 4.6) + 1.2 ] / 4 = 2.98 (Elo: Vetor C)
+                    </div>
+                    <div style="display:flex; gap:12px; align-items:center;">
+                        <div style="text-align:right;">
+                            <span style="font-size:9.5px; color:var(--text-muted); text-transform:uppercase;">Média Comum:</span>
+                            <div id="demoSimpleAvg" style="font-size:14px; font-weight:800; color:#94a3b8;">3.57</div>
+                        </div>
+                        <div style="text-align:right;">
+                            <span style="font-size:9.5px; color:var(--text-muted); text-transform:uppercase;">ES-CRISIS:</span>
+                            <div id="demoEsCrisisScore" style="font-size:16px; font-weight:900; color:var(--accent-cyan);">2.98</div>
+                        </div>
+                        <span id="demoEsCrisisBadge" style="font-size:10px; padding:3px 8px; border-radius:4px; font-weight:800; background:rgba(248,113,113,0.15); color:var(--accent-red);">
+                            Trava Ativada!
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 2: COMO A IA PROCESSA AS 4 FASES DO FRAMEWORK E.A.S.Y. -->
+            <div style="background:var(--panel-card); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:20px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                    <div>
+                        <h3 style="font-size:15px; color:#fff; font-weight:800; text-transform:uppercase; letter-spacing:0.5px;">
+                            2. O Motor da IA em Ação: As 4 Fases do Framework E.A.S.Y.
+                        </h3>
+                        <p style="font-size:11.5px; color:var(--text-muted);">
+                            Veja a execução exata do System Prompt do livro que desativa a amígdala e constrói a resposta antifrágil:
+                        </p>
+                    </div>
+                    <span style="font-size:11px; background:rgba(56,189,248,0.12); color:var(--accent-cyan); padding:4px 10px; border-radius:6px; border:1px solid var(--accent-cyan); font-weight:700;">
+                        Tool 1.2 — O Protocolo Oficial
+                    </span>
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:16px;">
+                    <!-- FASE 1: EXAMINE -->
+                    <div style="background:#070b14; border:1px solid rgba(56,189,248,0.3); border-radius:10px; padding:14px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                            <span style="font-size:12px; font-weight:800; color:var(--accent-cyan); text-transform:uppercase;">
+                                1️⃣ FASE E — EXAMINE: A Tabela de Descontaminação Cognitiva
+                            </span>
+                            <span style="font-size:10px; background:#1e293b; color:#cbd5e1; padding:2px 8px; border-radius:4px; font-weight:700;">
+                                Regra: Nunca responder em texto corrido
+                            </span>
+                        </div>
+                        <p style="font-size:11px; color:var(--text-muted); margin-bottom:10px;">
+                            A IA isola cirurgicamente a narrativa de pânico gerada pela amígdala do fato concreto auditável, provocando o "Choque de Realidade":
+                        </p>
+
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                            <div style="background:rgba(248,113,113,0.06); border:1px solid rgba(248,113,113,0.25); border-radius:8px; padding:10px;">
+                                <div style="font-size:10.5px; font-weight:800; color:var(--accent-red); text-transform:uppercase; margin-bottom:4px;">
+                                    Coluna A: A História / O Viés Emocional (Amígdala)
+                                </div>
+                                <div id="demoEasyExamineStory" style="font-size:11.5px; color:#fca5a5; line-height:1.4;">
+                                    "Eles estão nos chantageando para nos quebrar na última hora. É um golpe na nossa honra."
+                                </div>
+                            </div>
+                            <div style="background:rgba(52,211,153,0.06); border:1px solid rgba(52,211,153,0.25); border-radius:8px; padding:10px;">
+                                <div style="font-size:10.5px; font-weight:800; color:var(--accent-green); text-transform:uppercase; margin-bottom:4px;">
+                                    Coluna B: O Fato Nú e Cru Auditável (Córtex)
+                                </div>
+                                <div id="demoEasyExamineFact" style="font-size:11.5px; color:#a7f3d0; line-height:1.4;">
+                                    "Contraparte submeteu aditivo com cláusula de indenidade de 20% sem cap, comum em 14% de rodadas de estresse."
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FASE 2: ADAPT -->
+                    <div style="background:#070b14; border:1px solid rgba(168,85,247,0.3); border-radius:10px; padding:14px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                            <span style="font-size:12px; font-weight:800; color:var(--accent-purple); text-transform:uppercase;">
+                                2️⃣ FASE A — ADAPT: A Regra da Via Negativa (Conselho do Caos &amp; 7 Dias)
+                            </span>
+                            <span style="font-size:10px; background:#1e293b; color:#cbd5e1; padding:2px 8px; border-radius:4px; font-weight:700;">
+                                Regra: Inovação por Subtração (Taleb)
+                            </span>
+                        </div>
+                        <p style="font-size:11px; color:var(--text-muted); margin-bottom:10px;">
+                            A IA atua como o "Conselho do Caos": audita a demanda inflada de recursos/tempo do executivo e corta o excesso para forçar um teste ágil:
+                        </p>
+
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                            <div style="background:#0d1527; border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:10px;">
+                                <div style="font-size:10.5px; font-weight:800; color:#94a3b8; text-transform:uppercase; margin-bottom:4px;">
+                                    Pedido Inflado do Executivo (Frágil)
+                                </div>
+                                <div id="demoEasyAdaptDemand" style="font-size:11.5px; color:#cbd5e1; line-height:1.4;">
+                                    Contratar banca de litígio (R$ 600k), 60 dias de disputa e declarações públicas na imprensa.
+                                </div>
+                            </div>
+                            <div style="background:rgba(168,85,247,0.08); border:1px solid rgba(168,85,247,0.3); border-radius:8px; padding:10px;">
+                                <div style="font-size:10.5px; font-weight:800; color:#d8b4fe; text-transform:uppercase; margin-bottom:4px;">
+                                    Corte da Via Negativa &amp; Teste de 7 Dias (Antifrágil)
+                                </div>
+                                <div id="demoEasyAdaptCut" style="font-size:11.5px; color:#f3e8ff; line-height:1.4;">
+                                    Cortar litígio público e verba de R$ 600k. Focar em contraproposta de teto de cap em 5% com prazo irrevogável de 7 dias.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FASE 3: SYSTEMATIZE -->
+                    <div style="background:#070b14; border:1px solid rgba(52,211,153,0.3); border-radius:10px; padding:14px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                            <span style="font-size:12px; font-weight:800; color:var(--accent-green); text-transform:uppercase;">
+                                3️⃣ FASE S — SYSTEMATIZE: O Teste de Qualidade (Quality Check da Tool 1.2)
+                            </span>
+                            <span style="font-size:10px; background:#1e293b; color:#cbd5e1; padding:2px 8px; border-radius:4px; font-weight:700;">
+                                Regra: "Uma ideia é frágil, um sistema é robusto"
+                            </span>
+                        </div>
+                        <p style="font-size:11px; color:var(--text-muted); margin-bottom:10px;">
+                            A IA submete o procedimento desenhado a duas perguntas eliminatórias antes de homologar o sistema:
+                        </p>
+
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                            <div style="background:#0d1527; border:1px solid rgba(255,255,255,0.06); border-radius:8px; padding:10px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                                    <span style="font-size:10.5px; font-weight:800; color:var(--accent-green); text-transform:uppercase;">
+                                        Quality Check 1: Ensinável em &lt; 1 Hora?
+                                    </span>
+                                    <span id="demoEasyCheck1Badge" style="font-size:9.5px; background:rgba(52,211,153,0.2); color:#a7f3d0; padding:1px 6px; border-radius:3px; font-weight:800;">
+                                        ✅ APROVADO
+                                    </span>
+                                </div>
+                                <div id="demoEasyCheck1Desc" style="font-size:11px; color:#cbd5e1; line-height:1.4;">
+                                    Checklist padronizado de 1 página contendo as 3 cláusulas limites aceitáveis para a transação.
+                                </div>
+                            </div>
+                            <div style="background:#0d1527; border:1px solid rgba(255,255,255,0.06); border-radius:8px; padding:10px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                                    <span style="font-size:10.5px; font-weight:800; color:var(--accent-green); text-transform:uppercase;">
+                                        Quality Check 2: Definition of Done (DoD)
+                                    </span>
+                                    <span id="demoEasyCheck2Badge" style="font-size:9.5px; background:rgba(52,211,153,0.2); color:#a7f3d0; padding:1px 6px; border-radius:3px; font-weight:800;">
+                                        ✅ APROVADO
+                                    </span>
+                                </div>
+                                <div id="demoEasyCheck2Desc" style="font-size:11px; color:#cbd5e1; line-height:1.4;">
+                                    Aditivo protocolado com rubrica do Lead Director e aceite por escrito dos credores.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FASE 4: YARDSTICK -->
+                    <div style="background:#070b14; border:1px solid rgba(251,191,36,0.3); border-radius:10px; padding:14px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                            <span style="font-size:12px; font-weight:800; color:var(--accent-yellow); text-transform:uppercase;">
+                                4️⃣ FASE Y — YARDSTICK: O Filtro de Métricas de Vaidade &amp; Antifragilidade
+                            </span>
+                            <span style="font-size:10px; background:#1e293b; color:#cbd5e1; padding:2px 8px; border-radius:4px; font-weight:700;">
+                                Regra: Medir Lucro com a Desordem
+                            </span>
+                        </div>
+                        <p style="font-size:11px; color:var(--text-muted); margin-bottom:10px;">
+                            Empresas frágeis medem esforço e reuniões; a IA barra métricas de vaidade e prescreve métricas de transformação real:
+                        </p>
+
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                            <div style="background:rgba(248,113,113,0.06); border:1px solid rgba(248,113,113,0.25); border-radius:8px; padding:10px;">
+                                <div style="font-size:10.5px; font-weight:800; color:var(--accent-red); text-transform:uppercase; margin-bottom:4px;">
+                                    ❌ Métrica de Vaidade Barrada pela IA
+                                </div>
+                                <div id="demoEasyVanityMetric" style="font-size:11.5px; color:#fca5a5; line-height:1.4;">
+                                    "Horas extras da equipe jurídica e reuniões diárias de alinhamento com a diretoria."
+                                </div>
+                            </div>
+                            <div style="background:rgba(251,191,36,0.08); border:1px solid rgba(251,191,36,0.3); border-radius:8px; padding:10px;">
+                                <div style="font-size:10.5px; font-weight:800; color:var(--accent-yellow); text-transform:uppercase; margin-bottom:4px;">
+                                    ✅ Métrica Antifrágil Prescrita (AFI / Antifragility)
+                                </div>
+                                <div id="demoEasyAntifragileMetric" style="font-size:11.5px; color:#fef08a; line-height:1.4;">
+                                    AFI (Delta de Valuation Preservado / Custo de Transação) + Cap máximo de indenidade mantido em 5%.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 3: FEEDBACK LOOP DE 7 DIAS (TOOL 1.2) & MATRIZ 5W2H -->
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:16px;">
+                <!-- O CALL-TO-ACTION / FEEDBACK LOOP DA TOOL 1.2 -->
+                <div style="background:var(--panel-card); border:1px solid var(--border); border-radius:14px; padding:18px;">
+                    <div style="font-size:11px; font-weight:800; color:var(--accent-purple); text-transform:uppercase; margin-bottom:6px;">
+                        🔄 O Fechamento da Tool 1.2: Feedback Loop de 7 Dias
+                    </div>
+                    <p style="font-size:11.5px; color:var(--text-muted); margin-bottom:12px;">
+                        Ao final do sprint de 7 dias, o relatório gerado pela IA obriga o executivo a responder a 3 perguntas de governança:
+                    </p>
+
+                    <div style="display:flex; flex-direction:column; gap:8px;">
+                        <div style="background:#070b14; padding:8px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.05);">
+                            <span style="font-size:11px; font-weight:800; color:var(--accent-cyan); display:block;">1. Qual foi o meu ponto cego?</span>
+                            <span id="demoEasyBlindSpot" style="font-size:11px; color:#cbd5e1;">Achar que a contraparte estava blefando, quando era apenas protocolo padrão de estresse.</span>
+                        </div>
+                        <div style="background:#070b14; padding:8px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.05);">
+                            <span style="font-size:11px; font-weight:800; color:var(--accent-purple); display:block;">2. Qual foi o ROI da adaptação?</span>
+                            <span id="demoEasyRoiAdapt" style="font-size:11px; color:#cbd5e1;">Economia de R$ 600k em litígio e fechamento do deal com teto de risco blindado em 5%.</span>
+                        </div>
+                        <div style="background:#070b14; padding:8px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.05);">
+                            <span style="font-size:11px; font-weight:800; color:var(--accent-green); display:block;">3. Como automatizo esse sistema?</span>
+                            <span id="demoEasyAutomation" style="font-size:11px; color:#cbd5e1;">Inclusão mandatória do checklist da Tool 1.2 em todo aditivo contratual acima de R$ 5M.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MATRIZ 5W2H CONSOLIDADA & INJEÇÃO NO HUB -->
+                <div style="background:var(--panel-card); border:1px solid var(--border); border-radius:14px; padding:18px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <div>
+                            <span id="demoActionBadge" style="font-size:10px; font-weight:800; color:var(--accent-cyan); background:rgba(56,189,248,0.12); padding:2px 8px; border-radius:4px; text-transform:uppercase;">
+                                PROTOCOLO CIR-C1: SALVAGUARDA DE VETO
+                            </span>
+                            <h4 id="demoActionTitle" style="font-size:13.5px; font-weight:800; color:#fff; margin-top:4px;">
+                                Moratória de Assinatura (48h) &amp; Co-piloto de Governança
+                            </h4>
+                        </div>
+                        <span id="demoActionPriority" style="font-size:11px; color:var(--accent-red); font-weight:800;">🔴 P1 - Imediato</span>
+                    </div>
+
+                    <div style="display:flex; flex-direction:column; gap:6px; font-size:11px; margin-bottom:12px;">
+                        <div><b style="color:var(--accent-cyan);">WHAT:</b> <span id="demoActionWhat" style="color:#cbd5e1;">Suspender assinaturas individuais e instituir co-piloto para vetar deliberações intempestivas.</span></div>
+                        <div><b style="color:var(--accent-cyan);">WHY:</b> <span id="demoActionWhy" style="color:#cbd5e1;">Vetor C em 1.2 reflete fadiga aguda do DLPFC. Risco de decisões precipitadas sob emoção.</span></div>
+                        <div><b style="color:var(--accent-cyan);">WHO:</b> <span id="demoActionWho" style="color:#cbd5e1;">Presidente do Conselho de Administração + Co-piloto</span></div>
+                        <div><b style="color:var(--accent-cyan);">WHEN:</b> <span id="demoActionWhen" style="color:#cbd5e1;">Imediato — Vigência de 48 horas até reavaliação biométrica</span></div>
+                        <div><b style="color:var(--accent-cyan);">HOW:</b> <span id="demoActionHow" style="color:#cbd5e1;">Afastar o executivo de reuniões hostis e canalizar negociação via contraproposta técnica.</span></div>
+                        <div><b style="color:var(--accent-cyan);">HOW MUCH:</b> <span id="demoActionHowMuch" style="color:#cbd5e1;">Mitigação de passivo litigioso estimado em múltiplos milhões de reais.</span></div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+                        <button class="btn-action btn-green" onclick="transferDemoPlanToHub()" style="justify-content:center; padding:9px; font-size:11.5px; font-weight:800;">
+                            📥 Injetar no Hub 5W2H (Aba 5)
+                        </button>
+                        <button class="btn-action btn-purple" onclick="printActionPlanPDF()" style="justify-content:center; padding:9px; font-size:11.5px; font-weight:800;">
+                            📑 Gerar PDF do Plano 5W2H
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- ABA 6: CENTRAL DE RELATÓRIOS & LAUDOS CONSELHO -->
     <div id="tabRelatorios" class="tab-pane">
         <div class="section-box">
             <div class="section-header">
@@ -676,20 +1392,6 @@ Selecione o modelo ao lado e clique em 'Elaborar Documento' para consolidar os d
 
 </div>
 
-<!-- MODAL AMPLIAR FOTO CEO -->
-<div id="modalPhotoViewer" class="modal-backdrop" onclick="closeModal('modalPhotoViewer')">
-    <div class="modal-box" style="max-width:340px; text-align:center; padding:16px;" onclick="event.stopPropagation()">
-        <div class="modal-header" style="margin-bottom:10px; padding-bottom:6px;">
-            <h3 id="mdlPhotoExecName" style="font-size:14px;">Conferência Visual CEO</h3>
-            <button class="modal-close" onclick="closeModal('modalPhotoViewer')">&times;</button>
-        </div>
-        <img id="imgExpanded" src="" alt="Foto Executivo" style="width:240px; height:240px; border-radius:16px; object-fit:cover; border:2px solid var(--accent-cyan); margin:0 auto; display:block; box-shadow:0 0 20px rgba(0,0,0,0.8);">
-        <p style="font-size:10.5px; color:var(--text-muted); margin-top:10px;">
-            🔒 Imagem criptografada para conferência privativa pelo CEO. Descarte programado em 30 dias (LGPD Art. 11, II, 'e').
-        </p>
-    </div>
-</div>
-
 <!-- MODAL DOSSIÊ EXECUTIVO E.A.S.Y. -->
 <div id="modalDossier" class="modal-backdrop">
     <div class="modal-box">
@@ -698,9 +1400,15 @@ Selecione o modelo ao lado e clique em 'Elaborar Documento' para consolidar os d
             <button class="modal-close" onclick="closeModal('modalDossier')">&times;</button>
         </div>
         <div id="mdlContent"></div>
-        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
-            <button class="btn-action btn-secondary" onclick="window.print()">🖨️ Imprimir / PDF</button>
-            <button class="btn-action" onclick="closeModal('modalDossier')">Fechar</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:16px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.1);">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn-action btn-purple" onclick="evaluateActiveDossierInEasyAI()">🧠 Avaliar este Teste na IA Framework E.A.S.Y.</button>
+                <button class="btn-action btn-green" onclick="printActiveDossierPlanPDF()">📑 Gerar PDF do Plano de Ação 5W2H</button>
+            </div>
+            <div style="display:flex; gap:8px;">
+                <button class="btn-action btn-secondary" onclick="window.print()">🖨️ Imprimir Dossiê</button>
+                <button class="btn-action" onclick="closeModal('modalDossier')">Fechar</button>
+            </div>
         </div>
     </div>
 </div>
@@ -813,6 +1521,7 @@ Selecione o modelo ao lado e clique em 'Elaborar Documento' para consolidar os d
         if (inp) inp.value = (currentCompany === 'ALL' || currentCompany === 'TODAS') ? '' : currentCompany;
         updateDynamicLinks();
         loadAllData();
+        setTimeout(() => { if (typeof applyDemoArchetype === 'function') applyDemoArchetype('ceo_limbic'); }, 200);
     });
 
     function updateCompanyBadge() {
@@ -831,12 +1540,14 @@ Selecione o modelo ao lado e clique em 'Elaborar Documento' para consolidar os d
         const targetPane = document.getElementById(tabId);
         if (targetPane) targetPane.classList.add('active');
 
+        // Ativa o botão da aba correspondente
         const btns = document.querySelectorAll('.tab-btn');
         btns.forEach(btn => {
             if (btn.getAttribute('onclick').includes(tabId)) btn.classList.add('active');
         });
 
         if (tabId === 'tabTendencia') setTimeout(renderTrendChart, 100);
+        if (tabId === 'tabDemoEasy') setTimeout(() => { if (typeof applyDemoArchetype === 'function' && !currentDemoPlan) applyDemoArchetype('ceo_limbic'); }, 50);
     }
 
     function setDays(d) {
@@ -866,20 +1577,13 @@ Selecione o modelo ao lado e clique em 'Elaborar Documento' para consolidar os d
         loadAllData();
     }
 
-    function expandPhoto(url, nameEnc) {
-        const name = decodeURIComponent(nameEnc);
-        document.getElementById('mdlPhotoExecName').innerText = `Conferência Visual: ${name}`;
-        document.getElementById('imgExpanded').src = url;
-        openModal('modalPhotoViewer');
-    }
-
     function openModal(id) { document.getElementById(id).classList.add('active'); }
     function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
     function updateDynamicLinks() {
         const base = window.location.origin + window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/'));
         const comp = (currentCompany === 'ALL' || currentCompany === 'TODAS') ? 'EXCELSILIENCE' : currentCompany;
-        
+
         document.getElementById('linkAppExec').value = `${base}/teste_index-es-crisis.html?company=${encodeURIComponent(comp)}`;
         document.getElementById('linkApp360').value = `${base}/teste_index-es-crisis.html?mode=360&company=${encodeURIComponent(comp)}`;
         document.getElementById('inpCycCompany').value = comp;
@@ -894,13 +1598,17 @@ Selecione o modelo ao lado e clique em 'Elaborar Documento' para consolidar os d
 
     function sendWhatsAppExec() {
         const link = document.getElementById('linkAppExec').value;
-        const msg = encodeURIComponent(`Olá, segue seu link exclusivo de aferição de prontidão executiva pré-decisão (ES-CRISIS C-I-R):\n\n${link}`);
+        const msg = encodeURIComponent(`Olá, segue seu link exclusivo de aferição de prontidão executiva pré-decisão (ES-CRISIS C-I-R):
+
+${link}`);
         window.open(`https://api.whatsapp.com/send?text=${msg}`, '_blank');
     }
 
     function sendWhatsApp360() {
         const link = document.getElementById('linkApp360').value;
-        const msg = encodeURIComponent(`Olá, sua participação anônima e confidencial na Avaliação 360° de Liderança (Projeto Aristóteles) está aberta:\n\n${link}`);
+        const msg = encodeURIComponent(`Olá, sua participação anônima e confidencial na Avaliação 360° de Liderança (Projeto Aristóteles) está aberta:
+
+${link}`);
         window.open(`https://api.whatsapp.com/send?text=${msg}`, '_blank');
     }
 
@@ -919,7 +1627,7 @@ Selecione o modelo ao lado e clique em 'Elaborar Documento' para consolidar os d
     // 1. CARREGAMENTO DE SESSÕES
     async function loadSessions() {
         const tb = document.getElementById('tblCheckinsBody');
-        tb.innerHTML = '<tr><td colspan="14" style="text-align:center; color:var(--text-muted); padding:20px;">Carregando sessões...</td></tr>';
+        tb.innerHTML = '<tr><td colspan="13" style="text-align:center; color:var(--text-muted); padding:20px;">Carregando sessões...</td></tr>';
 
         try {
             let url = `${SUPABASE_URL}/rest/v1/es_crisis_exec_checkins?select=*&order=created_at.desc&limit=150`;
@@ -935,10 +1643,10 @@ Selecione o modelo ao lado e clique em 'Elaborar Documento' para consolidar os d
                 renderSectorCards(cachedCheckins);
                 renderTrendChart();
             } else {
-                tb.innerHTML = '<tr><td colspan="14" style="text-align:center; color:var(--accent-red);">Erro ao consultar sessões.</td></tr>';
+                tb.innerHTML = '<tr><td colspan="13" style="text-align:center; color:var(--accent-red);">Erro ao consultar sessões.</td></tr>';
             }
         } catch (e) {
-            tb.innerHTML = '<tr><td colspan="14" style="text-align:center; color:var(--accent-red);">Falha de conexão com o servidor.</td></tr>';
+            tb.innerHTML = '<tr><td colspan="13" style="text-align:center; color:var(--accent-red);">Falha de conexão com o servidor.</td></tr>';
         }
     }
 
@@ -1020,7 +1728,7 @@ Selecione o modelo ao lado e clique em 'Elaborar Documento' para consolidar os d
         const tb = document.getElementById('tblCheckinsBody');
         tb.innerHTML = '';
         if (!list.length) {
-            tb.innerHTML = '<tr><td colspan="14" style="text-align:center; color:var(--text-muted); padding:20px;">Nenhuma sessão executiva encontrada.</td></tr>';
+            tb.innerHTML = '<tr><td colspan="13" style="text-align:center; color:var(--text-muted); padding:20px;">Nenhuma sessão executiva encontrada.</td></tr>';
             return;
         }
 
@@ -1042,17 +1750,9 @@ Selecione o modelo ao lado e clique em 'Elaborar Documento' para consolidar os d
             const rt = item.reaction_time_ms ? `${item.reaction_time_ms} ms` : '--';
             const vsi = item.vsi_score ? `${Number(item.vsi_score).toFixed(2)}` : '--';
 
-            const photoCell = item.photo_url 
-                ? `<div style="position:relative; display:inline-block;">
-                     <img src="${item.photo_url}" alt="Foto" style="width:40px; height:40px; border-radius:50%; object-fit:cover; border:2px solid var(--accent-cyan); display:block; cursor:pointer;" onclick="expandPhoto('${item.photo_url}', '${encodeURIComponent(item.exec_name || 'Executivo')}')">
-                     <span style="position:absolute; bottom:-4px; right:-4px; background:#059669; color:#fff; font-size:9px; border-radius:50%; width:14px; height:14px; display:flex; align-items:center; justify-content:center;" title="Foto auditada pelo CEO (Descarte 30d)">✓</span>
-                   </div>`
-                : `<div style="width:40px; height:40px; border-radius:50%; background:#1e293b; border:1px dashed #475569; display:flex; align-items:center; justify-content:center; font-size:16px; color:#94a3b8;" title="Sem captura facial">👤</div>`;
-
             tr.innerHTML = `
                 <td><b>${dt}</b></td>
                 <td><span class="badge-company">${item.company || 'EXCELSILIENCE'}</span></td>
-                <td style="text-align:center;">${photoCell}</td>
                 <td><b>${item.exec_name || 'Executivo'}</b></td>
                 <td>${item.exec_role || 'Liderança'} • ${item.managed_sector || 'Geral'}</td>
                 <td><span class="vector-pill">${ctx}</span></td>
@@ -1063,7 +1763,13 @@ Selecione o modelo ao lado e clique em 'Elaborar Documento' para consolidar os d
                 <td><span style="color:var(--accent-green); font-weight:700;">${r}</span></td>
                 <td><b style="font-size:13px; color:#fff;">${es}</b></td>
                 <td><span class="badge-status ${bClass}">${bText}</span></td>
-                <td><button class="btn-action" style="padding:4px 8px; font-size:11px;" onclick="showDossier(${idx})">📄 Dossiê E.A.S.Y.</button></td>
+                <td>
+                    <div style="display:flex; gap:4px; flex-wrap:wrap;">
+                        <button class="btn-action" style="padding:4px 7px; font-size:10.5px;" onclick="showDossier(${idx})" title="Ver Dossiê Executivo Individual">📄 Dossiê</button>
+                        <button class="btn-action btn-purple" style="padding:4px 7px; font-size:10.5px;" onclick="evaluateTestWithEasyAI(${idx})" title="Processar resultado deste teste na IA Framework E.A.S.Y.">🧠 Avaliar na IA</button>
+                        <button class="btn-action btn-green" style="padding:4px 7px; font-size:10.5px;" onclick="quickGeneratePlanPDF(${idx})" title="Gerar PDF do Plano de Ação 5W2H">📑 PDF 5W2H</button>
+                    </div>
+                </td>
             `;
             tb.appendChild(tr);
         });
@@ -1136,6 +1842,7 @@ Selecione o modelo ao lado e clique em 'Elaborar Documento' para consolidar os d
                 cached360 = await auditRes.json();
                 render360Matrix(cached360);
             } else {
+                // Fallback para cycles
                 const cycRes = await fetch(`${SUPABASE_URL}/rest/v1/es_crisis_360_cycles?select=*&order=created_at.desc&limit=30`, { headers: sbHeaders() });
                 if (cycRes.ok) {
                     cached360 = await cycRes.json();
@@ -1296,7 +2003,12 @@ Selecione o modelo ao lado e clique em 'Elaborar Documento' para consolidar os d
                 <td>${p.action_who || 'Diretoria'}</td>
                 <td>${when}</td>
                 <td><span class="badge-status ${bCls}">${st}</span></td>
-                <td><button class="btn-action" style="padding:4px 8px; font-size:11px;" onclick="alert('Plano: ${p.action_what}\\nPor quê: ${p.action_why || ''}')">📋 Ver</button></td>
+                <td>
+                    <div style="display:flex; gap:4px;">
+                        <button class="btn-action" style="padding:4px 7px; font-size:11px;" onclick="alert('Plano: ${p.action_what}\nPor quê: ${p.action_why || ''}')">📋 Ver</button>
+                        <button class="btn-action btn-green" style="padding:4px 7px; font-size:11px;" onclick="printSingleSavedPlanPDF('${p.id || ''}')" title="Gerar PDF deste Plano 5W2H">📑 PDF</button>
+                    </div>
+                </td>
             `;
             tb.appendChild(tr);
         });
@@ -1420,14 +2132,18 @@ TIPO DE DOCUMENTO: ${type}
 - Gargalo Cognitivo Predominante: ${kpiWeak}
 - Amostragem Analisada: ${cachedCheckins.length} sessões executivas registradas
 
-2. DIAGNÓSTICO DOS VETORES ORTOGONAIS (TRÍADE C-I-R):
+2. DIAGNÓSTICO DOS VETORES ORTOGONAIS (TRÍADE C-I-R) & FÓRMULA MESTRA:
 --------------------------------------------------------------------------------
+* EMBASAMENTO CIENTÍFICO: Hardiness Framework (Kobasa & Maddi, 1982 — Harvard & Univ. Chicago)
+* FÓRMULA MESTRA DE CRISE: ES-CRISIS = [ (C + I + R) + MIN(C, I, R) ] / 4
+* REGRA DE GOVERNANÇA: Blindagem do Conselho pelo elo mais vulnerável (anti-média simples).
+
 * CONTROLE INIBITÓRIO (C): Média ${document.getElementById('kpiScoreC').innerText} / 5.0
-  Avalia a capacidade do córtex pré-frontal em vetar impulsos sob provocação.
+  Avalia a integridade do freio do Córtex Pré-Frontal (DLPFC / Free Won't de Libet) contra sequestro límbico.
 * INTENCIONALIDADE (I): Média ${document.getElementById('kpiScoreI').innerText} / 5.0
-  Mede o foco na tese central da crise, evitando desvios periféricos e perda de tempo.
+  Mede a discriminação neural rápida e foco na tese da crise, evitando dispersão e discussões circulares.
 * RESILIÊNCIA / REDUNDÂNCIA (R): Média ${document.getElementById('kpiScoreR').innerText} / 5.0
-  Capacidade de sustentação de alto rendimento sem esgotamento autonômico.
+  Sustentação do tônus parassimpático (Nervo Vago NC X / Bioacústica VSI) sem exaustão autonômica.
 
 3. AUDITORIA 360° PROJETO ARISTÓTELES (GOOGLE):
 --------------------------------------------------------------------------------
@@ -1457,8 +2173,10 @@ Validade jurídica e de governança nos termos da LGPD e Diretrizes de Complianc
         win.print();
     }
 
-    // 6. DOSSIÊ DETALHADO COM FOTO DO EXECUTIVO
+    // 6. DOSSIÊ DETALHADO
+    let currentDossierIdx = null;
     function showDossier(idx) {
+        currentDossierIdx = idx;
         const item = cachedCheckins[idx];
         if (!item) return;
 
@@ -1472,58 +2190,902 @@ Validade jurídica e de governança nos termos da LGPD e Diretrizes de Complianc
         const rt = item.reaction_time_ms ? `${item.reaction_time_ms} ms` : 'Normal';
         const vsi = item.vsi_score ? `VSI ${Number(item.vsi_score).toFixed(2)}` : 'Estável';
 
-        const dossierPhoto = item.photo_url
-            ? `<div style="text-align:center; margin-right:14px;">
-                 <img src="${item.photo_url}" alt="Foto" style="width:58px; height:58px; border-radius:50%; object-fit:cover; border:2px solid var(--accent-cyan); box-shadow:0 0 10px rgba(56,189,248,0.4);">
-                 <div style="font-size:9.5px; color:#34d399; margin-top:2px; font-weight:700;">CONFIRMADA</div>
-               </div>`
-            : `<div style="text-align:center; margin-right:14px;">
-                 <div style="width:58px; height:58px; border-radius:50%; background:#1e293b; border:1px dashed #475569; display:flex; align-items:center; justify-content:center; font-size:24px; color:#94a3b8;">👤</div>
-                 <div style="font-size:9.5px; color:#94a3b8; margin-top:2px;">SEM FOTO</div>
-               </div>`;
-
         content.innerHTML = `
-            <div style="background:var(--panel-card); padding:14px; border-radius:12px; margin-bottom:14px; display:flex; align-items:center; border:1px solid var(--border);">
-                ${dossierPhoto}
-                <div style="flex:1;">
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <div style="font-size:14.5px;"><b>${item.exec_name || 'Executivo'}</b> <span style="font-size:12px; color:var(--text-muted);">(${item.exec_role || 'Liderança'})</span></div>
-                        <div style="color:var(--accent-cyan); font-weight:800; font-size:15px;">Score C-I-R: ${es}</div>
-                    </div>
-                    <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">
-                        Diretoria: ${item.managed_sector || 'Geral'} • Empresa: ${item.company || 'EXCELSILIENCE'}
-                    </div>
+            <div style="background:var(--panel-card); padding:12px; border-radius:10px; margin-bottom:12px;">
+                <div style="display:flex; justify-content:space-between;">
+                    <div><b>${item.exec_name || 'Executivo'}</b> (${item.exec_role || 'Liderança'})</div>
+                    <div style="color:var(--accent-cyan); font-weight:800;">Score C-I-R: ${es}</div>
+                </div>
+                <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">
+                    Diretoria: ${item.managed_sector || 'Geral'} • Empresa: ${item.company || 'EXCELSILIENCE'}
                 </div>
             </div>
 
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:14px; font-size:11.5px;">
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:10px; font-size:11.5px;">
                 <div style="background:var(--input-bg); padding:10px; border-radius:8px;">⚡ Latência Motora: <b>${rt}</b></div>
                 <div style="background:var(--input-bg); padding:10px; border-radius:8px;">🎙️ Bioacústica Vocal: <b>${vsi}</b></div>
                 <div style="background:var(--input-bg); padding:10px; border-radius:8px;">🛡️ Erros de Veto: <b>${item.veto_errors || 0}</b></div>
                 <div style="background:var(--input-bg); padding:10px; border-radius:8px;">⏱️ Lapsos Críticos: <b>${item.green_lapses || 0}</b></div>
             </div>
 
-            <h4 style="color:var(--accent-cyan); font-size:13px; margin-bottom:8px;">📋 Diretrizes Táticas do Motor E.A.S.Y. (Ação Imediata):</h4>
-            <div class="easy-step">
-                <b>E — Enquadramento da Decisão (Frame):</b>
-                ${item.easy_recommendation || 'Manter o protocolo padrão de governança decisória com pauta clara e tempo de fala equilibrado.'}
+            <!-- FÓRMULA MESTRA NO DOSSIÊ -->
+            <div style="background:rgba(15, 23, 42, 0.9); border:1px dashed rgba(56, 189, 248, 0.4); padding:11px 14px; border-radius:10px; margin-bottom:14px; font-size:11px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                    <span style="color:var(--accent-cyan); font-weight:800; text-transform:uppercase; font-size:10.5px;">🏛️ Fórmula Mestra (Harvard &amp; U. Chicago):</span>
+                    <span style="color:var(--text-muted); font-size:10px;">Kobasa &amp; Maddi Hardiness</span>
+                </div>
+                <div style="font-family:'Courier New', monospace; color:#38bdf8; font-weight:800; font-size:12px; margin:3px 0;">
+                    [ (C:${c} + I:${i} + R:${r}) + MIN(${Math.min(Number(c), Number(i), Number(r)).toFixed(1)}) ] / 4 = ${es}
+                </div>
+                <div style="color:var(--text-muted); font-size:10.5px; margin-top:4px;">
+                    Elo Mais Vulnerável Auditado: <b style="color:#fff;">${Number(c) <= Number(i) && Number(c) <= Number(r) ? 'Vetor C (Controle / DLPFC)' : (Number(i) <= Number(r) ? 'Vetor I (Intencionalidade / Latência)' : 'Vetor R (Resiliência / Nervo Vago)')}</b>
+                </div>
             </div>
-            <div class="easy-step">
-                <b>A — Alinhamento de Foco &amp; Inibição de Impulso:</b>
-                Vetor de Controle em ${c}/5. Evitar respostas reativas a provocações ou escaladas de conflito na mesa de crise.
+
+            <h4 style="color:var(--accent-cyan); font-size:13px; margin-bottom:8px;">🧠 Auditoria Prescritiva: IA Framework E.A.S.Y. (Capítulo 11 &amp; Tool 1.2):</h4>
+            <div class="easy-step" style="border-left-color:var(--accent-cyan);">
+                <b>E — EXAMINE (Descontaminação Cognitiva):</b>
+                ${item.easy_recommendation || 'Aplicar Tabela de Descontaminação: separar ruído emocional da amígdala dos fatos auditáveis da crise.'}
             </div>
-            <div class="easy-step">
-                <b>S — Sustentação Energética &amp; Resiliência:</b>
-                Vetor de Resiliência em ${r}/5. Se houver fadiga acumulada, estabelecer pausa tática de 10 minutos antes de votações cruciais.
+            <div class="easy-step" style="border-left-color:var(--accent-purple);">
+                <b>A — ADAPT (Via Negativa &amp; Teste de 7 Dias):</b>
+                Vetor de Controle em ${c}/5. Atuação como Conselho do Caos: eliminar excessos de recursos e burocracia; testar contramedida tática em ciclo ágil de 7 dias.
             </div>
-            <div class="easy-step">
-                <b>Y — Yield (Rendimento Antifrágil):</b>
-                Garantir que os aprendizados desta crise sejam documentados para blindar a governança futura da organização.
+            <div class="easy-step" style="border-left-color:var(--accent-green);">
+                <b>S — SYSTEMATIZE (Quality Check da Tool 1.2):</b>
+                Vetor de Resiliência em ${r}/5. Protocolo blindado com Definition of Done (DoD) auditável e ensinável a um novo líder em menos de 1 hora.
+            </div>
+            <div class="easy-step" style="border-left-color:var(--accent-yellow);">
+                <b>Y — YARDSTICK (Filtro Antifrágil &amp; Feedback Loop):</b>
+                Barrar métricas de vaidade/esforço e monitorar o Antifragility Index (AFI) e Crisis NPS, respondendo às 3 perguntas de fechamento de ciclo.
             </div>
         `;
 
         openModal('modalDossier');
     }
+
+    // 7. FUNÇÕES DO PAINEL CIENTÍFICO (HARVARD / U. CHICAGO)
+    function toggleSciencePanel() {
+        const body = document.getElementById('bodyScience');
+        const txt = document.getElementById('txtToggleScience');
+        const icon = document.getElementById('btnToggleScience');
+        if (!body) return;
+        if (body.classList.contains('collapsed')) {
+            body.classList.remove('collapsed');
+            if (txt) txt.innerText = 'Recolher Fundamentação';
+        } else {
+            body.classList.add('collapsed');
+            if (txt) txt.innerText = 'Expandir Fundamentação';
+        }
+    }
+
+    function expandAndScrollToScience() {
+        const body = document.getElementById('bodyScience');
+        const txt = document.getElementById('txtToggleScience');
+        if (body && body.classList.contains('collapsed')) {
+            body.classList.remove('collapsed');
+            if (txt) txt.innerText = 'Recolher Fundamentação';
+        }
+        const panel = document.getElementById('panelScience');
+        if (panel) {
+            panel.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+
+    // ========================================================
+    // 8. MÓDULO DE DEMONSTRAÇÃO: MÁQUINA E.A.S.Y. & AÇÕES
+    // ========================================================
+    const DEMO_ARCHETYPES = {
+        ceo_limbic: {
+            name: "CEO em Fúria Límbica (M&A Hostil)",
+            c: 1.2, i: 4.9, r: 4.6,
+            cardId: "cardArchLimbic",
+            confession: "\"Eles estão nos chantageando na mesa de M&A! Mudaram a cláusula de indenidade sem aviso prévio. Vou romper tudo amanhã e processar a diretoria inteira...\"",
+            examine: {
+                story: "\"Eles estão nos chantageando para nos quebrar psicologicamente na última hora. É um golpe na nossa honra.\"",
+                fact: "\"Contraparte submeteu aditivo com cláusula de indenidade de 20% sem cap, comum em 14% de rodadas com cláusula de estresse.\""
+            },
+            adapt: {
+                demand: "Contratar a banca mais cara de litígio (R$ 600k), 60 dias de disputa e declarações públicas na imprensa.",
+                cut: "Cortar litígio público e verba de R$ 600k. Focar em contraproposta de teto de cap em 5% com prazo irrevogável de 7 dias."
+            },
+            systematize: {
+                check1Desc: "Checklist padronizado de 1 página contendo as 3 cláusulas limites aceitáveis para a transação.",
+                check2Desc: "Aditivo protocolado com rubrica do Lead Director e aceite formal dos assessores da contraparte."
+            },
+            yardstick: {
+                vanity: "\"Horas extras da equipe jurídica e reuniões diárias de alinhamento com a diretoria.\"",
+                antifragile: "AFI (Delta de Valuation Preservado / Custo de Transação) + Cap máximo de indenidade mantido em 5%."
+            },
+            feedback: {
+                blindSpot: "Achar que a contraparte estava blefando, quando era apenas protocolo padrão de estresse.",
+                roi: "Economia de R$ 600k em litígio e fechamento do deal com teto de risco blindado em 5%.",
+                automation: "Inclusão mandatória do checklist da Tool 1.2 em todo aditivo contratual acima de R$ 5M."
+            },
+            action: {
+                badge: "PROTOCOLO CIR-C1: SALVAGUARDA DE VETO",
+                title: "Moratória de Assinatura (48h) & Co-piloto de Governança",
+                priority: "🔴 P1 - Imediato",
+                what: "Suspender assinaturas individuais do executivo e instituir co-piloto para vetar deliberações intempestivas.",
+                why: "Vetor C em 1.2 reflete desativação temporária do DLPFC por sequestro límbico da amígdala. Risco de decisões precipitadas sob emoção.",
+                who: "Presidente do Conselho de Administração + Co-piloto de Governança",
+                when: "Imediato — Vigência de 48 horas até reavaliação biométrica",
+                how: "Afastar o executivo de reuniões hostis e canalizar negociação via contraproposta técnica restrita à indenidade.",
+                howMuch: "Mitigação de passivo litigioso estimado em múltiplos milhões e preservação da soberania da tese da companhia."
+            }
+        },
+        cfo_stall: {
+            name: "CFO em Estol Cognitivo (Renegociação de Dívida)",
+            c: 4.6, i: 1.3, r: 3.9,
+            cardId: "cardArchStall",
+            confession: "\"Os bancos travaram o rollover da dívida e a auditoria está exigindo mais três cenários. Tenho 40 planilhas abertas e não consigo fechar uma proposta concreta para amanhã. Sinto que se errarmos um dígito, o mercado nos destrói...\"",
+            examine: {
+                story: "\"Se errarmos uma linha na planilha, o mercado nos destrói e os credores vão executar a empresa inteira.\"",
+                fact: "\"Vencimento de parcela de R$ 25M em 18 dias; 3 de 5 bancos credores já sinalizaram waiver operacional mediante spread de 0.85%.\""
+            },
+            adapt: {
+                demand: "Contratar consultoria de reestruturação por R$ 300k, pedir moratória de 45 dias e montar comitê diário de caixa com 12 diretores.",
+                cut: "Eliminar consultoria e reuniões com 12 pessoas. Confinar escopo a 1 página executiva com apenas 2 opções para decisão em 7 dias."
+            },
+            systematize: {
+                check1Desc: "Term sheet executivo de 1 página com prazos e taxas que qualquer gerente financeiro apresenta em 15 minutos.",
+                check2Desc: "Termo de acordo assinado por 60% do sindicato de bancos antes do vencimento do rollover."
+            },
+            yardstick: {
+                vanity: "\"Número de horas rodando simulações no Excel e quantidade de reuniões realizadas com credores.\"",
+                antifragile: "Velocidade de fechamento do rollover (dias economizados) e custo médio ponderado da dívida (WACC) reduzido."
+            },
+            feedback: {
+                blindSpot: "Paralisia por análise: tentar acertar o quarto dígito decimal em vez de travar o acordo principal.",
+                roi: "Rollover concluído em 6 dias com economia de R$ 1.2M em taxas de extensão de garantia.",
+                automation: "Implementar modelo padronizado de term sheet financeiro com limites pré-aprovados pelo Conselho."
+            },
+            action: {
+                badge: "PROTOCOLO CIR-I2: DESCOMPRESSÃO DE ESCOPO",
+                title: "Redução de Escopo Decisório e Eliminação de Ruído Deliberativo",
+                priority: "🟡 P2 - 24 Horas",
+                what: "Confinar a pauta de decisão a uma única variável crítica, eliminando análises secundárias que geram paralisia decisória e dispersão.",
+                why: "Vetor I em 1.3 indica latência de discriminação neural excessiva (> 450ms). Fadiga por excesso de estímulos que impede conclusões objetivas.",
+                who: "Comitê de Finanças & Auditoria + CFO",
+                when: "Próximas 12 horas / Antes da reabertura de mercado",
+                how: "Determinar síntese executiva pré-digerida de 1 página com 2 cenários mutuamente exclusivos; reuniões limitadas a 25 min em pé.",
+                howMuch: "Eliminação do custo de oportunidade por inércia decisória e garantia da liquidez imediata."
+            }
+        },
+        coo_burnout: {
+            name: "COO em Exaustão Somática (Parada de Fábrica)",
+            c: 4.3, i: 4.1, r: 1.1,
+            cardId: "cardArchBurnout",
+            confession: "\"Houve pane no fornecedor crítico e a fábrica parou há 48 horas. Os clientes estão cancelando pedidos e o time está querendo fazer turno contínuo. Estou há duas noites sem dormir direto no chão de fábrica...\"",
+            examine: {
+                story: "\"Nossos maiores clientes vão romper contratos se a fábrica não voltar a rodar em 12 horas a qualquer custo biológico.\"",
+                fact: "\"Parada afeta 2 das 6 linhas de produção; buffer de estoque atende 72 horas de entregas sem quebra de SLA contratual.\""
+            },
+            adapt: {
+                demand: "Colocar todo o time em turno de 24 horas ininterrupto, frete aéreo internacional expresso de peças (R$ 450k) e plantão do COO.",
+                cut: "Subtrair o COO da operação imediata para 8h de sono reparador. Cancelar frete de R$ 450k e acionar fornecedor alternativo local."
+            },
+            systematize: {
+                check1Desc: "Protocolo de substituição de turno e fornecedor contingencial documentado em fluxo visual de 2 passos.",
+                check2Desc: "Retomada da linha piloto em 48h com taxa de conformidade acima de 98.5%."
+            },
+            yardstick: {
+                vanity: "\"Volume total de horas extras cumpridas e esforço físico extremo medido em noites acordado.\"",
+                antifragile: "OEE (Overall Equipment Effectiveness) pós-retomada e índice de retenção de clientes críticos sem penalidades."
+            },
+            feedback: {
+                blindSpot: "Monopolizar a resolução no chão de fábrica em vez de delegar ao comitê de engenharia de suporte.",
+                roi: "Economia de R$ 450k em frete desnecessário e restauração da produção em 36h com time descansado.",
+                automation: "Criar o protocolo de contingência industrial 'N+1' com duplo fornecedor homologado para insumos críticos."
+            },
+            action: {
+                badge: "PROTOCOLO CIR-R3: RECUPERAÇÃO SOMÁTICA",
+                title: "Descompressão Biológica Obrigatória e Delegação Operacional",
+                priority: "🟠 P1 - Imediato",
+                what: "Afastamento mandatório de 12 horas para descanso somático e transição temporária de comando para o Diretor Adjunto.",
+                why: "Vetor R em 1.1 e jitter vocal elevado revelam esgotamento agudo do sistema autonômico parassimpático (Nervo Vago). Risco de colapso cognitivo.",
+                who: "Diretoria de Operações + Sucessor Imediato + Médico do Trabalho",
+                when: "Imediato — Sem deliberações noturnas",
+                how: "Instituir turno de revezamento no comitê de crise e blindar o executivo de acionamentos durante a janela de recuperação vagal.",
+                howMuch: "Prevenção de erros críticos na linha de produção com impacto potencial de paralisação e risco de acidentes de trabalho."
+            }
+        },
+        leader_antifragile: {
+            name: "Líder Antifrágil & Soberano (Virada Estratégica)",
+            c: 4.8, i: 4.7, r: 4.9,
+            cardId: "cardArchAntifragile",
+            confession: "\"O lançamento do concorrente com IA generativa derrubou nossa conversão em 15% na semana. O mercado está volátil, mas vejo uma oportunidade clara de migrar nossos clientes para a camada premium usando nossos dados proprietários...\"",
+            examine: {
+                story: "\"O modelo antigo está ameaçado e precisamos repensar tudo do zero com desespero.\"",
+                fact: "\"A queda de 15% ocorreu apenas na base 'free-tier'; clientes enterprise mantiveram renovação em 98.2%.\""
+            },
+            adapt: {
+                demand: "Pausar o roadmap de produto por 90 dias e remodelar a plataforma inteira gastando R$ 800k de capital de risco.",
+                cut: "Não gastar R$ 800k e não parar o roadmap. Testar oferta premium focada em IA proprietária em 10 contas enterprise em 7 dias."
+            },
+            systematize: {
+                check1Desc: "Playbook comercial de 1 página de posicionamento premium que os executivos de vendas aplicam em 30 minutos.",
+                check2Desc: "3 contratos de piloto enterprise assinados com taxa de engajamento semanal medida em dashboard."
+            },
+            yardstick: {
+                vanity: "\"Número de reuniões de brainstorming e visualizações em posts de redes sociais sobre a novidade.\"",
+                antifragile: "AFI (Antifragility Index): Aumento da margem líquida da companhia em resposta ao choque externo do concorrente."
+            },
+            feedback: {
+                blindSpot: "Subestimar a velocidade com que clientes enterprise aceitam propostas de dados exclusivos.",
+                roi: "Novos contratos fechados gerando R$ 1.8M em ARR em menos de 10 dias com zero capital extra.",
+                automation: "Instituir o Comitê de Antifragilidade Contínua com reuniões quinzenais de stress-testing de produto."
+            },
+            action: {
+                badge: "PROTOCOLO ES-SOBERANO: ACELERAÇÃO DE OPORTUNIDADE",
+                title: "Homologação de Liderança Soberana e Expansão Antifrágil",
+                priority: "🟢 P3 - Planejado",
+                what: "Autorizar a condução autônoma do comitê de crise pelo executivo, sem necessidade de travas tutelares adicionais.",
+                why: "Score ES-CRISIS de 4.78 com os três vetores acima de 4.7 reflete controle inibitório pleno, foco cirúrgico e resiliência parassimpática máxima.",
+                who: "CEO / Líder Avaliado + Conselho de Administração",
+                when: "Ciclo regular de governança / Próximos 7 dias",
+                how: "Designar o líder para pilotar a tese de crescimento com reporte consolidado de marcos quinzenais.",
+                howMuch: "Captura de oportunidade assimétrica e ganho de market share diante da paralisia dos concorrentes frágeis."
+            }
+        }
+    };
+
+    let currentDemoPlan = null;
+
+    function applyDemoArchetype(key) {
+        const arch = DEMO_ARCHETYPES[key];
+        if (!arch) return;
+
+        // Visual highlight on cards
+        ['cardArchLimbic', 'cardArchStall', 'cardArchBurnout', 'cardArchAntifragile'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.style.transform = 'scale(1)';
+                el.style.boxShadow = 'none';
+            }
+        });
+        const activeCard = document.getElementById(arch.cardId);
+        if (activeCard) {
+            activeCard.style.transform = 'scale(1.02)';
+            activeCard.style.boxShadow = '0 0 15px rgba(56, 189, 248, 0.3)';
+        }
+
+        // Set sliders
+        const slC = document.getElementById('demoSliderC');
+        const slI = document.getElementById('demoSliderI');
+        const slR = document.getElementById('demoSliderR');
+        if (slC && slI && slR) {
+            slC.value = arch.c;
+            slI.value = arch.i;
+            slR.value = arch.r;
+        }
+
+        // Populate Form Confession
+        const confEl = document.getElementById('demoFormConfession');
+        if (confEl) confEl.innerText = arch.confession;
+
+        // Populate 4 E.A.S.Y. Phases
+        const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.innerText = txt; };
+
+        // Phase E: Examine
+        setTxt('demoEasyExamineStory', arch.examine.story);
+        setTxt('demoEasyExamineFact', arch.examine.fact);
+
+        // Phase A: Adapt
+        setTxt('demoEasyAdaptDemand', arch.adapt.demand);
+        setTxt('demoEasyAdaptCut', arch.adapt.cut);
+
+        // Phase S: Systematize
+        setTxt('demoEasyCheck1Desc', arch.systematize.check1Desc);
+        setTxt('demoEasyCheck2Desc', arch.systematize.check2Desc);
+
+        // Phase Y: Yardstick
+        setTxt('demoEasyVanityMetric', arch.yardstick.vanity);
+        setTxt('demoEasyAntifragileMetric', arch.yardstick.antifragile);
+
+        // Feedback Loop 7 Days
+        setTxt('demoEasyBlindSpot', arch.feedback.blindSpot);
+        setTxt('demoEasyRoiAdapt', arch.feedback.roi);
+        setTxt('demoEasyAutomation', arch.feedback.automation);
+
+        updateDemoFromSliders(arch.action);
+    }
+
+    function updateDemoFromSliders(presetAction = null) {
+        const slC = document.getElementById('demoSliderC');
+        const slI = document.getElementById('demoSliderI');
+        const slR = document.getElementById('demoSliderR');
+        if (!slC || !slI || !slR) return;
+
+        const c = parseFloat(slC.value);
+        const i = parseFloat(slI.value);
+        const r = parseFloat(slR.value);
+
+        // Update value displays
+        document.getElementById('demoValC').innerText = c.toFixed(1);
+        document.getElementById('demoValI').innerText = i.toFixed(1);
+        document.getElementById('demoValR').innerText = r.toFixed(1);
+
+        // Status descriptions for sliders
+        document.getElementById('demoStatusC').innerHTML = c < 2.5 ? '<span style="color:var(--accent-red)">Falha de Veto (Límbico)</span>' : (c < 3.8 ? '<span style="color:var(--accent-yellow)">Veto Vulnerável</span>' : '<span style="color:var(--accent-green)">Veto Pleno (DLPFC)</span>');
+        document.getElementById('demoStatusI').innerHTML = i < 2.5 ? '<span style="color:var(--accent-red)">Estol Cognitivo</span>' : (i < 3.8 ? '<span style="color:var(--accent-yellow)">Foco Disperso</span>' : '<span style="color:var(--accent-green)">Foco Cirúrgico</span>');
+        document.getElementById('demoStatusR').innerHTML = r < 2.5 ? '<span style="color:var(--accent-red)">Colapso Vagal</span>' : (r < 3.8 ? '<span style="color:var(--accent-yellow)">Fadiga Autonômica</span>' : '<span style="color:var(--accent-green)">Alta Reserva Somática</span>');
+
+        // Identify MIN
+        const minVal = Math.min(c, i, r);
+        let minVector = 'C';
+        if (minVal === i) minVector = 'I';
+        if (minVal === r) minVector = 'R';
+
+        // Highlight minimum slider border
+        document.getElementById('demoValC').style.borderColor = (minVector === 'C') ? 'var(--accent-red)' : 'var(--border)';
+        document.getElementById('demoValI').style.borderColor = (minVector === 'I') ? 'var(--accent-red)' : 'var(--border)';
+        document.getElementById('demoValR').style.borderColor = (minVector === 'R') ? 'var(--accent-red)' : 'var(--border)';
+
+        // Calculations
+        const simpleAvg = (c + i + r) / 3;
+        const esScore = ((c + i + r) + minVal) / 4;
+
+        // Update Math display
+        const mathEl = document.getElementById('demoFormulaMath');
+        if (mathEl) {
+            mathEl.innerHTML = `[ (${c.toFixed(1)} + ${i.toFixed(1)} + ${r.toFixed(1)}) + <b style="color:var(--accent-red); font-size:13px;">${minVal.toFixed(1)}</b> ] / 4 = <b style="color:var(--accent-cyan); font-size:14px;">${esScore.toFixed(2)}</b> (Elo: <b>Vetor ${minVector}</b>)`;
+        }
+
+        const avgEl = document.getElementById('demoSimpleAvg');
+        if (avgEl) avgEl.innerText = simpleAvg.toFixed(2);
+
+        const esScoreEl = document.getElementById('demoEsCrisisScore');
+        if (esScoreEl) esScoreEl.innerText = esScore.toFixed(2);
+
+        // ES Crisis Badge
+        const esBadge = document.getElementById('demoEsCrisisBadge');
+        if (esBadge) {
+            if (minVal < 2.0 || esScore < 2.8) {
+                esBadge.innerText = 'Trava Crítica Ativada!';
+                esBadge.style.color = 'var(--accent-red)';
+                esBadge.style.background = 'rgba(248,113,113,0.15)';
+            } else if (minVal < 3.5 || esScore < 3.8) {
+                esBadge.innerText = 'Alerta Amarelo com Salvaguarda';
+                esBadge.style.color = 'var(--accent-yellow)';
+                esBadge.style.background = 'rgba(251,191,36,0.15)';
+            } else {
+                esBadge.innerText = 'Soberania Aprovada ✅';
+                esBadge.style.color = 'var(--accent-green)';
+                esBadge.style.background = 'rgba(52,211,153,0.15)';
+            }
+        }
+
+        // Generate Prescriptive Action and populate UI
+        generatePrescriptiveAction(minVector, minVal, esScore, presetAction);
+    }
+
+    function generatePrescriptiveAction(minVector, minVal, esScore, presetAction) {
+        let act = presetAction;
+
+        if (!act) {
+            if (minVector === 'C') {
+                act = DEMO_ARCHETYPES.ceo_limbic.action;
+            } else if (minVector === 'I') {
+                act = DEMO_ARCHETYPES.cfo_stall.action;
+            } else if (minVector === 'R') {
+                act = DEMO_ARCHETYPES.coo_burnout.action;
+            } else {
+                act = DEMO_ARCHETYPES.leader_antifragile.action;
+            }
+        }
+
+        currentDemoPlan = {
+            title: act.title,
+            action_type: act.badge.includes('CIR-C') ? 'GOVERNANCA_VETO' : (act.badge.includes('CIR-I') ? 'DESCOMPRESSAO_ESCOPO' : (act.badge.includes('CIR-R') ? 'RECUPERACAO_VAGAL' : 'LIDERANCA_SOBERANA')),
+            priority: act.priority.includes('P1') ? 'P1' : (act.priority.includes('P2') ? 'P2' : 'P3'),
+            what: act.what,
+            why: act.why,
+            who: act.who,
+            when: act.when,
+            how: act.how,
+            howMuch: act.howMuch
+        };
+
+        const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.innerText = txt; };
+
+        const badgeEl = document.getElementById('demoActionBadge');
+        if (badgeEl) badgeEl.innerText = act.badge;
+
+        const titleEl = document.getElementById('demoActionTitle');
+        if (titleEl) titleEl.innerText = act.title;
+
+        const prioEl = document.getElementById('demoActionPriority');
+        if (prioEl) prioEl.innerText = act.priority;
+
+        setTxt('demoActionWhat', act.what);
+        setTxt('demoActionWhy', act.why);
+        setTxt('demoActionWho', act.who);
+        setTxt('demoActionWhen', act.when);
+        setTxt('demoActionHow', act.how);
+        setTxt('demoActionHowMuch', act.howMuch);
+    }
+
+    function transferDemoPlanToHub() {
+        if (!currentDemoPlan) {
+            alert('Nenhum plano gerado no simulador.');
+            return;
+        }
+
+        const newPlan = {
+            id: 'plan_demo_' + Date.now(),
+            created_at: new Date().toISOString(),
+            company: currentCompany === 'ALL' || !currentCompany ? 'EXCELSILIENCE CORP' : currentCompany,
+            sector: 'Presidência / Comitê de Crise (IA Framework E.A.S.Y.)',
+            origin: 'IA Framework E.A.S.Y. (Tool 1.2)',
+            action_what: currentDemoPlan.what,
+            action_why: currentDemoPlan.why,
+            action_who: currentDemoPlan.who,
+            action_when: new Date(Date.now() + 7 * 24 * 3600 * 1000).toISOString().split('T')[0],
+            status: 'EM_ANDAMENTO'
+        };
+
+        if (!cachedPlans) cachedPlans = [];
+        cachedPlans.unshift(newPlan);
+        renderActionPlans(cachedPlans);
+
+        switchTab('tabEasy');
+
+        alert(`✅ Sucesso! O plano prescrítico "${currentDemoPlan.title}" processado pelo Framework de IA E.A.S.Y. foi injetado na Matriz Oficial 5W2H (Aba 5) com ciclo de 7 dias.`);
+    }
+
+    // ========================================================
+    // INTEGRAÇÃO: IA FRAMEWORK E.A.S.Y. & GERAÇÃO DE PDF 5W2H
+    // ========================================================
+
+    let activeEvaluatedSession = null;
+
+    function evaluateTestWithEasyAI(idx) {
+        const item = cachedCheckins[idx];
+        if (!item) {
+            alert('Sessão não encontrada.');
+            return;
+        }
+
+        activeEvaluatedSession = item;
+
+        // Ativa a aba da IA Framework E.A.S.Y.
+        switchTab('tabDemoEasy');
+
+        // Exibe e atualiza o banner
+        const banner = document.getElementById('boxActiveEvaluationBanner');
+        const txtName = document.getElementById('txtEvalLeaderName');
+        const txtMeta = document.getElementById('txtEvalLeaderMeta');
+
+        const c = Number(item.score_c || 3.0).toFixed(1);
+        const i = Number(item.score_i || 3.0).toFixed(1);
+        const r = Number(item.score_r || 3.0).toFixed(1);
+        const es = Number(item.es_crisis_score || 3.0).toFixed(2);
+        const minVal = Math.min(Number(c), Number(i), Number(r)).toFixed(1);
+
+        let minName = 'Vetor C (Controle / DLPFC)';
+        if (Number(i) <= Number(c) && Number(i) <= Number(r)) minName = 'Vetor I (Intencionalidade / Latência)';
+        else if (Number(r) <= Number(c) && Number(r) <= Number(i)) minName = 'Vetor R (Resiliência / Nervo Vago)';
+
+        if (txtName) txtName.innerText = `${item.exec_name || 'Executivo'} — ${item.exec_role || 'Liderança'} (${item.managed_sector || 'Geral'}) • ${item.company || 'EXCELSILIENCE'}`;
+        if (txtMeta) txtMeta.innerHTML = `Scores do Teste: <b>C: ${c}</b> | <b>I: ${i}</b> | <b>R: ${r}</b> | <b>Score Mestre ES-CRISIS: ${es}</b> | Elo Mais Frágil Auditado: <b style="color:var(--accent-red);">${minName} = ${minVal}</b>`;
+        if (banner) banner.style.display = 'block';
+
+        // Atualiza os sliders de simulação para refletir exatamente os dados deste teste
+        const sC = document.getElementById('demoRangeC');
+        const sI = document.getElementById('demoRangeI');
+        const sR = document.getElementById('demoRangeR');
+        if (sC) sC.value = c;
+        if (sI) sI.value = i;
+        if (sR) sR.value = r;
+
+        // Customiza a confissão / desabafo de acordo com o teste do líder
+        const confessionBox = document.getElementById('demoConfession');
+        if (confessionBox) {
+            const ctx = (item.context_type || 'Crise Corporativa').replace(/_/g, ' ');
+            confessionBox.innerText = `"${item.exec_name || 'O executivo'} relata alta pressão sob o contexto de '${ctx}'. Teste neurofuncional aponta latência motora de ${item.reaction_time_ms || 280}ms e índice vocal VSI ${item.vsi_score ? Number(item.vsi_score).toFixed(2) : '3.10'}, evidenciando sobrecarga no ${minName}."`;
+        }
+
+        // Gera a prescrição customizada e atualiza a tela
+        const customPlan = buildEasyPlanFromSession(item);
+        currentDemoPlan = customPlan;
+        renderDemoEvaluation(Number(c), Number(i), Number(r), customPlan);
+
+        // Scroll suave até o banner
+        banner.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function evaluateActiveDossierInEasyAI() {
+        if (currentDossierIdx !== null && currentDossierIdx !== undefined) {
+            closeModal('modalDossier');
+            evaluateTestWithEasyAI(currentDossierIdx);
+        } else {
+            alert('Nenhum executivo ativo no dossiê.');
+        }
+    }
+
+    function quickGeneratePlanPDF(idx) {
+        const item = cachedCheckins[idx];
+        if (!item) {
+            alert('Sessão não encontrada.');
+            return;
+        }
+        const plan = buildEasyPlanFromSession(item);
+        printActionPlanPDF(plan, item);
+    }
+
+    function printActiveDossierPlanPDF() {
+        if (currentDossierIdx !== null && currentDossierIdx !== undefined) {
+            quickGeneratePlanPDF(currentDossierIdx);
+        } else {
+            alert('Nenhum executivo ativo no dossiê.');
+        }
+    }
+
+    function printSingleSavedPlanPDF(planId) {
+        let p = null;
+        if (cachedPlans && cachedPlans.length) {
+            p = cachedPlans.find(x => String(x.id) === String(planId));
+        }
+        if (!p) {
+            alert('Plano não localizado.');
+            return;
+        }
+
+        const syntheticPlan = {
+            badge: 'PLANO OFICIAL DE CONTINGÊNCIA 5W2H',
+            title: p.action_what || 'Plano de Ação Tática',
+            priority: p.status === 'CONCLUIDO' ? '🟢 Concluído' : '🔴 P1 - Mandatório',
+            what: p.action_what,
+            why: p.action_why || 'Mitigação neurofuncional e salvaguarda de governança corporativa.',
+            who: p.action_who || 'Diretoria / Conselho',
+            when: p.action_when || 'Ciclo de 7 dias',
+            where: 'Sala de Crise / Comitê Restrito',
+            how: 'Condução conforme diretrizes do Protocolo E.A.S.Y. (Tool 1.2).',
+            howMuch: 'Preservação de valor da companhia e conformidade com ISO 31030.'
+        };
+
+        const syntheticItem = {
+            exec_name: p.action_who || 'Liderança Responsável',
+            exec_role: 'Liderança',
+            managed_sector: p.target_sector || p.sector || 'Geral',
+            company: p.company || 'EXCELSILIENCE CORP',
+            score_c: 3.0, score_i: 3.0, score_r: 3.0, es_crisis_score: 3.0,
+            context_type: p.origin_source || 'Plano 5W2H Registrado'
+        };
+
+        printActionPlanPDF(syntheticPlan, syntheticItem);
+    }
+
+    function buildEasyPlanFromSession(item) {
+        const c = Number(item.score_c || 3.0);
+        const i = Number(item.score_i || 3.0);
+        const r = Number(item.score_r || 3.0);
+        const minVal = Math.min(c, i, r);
+
+        if (c === minVal) {
+            return {
+                badge: 'PROTOCOLO CIR-C1: SALVAGUARDA DE VETO',
+                title: `Moratória de Assinatura (48h) & Co-piloto para ${item.exec_name || 'Líder'}`,
+                priority: '🔴 P1 - Imediato',
+                what: `Suspender deliberações unilaterais de ${item.exec_name || 'Líder'} em contratos, distratos e litígios; instituir quórum colegiado obrigatório (2 assinaturas).`,
+                why: `Vetor C em ${c.toFixed(1)}/5.0 evidencia sobrecarga aguda do DLPFC (Córtex Pré-Frontal Dorsolateral) por sequestro límbico da amígdala. Risco crítico de reação impulsiva.`,
+                who: `Presidente do Conselho de Administração + Co-piloto de Governança`,
+                when: `Imediato — Sprint mandatório de 7 dias com reteste no ES-CRISIS`,
+                where: `Sala de Crise / Comitê de Governança Restrito`,
+                how: `Canalizar contrapropostas técnicas por escrito, mantendo o executivo preservado de audiências ou mesas hostis até recuperação do controle inibitório.`,
+                howMuch: `Mitigação de passivos litigiosos e indenizatórios estimados em múltiplos milhões de reais.`
+            };
+        } else if (i === minVal) {
+            return {
+                badge: 'PROTOCOLO CIR-I2: FOCO CIRÚRGICO & TESE CENTRAL',
+                title: `Confinamento de Escopo & Term Sheet em 7 Dias para ${item.exec_name || 'Líder'}`,
+                priority: '🟡 P2 - 72 Horas',
+                what: `Eliminar reuniões circulares e consultorias paralelas. Confinar deliberação a 1 página executiva com apenas 2 opções mutuamente exclusivas.`,
+                why: `Vetor I em ${i.toFixed(1)}/5.0 indica latência atencional excessiva (estol cognitivo). Risco de paralisia analítica na crise.`,
+                who: `Líder Avaliado + Diretor de Estratégia / Relações com Investidores`,
+                when: `Ciclo ágil de 7 dias com entrega de parecer executivo`,
+                where: `War Room Presidencial`,
+                how: `Restringir acesso a novas variáveis; forçar decisão sobre as duas únicas rotas viáveis de liquidez/solução.`,
+                howMuch: `Economia de custos de assessoria e redução de 75% no tempo de deliberação estratégica.`
+            };
+        } else {
+            return {
+                badge: 'PROTOCOLO CIR-R3: DESCOMPRESSÃO PARASSIMPÁTICA',
+                title: `Janela de Recuperação Vagal & Contingência Operacional para ${item.exec_name || 'Líder'}`,
+                priority: '🟠 P2 - 24 Horas',
+                what: `Afastar temporariamente ${item.exec_name || 'Líder'} da rotina operacional de campo por 48h; transferir comando tático interino ao suplente formal.`,
+                why: `Vetor R em ${r.toFixed(1)}/5.0 e bioacústica laríngea alterada atestam colapso de reserva biológica e esgotamento do Nervo Vago (NC X).`,
+                who: `Chief People Officer (CPO) + Suplente de Operações`,
+                when: `Janela de 48h de descompressão biológica + 5 dias de rotina cadenciada`,
+                where: `Ambiente Externo / Home Office Seguro`,
+                how: `Interromper comunicações noturnas; acionar fornecedores locais de redundância homologados.`,
+                howMuch: `Prevenção de colapso de saúde ocupacional de alto executivo e estabilização da operação física.`
+            };
+        }
+    }
+
+    function printActionPlanPDF(customPlan, customItem) {
+        const plan = customPlan || currentDemoPlan;
+        const item = customItem || activeEvaluatedSession || {
+            exec_name: "Líder C-Suite",
+            exec_role: "Diretoria Executiva",
+            managed_sector: "Presidência & Estratégia",
+            company: currentCompany === "ALL" || !currentCompany ? "EXCELSILIENCE CORP" : currentCompany,
+            score_c: document.getElementById('demoRangeC') ? document.getElementById('demoRangeC').value : 3.0,
+            score_i: document.getElementById('demoRangeI') ? document.getElementById('demoRangeI').value : 3.0,
+            score_r: document.getElementById('demoRangeR') ? document.getElementById('demoRangeR').value : 3.0,
+            context_type: "Crise Estratégica"
+        };
+
+        if (!plan) {
+            alert('Nenhum plano tático gerado para impressão.');
+            return;
+        }
+
+        const leaderName = item.exec_name || 'Liderança C-Suite';
+        const leaderRole = item.exec_role || 'Diretoria';
+        const leaderSector = item.managed_sector || 'Geral';
+        const companyName = item.company || 'EXCELSILIENCE';
+        const contextType = (item.context_type || 'Crise Corporativa').replace(/_/g, ' ');
+
+        const c = Number(item.score_c || (document.getElementById('demoRangeC') ? document.getElementById('demoRangeC').value : 3.0)).toFixed(1);
+        const i = Number(item.score_i || (document.getElementById('demoRangeI') ? document.getElementById('demoRangeI').value : 3.0)).toFixed(1);
+        const r = Number(item.score_r || (document.getElementById('demoRangeR') ? document.getElementById('demoRangeR').value : 3.0)).toFixed(1);
+        const minVal = Math.min(Number(c), Number(i), Number(r)).toFixed(1);
+        const esScore = (((Number(c) + Number(i) + Number(r)) + Number(minVal)) / 4).toFixed(2);
+        const avgScore = ((Number(c) + Number(i) + Number(r)) / 3).toFixed(2);
+
+        let minName = 'Vetor C (Controle / DLPFC)';
+        if (Number(i) <= Number(c) && Number(i) <= Number(r)) minName = 'Vetor I (Intencionalidade / Latência)';
+        else if (Number(r) <= Number(c) && Number(r) <= Number(i)) minName = 'Vetor R (Resiliência / Nervo Vago)';
+
+        const fbBlindSpot = document.getElementById('demoFbBlindSpot') ? document.getElementById('demoFbBlindSpot').innerText : 'Achar que a contraparte estava blefando, quando era apenas protocolo de estresse.';
+        const fbRoi = document.getElementById('demoFbRoi') ? document.getElementById('demoFbRoi').innerText : 'Economia direta e mitigação do risco de cauda com teto de risco em 5%.';
+        const fbAutomation = document.getElementById('demoFbAutomation') ? document.getElementById('demoFbAutomation').innerText : 'Inclusão mandatória do checklist da Tool 1.2 em todo aditivo contratual.';
+
+        const examStory = document.getElementById('demoStory') ? document.getElementById('demoStory').innerText : 'Narrativa sob estresse da amígdala.';
+        const examFact = document.getElementById('demoFact') ? document.getElementById('demoFact').innerText : 'Fato auditado da crise.';
+        const adaptDemand = document.getElementById('demoDemand') ? document.getElementById('demoDemand').innerText : 'Demanda inicial descartada.';
+        const adaptCut = document.getElementById('demoCut') ? document.getElementById('demoCut').innerText : 'Intervenção da Via Negativa em 7 dias.';
+        const sysCheck1 = document.getElementById('demoCheck1') ? document.getElementById('demoCheck1').innerText : 'Ensinável a um novo líder em menos de 1 hora.';
+        const sysCheck2 = document.getElementById('demoCheck2') ? document.getElementById('demoCheck2').innerText : 'Definition of Done (DoD) auditável.';
+        const yardVanity = document.getElementById('demoVanity') ? document.getElementById('demoVanity').innerText : 'Métrica de vaidade/esforço descartada.';
+        const yardAntifragile = document.getElementById('demoAntifragile') ? document.getElementById('demoAntifragile').innerText : 'Métrica Antifrágil (AFI / Crisis NPS).';
+
+        const printWindow = window.open('', '_blank');
+        if (!printWindow) {
+            alert('O bloqueador de pop-ups impediu a abertura do documento para impressão. Por favor, autorize pop-ups para este site.');
+            return;
+        }
+
+        const htmlDoc = `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Plano_de_Acao_5W2H_${leaderName.replace(/\s+/g, '_')}</title>
+    <style>
+        @page { size: A4 portrait; margin: 15mm 15mm 15mm 15mm; }
+        * { box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #0f172a; margin: 0; padding: 20px; font-size: 11pt; line-height: 1.45; }
+        .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2.5px solid #0f172a; padding-bottom: 12px; margin-bottom: 14px; }
+        .title { font-size: 17pt; font-weight: 800; text-transform: uppercase; letter-spacing: -0.5px; color: #0f172a; margin: 0; }
+        .subtitle { font-size: 10pt; color: #475569; font-weight: 600; margin-top: 3px; }
+        .meta-pill { font-size: 8.5pt; font-weight: 800; background: #e2e8f0; padding: 4px 10px; border-radius: 4px; display: inline-block; text-transform: uppercase; }
+        .section-title { font-size: 11.5pt; font-weight: 800; text-transform: uppercase; color: #0f172a; border-left: 4px solid #0284c7; padding-left: 8px; margin: 16px 0 8px 0; }
+        .grid-ident { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px; margin-bottom: 14px; font-size: 9.5pt; }
+        .grid-ident div b { display: block; font-size: 8pt; color: #64748b; text-transform: uppercase; margin-bottom: 2px; }
+        .score-box { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; text-align: center; background: #0f172a; color: #fff; padding: 10px; border-radius: 6px; margin-bottom: 14px; }
+        .score-item { padding: 4px; }
+        .score-item .label { font-size: 7.5pt; text-transform: uppercase; color: #94a3b8; font-weight: 700; }
+        .score-item .val { font-size: 14pt; font-weight: 800; margin-top: 2px; }
+        .score-item.highlight { background: rgba(239, 68, 68, 0.25); border: 1px dashed #ef4444; border-radius: 4px; }
+        .formula-callout { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 6px; padding: 8px 12px; margin-bottom: 14px; font-size: 9pt; color: #0369a1; }
+        .easy-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 9.5pt; }
+        .easy-table th { background: #0f172a; color: #fff; text-align: left; padding: 7px 10px; font-size: 8.5pt; text-transform: uppercase; }
+        .easy-table td { border: 1px solid #cbd5e1; padding: 7px 10px; vertical-align: top; }
+        .table-5w2h { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 9.5pt; }
+        .table-5w2h th { background: #0284c7; color: #fff; text-align: left; padding: 7px 10px; font-size: 8.5pt; text-transform: uppercase; }
+        .table-5w2h td { border: 1px solid #cbd5e1; padding: 7px 10px; }
+        .table-5w2h tr:nth-child(even) { background: #f8fafc; }
+        .feedback-box { background: #fdf4ff; border: 1px solid #f0abfc; border-radius: 6px; padding: 10px; margin-bottom: 14px; font-size: 9pt; }
+        .feedback-box b { color: #86198f; }
+        .feedback-item { margin-bottom: 4px; }
+        .signatures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; text-align: center; }
+        .sig-block { border-top: 1px solid #0f172a; padding-top: 6px; font-size: 8.5pt; color: #475569; }
+        .sig-block b { color: #0f172a; }
+        @media print {
+            body { padding: 0; }
+            .btn-print { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div style="display:flex; justify-content:flex-end; margin-bottom:10px;" class="btn-print">
+        <button onclick="window.print()" style="background:#0284c7; color:#fff; border:none; padding:8px 16px; border-radius:4px; font-weight:700; cursor:pointer;">🖨️ Imprimir / Salvar como PDF</button>
+    </div>
+
+    <!-- CABEÇALHO EXECUTIVO -->
+    <div class="header">
+        <div>
+            <div class="title">EXCELSILIENCE® — ANTIFRAGILE CRISIS OS</div>
+            <div class="subtitle">Laudo Prescritivo &amp; Plano de Contingência Tática 5W2H (Tool 1.2)</div>
+        </div>
+        <div style="text-align:right;">
+            <span class="meta-pill">CLASSIFICAÇÃO: CONFIDENCIAL / CONSELHO</span>
+            <div style="font-size:8.5pt; color:#64748b; margin-top:4px;">Emissão: ${new Date().toLocaleDateString('pt-BR')} ${new Date().toLocaleTimeString('pt-BR')}</div>
+        </div>
+    </div>
+
+    <!-- 1. IDENTIFICAÇÃO DO LÍDER E CONTEXTO -->
+    <div class="grid-ident">
+        <div><b>Líder Avaliado:</b>${leaderName}</div>
+        <div><b>Cargo / Diretoria:</b>${leaderRole} (${leaderSector})</div>
+        <div><b>Organização:</b>${companyName}</div>
+        <div><b>Contexto Decisório:</b>${contextType}</div>
+    </div>
+
+    <!-- 2. TELEMETRIA DO TESTE ES-CRISIS -->
+    <div class="score-box">
+        <div class="score-item">
+            <div class="label">Vetor C (Controle DLPFC)</div>
+            <div class="val" style="color:#38bdf8;">${c}</div>
+        </div>
+        <div class="score-item">
+            <div class="label">Vetor I (Intencionalidade)</div>
+            <div class="val" style="color:#facc15;">${i}</div>
+        </div>
+        <div class="score-item">
+            <div class="label">Vetor R (Resiliência Vagal)</div>
+            <div class="val" style="color:#4ade80;">${r}</div>
+        </div>
+        <div class="score-item highlight">
+            <div class="label">Elo Mais Frágil (MIN)</div>
+            <div class="val" style="color:#f87171;">${minVal}</div>
+        </div>
+        <div class="score-item">
+            <div class="label">Score Mestre ES-CRISIS</div>
+            <div class="val" style="color:#fff;">${esScore}</div>
+        </div>
+    </div>
+
+    <div class="formula-callout">
+        <b>🏛️ Auditoria de Governança (Harvard &amp; U. Chicago — Kobasa &amp; Maddi Hardiness):</b><br>
+        Fórmula Mestra Aplicada: <code>ES-CRISIS = [ (C:${c} + I:${i} + R:${r}) + MIN(${minVal}) ] / 4 = ${esScore}</code>.<br>
+        <i>Nota de Conselho:</i> Pela média aritmética tradicional simples, o score seria <b>${avgScore}</b> (ocultando a vulnerabilidade). A Fórmula Mestra aciona a trava de segurança no <b>${minName}</b>, exigindo salvaguarda colegiada.
+    </div>
+
+    <!-- 3. PROCESSAMENTO DA IA FRAMEWORK E.A.S.Y. -->
+    <div class="section-title">🧠 Auditoria da IA: As 4 Fases do Framework E.A.S.Y. (Capítulo 11 &amp; Tool 1.2)</div>
+    <table class="easy-table">
+        <tr>
+            <th style="width:25%;">Fase do Framework</th>
+            <th>Diagnóstico &amp; Prescrição Algorítmica da Inteligência Artificial</th>
+        </tr>
+        <tr>
+            <td><b>E — EXAMINE</b><br><span style="font-size:8pt; color:#64748b;">Descontaminação Cognitiva</span></td>
+            <td>
+                <b>Coluna A (A História / Ruído Emocional):</b> ${examStory}<br>
+                <b>Coluna B (O Fato Nú e Cru Auditado):</b> ${examFact}
+            </td>
+        </tr>
+        <tr>
+            <td><b>A — ADAPT</b><br><span style="font-size:8pt; color:#64748b;">A Via Negativa em 7 Dias</span></td>
+            <td>
+                <b>Demanda Inicial Descartada:</b> ${adaptDemand}<br>
+                <b>Intervenção da Via Negativa (Subtração):</b> ${adaptCut}
+            </td>
+        </tr>
+        <tr>
+            <td><b>S — SYSTEMATIZE</b><br><span style="font-size:8pt; color:#64748b;">Quality Checks da Tool 1.2</span></td>
+            <td>
+                ✓ <b>Ensinável em &lt; 1 hora?</b> ${sysCheck1}<br>
+                ✓ <b>Definition of Done (DoD) Inequívoca?</b> ${sysCheck2}
+            </td>
+        </tr>
+        <tr>
+            <td><b>Y — YARDSTICK</b><br><span style="font-size:8pt; color:#64748b;">Filtro de Métricas Antifrágeis</span></td>
+            <td>
+                🚫 <b>Métrica de Vaidade Barrada:</b> ${yardVanity}<br>
+                🎯 <b>Métrica Antifrágil Prescrita:</b> ${yardAntifragile}
+            </td>
+        </tr>
+    </table>
+
+    <!-- 4. MATRIZ TÁTICA OFICIAL 5W2H -->
+    <div class="section-title">📋 Matriz Tática de Contingência 5W2H (Sprint Mandatório de 7 Dias)</div>
+    <div style="font-size:10pt; font-weight:800; color:#0284c7; margin-bottom:6px;">
+        ${plan.badge || 'PROTOCOLO OFICIAL'}: ${plan.title || 'Plano de Ação Tática'} (${plan.priority || 'P1 - Imediato'})
+    </div>
+    <table class="table-5w2h">
+        <tr>
+            <th style="width:18%;">Dimensão 5W2H</th>
+            <th>Prescrição Operacional &amp; Diretriz de Governança</th>
+        </tr>
+        <tr>
+            <td><b>WHAT (O que fazer)</b></td>
+            <td><b>${plan.what || ''}</b></td>
+        </tr>
+        <tr>
+            <td><b>WHY (Por que)</b></td>
+            <td>${plan.why || ''}</td>
+        </tr>
+        <tr>
+            <td><b>WHO (Quem executa)</b></td>
+            <td><b>${plan.who || ''}</b></td>
+        </tr>
+        <tr>
+            <td><b>WHERE (Onde)</b></td>
+            <td>${plan.where || 'Sala de Crise / Comitê de Governança'}</td>
+        </tr>
+        <tr>
+            <td><b>WHEN (Quando)</b></td>
+            <td><b>${plan.when || 'Sprint de 7 dias com reteste'}</b></td>
+        </tr>
+        <tr>
+            <td><b>HOW (Como)</b></td>
+            <td>${plan.how || ''}</td>
+        </tr>
+        <tr>
+            <td><b>HOW MUCH (Risco Mitigado)</b></td>
+            <td><b style="color:#0f172a;">${plan.howMuch || ''}</b></td>
+        </tr>
+    </table>
+
+    <!-- 5. FEEDBACK LOOP DE 7 DIAS (TOOL 1.2) -->
+    <div class="feedback-box">
+        <div style="font-weight:800; font-size:9pt; margin-bottom:6px; text-transform:uppercase;">
+            🔄 Protocolo de Fechamento de Ciclo (Tool 1.2 — Três Perguntas de Governança Obrigatórias):
+        </div>
+        <div class="feedback-item">
+            <b>1. Qual foi meu Ponto Cego?</b>
+            <span>${fbBlindSpot}</span>
+        </div>
+        <div class="feedback-item">
+            <b>2. Qual foi o ROI da Adaptação?</b>
+            <span>${fbRoi}</span>
+        </div>
+        <div class="feedback-item">
+            <b>3. Como Automatizo este Sistema?</b>
+            <span>${fbAutomation}</span>
+        </div>
+    </div>
+
+    <!-- ASSINATURAS E CHANCELAS DE GOVERNANÇA -->
+    <div class="signatures">
+        <div class="sig-block">
+            <b>${leaderName}</b><br>
+            ${leaderRole}<br>
+            Executivo Avaliado
+        </div>
+        <div class="sig-block">
+            <b>Presidente do Conselho / Lead Director</b><br>
+            Comitê de Governança &amp; Risco<br>
+            Co-piloto Homologador
+        </div>
+        <div class="sig-block">
+            <b>ExcelSilience SRT™ Human OS</b><br>
+            Certificação C-I-R &amp; Algoritmo E.A.S.Y.<br>
+            ISO 31030 / Compliance NR-01
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            setTimeout(function() {
+                window.print();
+            }, 500);
+        };
+    <\/script>
+</body>
+</html>`;
+
+        printWindow.document.open();
+        printWindow.document.write(htmlDoc);
+        printWindow.document.close();
+    }
+
 </script>
 
 </body>
