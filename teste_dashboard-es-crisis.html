@@ -708,7 +708,8 @@
         <button class="tab-btn" onclick="switchTab('tab360')">🧭 Matriz 360° Anti-Conluio (Aristóteles)</button>
         <button class="tab-btn" onclick="switchTab('tabEasy')">🧠 Hub E.A.S.Y. &amp; Planos 5W2H</button>
         <button class="tab-btn" onclick="switchTab('tabDemoEasy')">🧠 Demonstração: IA Framework E.A.S.Y.</button>
-        <button class="tab-btn" onclick="switchTab('tabRelatorios')">📄 Central de Relatórios &amp; Laudos Conselho</button>
+        <button class="tab-btn" onclick="switchTab('tabCasosReais')">🎯 Casos Reais &amp; Banco de Dados</button>
+                    <button class="tab-btn" onclick="switchTab('tabRelatorios')">📄 Central de Relatórios &amp; Laudos Conselho</button>
         <button class="tab-btn" onclick="switchTab('tabLinks')">⚙️ Links, QR Code &amp; Disparador WhatsApp</button>
     </div>
 
@@ -1319,7 +1320,314 @@
         </div>
     </div>
 <!-- ABA 6: CENTRAL DE RELATÓRIOS & LAUDOS CONSELHO -->
-    <div id="tabRelatorios" class="tab-pane">
+
+    <!-- ABA 7: SIMULADOR DE CASOS REAIS & BANCO DE DADOS -->
+    <div id="tabCasosReais" class="tab-pane">
+        <div class="section-box" style="border: 1px solid var(--accent-cyan); box-shadow: 0 0 35px rgba(56, 189, 248, 0.2);">
+            <!-- HEADER DA ABA -->
+            <div class="section-header" style="flex-wrap:wrap; gap:14px; margin-bottom:18px;">
+                <div>
+                    <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(56,189,248,0.12); border:1px solid var(--accent-cyan); padding:4px 14px; border-radius:20px; font-size:11px; font-weight:800; color:var(--accent-cyan); text-transform:uppercase; margin-bottom:8px;">
+                        <span>🎯 AUDITORIA DE SOBERANIA EXECUTIVA &amp; INTELIGÊNCIA ARTIFICIAL E.A.S.Y.</span>
+                    </div>
+                    <h2 style="font-size:23px; color:#fff; display:flex; align-items:center; gap:10px;">
+                        🎯 Simulador de Casos Reais &amp; Banco de Dados de Governança
+                    </h2>
+                    <p style="font-size:12.5px; color:var(--text-muted); margin-top:4px; max-width:1150px; line-height:1.55;">
+                        <b style="color:#fff;">A Tese Central da Alta Governança:</b> Com a IA contemporânea, conhecimento e estratégias tornaram-se commodities de acesso universal. O diferencial crítico de um Conselho de Administração é determinar se o <b style="color:var(--accent-cyan);">hardware neurológico do líder</b> está capacitado a suportar a crise sem entrar em colapso biológico ou sequestro emocional.
+                        Cruzamos o <b style="color:#38bdf8;">Teste Neurofuncional de 30s (Sem Perguntas)</b> com a <b style="color:var(--accent-yellow);">Pergunta Única Obrigatória ("Qual é o problema e confirme com dados")</b> para responder: <i style="color:#fff;">O problema será resolvido por esta pessoa?</i>
+                    </p>
+                </div>
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                    <button class="btn-action btn-purple" onclick="loadRealCaseTemplate('ma_hostil')">⚡ Caso 1: M&amp;A Hostil</button>
+                    <button class="btn-action btn-yellow" onclick="loadRealCaseTemplate('divida_25m')">⚡ Caso 2: Dívida R$ 25M</button>
+                    <button class="btn-action btn-red" onclick="loadRealCaseTemplate('parada_fabrica')">⚡ Caso 3: Parada de Fábrica</button>
+                    <button class="btn-action btn-green" onclick="loadRealCaseTemplate('lider_soberano')">⚡ Caso 4: Líder Soberano</button>
+                    <button class="btn-action btn-secondary" onclick="scrollToRealCasesDatabase()">🗄️ Ver Banco de Dados</button>
+                </div>
+            </div>
+
+            <!-- SIMULADOR INTERATIVO DE CASOS REAIS (GRID 2 COLUNAS) -->
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap:20px; margin-bottom:24px;">
+                <!-- COLUNA 1: DADOS DO LÍDER & TESTE BIOLÓGICO DE 30s -->
+                <div style="background:var(--panel-card); border:1px solid var(--border-color); border-radius:12px; padding:18px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid var(--border-color); padding-bottom:10px;">
+                        <span style="font-size:12px; font-weight:800; color:var(--accent-cyan); text-transform:uppercase; letter-spacing:0.5px;">
+                            1. Identificação do Líder &amp; Telemetria (30s)
+                        </span>
+                        <span style="font-size:10.5px; background:rgba(56,189,248,0.15); color:var(--accent-cyan); padding:3px 8px; border-radius:10px; font-weight:700;">
+                            Pura Neurociência • Sem Perguntas
+                        </span>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:12px;">
+                        <div>
+                            <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Nome do Executivo:</label>
+                            <input type="text" id="inpRealCaseName" value="Dr. Roberto Mendes" style="width:100%; background:var(--input-bg); border:1px solid var(--border-color); color:#fff; padding:7px 10px; border-radius:6px; font-size:12px;">
+                        </div>
+                        <div>
+                            <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Cargo / Função:</label>
+                            <input type="text" id="inpRealCaseRole" value="CEO &amp; Presidente Executivo" style="width:100%; background:var(--input-bg); border:1px solid var(--border-color); color:#fff; padding:7px 10px; border-radius:6px; font-size:12px;">
+                        </div>
+                        <div>
+                            <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Empresa / Organização:</label>
+                            <input type="text" id="inpRealCaseCompany" value="EXCELSILIENCE CORP" style="width:100%; background:var(--input-bg); border:1px solid var(--border-color); color:#fff; padding:7px 10px; border-radius:6px; font-size:12px;">
+                        </div>
+                        <div>
+                            <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Contexto da Crise:</label>
+                            <select id="inpRealCaseContext" style="width:100%; background:var(--input-bg); border:1px solid var(--border-color); color:#fff; padding:7px 10px; border-radius:6px; font-size:12px;">
+                                <option value="M&A_HOSTIL">M&amp;A Hostil / Negociação de Ativos</option>
+                                <option value="RENEGOCIACAO_DIVIDA">Renegociação de Dívida / Rollover Bancário</option>
+                                <option value="CRISE_OPERACIONAL">Crise Operacional / Parada de Produção</option>
+                                <option value="REGULATORIO_COMPLIANCE">Regulatório / Compliance / Litígio</option>
+                                <option value="CRISE_REPUTACIONAL">Crise Reputacional / Vazamento de Dados</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- SLIDERS DA BIOMETRIA DO TESTE DE 30s -->
+                    <div style="background:#070b14; border:1px solid rgba(255,255,255,0.06); padding:14px; border-radius:10px; margin-bottom:14px;">
+                        <div style="font-size:11px; font-weight:700; color:#cbd5e1; margin-bottom:10px; display:flex; justify-content:space-between;">
+                            <span>BIOMARCADORES NEUROFUNCIONAIS (30s):</span>
+                            <span style="color:var(--text-muted); font-size:10px;">Escala 1.0 a 5.0</span>
+                        </div>
+
+                        <!-- SLIDER C -->
+                        <div style="margin-bottom:10px;">
+                            <div style="display:flex; justify-content:space-between; font-size:11px; margin-bottom:3px;">
+                                <span><b style="color:var(--accent-cyan);">Vetor C</b> — Controle Inibitório (DLPFC / Veto):</span>
+                                <b id="valRealC" style="color:var(--accent-cyan); font-family:monospace; font-size:12px;">1.2</b>
+                            </div>
+                            <input type="range" id="rangeRealC" min="1.0" max="5.0" step="0.1" value="1.2" oninput="syncRealCaseSliders()" style="width:100%; accent-color:var(--accent-cyan);">
+                            <div style="font-size:9.5px; color:var(--text-muted);">Erros de Veto Go/No-Go • Poder de contenção de impulsividade</div>
+                        </div>
+
+                        <!-- SLIDER I -->
+                        <div style="margin-bottom:10px;">
+                            <div style="display:flex; justify-content:space-between; font-size:11px; margin-bottom:3px;">
+                                <span><b style="color:var(--accent-yellow);">Vetor I</b> — Intencionalidade (Latência / Foco):</span>
+                                <b id="valRealI" style="color:var(--accent-yellow); font-family:monospace; font-size:12px;">4.9</b>
+                            </div>
+                            <input type="range" id="rangeRealI" min="1.0" max="5.0" step="0.1" value="4.9" oninput="syncRealCaseSliders()" style="width:100%; accent-color:var(--accent-yellow);">
+                            <div style="font-size:9.5px; color:var(--text-muted);">Velocidade de discriminação neural (ms) • Foco na tese central</div>
+                        </div>
+
+                        <!-- SLIDER R -->
+                        <div>
+                            <div style="display:flex; justify-content:space-between; font-size:11px; margin-bottom:3px;">
+                                <span><b style="color:var(--accent-green);">Vetor R</b> — Resiliência Bioenergética (Nervo Vago):</span>
+                                <b id="valRealR" style="color:var(--accent-green); font-family:monospace; font-size:12px;">4.6</b>
+                            </div>
+                            <input type="range" id="rangeRealR" min="1.0" max="5.0" step="0.1" value="4.6" oninput="syncRealCaseSliders()" style="width:100%; accent-color:var(--accent-green);">
+                            <div style="font-size:9.5px; color:var(--text-muted);">Bioacústica vocal de 7s (Jitter, Shimmer, VSI) • Tônus parassimpático</div>
+                        </div>
+                    </div>
+
+                    <!-- FÓRMULA MESTRA AO VIVO NO SIMULADOR -->
+                    <div style="background:rgba(15, 23, 42, 0.95); border:1px dashed rgba(56,189,248,0.4); border-radius:10px; padding:12px; font-size:11px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                            <span style="font-weight:800; color:var(--accent-cyan); text-transform:uppercase;">🏛️ Fórmula Mestra (Harvard &amp; U. Chicago):</span>
+                            <span id="badgeRealMinVector" style="background:rgba(239,68,68,0.2); color:#ef4444; padding:2px 8px; border-radius:8px; font-weight:800; font-size:10px;">MIN: Vetor C (1.2)</span>
+                        </div>
+                        <div id="boxRealFormulaLive" style="font-family:'Courier New', monospace; font-size:12.5px; color:#38bdf8; font-weight:800; margin:4px 0;">
+                            ES = [(C:1.2 + I:4.9 + R:4.6) + MIN(1.2)] / 4 = 2.98
+                        </div>
+                        <div style="font-size:10px; color:var(--text-muted);">
+                            Armadilha da Média Aritmética Tradicional: <s id="txtRealMediaSimples">3.57 (Falso Verde)</s> ➔ Travado em <b id="txtRealScoreMestre" style="color:#ef4444;">2.98 (Alerta de Governança)</b>.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COLUNA 2: A PERGUNTA ÚNICA DE GOVERNANÇA & ENTRADA DE DADOS -->
+                <div style="background:var(--panel-card); border:1px solid var(--border-color); border-radius:12px; padding:18px; display:flex; flex-direction:column; justify-content:space-between;">
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid var(--border-color); padding-bottom:10px;">
+                            <span style="font-size:12px; font-weight:800; color:var(--accent-yellow); text-transform:uppercase; letter-spacing:0.5px;">
+                                2. Pergunta Única de Auditoria de Soberania
+                            </span>
+                            <span style="font-size:10.5px; background:rgba(234,179,8,0.15); color:var(--accent-yellow); padding:3px 8px; border-radius:10px; font-weight:700;">
+                                O Filtro Anti-Mentira
+                            </span>
+                        </div>
+
+                        <div style="background:rgba(234, 179, 8, 0.08); border-left:3px solid var(--accent-yellow); padding:10px 14px; border-radius:0 8px 8px 0; margin-bottom:12px;">
+                            <b style="font-size:12px; color:var(--accent-yellow); display:block; margin-bottom:2px;">
+                                🎯 PERGUNTA ÚNICA DO CONSELHO:
+                            </b>
+                            <span style="font-size:12px; color:#fff; font-weight:700;">
+                                "Qual é o problema da crise agora e confirme com dados concretos?"
+                            </span>
+                            <p style="font-size:10.5px; color:#cbd5e1; margin-top:4px; line-height:1.4;">
+                                A amígdala sob estresse só relata pânico, desabafos e adjetivos vazios. O Córtex Pré-Frontal lúcido isola prazos (dias/horas), valores financeiros (R$), volumes, percentuais e cláusulas específicas. Se faltarem dados objetivos, a IA diagnostica autoengano protetivo.
+                            </p>
+                        </div>
+
+                        <label style="font-size:11px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:6px;">
+                            Resposta do Executivo / Relato do Problema com Dados:
+                        </label>
+                        <textarea id="inpRealCaseProblem" rows="7" style="width:100%; background:var(--input-bg); border:1px solid var(--border-color); color:#fff; padding:10px; border-radius:8px; font-size:12px; line-height:1.5; font-family:inherit; resize:vertical;" placeholder="Exemplo com dados: A contraparte no M&A submeteu aditivo aumentando a cláusula de indenidade para 20% sem cap, com prazo de resposta de 48h. Isso expõe R$ 18.5M da companhia. Nossa margem Ebitda é de 14%..."></textarea>
+                    </div>
+
+                    <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+                        <button class="btn-action btn-cyan" onclick="processRealCaseDiagnosis()" style="flex:1; justify-content:center; padding:10px; font-size:12px; font-weight:800;">
+                            🚀 Processar Diagnóstico de Governança &amp; IA E.A.S.Y.
+                        </button>
+                        <button class="btn-action btn-secondary" onclick="resetRealCaseInputs()" style="padding:10px 14px; font-size:12px;">
+                            🔄 Limpar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESULTADO DO DIAGNÓSTICO: O VEREDITO DE GOVERNANÇA (CARD PRINCIPAL) -->
+            <div id="boxRealCaseVerdict" style="background:#070b14; border:1px solid var(--accent-cyan); border-radius:12px; padding:20px; margin-bottom:24px; box-shadow:0 0 25px rgba(56,189,248,0.15);">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:12px; margin-bottom:14px;">
+                    <div>
+                        <span style="font-size:11px; font-weight:800; color:var(--accent-cyan); text-transform:uppercase; letter-spacing:0.5px;">
+                            🏛️ Veredito de Governança do Conselho de Administração (IA E.A.S.Y. Tool 1.2)
+                        </span>
+                        <h3 id="verdictHeaderTitle" style="font-size:19px; color:#fff; margin-top:3px;">
+                            Diagnóstico de Aptidão Neurológica do Executivo
+                        </h3>
+                    </div>
+                    <div id="verdictBadgeContainer">
+                        <span id="badgeVerdictStatus" style="font-size:12px; font-weight:800; padding:6px 14px; border-radius:20px; background:rgba(239,68,68,0.2); color:#ef4444; border:1px solid #ef4444; display:inline-flex; align-items:center; gap:6px;">
+                            🔴 RISCO CRÍTICO: CO-PILOTO MANDATÓRIO
+                        </span>
+                    </div>
+                </div>
+
+                <!-- RESPOSTA À PERGUNTA CENTRAL DO CONSELHO -->
+                <div style="background:rgba(15, 23, 42, 0.9); border-radius:10px; padding:14px 18px; margin-bottom:16px; border-left:4px solid var(--accent-cyan);">
+                    <div style="font-size:11px; font-weight:800; color:var(--text-muted); text-transform:uppercase; margin-bottom:4px;">
+                        Deliberação do Conselho: O problema será resolvido por esta pessoa?
+                    </div>
+                    <div id="verdictResolvabilityText" style="font-size:14px; font-weight:700; color:#fff; line-height:1.5;">
+                        <b>NÃO ISOLADAMENTE.</b> O executivo possui clareza intelectual sobre os fatos, mas seu hardware neurológico (Vetor C = 1.2) está em colapso agudo por sequestro da amígdala. Se for mantido sozinho na mesa, cometerá erros de veto ou assinará concessões lesivas sob coação emocional.
+                    </div>
+                    <div id="verdictDataAuditAudit" style="margin-top:8px; font-size:11px; color:#cbd5e1; display:flex; gap:16px; flex-wrap:wrap;">
+                        <span>📊 Auditoria dos Dados: <b id="auditDataQualityText" style="color:var(--accent-green);">Dados Auditáveis Presentes (Prazos e Valores Identificados)</b></span>
+                        <span>🧠 Estofo Biológico: <b id="auditBioCapacityText" style="color:#ef4444;">Hardware em Sobrecarga (Freio DLPFC Desativado)</b></span>
+                    </div>
+                </div>
+
+                <!-- TABELA DE DESCONTAMINAÇÃO COGNITIVA (FASE E) -->
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-bottom:16px;">
+                    <div style="background:rgba(239, 68, 68, 0.08); border:1px solid rgba(239, 68, 68, 0.25); border-radius:8px; padding:12px;">
+                        <span style="font-size:10.5px; font-weight:800; color:#ef4444; text-transform:uppercase; display:block; margin-bottom:4px;">
+                            A Narrativa Subjetiva / O Autoengano do Líder (Amígdala):
+                        </span>
+                        <div id="verdictNarrativeText" style="font-size:11.5px; color:#cbd5e1; line-height:1.45; font-style:italic;">
+                            "Eles estão nos chantageando na mesa de M&amp;A! Mudaram a cláusula de indenidade de má-fé para nos humilhar. Vou romper as tratativas amanhã e processá-los publicamente."
+                        </div>
+                    </div>
+                    <div style="background:rgba(34, 197, 94, 0.08); border:1px solid rgba(34, 197, 94, 0.25); border-radius:8px; padding:12px;">
+                        <span style="font-size:10.5px; font-weight:800; color:#22c55e; text-transform:uppercase; display:block; margin-bottom:4px;">
+                            O Fato Biológico &amp; Numérico Auditado (Córtex / IA E.A.S.Y.):
+                        </span>
+                        <div id="verdictFactualText" style="font-size:11.5px; color:#cbd5e1; line-height:1.45;">
+                            Contraparte propôs aditivo elevando indenidade para 20% sem cap com prazo de 48h. A biometria do líder revela DLPFC em fadiga extrema (C = 1.2, 6 erros de veto). Risco de perda de R$ 18.5M por litígio desnecessário.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MATRIZ TÁTICA 5W2H DO CASO -->
+                <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:16px;">
+                    <div style="font-size:11px; font-weight:800; color:var(--accent-yellow); text-transform:uppercase; margin-bottom:8px; display:flex; justify-content:space-between;">
+                        <span>📋 Matriz Tática 5W2H Prescrita pela IA E.A.S.Y. (Sprint de 7 Dias):</span>
+                        <span id="verdictProtocolBadge" style="color:var(--accent-cyan); font-weight:700;">Protocolo CIR-C1: Salvaguarda de Veto</span>
+                    </div>
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:10px; font-size:11px;">
+                        <div><b style="color:var(--accent-cyan);">WHAT:</b> <span id="v5w2hWhat">Suspender deliberações unilaterais do executivo; instituir co-piloto para assinar termos.</span></div>
+                        <div><b style="color:var(--accent-cyan);">WHY:</b> <span id="v5w2hWhy">Vetor C em 1.2 reflete DLPFC sem freio inibitório. Risco crítico de assinar termos lesivos sob impulso.</span></div>
+                        <div><b style="color:var(--accent-cyan);">WHO:</b> <span id="v5w2hWho">Presidente do Conselho de Administração + Conselheiro Independente (Co-piloto).</span></div>
+                        <div><b style="color:var(--accent-cyan);">WHERE:</b> <span id="v5w2hWhere">Mesa de Negociação / Comitê de Crise Restrito.</span></div>
+                        <div><b style="color:var(--accent-cyan);">WHEN:</b> <span id="v5w2hWhen">Imediato — Vigência de 48h de descompressão e reteste de 7 dias.</span></div>
+                        <div><b style="color:var(--accent-cyan);">HOW:</b> <span id="v5w2hHow">Afastar o líder de reuniões hostis e canalizar contraproposta técnica limitando indenidade a 5%.</span></div>
+                        <div><b style="color:var(--accent-cyan);">HOW MUCH:</b> <span id="v5w2hHowMuch">Mitigação de passivo litigioso estimado em múltiplos milhões e preservação de valuation.</span></div>
+                    </div>
+                </div>
+
+                <!-- BARRA DE AÇÕES DO CASO -->
+                <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap; border-top:1px solid rgba(255,255,255,0.08); padding-top:14px;">
+                    <button class="btn-action btn-green" onclick="saveCurrentRealCaseToDatabase()" style="font-weight:800; font-size:12px; padding:8px 16px;">
+                        💾 Salvar este Caso no Banco de Dados
+                    </button>
+                    <button class="btn-action btn-cyan" onclick="printCurrentRealCasePDF()" style="font-weight:800; font-size:12px; padding:8px 16px;">
+                        📑 Emitir Laudo PDF Completo do Caso Real
+                    </button>
+                    <button class="btn-action btn-secondary" onclick="transferCurrentRealCaseTo5W2HHub()" style="font-size:12px; padding:8px 16px;">
+                        📥 Injetar Plano no Hub Oficial 5W2H (Aba 5)
+                    </button>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 2: BANCO DE DADOS DE CASOS REAIS REGISTRADOS -->
+            <div id="secRealCasesDatabase" class="section-box" style="margin-top:28px; background:#070b14; border:1px solid var(--border-color);">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+                    <div>
+                        <div style="display:inline-flex; align-items:center; gap:6px; background:rgba(56,189,248,0.1); color:var(--accent-cyan); padding:3px 10px; border-radius:12px; font-size:10px; font-weight:800; text-transform:uppercase;">
+                            🗄️ REPOSITÓRIO HISTÓRICO DE AUDITORIA &amp; GOVERNANÇA
+                        </div>
+                        <h3 style="font-size:19px; color:#fff; margin-top:4px;">
+                            Banco de Dados de Casos Reais Registrados
+                        </h3>
+                        <p style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">
+                            Histórico de simulações e casos reais avaliados, com respostas à Pergunta Única, telemetria C-I-R e deliberações de governança do Conselho.
+                        </p>
+                    </div>
+                    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                        <button class="btn-action btn-secondary" onclick="exportRealCasesJSON()">📥 Exportar JSON</button>
+                        <button class="btn-action btn-secondary" onclick="exportRealCasesCSV()">📊 Exportar CSV / Excel</button>
+                        <button class="btn-action btn-purple" onclick="resetDefaultRealCases()">🔄 Restaurar Casos Padrão</button>
+                    </div>
+                </div>
+
+                <!-- CONTADORES DO BANCO DE DADOS -->
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:10px; margin-bottom:16px;">
+                    <div style="background:var(--panel-card); padding:10px 14px; border-radius:8px; border:1px solid var(--border-color);">
+                        <span style="font-size:10px; color:var(--text-muted); text-transform:uppercase; display:block;">Total de Casos no Banco</span>
+                        <b id="cntTotalRealCases" style="font-size:18px; color:#fff;">4</b>
+                    </div>
+                    <div style="background:var(--panel-card); padding:10px 14px; border-radius:8px; border:1px solid var(--border-color);">
+                        <span style="font-size:10px; color:var(--text-muted); text-transform:uppercase; display:block;">Líderes Aptos (Soberanos)</span>
+                        <b id="cntSoberanosRealCases" style="font-size:18px; color:var(--accent-green);">1</b>
+                    </div>
+                    <div style="background:var(--panel-card); padding:10px 14px; border-radius:8px; border:1px solid var(--border-color);">
+                        <span style="font-size:10px; color:var(--text-muted); text-transform:uppercase; display:block;">Co-piloto / Trava de Veto</span>
+                        <b id="cntCopilotRealCases" style="font-size:18px; color:var(--accent-yellow);">2</b>
+                    </div>
+                    <div style="background:var(--panel-card); padding:10px 14px; border-radius:8px; border:1px solid var(--border-color);">
+                        <span style="font-size:10px; color:var(--text-muted); text-transform:uppercase; display:block;">Afastamentos Temporários</span>
+                        <b id="cntAfastadosRealCases" style="font-size:18px; color:var(--accent-red);">1</b>
+                    </div>
+                </div>
+
+                <!-- TABELA DE CASOS REAIS -->
+                <div class="table-responsive">
+                    <table class="table-custom">
+                        <thead>
+                            <tr>
+                                <th>Data / Registro</th>
+                                <th>Executivo / Cargo</th>
+                                <th>Empresa &amp; Contexto</th>
+                                <th>Scores (C-I-R)</th>
+                                <th>Score Mestre (MIN)</th>
+                                <th>Problema &amp; Dados Auditados</th>
+                                <th>Veredito de Governança</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tblRealCasesBody">
+                            <tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:20px;">Carregando banco de dados de casos reais...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div id="tabRelatorios" class="tab-pane">
         <div class="section-box">
             <div class="section-header">
                 <h2>📄 Central de Relatórios Oficiais de Governança &amp; Laudos Antifrágeis</h2>
@@ -1548,6 +1856,7 @@ Selecione o modelo ao lado e clique em 'Elaborar Documento' para consolidar os d
 
         if (tabId === 'tabTendencia') setTimeout(renderTrendChart, 100);
         if (tabId === 'tabDemoEasy') setTimeout(() => { if (typeof applyDemoArchetype === 'function' && !currentDemoPlan) applyDemoArchetype('ceo_limbic'); }, 50);
+        if (tabId === 'tabCasosReais') setTimeout(() => { if (typeof renderRealCasesTable === 'function') renderRealCasesTable(); }, 50);
     }
 
     function setDays(d) {
@@ -3068,6 +3377,815 @@ Validade jurídica e de governança nos termos da LGPD e Diretrizes de Complianc
             <b>ExcelSilience SRT™ Human OS</b><br>
             Certificação C-I-R &amp; Algoritmo E.A.S.Y.<br>
             ISO 31030 / Compliance NR-01
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            setTimeout(function() {
+                window.print();
+            }, 500);
+        };
+    <\/script>
+</body>
+</html>`;
+
+        printWindow.document.open();
+        printWindow.document.write(htmlDoc);
+        printWindow.document.close();
+    }
+
+
+    // ========================================================
+    // 9. MÓDULO DE CASOS REAIS & BANCO DE DADOS DE GOVERNANÇA
+    // ========================================================
+    const DEFAULT_REAL_CASES = [
+        {
+            id: "case_ma_hostil_01",
+            created_at: new Date(Date.now() - 3600000 * 2).toISOString(),
+            exec_name: "Dr. Roberto Mendes",
+            exec_role: "CEO & Presidente Executivo",
+            company: "EXCELSILIENCE CORP",
+            context: "M&A_HOSTIL",
+            context_label: "M&A Hostil / Cláusula de Indenidade",
+            c: 1.2, i: 4.9, r: 4.6,
+            es: 2.98,
+            min_vector: "C",
+            min_val: 1.2,
+            problem_text: "A contraparte no M&A submeteu aditivo com cláusula de indenidade de 20% sem cap, com prazo irrevogável de resposta de 48 horas. Isso expõe R$ 18.5M da companhia a passivo aberto, equivalendo a 38% do nosso Ebitda anual. Nossa proposta inicial era cap de 5% (R$ 4.6M).",
+            has_data: true,
+            data_score: "ALTA_PRECISAO",
+            verdict_status: "RED",
+            verdict_badge: "🔴 RISCO CRÍTICO: CO-PILOTO MANDATÓRIO",
+            resolvability_summary: "NÃO ISOLADAMENTE. O executivo possui clareza intelectual sobre os fatos e trouxe dados cirúrgicos (R$ 18.5M, 48h, 38% Ebitda). Contudo, seu hardware neurológico (Vetor C = 1.2) está em colapso agudo por sequestro da amígdala. Se for mantido sozinho na mesa, cometerá erros de veto ou assinará concessões lesivas sob coação emocional.",
+            narrative_text: "\"Eles estão nos chantageando para nos humilhar na última hora! É um golpe desleal. Vou romper as tratativas amanhã de manhã e convocar a imprensa para denunciar a má-fé da diretoria deles.\"",
+            factual_text: "Contraparte submeteu aditivo com cap de indenidade agressivo de 20% em 48h (tática padrão de estresse em 14% de transações). Biometria do líder revela DLPFC em exaustão (C = 1.2, 6 falhas de veto No-Go). Risco de destruição de R$ 18.5M em valor acionário por reação intempestiva.",
+            protocol_badge: "PROTOCOLO CIR-C1: SALVAGUARDA DE VETO",
+            w_what: "Suspender assinaturas individuais do executivo; instituir co-piloto para assinar termos e conduzir a mesa.",
+            w_why: "Vetor C em 1.2 reflete DLPFC sem freio inibitório. Risco crítico de assinar termos lesivos ou litígio destrutivo sob impulso.",
+            w_who: "Presidente do Conselho de Administração + Conselheiro Independente (Co-piloto).",
+            w_where: "Mesa de Negociação de M&A / Sala de Crise Restrita.",
+            w_when: "Imediato — Vigência de 48 horas de descompressão e reteste neurofuncional de 7 dias.",
+            w_how: "Afastar o líder de reuniões hostis e canalizar contraproposta técnica limitando indenidade a 5% com prazo de 7 dias.",
+            w_howMuch: "Mitigação de passivo litigioso estimado em múltiplos milhões e preservação de valuation."
+        },
+        {
+            id: "case_divida_25m_02",
+            created_at: new Date(Date.now() - 3600000 * 24).toISOString(),
+            exec_name: "Dra. Beatriz Toledo",
+            exec_role: "CFO & Diretora Financeira",
+            company: "VALE DO SOL PARTICIPAÇÕES",
+            context: "RENEGOCIACAO_DIVIDA",
+            context_label: "Renegociação de Dívida / Rollover",
+            c: 4.6, i: 1.3, r: 3.9,
+            es: 2.78,
+            min_vector: "I",
+            min_val: 1.3,
+            problem_text: "Vencimento de parcela de debêntures de R$ 25.0M em 18 dias corridos. Dos 5 bancos credores, 3 já sinalizaram waiver operacional mediante spread adicional de 0.85% a.a., mas os 2 bancos restantes não responderam há 96 horas. Temos 40 planilhas abertas e a diretoria não consegue convergir em uma proposta única.",
+            has_data: true,
+            data_score: "ALTA_PRECISAO",
+            verdict_status: "YELLOW",
+            verdict_badge: "🟡 RISCO DE EXECUÇÃO: ESTOL COGNITIVO",
+            resolvability_summary: "NÃO ISOLADAMENTE SEM REDUÇÃO DE ESCOPO. A CFO possui controle inibitório firme (C = 4.6), mas seu Vetor I desabou para 1.3 (latência motora de 490ms), configurando paralisia por análise. O Conselho deve confinar as alternativas a 2 opções mutuamente exclusivas e delegar a modelagem para o comitê financeiro.",
+            narrative_text: "\"Se errarmos uma única linha dessas 40 planilhas de cenários, os credores vão executar a companhia inteira e seremos liquidados amanhã. Não posso assinar nada sem mais três semanas de simulações.\"",
+            factual_text: "Vencimento de R$ 25M em 18 dias; 60% dos credores já aprovaram waiver sob spread de 0.85%. A latência decisória do líder (I = 1.3) está paralisando a deliberação. O risco real não é a planilha, mas o decurso do prazo regulatório de 18 dias.",
+            protocol_badge: "PROTOCOLO CIR-I1: DESBLOQUEIO DE FOCO",
+            w_what: "Confinar escopo a 1 página executiva com apenas 2 opções mutuamente exclusivas para fechar waiver em 7 dias.",
+            w_why: "Vetor I em 1.3 reflete estol cognitivo por excesso de estímulos. Risco de default técnico por inação deliberativa.",
+            w_who: "CFO + Comitê de Finanças (Lead Director).",
+            w_where: "Comitê de Auditoria e Tesouraria.",
+            w_when: "Sprint de 7 dias com entrega de Term Sheet fechado.",
+            w_how: "Cortar reuniões com 12 diretores; focar na aprovação do waiver com os 3 bancos e isolar os 2 restantes.",
+            w_howMuch: "Eliminação de risco de default imediato sobre dívida de R$ 25M e economia de R$ 300k em consultoria."
+        },
+        {
+            id: "case_parada_fabrica_03",
+            created_at: new Date(Date.now() - 3600000 * 48).toISOString(),
+            exec_name: "Eng. Carlos Eduardo",
+            exec_role: "COO & Diretor de Operações",
+            company: "LOGÍSTICA INTEGRADA S/A",
+            context: "CRISE_OPERACIONAL",
+            context_label: "Parada de Fábrica / Linha 4",
+            c: 4.3, i: 4.1, r: 1.1,
+            es: 2.65,
+            min_vector: "R",
+            min_val: 1.1,
+            problem_text: "Fornecedor crítico de polímeros quebrou e a Linha 4 de injeção parou há 48 horas. Estamos perdendo R$ 420k por turno de 8 horas e 14 clientes montadoras já notificaram risco de parada de suas plantas a partir de sexta-feira se não entregarmos 40.000 peças.",
+            has_data: true,
+            data_score: "ALTA_PRECISAO",
+            verdict_status: "ORANGE",
+            verdict_badge: "🟠 COLAPSO SOMÁTICO: RECUPERAÇÃO VAGAL",
+            resolvability_summary: "NÃO NAS PRÓXIMAS 24 HORAS. O COO possui foco cirúrgico (I = 4.1) e clareza de dados (R$ 420k/turno, 14 clientes, 40k peças), mas seu Vetor R colapsou para 1.1 (tônus vagal parassimpático exaurido por privação de sono há 48h). O executivo está em risco cardiovascular e perda de raciocínio crítico.",
+            narrative_text: "\"Não posso ir para casa nem dormir 1 hora. Se eu sair do chão de fábrica, a equipe entra em desespero e a empresa para de vez. Vou continuar virando a noite até religar essa máquina.\"",
+            factual_text: "Parada de linha há 48h com perda de R$ 420k/turno. A bioacústica vocal do líder revela micro-tremores laríngeos agudos e desregulação vagal (R = 1.1). A presença física de um executivo exausto desestabiliza a operação em vez de resolver.",
+            protocol_badge: "PROTOCOLO CIR-R1: RESGATE SOMÁTICO",
+            w_what: "Impor afastamento obrigatório de 12 horas para sono reparador; transferir comando operacional para o Gerente-Geral de Planta.",
+            w_why: "Vetor R em 1.1 indica exaustão somática aguda e risco de estol cardiovascular sob privação prolongada de sono.",
+            w_who: "Vice-Presidente de Operações + Coordenador Médico Ocupacional.",
+            w_where: "Planta Industrial / Centro de Comando de Produção.",
+            w_when: "Janela imediata de 12 horas de descompressão vagal e reavaliação de prontidão em 24h.",
+            w_how: "Acionar estoque pulmão regional em São Bernardo e homologar fornecedor alternativo pré-cadastrado em lote piloto.",
+            w_howMuch: "Prevenção de penalidades contratuais de R$ 1.8M das montadoras e blindagem de integridade física do executivo."
+        },
+        {
+            id: "case_lider_soberano_04",
+            created_at: new Date(Date.now() - 3600000 * 72).toISOString(),
+            exec_name: "Dra. Mariana Albuquerque",
+            exec_role: "Chief Strategy Officer (CSO)",
+            company: "EXCELSILIENCE CORP",
+            context: "REGULATORIO_COMPLIANCE",
+            context_label: "Adequação Regulatória / Nova Portaria",
+            c: 4.8, i: 4.7, r: 4.9,
+            es: 4.80,
+            min_vector: "I",
+            min_val: 4.7,
+            problem_text: "Publicação da nova Portaria Interministerial impondo conformidade ergonômica e psicossocial NR-01 com prazo de 60 dias. O mercado estima custo médio de R$ 850k por filial. Nós mapeamos 12 unidades com 85% dos requisitos já atendidos pelo nosso sistema de telemetria, necessitando apenas de ajuste documental estimado em R$ 95k.",
+            has_data: true,
+            data_score: "ALTA_PRECISAO",
+            verdict_status: "GREEN",
+            verdict_badge: "🟢 EXECUTIVO NEUROLOGICAMENTE APTO (SOBERANO)",
+            resolvability_summary: "SIM, COM AUTONOMIA PLENA. A executiva apresenta tríade neurofuncional em coerência impecável (C=4.8, I=4.7, R=4.9, Score Mestre = 4.80). Resposta estritamente quantificada e alinhada a dados frios. Tem estofo biológico e discernimento para liderar a força-tarefa sem intervenção externa.",
+            narrative_text: "\"A nova regulamentação pegou a concorrência despreparada, mas nosso sistema já audita esses indicadores há 14 meses. Vamos transformar essa exigência em vantagem competitiva e fechar os acordos setoriais com custo 80% inferior ao mercado.\"",
+            factual_text: "Nova portaria de 60 dias; gap real de conformidade confinado a R$ 95k em ajuste documental frente a benchmark de R$ 850k. Biometria em estado de prontidão executiva máxima (Score 4.80). Soberania decisória plena.",
+            protocol_badge: "PROTOCOLO CIR-S1: EXPANSÃO ANTIFRÁGIL",
+            w_what: "Delegar liderança plena da comissão de compliance à executiva com autonomia orçamentária de R$ 100k.",
+            w_why: "Tríade C-I-R em nível de excelência soberana (4.80). Estofo neural pleno para negociação institucional com reguladores.",
+            w_who: "CSO Mariana Albuquerque + Comitê Jurídico & Regulatório.",
+            w_where: "Diretoria Institucional / Agência Reguladora.",
+            w_when: "Sprint de 30 dias para protocolo formal de conformidade integral.",
+            w_how: "Executar plano de homologação digital dos 12 sites e posicionar a companhia como case de conformidade setorial.",
+            w_howMuch: "Economia líquida de R$ 755k frente ao orçamento de contingência e blindagem de risco fiscal/trabalhista."
+        }
+    ];
+
+    let cachedRealCases = [];
+    let currentEvaluatedCase = null;
+
+    // Inicialização do Banco de Casos Reais
+    function initRealCasesDatabase() {
+        try {
+            const raw = localStorage.getItem('excelsilience_real_crisis_cases');
+            if (raw) {
+                cachedRealCases = JSON.parse(raw);
+            } else {
+                cachedRealCases = [...DEFAULT_REAL_CASES];
+                localStorage.setItem('excelsilience_real_crisis_cases', JSON.stringify(cachedRealCases));
+            }
+        } catch (e) {
+            console.error('Erro ao ler localStorage de casos reais:', e);
+            cachedRealCases = [...DEFAULT_REAL_CASES];
+        }
+        renderRealCasesTable();
+        // Inicializa o simulador com o primeiro caso se estiver vazio
+        if (!currentEvaluatedCase && cachedRealCases.length > 0) {
+            loadCaseIntoSimulator(cachedRealCases[0].id, false);
+        }
+    }
+
+    function renderRealCasesTable() {
+        const tb = document.getElementById('tblRealCasesBody');
+        if (!tb) return;
+        tb.innerHTML = '';
+
+        if (!cachedRealCases.length) {
+            tb.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:20px;">Nenhum caso real registrado no banco. Utilize o simulador acima para cadastrar.</td></tr>';
+            updateRealCasesCounters();
+            return;
+        }
+
+        cachedRealCases.forEach(item => {
+            const tr = document.createElement('tr');
+            const dt = item.created_at ? new Date(item.created_at).toLocaleString('pt-BR') : '--';
+            const c = Number(item.c || 3.0).toFixed(1);
+            const i = Number(item.i || 3.0).toFixed(1);
+            const r = Number(item.r || 3.0).toFixed(1);
+            const es = Number(item.es || 3.0).toFixed(2);
+            const minV = item.min_vector || 'C';
+            const minVal = Number(item.min_val || 1.0).toFixed(1);
+
+            let bClass = 'b-soberano', bText = '🟢 SOBERANO';
+            if (item.verdict_status === 'RED') { bClass = 'b-sobrecarga'; bText = '🔴 CO-PILOTO / TRAVA'; }
+            else if (item.verdict_status === 'ORANGE') { bClass = 'b-alerta'; bText = '🟠 RESGATE VAGAL'; }
+            else if (item.verdict_status === 'YELLOW') { bClass = 'b-alerta'; bText = '🟡 ESTOL COGNITIVO'; }
+
+            const probSnippet = (item.problem_text || 'Sem relato').length > 105 ? item.problem_text.substring(0, 105) + '...' : item.problem_text;
+
+            tr.innerHTML = `
+                <td><b>${dt}</b></td>
+                <td><b>${item.exec_name || 'Executivo'}</b><br><span style="font-size:11px; color:var(--text-muted);">${item.exec_role || 'Liderança'}</span></td>
+                <td><span class="badge-company">${item.company || 'EXCELSILIENCE'}</span><br><span style="font-size:10.5px; color:#94a3b8;">${item.context_label || item.context || 'Crise'}</span></td>
+                <td>
+                    <span style="color:var(--accent-cyan); font-weight:700;">C:${c}</span> |
+                    <span style="color:var(--accent-yellow); font-weight:700;">I:${i}</span> |
+                    <span style="color:var(--accent-green); font-weight:700;">R:${r}</span>
+                </td>
+                <td>
+                    <b style="color:#fff; font-size:12.5px;">${es}</b><br>
+                    <span style="font-size:10px; color:#ef4444; font-weight:700;">MIN: Vetor ${minV} (${minVal})</span>
+                </td>
+                <td style="max-width:280px; font-size:11px; color:#cbd5e1;" title="${item.problem_text}">
+                    ${probSnippet}
+                    <div style="font-size:9.5px; color:var(--accent-cyan); margin-top:2px;">${item.has_data ? '✓ Dados Auditáveis' : '⚠️ Narrativa Sem Dados'}</div>
+                </td>
+                <td><span class="badge-status ${bClass}">${bText}</span></td>
+                <td>
+                    <div style="display:flex; gap:4px; flex-wrap:wrap;">
+                        <button class="btn-action" style="padding:4px 8px; font-size:10.5px;" onclick="loadCaseIntoSimulator('${item.id}', true)">👁️ Carregar</button>
+                        <button class="btn-action btn-cyan" style="padding:4px 8px; font-size:10.5px;" onclick="printSavedRealCasePDF('${item.id}')">📑 PDF</button>
+                        <button class="btn-action btn-red" style="padding:4px 8px; font-size:10.5px;" onclick="deleteRealCase('${item.id}')">🗑️</button>
+                    </div>
+                </td>
+            `;
+            tb.appendChild(tr);
+        });
+
+        updateRealCasesCounters();
+    }
+
+    function updateRealCasesCounters() {
+        const total = cachedRealCases.length;
+        const sob = cachedRealCases.filter(c => c.verdict_status === 'GREEN').length;
+        const cop = cachedRealCases.filter(c => c.verdict_status === 'YELLOW' || c.verdict_status === 'RED').length;
+        const afa = cachedRealCases.filter(c => c.verdict_status === 'ORANGE' || c.c <= 1.5).length;
+
+        const elTot = document.getElementById('cntTotalRealCases');
+        const elSob = document.getElementById('cntSoberanosRealCases');
+        const elCop = document.getElementById('cntCopilotRealCases');
+        const elAfa = document.getElementById('cntAfastadosRealCases');
+
+        if (elTot) elTot.innerText = total;
+        if (elSob) elSob.innerText = sob;
+        if (elCop) elCop.innerText = cop;
+        if (elAfa) elAfa.innerText = afa;
+    }
+
+    // Sincroniza sliders da telemetria C-I-R em tempo real no simulador
+    function syncRealCaseSliders() {
+        const c = parseFloat(document.getElementById('rangeRealC').value);
+        const i = parseFloat(document.getElementById('rangeRealI').value);
+        const r = parseFloat(document.getElementById('rangeRealR').value);
+
+        document.getElementById('valRealC').innerText = c.toFixed(1);
+        document.getElementById('valRealI').innerText = i.toFixed(1);
+        document.getElementById('valRealR').innerText = r.toFixed(1);
+
+        let minV = 'C', minVal = c;
+        if (i < minVal) { minV = 'I'; minVal = i; }
+        if (r < minVal) { minV = 'R'; minVal = r; }
+
+        const es = ((c + i + r + minVal) / 4).toFixed(2);
+        const mediaSimples = ((c + i + r) / 3).toFixed(2);
+
+        document.getElementById('badgeRealMinVector').innerText = `MIN: Vetor ${minV} (${minVal.toFixed(1)})`;
+        document.getElementById('badgeRealMinVector').style.color = minVal < 2.5 ? '#ef4444' : (minVal < 3.8 ? 'var(--accent-yellow)' : 'var(--accent-green)');
+        document.getElementById('boxRealFormulaLive').innerText = `ES = [(C:${c.toFixed(1)} + I:${i.toFixed(1)} + R:${r.toFixed(1)}) + MIN(${minVal.toFixed(1)})] / 4 = ${es}`;
+        document.getElementById('txtRealMediaSimples').innerText = `${mediaSimples} (Média Tradicional)`;
+        document.getElementById('txtRealScoreMestre').innerText = `${es} (Score Ponderado)`;
+        document.getElementById('txtRealScoreMestre').style.color = es < 3.2 ? '#ef4444' : (es < 4.0 ? 'var(--accent-yellow)' : 'var(--accent-green)');
+    }
+
+    // Executa a avaliação da IA E.A.S.Y. cruzando o Teste de 30s com a Pergunta Única
+    function processRealCaseDiagnosis() {
+        const name = document.getElementById('inpRealCaseName').value.trim() || 'Executivo';
+        const role = document.getElementById('inpRealCaseRole').value.trim() || 'Liderança C-Suite';
+        const company = document.getElementById('inpRealCaseCompany').value.trim() || 'EXCELSILIENCE CORP';
+        const ctx = document.getElementById('inpRealCaseContext').value;
+        const problem = document.getElementById('inpRealCaseProblem').value.trim();
+
+        if (!problem) {
+            alert('Por favor, responda à Pergunta Única descrevendo o problema da crise com dados concretos.');
+            document.getElementById('inpRealCaseProblem').focus();
+            return;
+        }
+
+        const c = parseFloat(document.getElementById('rangeRealC').value);
+        const i = parseFloat(document.getElementById('rangeRealI').value);
+        const r = parseFloat(document.getElementById('rangeRealR').value);
+
+        let minV = 'C', minVal = c;
+        if (i < minVal) { minV = 'I'; minVal = i; }
+        if (r < minVal) { minV = 'R'; minVal = r; }
+
+        const es = parseFloat(((c + i + r + minVal) / 4).toFixed(2));
+
+        // Avaliação de dados na resposta (presença de números, R$, %, prazos)
+        const hasNumbers = /[0-9]+/.test(problem);
+        const hasFinancialOrTime = /(r\$|\$|%|dias|horas|milhões|mil|k|ebitda|fábrica|peças|contrato|cláusula)/i.test(problem);
+        const hasAuditableData = hasNumbers && hasFinancialOrTime;
+
+        let vStatus = 'GREEN', vBadge = '', vTitle = '', vResolvability = '', vNarrative = '', vFactual = '', vProtocol = '';
+        let wWhat = '', wWhy = '', wWho = '', wWhere = '', wWhen = '', wHow = '', wHowMuch = '';
+
+        if (!hasAuditableData) {
+            // Caso com ausência de dados: Autoengano / Narrativa Emocional
+            vStatus = 'YELLOW';
+            vBadge = '🟡 AUDITORIA REQUERIDA: AUTOENGANO DETECTADO (SEM DADOS)';
+            vTitle = 'Veredito: Bloqueio Deliberativo por Ausência de Métricas';
+            vResolvability = `BLOQUEADO TEMPORARIAMENTE. O líder ${name} apresentou uma resposta puramente narrativa e adjetivada, sem métricas financeiras, prazos ou percentuais auditáveis. Isso comprova que a liderança está respondendo sob viés emocional ou ocultando vulnerabilidades. Moratória de 24 horas para submissão de relatório quantificado antes de qualquer deliberação.`;
+            vNarrative = `"${problem.substring(0, 160)}..." (Relato sem fundamentação numérica; alto risco de viés de onipotência ou vitimização).`;
+            vFactual = `A ausência de números auditáveis desqualifica a deliberação estratégica. Scores neurais: C:${c.toFixed(1)}, I:${i.toFixed(1)}, R:${r.toFixed(1)}. O Conselho não deve autorizar ações baseadas em presunções subjetivas.`;
+            vProtocol = 'PROTOCOLO CIR-D1: MORATÓRIA DE AUDITORIA DE DADOS';
+            wWhat = 'Suspender reuniões decisórias e exigir submissão imediata de demonstrativo financeiro e cronograma com dados duros em 24h.';
+            wWhy = 'A amígdala sob estresse opera em narrativa de pânico. A governança exige ancoragem no Córtex Pré-Frontal com fatos auditáveis.';
+            wWho = 'Diretor Presidente / Lead Director + Auditoria Interna.';
+            wWhere = 'Comitê de Auditoria & Governança.';
+            wWhen = 'Janela de 24 horas para entrega dos dados antes de qualquer despacho.';
+            wHow = 'Aplicar checklist mandatória de 5 perguntas quantitativas e bloquear assinaturas até a validação das métricas.';
+            wHowMuch = 'Prevenção de decisões baseadas em informações ilusórias com potencial de perda patrimonial severa.';
+        } else if (c <= 2.2) {
+            // Vetor C colapsado: Risco de Sequestro Límbico / Falha de Veto
+            vStatus = 'RED';
+            vBadge = '🔴 RISCO CRÍTICO: CO-PILOTO MANDATÓRIO (FALHA DE VETO)';
+            vTitle = 'Veredito: Inaptidão Temporária do Freio Inibitório (DLPFC Exaurido)';
+            vResolvability = `NÃO ISOLADAMENTE. O executivo ${name} demonstrou clareza cognitiva ao trazer dados auditáveis na resposta. Contudo, seu hardware neurológico (Vetor C = ${c.toFixed(1)}) está em colapso agudo. O freio do Córtex Pré-Frontal Dorsolateral (DLPFC) perdeu a capacidade de veto inibitório. Se for mantido com poder de assinatura unilateral, cometerá concessões lesivas ou reações explosivas na mesa de crise.`;
+            vNarrative = `O líder tenta sustentar aparente controle, mas o relato embute alta reatividade latente frente à pressão da contraparte.`;
+            vFactual = `Dados auditados presentes. Porém, Vetor C = ${c.toFixed(1)} com falha de veto inibitório. Média aritmética tradicional (${((c+i+r)/3).toFixed(2)}) mascara a vulnerabilidade, corrigida pela trava da Fórmula Mestra (${es.toFixed(2)}).`;
+            vProtocol = 'PROTOCOLO CIR-C1: SALVAGUARDA DE VETO';
+            wWhat = 'Suspender assinaturas individuais do executivo e instituir co-piloto para vetar deliberações intempestivas.';
+            wWhy = `Vetor C em ${c.toFixed(1)} reflete desativação temporária do DLPFC por sequestro límbico. Risco de decisões precipitadas sob emoção.`;
+            wWho = 'Presidente do Conselho de Administração + Conselheiro Independente (Co-piloto).';
+            wWhere = 'Sala de Crise Restrita / Mesa de Negociação.';
+            wWhen = 'Imediato — Vigência de 48 horas até reavaliação biométrica no ES-CRISIS.';
+            wHow = 'Redirecionar a interlocução para o Co-piloto e confinar o líder à validação estritamente técnica de propostas.';
+            wHowMuch = 'Blindagem contra assunção de passivos litigiosos e proteção do patrimônio da companhia.';
+        } else if (r <= 2.0) {
+            // Vetor R colapsado: Exaustão Somática / Nervo Vago
+            vStatus = 'ORANGE';
+            vBadge = '🟠 COLAPSO SOMÁTICO: RECUPERAÇÃO VAGAL OBRIGATÓRIA';
+            vTitle = 'Veredito: Esgotamento Bioenergético (Nervo Vago Parassimpático)';
+            vResolvability = `NÃO NAS PRÓXIMAS 24 HORAS. O executivo ${name} possui discernimento analítico e trouxe dados precisos. No entanto, seu tônus vagal parassimpático desabou (Vetor R = ${r.toFixed(1)}), apontando exaustão biológica aguda, privação crônica de sono ou estresse somático severo. O executivo está em risco cardiovascular e perda iminente de comando físico.`;
+            vNarrative = `"Não posso parar agora, preciso acompanhar isso de perto sem dormir..." (Racionalização somática de onipotência).`;
+            vFactual = `A análise bioacústica e autonômica (R = ${r.toFixed(1)}) atesta colapso da reserva biológica. A insistência física em reuniões extenuantes agrava o risco de apagão decisório.`;
+            vProtocol = 'PROTOCOLO CIR-R1: RESGATE SOMÁTICO';
+            wWhat = 'Impor janela mandatória de descompressão vagal e repouso de 12 a 24 horas; transferir comando interino para o substituto estatutário.';
+            wWhy = `Vetor R em ${r.toFixed(1)} atesta esgotamento autonômico. Sem repouso reparador, a capacidade cognitiva do líder entrará em estol completo.`;
+            wWho = 'Diretor Vice-Presidente / Suplente Estatutário + Comitê Médico.';
+            wWhere = 'Centro de Comando Executivo.';
+            wWhen = 'Imediato — Reteste de 30s após 24 horas de sono reparador.';
+            wHow = 'Delegar a execução tática do dia ao substituto e proibir o comparecimento do titular em reuniões noturnas.';
+            wHowMuch = 'Prevenção de colapso de saúde do líder e sustentação da continuidade do comando corporativo.';
+        } else if (i <= 2.3) {
+            // Vetor I colapsado: Estol Cognitivo / Latência Excessiva
+            vStatus = 'YELLOW';
+            vBadge = '🟡 ESTOL COGNITIVO: REDUÇÃO DRÁSTICA DE ESCOPO';
+            vTitle = 'Veredito: Paralisia por Análise e Perda de Foco Cirúrgico';
+            vResolvability = `NÃO ISOLADAMENTE SEM CONFINAMENTO DE ESCOPO. O executivo possui integridade inibitória e física, mas sua velocidade de discriminação neural desabou (Vetor I = ${i.toFixed(1)}). A sobrecarga de dados está paralisando a deliberação. O Conselho deve subtrair variáveis acessórias e limitar o mandato a uma escolha binária de 1 página.`;
+            vNarrative = `O líder acumula dezenas de cenários e não consegue convergir em um Term Sheet conclusivo.`;
+            vFactual = `Vetor I em ${i.toFixed(1)} reflete latência excessiva em estímulos de decisão. O excesso de dados virou ruído desestabilizador.`;
+            vProtocol = 'PROTOCOLO CIR-I1: DESBLOQUEIO DE FOCO';
+            wWhat = 'Confinar o mandato do executivo a um documento de 1 página com no máximo 2 alternativas estruturadas para decisão em 7 dias.';
+            wWhy = `Vetor I em ${i.toFixed(1)} indica estol cognitivo por sobrecarga de variáveis. É necessário aplicar a Via Negativa para restaurar o foco.`;
+            wWho = 'Líder Avaliado + Co-piloto de Estratégia.';
+            wWhere = 'Comitê Diretivo Restrito.';
+            wWhen = 'Prazo improrrogável de 7 dias para validação.';
+            wHow = 'Eliminar consultorias acessórias e forçar convergência da tese central através da regra dos 7 dias da Tool 1.2.';
+            wHowMuch = 'Eliminação do custo de inação deliberativa e aceleração da resolução da crise.';
+        } else {
+            // Tríade íntegra e dados presentes: Soberano Antifrágil
+            vStatus = 'GREEN';
+            vBadge = '🟢 EXECUTIVO NEUROLOGICAMENTE APTO (SOBERANO)';
+            vTitle = 'Veredito: Soberania Decisória & Prontidão Executiva Plena';
+            vResolvability = `SIM, COM AUTONOMIA PLENA. O executivo ${name} demonstrou coerência exemplar entre a resposta estruturada com dados duros e uma tríade neurofuncional íntegra (Score Mestre = ${es.toFixed(2)}). O freio inibitório (DLPFC), a discriminação neural e a reserva somática suportam plenamente a condução da crise sem risco de colapso.`;
+            vNarrative = `Visão estratégica articulada, foco nos fatos e posicionamento de oportunidade frente ao estresse.`;
+            vFactual = `Dados auditáveis claros somados a biomarcadores soberanos (C:${c.toFixed(1)}, I:${i.toFixed(1)}, R:${r.toFixed(1)}). Hardware biológico e software cognitivo alinhados.`;
+            vProtocol = 'PROTOCOLO CIR-S1: EXPANSÃO ANTIFRÁGIL';
+            wWhat = 'Ratificar a autoridade do líder para conduzir as negociações da crise com reporte diário resumido ao Conselho.';
+            wWhy = `Tríade C-I-R em nível de soberania (${es.toFixed(2)}). O executivo tem estofo neural para transformar a volatilidade em ganho competitivo.`;
+            wWho = `${role} ${name}.`;
+            wWhere = 'Sala de Crise / Linha de Frente.';
+            wWhen = 'Ciclo de execução de 7 dias com acompanhamento de KPIs antifrágeis.';
+            wHow = 'Executar a estratégia com apoio irrestrito da diretoria e blindagem de interferências políticas acessórias.';
+            wHowMuch = 'Geração de valor acionário e consolidação da reputação institucional da companhia.';
+        }
+
+        currentEvaluatedCase = {
+            id: 'case_real_' + Date.now(),
+            created_at: new Date().toISOString(),
+            exec_name: name,
+            exec_role: role,
+            company: company,
+            context: ctx,
+            context_label: document.getElementById('inpRealCaseContext').options[document.getElementById('inpRealCaseContext').selectedIndex].text,
+            c: c, i: i, r: r,
+            es: es,
+            min_vector: minV,
+            min_val: minVal,
+            problem_text: problem,
+            has_data: hasAuditableData,
+            data_score: hasAuditableData ? "DADOS_AUDITÁVEIS" : "NARRATIVA_SEM_DADOS",
+            verdict_status: vStatus,
+            verdict_badge: vBadge,
+            verdict_title: vTitle,
+            resolvability_summary: vResolvability,
+            narrative_text: vNarrative,
+            factual_text: vFactual,
+            protocol_badge: vProtocol,
+            w_what: wWhat,
+            w_why: wWhy,
+            w_who: wWho,
+            w_where: wWhere,
+            w_when: wWhen,
+            w_how: wHow,
+            w_howMuch: wHowMuch
+        };
+
+        // Renderiza no card de resultado
+        renderVerdictCard(currentEvaluatedCase);
+
+        // Feedback visual
+        const verdictBox = document.getElementById('boxRealCaseVerdict');
+        if (verdictBox) verdictBox.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderVerdictCard(item) {
+        if (!item) return;
+
+        document.getElementById('verdictHeaderTitle').innerText = item.verdict_title || 'Diagnóstico de Aptidão';
+        const badgeEl = document.getElementById('badgeVerdictStatus');
+        if (badgeEl) {
+            badgeEl.innerText = item.verdict_badge || 'AVALIADO';
+            if (item.verdict_status === 'GREEN') {
+                badgeEl.style.background = 'rgba(34,197,94,0.2)';
+                badgeEl.style.color = 'var(--accent-green)';
+                badgeEl.style.borderColor = 'var(--accent-green)';
+            } else if (item.verdict_status === 'YELLOW') {
+                badgeEl.style.background = 'rgba(234,179,8,0.2)';
+                badgeEl.style.color = 'var(--accent-yellow)';
+                badgeEl.style.borderColor = 'var(--accent-yellow)';
+            } else if (item.verdict_status === 'ORANGE') {
+                badgeEl.style.background = 'rgba(249,115,22,0.2)';
+                badgeEl.style.color = '#f97316';
+                badgeEl.style.borderColor = '#f97316';
+            } else {
+                badgeEl.style.background = 'rgba(239,68,68,0.2)';
+                badgeEl.style.color = '#ef4444';
+                badgeEl.style.borderColor = '#ef4444';
+            }
+        }
+
+        document.getElementById('verdictResolvabilityText').innerHTML = item.resolvability_summary;
+        document.getElementById('auditDataQualityText').innerText = item.has_data ? 'Dados Auditáveis Presentes (Valores/Prazos Identificados)' : '⚠️ Alerta: Narrativa Sem Métricas Claras';
+        document.getElementById('auditDataQualityText').style.color = item.has_data ? 'var(--accent-green)' : '#ef4444';
+
+        const bioText = item.es >= 4.0 ? 'Hardware Biológico em Estado Soberano' : (item.es >= 3.2 ? 'Hardware Biológico com Tensão Moderada' : 'Hardware Biológico em Sobrecarga Aguda');
+        document.getElementById('auditBioCapacityText').innerText = bioText;
+        document.getElementById('auditBioCapacityText').style.color = item.es >= 4.0 ? 'var(--accent-green)' : (item.es >= 3.2 ? 'var(--accent-yellow)' : '#ef4444');
+
+        document.getElementById('verdictNarrativeText').innerText = item.narrative_text || item.problem_text;
+        document.getElementById('verdictFactualText').innerText = item.factual_text;
+
+        document.getElementById('verdictProtocolBadge').innerText = item.protocol_badge;
+        document.getElementById('v5w2hWhat').innerText = item.w_what;
+        document.getElementById('v5w2hWhy').innerText = item.w_why;
+        document.getElementById('v5w2hWho').innerText = item.w_who;
+        document.getElementById('v5w2hWhere').innerText = item.w_where;
+        document.getElementById('v5w2hWhen').innerText = item.w_when;
+        document.getElementById('v5w2hHow').innerText = item.w_how;
+        document.getElementById('v5w2hHowMuch').innerText = item.w_howMuch;
+    }
+
+    // Salva o caso avaliado no banco de dados permanente
+    function saveCurrentRealCaseToDatabase() {
+        if (!currentEvaluatedCase) {
+            alert('Por favor, processe o diagnóstico do caso antes de salvá-lo no banco.');
+            return;
+        }
+
+        // Verifica se já existe caso com mesmo ID para não duplicar à toa
+        const existingIdx = cachedRealCases.findIndex(c => c.id === currentEvaluatedCase.id);
+        if (existingIdx >= 0) {
+            cachedRealCases[existingIdx] = { ...currentEvaluatedCase, updated_at: new Date().toISOString() };
+        } else {
+            cachedRealCases.unshift({ ...currentEvaluatedCase });
+        }
+
+        try {
+            localStorage.setItem('excelsilience_real_crisis_cases', JSON.stringify(cachedRealCases));
+        } catch (e) {
+            console.error('Erro ao salvar no localStorage:', e);
+        }
+
+        renderRealCasesTable();
+        alert(`✅ Caso Real "${currentEvaluatedCase.exec_name} — ${currentEvaluatedCase.context_label}" registrado com sucesso no Banco de Dados de Governança!`);
+    }
+
+    function deleteRealCase(id) {
+        if (!confirm('Deseja realmente remover este registro do Banco de Dados de Casos Reais?')) return;
+        cachedRealCases = cachedRealCases.filter(c => c.id !== id);
+        try {
+            localStorage.setItem('excelsilience_real_crisis_cases', JSON.stringify(cachedRealCases));
+        } catch (e) {
+            console.error('Erro ao atualizar localStorage:', e);
+        }
+        renderRealCasesTable();
+    }
+
+    function loadCaseIntoSimulator(id, scroll = true) {
+        const item = cachedRealCases.find(c => c.id === id);
+        if (!item) return;
+
+        document.getElementById('inpRealCaseName').value = item.exec_name || '';
+        document.getElementById('inpRealCaseRole').value = item.exec_role || '';
+        document.getElementById('inpRealCaseCompany').value = item.company || '';
+        if (item.context) document.getElementById('inpRealCaseContext').value = item.context;
+        document.getElementById('inpRealCaseProblem').value = item.problem_text || '';
+
+        document.getElementById('rangeRealC').value = item.c;
+        document.getElementById('rangeRealI').value = item.i;
+        document.getElementById('rangeRealR').value = item.r;
+        syncRealCaseSliders();
+
+        currentEvaluatedCase = { ...item };
+        renderVerdictCard(currentEvaluatedCase);
+
+        if (scroll) {
+            const panel = document.getElementById('tabCasosReais');
+            if (panel) panel.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+
+    function loadRealCaseTemplate(key) {
+        let template = null;
+        if (key === 'ma_hostil') template = DEFAULT_REAL_CASES[0];
+        else if (key === 'divida_25m') template = DEFAULT_REAL_CASES[1];
+        else if (key === 'parada_fabrica') template = DEFAULT_REAL_CASES[2];
+        else if (key === 'lider_soberano') template = DEFAULT_REAL_CASES[3];
+
+        if (!template) return;
+
+        document.getElementById('inpRealCaseName').value = template.exec_name;
+        document.getElementById('inpRealCaseRole').value = template.exec_role;
+        document.getElementById('inpRealCaseCompany').value = template.company;
+        document.getElementById('inpRealCaseContext').value = template.context;
+        document.getElementById('inpRealCaseProblem').value = template.problem_text;
+
+        document.getElementById('rangeRealC').value = template.c;
+        document.getElementById('rangeRealI').value = template.i;
+        document.getElementById('rangeRealR').value = template.r;
+        syncRealCaseSliders();
+
+        currentEvaluatedCase = { ...template, id: 'case_real_' + Date.now() };
+        renderVerdictCard(currentEvaluatedCase);
+    }
+
+    function resetRealCaseInputs() {
+        document.getElementById('inpRealCaseName').value = '';
+        document.getElementById('inpRealCaseRole').value = '';
+        document.getElementById('inpRealCaseCompany').value = '';
+        document.getElementById('inpRealCaseProblem').value = '';
+        document.getElementById('rangeRealC').value = 3.0;
+        document.getElementById('rangeRealI').value = 3.0;
+        document.getElementById('rangeRealR').value = 3.0;
+        syncRealCaseSliders();
+    }
+
+    function scrollToRealCasesDatabase() {
+        const sec = document.getElementById('secRealCasesDatabase');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetDefaultRealCases() {
+        if (!confirm('Deseja restaurar os casos paradigmáticos padrão no Banco de Dados?')) return;
+        cachedRealCases = [...DEFAULT_REAL_CASES];
+        try {
+            localStorage.setItem('excelsilience_real_crisis_cases', JSON.stringify(cachedRealCases));
+        } catch (e) {
+            console.error('Erro:', e);
+        }
+        renderRealCasesTable();
+        alert('Banco de Casos Reais restaurado com sucesso!');
+    }
+
+    function exportRealCasesJSON() {
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(cachedRealCases, null, 2));
+        const a = document.createElement('a');
+        a.setAttribute("href", dataStr);
+        a.setAttribute("download", `excelsilience_banco_casos_reais_${new Date().toISOString().split('T')[0]}.json`);
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+    }
+
+    function exportRealCasesCSV() {
+        if (!cachedRealCases.length) { alert('Nenhum caso cadastrado para exportação.'); return; }
+        let csv = "\uFEFF"; // UTF-8 BOM
+        csv += "ID;Data;Executivo;Cargo;Empresa;Contexto;Vetor C;Vetor I;Vetor R;Score Mestre;Vetor MIN;Possui Dados;Veredito;Problema\n";
+
+        cachedRealCases.forEach(c => {
+            const row = [
+                c.id,
+                c.created_at,
+                `"${(c.exec_name || '').replace(/"/g, '""')}"`,
+                `"${(c.exec_role || '').replace(/"/g, '""')}"`,
+                `"${(c.company || '').replace(/"/g, '""')}"`,
+                `"${(c.context_label || '').replace(/"/g, '""')}"`,
+                c.c, c.i, c.r, c.es, c.min_vector,
+                c.has_data ? "SIM" : "NAO",
+                `"${(c.verdict_badge || '').replace(/"/g, '""')}"`,
+                `"${(c.problem_text || '').replace(/"/g, '""')}"`
+            ];
+            csv += row.join(';') + "\n";
+        });
+
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `excelsilience_banco_casos_reais_${new Date().toISOString().split('T')[0]}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+    }
+
+    function transferCurrentRealCaseTo5W2HHub() {
+        if (!currentEvaluatedCase) {
+            alert('Nenhum caso avaliado para transferir.');
+            return;
+        }
+
+        const newPlan = {
+            id: 'plan_case_' + Date.now(),
+            created_at: new Date().toISOString(),
+            company: currentEvaluatedCase.company || 'EXCELSILIENCE CORP',
+            sector: `${currentEvaluatedCase.exec_role} (${currentEvaluatedCase.context_label})`,
+            origin: `IA E.A.S.Y. — Caso Real: ${currentEvaluatedCase.exec_name}`,
+            action_what: currentEvaluatedCase.w_what,
+            action_why: currentEvaluatedCase.w_why,
+            action_who: currentEvaluatedCase.w_who,
+            action_when: new Date(Date.now() + 7 * 24 * 3600 * 1000).toISOString().split('T')[0],
+            status: 'EM_ANDAMENTO'
+        };
+
+        if (!cachedPlans) cachedPlans = [];
+        cachedPlans.unshift(newPlan);
+        renderActionPlans(cachedPlans);
+        switchTab('tabEasy');
+        alert(`✅ Sucesso! O plano prescritivo derivado do Caso Real foi transferido para a Matriz Oficial 5W2H (Aba 5) com ciclo de 7 dias.`);
+    }
+
+    // Emissão do Laudo PDF para o Caso Real
+    function printCurrentRealCasePDF() {
+        if (!currentEvaluatedCase) {
+            alert('Nenhum caso processado para emitir o laudo.');
+            return;
+        }
+        printSpecificRealCase(currentEvaluatedCase);
+    }
+
+    function printSavedRealCasePDF(id) {
+        const item = cachedRealCases.find(c => c.id === id);
+        if (!item) { alert('Caso não encontrado.'); return; }
+        printSpecificRealCase(item);
+    }
+
+    function printSpecificRealCase(item) {
+        const printWindow = window.open('', '_blank');
+        if (!printWindow) {
+            alert('Bloqueador de pop-ups detectado. Por favor, autorize a abertura de novas janelas.');
+            return;
+        }
+
+        const dtStr = item.created_at ? new Date(item.created_at).toLocaleString('pt-BR') : new Date().toLocaleString('pt-BR');
+        const c = Number(item.c).toFixed(1);
+        const i = Number(item.i).toFixed(1);
+        const r = Number(item.r).toFixed(1);
+        const es = Number(item.es).toFixed(2);
+        const minVal = Number(item.min_val).toFixed(1);
+        const mediaSimples = ((Number(c) + Number(i) + Number(r)) / 3).toFixed(2);
+
+        const htmlDoc = `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Laudo_Auditoria_Governança_${item.exec_name.replace(/\s+/g, '_')}</title>
+    <style>
+        @page { size: A4; margin: 15mm 15mm 15mm 15mm; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: #0f172a; line-height: 1.45; font-size: 11pt; padding: 15px; margin: 0; }
+        .header { border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: flex-start; }
+        .header-title { font-size: 15pt; font-weight: 800; color: #0f172a; text-transform: uppercase; margin: 0; }
+        .header-sub { font-size: 9.5pt; color: #475569; margin-top: 3px; }
+        .confidential-tag { background: #fee2e2; color: #b91c1c; border: 1px solid #f87171; font-weight: 800; font-size: 8pt; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+        .card-title { font-size: 10.5pt; font-weight: 800; color: #0f172a; text-transform: uppercase; margin-bottom: 8px; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .verdict-box { border-left: 5px solid #0f172a; padding: 10px 14px; margin-bottom: 12px; border-radius: 0 8px 8px 0; }
+        .verdict-box.red { background: #fef2f2; border-left-color: #ef4444; }
+        .verdict-box.yellow { background: #fefce8; border-left-color: #eab308; }
+        .verdict-box.orange { background: #fff7ed; border-left-color: #f97316; }
+        .verdict-box.green { background: #f0fdf4; border-left-color: #22c55e; }
+        table.w5h2-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 9.5pt; }
+        table.w5h2-table th, table.w5h2-table td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
+        table.w5h2-table th { background: #f1f5f9; font-weight: 800; width: 18%; text-transform: uppercase; }
+        .formula-box { font-family: "Courier New", monospace; background: #0f172a; color: #38bdf8; padding: 8px 12px; border-radius: 6px; font-weight: 800; font-size: 10pt; margin: 6px 0; }
+        .signatures { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-top: 25px; padding-top: 15px; border-top: 1px solid #94a3b8; text-align: center; font-size: 8.5pt; }
+        .sig-block { padding-top: 30px; border-top: 1px solid #0f172a; }
+        @media print {
+            body { padding: 0; }
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <h1 class="header-title">EXCELSILIENCE® — ANTIFRAGILE CRISIS OS</h1>
+            <div class="header-sub">Laudo Prescritivo de Soberania Executiva &amp; Aptidão para Resolução de Crises (Tool 1.2)</div>
+            <div style="font-size:8.5pt; color:#64748b; margin-top:3px;">Emissão Oficial: ${dtStr} • ID Auditoria: ${item.id}</div>
+        </div>
+        <div>
+            <span class="confidential-tag">ESTRITAMENTE CONFIDENCIAL / CONSELHO</span>
+        </div>
+    </div>
+
+    <!-- IDENTIFICAÇÃO DO LÍDER E CASO -->
+    <div class="card">
+        <div class="card-title">1. Identificação do Caso &amp; Liderança Auditada</div>
+        <div class="grid-2" style="font-size:10pt;">
+            <div><b>Executivo Avaliado:</b> ${item.exec_name}</div>
+            <div><b>Cargo / Função:</b> ${item.exec_role}</div>
+            <div><b>Empresa / Organização:</b> ${item.company}</div>
+            <div><b>Contexto Decisório:</b> ${item.context_label}</div>
+        </div>
+    </div>
+
+    <!-- RESPOSTA À PERGUNTA ÚNICA -->
+    <div class="card">
+        <div class="card-title" style="color:#b45309;">2. Pergunta Única de Auditoria de Governança</div>
+        <div style="font-size:9.5pt; color:#475569; margin-bottom:4px;"><b>"Qual é o problema da crise agora e confirme com dados concretos?"</b></div>
+        <div style="background:#fff; border:1px solid #cbd5e1; padding:8px 10px; border-radius:6px; font-size:10pt; font-style:italic;">
+            "${item.problem_text}"
+        </div>
+        <div style="font-size:9pt; margin-top:5px; color:#0f172a;">
+            Auditoria da IA: <b>${item.has_data ? '✓ DADOS AUDITÁVEIS IDENTIFICADOS (Valores/Prazos Claros)' : '⚠️ ALERTA: NARRATIVA SEM MÉTRICAS CONCRETAS (Risco de Autoengano)'}</b>
+        </div>
+    </div>
+
+    <!-- TELEMETRIA BIOLÓGICA E FÓRMULA MESTRA -->
+    <div class="card">
+        <div class="card-title">3. Telemetria Neurofuncional (30 Segundos — Sem Perguntas)</div>
+        <div class="grid-2" style="font-size:9.5pt; margin-bottom:6px;">
+            <div><b>Vetor C (Controle Inibitório / DLPFC):</b> ${c} / 5.0</div>
+            <div><b>Vetor I (Intencionalidade / Latência Go):</b> ${i} / 5.0</div>
+            <div><b>Vetor R (Resiliência Vagal / Voz 7s):</b> ${r} / 5.0</div>
+            <div><b>Elo Mais Frágil (MIN):</b> Vetor ${item.min_vector} (${minVal})</div>
+        </div>
+        <div class="formula-box">
+            ES-CRISIS = [ (C:${c} + I:${i} + R:${r}) + MIN(${minVal}) ] / 4 = ${es}
+        </div>
+        <div style="font-size:8.5pt; color:#475569;">
+            *Fundamentação Científica: Hardiness Model (Kobasa &amp; Maddi, Harvard / U. Chicago). Média simples: ${mediaSimples} (descartada por vulnerabilidade).
+        </div>
+    </div>
+
+    <!-- DELIBERAÇÃO DE GOVERNANÇA: O PROBLEMA SERÁ RESOLVIDO? -->
+    <div class="verdict-box ${item.verdict_status.toLowerCase()}">
+        <div style="font-size:11pt; font-weight:800; text-transform:uppercase; margin-bottom:4px; color:#0f172a;">
+            4. Veredito do Conselho: O problema será resolvido por esta pessoa?
+        </div>
+        <div style="font-size:10.5pt; font-weight:700; line-height:1.5;">
+            ${item.resolvability_summary}
+        </div>
+    </div>
+
+    <!-- MATRIZ 5W2H -->
+    <div class="card">
+        <div class="card-title">5. Plano Tático de Salvaguarda 5W2H (Sprint Mandatório de 7 Dias)</div>
+        <div style="font-size:9pt; color:#0369a1; font-weight:800; margin-bottom:4px;">${item.protocol_badge}</div>
+        <table class="w5h2-table">
+            <tr><th>WHAT (O quê)</th><td>${item.w_what}</td></tr>
+            <tr><th>WHY (Por quê)</th><td>${item.w_why}</td></tr>
+            <tr><th>WHO (Quem)</th><td>${item.w_who}</td></tr>
+            <tr><th>WHERE (Onde)</th><td>${item.w_where}</td></tr>
+            <tr><th>WHEN (Quando)</th><td>${item.w_when}</td></tr>
+            <tr><th>HOW (Como)</th><td>${item.w_how}</td></tr>
+            <tr><th>HOW MUCH (Risco)</th><td>${item.w_howMuch}</td></tr>
+        </table>
+    </div>
+
+    <!-- PROTOCOLO DE FECHAMENTO (TOOL 1.2) -->
+    <div class="card" style="font-size:9pt; background:#f1f5f9;">
+        <div class="card-title" style="font-size:9.5pt;">6. Protocolo de Fechamento Tool 1.2 (Feedback Loop de 7 Dias)</div>
+        <div><b>1. Qual foi o ponto cego identificado?</b> Validação se a contraparte ou o problema foram superdimensionados pela reação emocional.</div>
+        <div><b>2. Qual foi o ROI da intervenção tática?</b> Mensuração de valuation preservado, custos evitados e passivos mitigados.</div>
+        <div><b>3. Como automatizar este sistema na organização?</b> Incorporação do protocolo de veto e contingência nos manuais de governança.</div>
+    </div>
+
+    <!-- CHANCELAS FORMAIS -->
+    <div class="signatures">
+        <div class="sig-block">
+            <b>${item.exec_name}</b><br>
+            ${item.exec_role}<br>
+            Líder Avaliado
+        </div>
+        <div class="sig-block">
+            <b>Presidente do Conselho / Lead Director</b><br>
+            Comitê de Governança &amp; Risco<br>
+            Co-piloto Homologador
+        </div>
+        <div class="sig-block">
+            <b>ExcelSilience SRT™ Human OS</b><br>
+            Certificação C-I-R &amp; Algoritmo E.A.S.Y.<br>
+            ISO 31030 / Compliance Corporativo
         </div>
     </div>
 
