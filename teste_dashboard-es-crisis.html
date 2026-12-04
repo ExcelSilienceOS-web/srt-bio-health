@@ -7,7 +7,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ExcelSilience ES-CRISIS — Cockpit Executivo &amp; Governança C-Suite</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
         :root {
             --bg-dark: #070b14;
@@ -549,7 +548,7 @@
      <p>Cockpit de Governança Executiva &amp; Conselho de Administração • Tríade C-I-R &amp; Projeto Aristóteles</p>
     </div>
     <div class="header-controls">
-     <span class="badge-company" id="lblCompanyBadge">TODAS AS EMPRESAS (ALL)</span> <span class="badge-env">🧪 MODO TESTE (24H)</span>
+     <span class="badge-company" id="lblCompanyBadge">TODAS AS EMPRESAS (ALL)</span> <span class="badge-env">📡 LIVE SUPABASE (v30)</span>
      <div class="period-group">
       <button class="period-btn" onclick="setDays(7)" id="btn7d">7D</button> <button class="period-btn active" onclick="setDays(30)" id="btn30d">30D</button> <button class="period-btn" onclick="setDays(90)" id="btn90d">90D</button>
      </div>
@@ -2487,151 +2486,166 @@ ${link}`);
         return '';
     }
 
-    async function fetchTableSmart(tableName, compFilter) {
-        // 1. Tenta via SDK oficial @supabase/supabase-js (se carregado)
-        if (window.supabase && typeof window.supabase.createClient === 'function') {
-            try {
-                const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-                let q = sb.from(tableName).select('*').order('created_at', { ascending: false }).limit(15);
-                if (compFilter) {
-                    q = q.ilike('company', `%${currentCompany}%`);
-                }
-                const { data, error } = await q;
-                if (!error && Array.isArray(data)) {
-                    return { ok: true, data, via: 'SDK' };
-                }
-            } catch (eSdk) {
-                console.warn(`SDK fallback em ${tableName}:`, eSdk);
-            }
-        }
-
-        // 2. Tenta via fetch padrão com headers JWT (limit=15 para evitar timeout com fotos base64)
-        const baseUrl = `${SUPABASE_URL}/rest/v1/${tableName}?select=*&order=created_at.desc&limit=15${compFilter}`;
+    function fixMojibake(str) {
+        if (!str || typeof str !== 'string') return str;
         try {
-            const controller = new AbortController();
-            const tid = setTimeout(() => controller.abort(), 20000);
-            const res = await fetch(baseUrl, { headers: sbHeaders(), signal: controller.signal });
-            clearTimeout(tid);
-            if (res.ok) {
-                return { ok: true, data: await res.json(), via: 'JWT' };
+            if (/[ÃÂ]/.test(str)) {
+                return decodeURIComponent(escape(str));
             }
-            const errTxt = await res.text().catch(() => '');
-            return { ok: false, status: `HTTP ${res.status} ${errTxt.slice(0, 100)}` };
+        } catch (_) {}
+        return str;
+    }
+
+    async function smartSbFetch(url) {
+        // Tentativa 1: fetch padrao com JWT nos headers (sem AbortController artificial)
+        try {
+            const res = await fetch(url, { headers: sbHeaders() });
+            return { ok: res.ok, status: res.status, res: res, mode: 'headers' };
         } catch (err1) {
-            // 3. Fallback Simple GET (sem preflight OPTIONS / sem headers customizados)
+            // Tentativa 2: Simple GET sem preflight CORS (apikey na URL)
             try {
-                const simpleUrl = `${baseUrl}&apikey=${encodeURIComponent(SUPABASE_KEY)}`;
-                const res2 = await fetch(simpleUrl);
-                if (res2.ok) {
-                    return { ok: true, data: await res2.json(), via: 'SimpleGET' };
-                }
-                const errTxt2 = await res2.text().catch(() => '');
-                return { ok: false, status: `HTTP ${res2.status} ${errTxt2.slice(0, 100)}` };
+                const sep = url.includes('?') ? '&' : '?';
+                const simpleUrl = `${url}${sep}apikey=${encodeURIComponent(SUPABASE_KEY)}`;
+                const res2 = await fetch(simpleUrl, { method: 'GET', mode: 'cors' });
+                return { ok: res2.ok, status: res2.status, res: res2, mode: 'simpleGET' };
             } catch (err2) {
-                // 4. Sonda mínima (apenas id, limit=1) para saber se o bloqueio é tamanho da foto ou rede
-                try {
-                    const probeUrl = `${SUPABASE_URL}/rest/v1/${tableName}?select=id&limit=1&apikey=${encodeURIComponent(SUPABASE_KEY)}`;
-                    const resProbe = await fetch(probeUrl);
-                    return { ok: false, status: `erro de rede (${err1.message}) | Sonda 1-linha: HTTP ${resProbe.status}` };
-                } catch (errProbe) {
-                    return { ok: false, status: `erro de rede (${err1.message})` };
-                }
+                return { ok: false, status: 0, error: `${err1.name || 'Error'}: ${err1.message}`, mode: 'network_fail' };
             }
         }
     }
 
+    async function fetchTableResilient(tableName) {
+        const compFilter = (currentCompany !== 'ALL' && currentCompany !== 'TODAS' && currentCompany)
+            ? `&company=ilike.%25${encodeURIComponent(currentCompany)}%25`
+            : '';
+
+        // 1. Fast path: ultimos 15 registros completos (com foto)
+        const urlFull = `${SUPABASE_URL}/rest/v1/${tableName}?select=*&order=created_at.desc&limit=15${compFilter}`;
+        const r1 = await smartSbFetch(urlFull);
+        if (r1.ok && r1.res) {
+            const rows = await r1.res.json();
+            return { rows: Array.isArray(rows) ? rows : [], log: `${tableName}: ${Array.isArray(rows) ? rows.length : 0} reg (${r1.mode})` };
+        }
+        if (r1.status > 0) {
+            let txt = '';
+            try { txt = await r1.res.text(); } catch (_) {}
+            return { rows: [], log: `${tableName}: HTTP ${r1.status} ${txt.slice(0, 100)}` };
+        }
+
+        // 2. Se select=* falhou por rede (ex: payload pesado de fotos Base64), sonda leve apenas IDs
+        const urlIds = `${SUPABASE_URL}/rest/v1/${tableName}?select=id,created_at&order=created_at.desc&limit=10${compFilter}`;
+        const rProbe = await smartSbFetch(urlIds);
+        if (!rProbe.ok || !rProbe.res) {
+            const stInfo = rProbe.status > 0 ? `HTTP ${rProbe.status}` : (rProbe.error || r1.error || 'Failed to fetch');
+            return { rows: [], log: `${tableName}: erro de rede (${stInfo})` };
+        }
+
+        const idList = await rProbe.res.json();
+        if (!Array.isArray(idList) || idList.length === 0) {
+            return { rows: [], log: `${tableName}: HTTP 200 (0 registros)` };
+        }
+
+        // 3. Busca cada registro individualmente para isolar eventual foto gigante
+        const rows = [];
+        for (const entry of idList) {
+            const singleUrl = `${SUPABASE_URL}/rest/v1/${tableName}?id=eq.${encodeURIComponent(entry.id)}&select=*`;
+            const rOne = await smartSbFetch(singleUrl);
+            if (rOne.ok && rOne.res) {
+                try {
+                    const arr = await rOne.res.json();
+                    if (Array.isArray(arr) && arr[0]) rows.push(arr[0]);
+                } catch (_) {}
+            } else {
+                // Fallback sem colunas pesadas de imagem caso uma linha especifica estoure
+                const fallbackUrl = `${SUPABASE_URL}/rest/v1/${tableName}?id=eq.${encodeURIComponent(entry.id)}&select=id,created_at,company,status`;
+                const rMin = await smartSbFetch(fallbackUrl);
+                if (rMin.ok && rMin.res) {
+                    try {
+                        const arrMin = await rMin.res.json();
+                        if (Array.isArray(arrMin) && arrMin[0]) rows.push(arrMin[0]);
+                    } catch (_) {}
+                }
+            }
+        }
+        return { rows, log: `${tableName}: ${rows.length}/${idList.length} reg (via sonda individual)` };
+    }
+
     async function loadSessions() {
         const tb = document.getElementById('tblCheckinsBody');
-        if (tb) tb.innerHTML = '<tr><td colspan="14" style="text-align:center; color:var(--accent-cyan); padding:24px;">📡 <b>Conectando ao Supabase (uywfcrhryrzmhrukxgaf)...</b><br><span style="font-size:11px; color:var(--text-muted);">Consultando tabelas es_crisis_exec_checkins e es_crisis_backup_checkins...</span></td></tr>';
+        if (tb) tb.innerHTML = '<tr><td colspan="14" style="text-align:center; color:var(--accent-cyan); padding:24px;">📡 <b>Conectando ao Supabase (v30)...</b><br><span style="font-size:11px; color:var(--text-muted);">Consultando es_crisis_exec_checkins e es_crisis_backup_checkins...</span></td></tr>';
 
         try {
-            let compFilter = '';
-            if (currentCompany !== 'ALL' && currentCompany !== 'TODAS' && currentCompany) {
-                compFilter = `&company=ilike.%25${encodeURIComponent(currentCompany)}%25`;
-            }
-
-            const [rExec, rBackup] = await Promise.all([
-                fetchTableSmart('es_crisis_exec_checkins', compFilter),
-                fetchTableSmart('es_crisis_backup_checkins', compFilter)
+            const [resExec, resBackup] = await Promise.all([
+                fetchTableResilient('es_crisis_exec_checkins'),
+                fetchTableResilient('es_crisis_backup_checkins')
             ]);
 
-            let allRows = [];
-            let statusLog = [];
+            const statusLog = [resExec.log, resBackup.log];
+            const allRows = [];
 
-            if (rExec.ok) {
-                statusLog.push(`es_crisis_exec_checkins: ${rExec.data.length} registros (${rExec.via})`);
-                rExec.data.forEach(item => {
-                    const c = Number(item.score_c != null ? item.score_c : (item.control_score != null ? item.control_score : 3.0));
-                    const i = Number(item.score_i != null ? item.score_i : (item.intentionality_score != null ? item.intentionality_score : 3.0));
-                    const r = Number(item.score_r != null ? item.score_r : (item.resilience_score != null ? item.resilience_score : 3.0));
-                    const es = Number(item.es_crisis_score != null ? item.es_crisis_score : (((c + i + r) + Math.min(c, i, r)) / 4));
-                    const pUrlExec = item.photo_url || item.face_verification_mode || (item.raw_payload && item.raw_payload.photo_url) || '';
+            resExec.rows.forEach(item => {
+                const c = Number(item.score_c != null ? item.score_c : (item.control_score != null ? item.control_score : 3.0));
+                const i = Number(item.score_i != null ? item.score_i : (item.intentionality_score != null ? item.intentionality_score : 3.0));
+                const r = Number(item.score_r != null ? item.score_r : (item.resilience_score != null ? item.resilience_score : 3.0));
+                const es = Number(item.es_crisis_score != null ? item.es_crisis_score : (((c + i + r) + Math.min(c, i, r)) / 4));
+                const pUrlExec = item.photo_url || item.face_verification_mode || (item.raw_payload && item.raw_payload.photo_url) || '';
 
-                    allRows.push({
-                        id: item.id || ('exec-' + Math.random().toString(36).substr(2, 6)),
-                        created_at: item.created_at,
-                        photo_url: pUrlExec,
-                        company: fixMojibake(item.company || 'ExcelSilience'),
-                        exec_name: fixMojibake(item.exec_name || item.name || 'Executivo'),
-                        exec_role: fixMojibake(item.exec_role || item.role || 'Liderança'),
-                        managed_sector: item.managed_sector || item.department || item.sector || 'Presidência',
-                        context_type: item.context_type || item.checkin_context || 'ROUTINE',
-                        reaction_time_ms: item.reaction_time_ms || 450,
-                        vsi_score: item.vsi_score || 2.0,
-                        score_c: c,
-                        score_i: i,
-                        score_r: r,
-                        es_crisis_score: es,
-                        status: item.status || item.tactical_status || 'SOBERANO',
-                        tactical_status: item.tactical_status || item.status || 'GREEN',
-                        notes: item.notes || item.easy_recommendation || 'Check-in executivo de governança.',
-                        origem_tabela: 'es_crisis_exec_checkins'
-                    });
+                allRows.push({
+                    id: item.id || ('exec-' + Math.random().toString(36).substr(2, 6)),
+                    created_at: item.created_at,
+                    photo_url: pUrlExec,
+                    company: fixMojibake(item.company || 'ExcelSilience'),
+                    exec_name: fixMojibake(item.exec_name || item.name || 'Executivo'),
+                    exec_role: fixMojibake(item.exec_role || item.role || 'Liderança'),
+                    managed_sector: fixMojibake(item.managed_sector || item.department || item.sector || 'Presidência'),
+                    context_type: item.context_type || item.checkin_context || 'ROUTINE',
+                    reaction_time_ms: item.reaction_time_ms || 450,
+                    vsi_score: item.vsi_score || 2.0,
+                    score_c: c,
+                    score_i: i,
+                    score_r: r,
+                    es_crisis_score: es,
+                    status: item.status || item.tactical_status || 'SOBERANO',
+                    tactical_status: item.tactical_status || item.status || 'GREEN',
+                    notes: fixMojibake(item.notes || item.easy_recommendation || 'Check-in executivo de governança.'),
+                    origem_tabela: 'es_crisis_exec_checkins'
                 });
-            } else {
-                statusLog.push(`es_crisis_exec_checkins ${rExec.status}`);
-            }
+            });
 
-            if (rBackup.ok) {
-                statusLog.push(`es_crisis_backup_checkins: ${rBackup.data.length} registros (${rBackup.via})`);
-                rBackup.data.forEach(item => {
-                    const payload = item.raw_payload || {};
-                    const c = Number(item.score_c != null ? item.score_c : (item.control_score != null ? item.control_score : (payload.score_c != null ? payload.score_c : 3.0)));
-                    const i = Number(item.score_i != null ? item.score_i : (item.intentionality_score != null ? item.intentionality_score : (payload.score_i != null ? payload.score_i : 3.0)));
-                    const r = Number(item.score_r != null ? item.score_r : (item.resilience_score != null ? item.resilience_score : (payload.score_r != null ? payload.score_r : 3.0)));
-                    const es = Number(item.es_crisis_score != null ? item.es_crisis_score : (payload.es_crisis_score != null ? payload.es_crisis_score : (((c + i + r) + Math.min(c, i, r)) / 4)));
-                    const pUrlBackup = item.photo_url || (item.raw_payload && item.raw_payload.photo_url) || item.avatar || '';
+            resBackup.rows.forEach(item => {
+                const payload = item.raw_payload || {};
+                const c = Number(item.score_c != null ? item.score_c : (item.control_score != null ? item.control_score : (payload.score_c != null ? payload.score_c : 3.0)));
+                const i = Number(item.score_i != null ? item.score_i : (item.intentionality_score != null ? item.intentionality_score : (payload.score_i != null ? payload.score_i : 3.0)));
+                const r = Number(item.score_r != null ? item.score_r : (item.resilience_score != null ? item.resilience_score : (payload.score_r != null ? payload.score_r : 3.0)));
+                const es = Number(item.es_crisis_score != null ? item.es_crisis_score : (payload.es_crisis_score != null ? payload.es_crisis_score : (((c + i + r) + Math.min(c, i, r)) / 4)));
+                const pUrlBackup = item.photo_url || (item.raw_payload && item.raw_payload.photo_url) || item.avatar || '';
 
-                    allRows.push({
-                        id: item.id || ('backup-' + Math.random().toString(36).substr(2, 6)),
-                        created_at: item.created_at,
-                        photo_url: pUrlBackup,
-                        company: fixMojibake(item.company || payload.company || 'ExcelSilience'),
-                        exec_name: fixMojibake(item.name || item.exec_name || payload.name || payload.exec_name || 'Executivo'),
-                        exec_role: fixMojibake(item.role || item.exec_role || payload.role || payload.exec_role || 'Liderança'),
-                        managed_sector: item.department || item.managed_sector || item.sector || payload.department || payload.sector || 'Presidência',
-                        context_type: item.context_type || item.module_type || payload.context_type || 'ROUTINE',
-                        reaction_time_ms: item.reaction_time_ms || payload.reaction_time_ms || 420,
-                        vsi_score: item.vsi_score || payload.vsi_score || 2.0,
-                        score_c: c,
-                        score_i: i,
-                        score_r: r,
-                        es_crisis_score: es,
-                        status: item.status || payload.status || 'SOBERANO',
-                        tactical_status: item.status || payload.status || 'GREEN',
-                        notes: item.notes || payload.notes || 'Sessão executiva de governança C-Suite.',
-                        origem_tabela: 'es_crisis_backup_checkins'
-                    });
+                allRows.push({
+                    id: item.id || ('backup-' + Math.random().toString(36).substr(2, 6)),
+                    created_at: item.created_at,
+                    photo_url: pUrlBackup,
+                    company: fixMojibake(item.company || payload.company || 'ExcelSilience'),
+                    exec_name: fixMojibake(item.name || item.exec_name || payload.name || payload.exec_name || 'Executivo'),
+                    exec_role: fixMojibake(item.role || item.exec_role || payload.role || payload.exec_role || 'Liderança'),
+                    managed_sector: fixMojibake(item.department || item.managed_sector || item.sector || payload.department || payload.sector || 'Presidência'),
+                    context_type: item.context_type || item.module_type || payload.context_type || 'ROUTINE',
+                    reaction_time_ms: item.reaction_time_ms || payload.reaction_time_ms || 420,
+                    vsi_score: item.vsi_score || payload.vsi_score || 2.0,
+                    score_c: c,
+                    score_i: i,
+                    score_r: r,
+                    es_crisis_score: es,
+                    status: item.status || payload.status || 'SOBERANO',
+                    tactical_status: item.status || payload.status || 'GREEN',
+                    notes: fixMojibake(item.notes || payload.notes || 'Sessão executiva de governança C-Suite.'),
+                    origem_tabela: 'es_crisis_backup_checkins'
                 });
-            } else {
-                statusLog.push(`es_crisis_backup_checkins ${rBackup.status}`);
-            }
+            });
 
             const execOnly = allRows.filter(item => {
                 const ctx = (item.context_type || '').toUpperCase();
                 const role = (item.exec_role || '').toUpperCase();
                 const name = (item.exec_name || '').toUpperCase();
-
                 if (name.includes('FLAVIO') || name.includes('VERISSIMO') || name.includes('VERÍSSIMO')) return true;
                 if (role.includes('MOTORISTA') && ctx.includes('SRT_MOBILITY')) return false;
                 if (role.includes('OPERADOR') && name.includes('COLABORADOR ANÔNIMO')) return false;
@@ -2657,7 +2671,7 @@ ${link}`);
 
                 let liveStatusEl = document.getElementById('liveSyncBadge');
                 if (liveStatusEl) {
-                    liveStatusEl.innerHTML = `🟢 <b>Supabase Conectado ao Vivo:</b> ${uniqueExec.length} testes reais carregados (${statusLog.join(' • ')}).`;
+                    liveStatusEl.innerHTML = `🟢 <b>Supabase Conectado ao Vivo (v30):</b> ${uniqueExec.length} testes reais carregados (${statusLog.join(' • ')}).`;
                     liveStatusEl.style.display = 'block';
                 }
 
@@ -2672,7 +2686,7 @@ ${link}`);
             activateContingencySessions(`Supabase: ${statusLog.join(' • ')}`);
         } catch (e) {
             console.error("Falha na conexão Supabase:", e);
-            activateContingencySessions(`Falha ao consultar Supabase: ${e.message}`);
+            activateContingencySessions(`Falha de rede ao consultar Supabase: ${e.message}`);
         }
     }
 
