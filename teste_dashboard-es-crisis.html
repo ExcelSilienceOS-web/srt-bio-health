@@ -686,6 +686,72 @@
      <div class="sector-grid" id="gridSectors">
       <div style="color:var(--text-muted); padding:20px;">Carregando panorama por diretoria...</div>
      </div>
+     <!-- ======================================================== -->
+     <!-- PAINEL CENTRAL DE AVALIAÇÃO DE GOVERNANÇA: A PERGUNTA ÚNICA DO CONSELHO (TOOL 1.2) -->
+     <!-- ======================================================== -->
+     <div id="secCockpitPerguntaUnica" class="section-box" style="margin-top:24px; border: 1.5px solid var(--accent-cyan); box-shadow: 0 0 35px rgba(56, 189, 248, 0.22); background: linear-gradient(180deg, rgba(15,23,42,0.98) 0%, rgba(7,11,20,0.98) 100%);">
+      <!-- CABEÇALHO DO PAINEL -->
+      <div class="section-header" style="flex-wrap:wrap; gap:14px; margin-bottom:16px; border-bottom:1px solid rgba(56,189,248,0.25); padding-bottom:14px;">
+       <div>
+        <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(56,189,248,0.15); border:1px solid var(--accent-cyan); padding:4px 14px; border-radius:20px; font-size:11px; font-weight:800; color:var(--accent-cyan); text-transform:uppercase; margin-bottom:6px;">
+         <span>🏛️ AVALIAÇÃO DA LIDERANÇA NO CONSELHO (TOOL 1.2 — E.A.S.Y. ENGINE)</span>
+        </div>
+        <h2 style="font-size:22px; color:#fff; display:flex; align-items:center; gap:10px;">🎯 A Pergunta Única do Conselho &amp; Diagnóstico de Soberania (Aba 1)</h2>
+        <p style="font-size:12px; color:var(--text-muted); margin-top:3px;">Insira a resposta do executivo à Pergunta Única para confrontar a biologia com a frieza dos dados e emitir o Laudo do Conselho com as 4 Fases E.A.S.Y. e Plano 5W2H.</p>
+       </div>
+       <!-- BOTÕES DE ATALHO RÁPIDO -->
+       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button class="btn-action btn-purple" onclick="cockpitLoadTemplate('patricia')" title="Carregar caso real da Patrícia Gonçalves">⚡ Caso Patrícia (Cocriarse)</button> <button class="btn-action btn-cyan" onclick="cockpitLoadTemplate('flavio')" title="Carregar Flavio Veríssimo">⚡ Flavio Veríssimo</button> <button class="btn-action btn-yellow" onclick="cockpitLoadTemplate('roberto')" title="Carregar Roberto Silva">⚡ Roberto Silva</button> <button class="btn-action btn-green" onclick="cockpitLoadTemplate('recente')" title="Carregar o teste executivo mais recente de hoje">⚡ Teste de Agora (Hoje)</button>
+       </div>
+      </div>
+      <!-- SELETOR DINÂMICO DO EXECUTIVO AVALIADO -->
+      <div style="background:rgba(15, 23, 42, 0.9); border:1px solid var(--border); border-radius:10px; padding:14px 18px; margin-bottom:16px;">
+       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; align-items:center;">
+        <div>
+         <label style="font-size:11px; font-weight:800; color:var(--accent-cyan); text-transform:uppercase; display:block; margin-bottom:4px;"> 👤 Selecionar Liderança / Executivo Auditado: </label> <select id="selCockpitLeader" onchange="onCockpitLeaderSelected()" style="width:100%; background:var(--input-bg); border:1px solid var(--border-color); color:#fff; padding:8px 12px; border-radius:6px; font-size:12.5px; font-weight:700;"> <!-- preenchido dinamicamente via JS com todas as lideranças --> </select>
+        </div>
+        <div>
+         <label style="font-size:11px; font-weight:800; color:var(--text-muted); text-transform:uppercase; display:block; margin-bottom:4px;"> 🏢 Cargo &amp; Empresa: </label> <input type="text" id="inpCockpitRoleCompany" class="input-filter" style="width:100%; font-weight:700;" readonly>
+        </div>
+        <div>
+         <label style="font-size:11px; font-weight:800; color:var(--text-muted); text-transform:uppercase; display:block; margin-bottom:4px;"> 📁 Contexto da Crise: </label> <select id="selCockpitContext" style="width:100%; background:var(--input-bg); border:1px solid var(--border-color); color:#fff; padding:8px 10px; border-radius:6px; font-size:12px;"> <option value="DELIBERACAO_PRESIDENCIA">Deliberação Estratégica &amp; Presidência</option> <option value="M&amp;A_HOSTIL">Fusões &amp; Aquisições (M&amp;A Hostil)</option> <option value="RENEGOCIACAO_DIVIDA">Renegociação de Dívida / Rollover Bancário</option> <option value="PARADA_FABRICA">Crise Operacional / Parada de Produção</option> <option value="LITIGIO_SOCIETARIO">Litígio Societário / Governança</option> </select>
+        </div>
+       </div>
+       <!-- FAIXA DE BIOMARCADORES DO LÍDER (C-I-R) -->
+       <div id="barCockpitBiometrics" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:12px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.08);">
+        <div style="font-size:11.5px; color:#cbd5e1;">
+         Biometria Aferida: <span style="color:#38bdf8; font-weight:800; margin-left:6px;">Controle (C): <b id="txtCockpitC">4.4</b></span> | <span style="color:#facc15; font-weight:800; margin-left:6px;">Intenção (I): <b id="txtCockpitI">4.1</b></span> | <span style="color:#4ade80; font-weight:800; margin-left:6px;">Resiliência (R): <b id="txtCockpitR">4.3</b></span> | <span style="color:#fff; font-weight:800; margin-left:6px;">Score Mestre: <b id="txtCockpitES">4.23</b></span>
+        </div>
+        <div id="badgeCockpitStatus" style="font-size:11px; font-weight:800; padding:3px 10px; border-radius:12px; background:rgba(34,197,94,0.2); color:#22c55e; border:1px solid #22c55e;">🟢 SOBERANO</div>
+       </div>
+      </div>
+      <!-- O CAMPO DA PERGUNTA ÚNICA DO CONSELHO -->
+      <div style="background:rgba(234, 179, 8, 0.08); border:1.5px solid rgba(234, 179, 8, 0.4); border-radius:10px; padding:16px 20px; margin-bottom:16px;">
+       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+         <span style="font-size:20px;">🎯</span>
+         <div>
+          <b style="font-size:13.5px; color:var(--accent-yellow); text-transform:uppercase; letter-spacing:0.5px;"> PERGUNTA ÚNICA DO CONSELHO DE ADMINISTRAÇÃO: </b>
+          <div style="font-size:12.5px; color:#fff; font-weight:700; margin-top:2px;">"Qual é o problema da crise agora e confirme com dados concretos?"</div>
+         </div>
+        </div>
+        <span style="font-size:10px; background:rgba(234, 179, 8, 0.2); color:var(--accent-yellow); border:1px solid rgba(234, 179, 8, 0.4); padding:3px 9px; border-radius:14px; font-weight:800; text-transform:uppercase;"> Filtro Anti-Autoengano (Exige R$, Prazos e Volumes) </span>
+       </div>
+       <textarea id="inpCockpitProblem" rows="5" style="width:100%; background:var(--input-bg); border:1px solid var(--border-color); color:#fff; padding:12px; border-radius:8px; font-size:12.5px; line-height:1.5; font-family:inherit; resize:vertical;" placeholder="Digite ou cole aqui a resposta do executivo com métricas concretas (Ex: R$ 1.2M, atraso de 14 dias, 8 versões de minutas, 6 dias para go-live)..."></textarea>
+       <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; flex-wrap:wrap; gap:10px;">
+        <div style="font-size:11.5px; color:#cbd5e1;">
+         💡 <i>A IA do Conselho audita na hora se há números e fatos ou apenas narrativa emocional da amígdala.</i>
+        </div>
+        <div style="display:flex; gap:10px;">
+         <button class="btn-action btn-secondary" onclick="document.getElementById('inpCockpitProblem').value=''" style="padding:9px 14px; font-size:11.5px;">🔄 Limpar</button> <button id="btnProcessCockpitDiagnosis" class="btn-action btn-green" onclick="processCockpitEvaluation()" style="padding:10px 22px; font-size:13px; font-weight:800; box-shadow:0 0 25px rgba(34,197,94,0.45);"> 🚀 Executar Avaliação E.A.S.Y. do Conselho </button>
+        </div>
+       </div>
+      </div>
+      <!-- RESULTADO DO DIAGNÓSTICO DO LÍDER NO CONSELHO (RENDERIZADO DIRETO NA ABA 1) -->
+      <div id="boxCockpitVerdict" style="display:none; margin-top:20px;">
+       <!-- Preenchido dinamicamente com Veredito, E.A.S.Y., 5W2H e Downloads -->
+      </div>
+     </div>
     </div>
    </div>
    <!-- ABA 2: TELEMETRIA DECISÓRIA & SESSÕES AO VIVO -->
@@ -1616,6 +1682,7 @@
     let trendChartInstance = null;
 
     window.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => { cockpitLoadTemplate('patricia'); }, 300);
         updateCompanyBadge();
         const inp = document.getElementById('inpCompany');
         if (inp) inp.value = (currentCompany === 'ALL' || currentCompany === 'TODAS') ? '' : currentCompany;
@@ -2337,6 +2404,7 @@ ${link}`);
         renderSessions(cachedCheckins);
         calculateKpis(cachedCheckins);
         renderSectorCards(cachedCheckins);
+        populateCockpitLeaderDropdown();
         renderTrendChart();
 
         closeModal('modalNewTest');
@@ -2354,6 +2422,7 @@ ${link}`);
         try {
             let urlExec = `${SUPABASE_URL}/rest/v1/es_crisis_exec_checkins?select=*&order=created_at.desc&limit=150`;
             let urlBackup = `${SUPABASE_URL}/rest/v1/es_crisis_backup_checkins?select=*&order=created_at.desc&limit=150`;
+            let urlRh = `${SUPABASE_URL}/rest/v1/srt_rh_checkins?select=*&order=created_at.desc&limit=100`;
 
             if (currentCompany !== 'ALL' && currentCompany !== 'TODAS' && currentCompany) {
                 const compFilter = `&company=ilike.*${encodeURIComponent(currentCompany)}*`;
@@ -2362,9 +2431,10 @@ ${link}`);
             }
 
             // Consulta paralela às duas tabelas
-            const [resExec, resBackup] = await Promise.allSettled([
+            const [resExec, resBackup, resRh] = await Promise.allSettled([
                 fetch(urlExec, { headers: sbHeaders(), signal: controller.signal }),
-                fetch(urlBackup, { headers: sbHeaders(), signal: controller.signal })
+                fetch(urlBackup, { headers: sbHeaders(), signal: controller.signal }),
+                fetch(urlRh, { headers: sbHeaders(), signal: controller.signal })
             ]);
             clearTimeout(timeoutId);
 
@@ -2449,6 +2519,49 @@ ${link}`);
             // - Exclui dados do SRT-RH (chão de fábrica, turnos operacionais, colaboradores anônimos)
             // - Exclui dados do SRT-Mobility (motoristas de carga, frotas)
             // - ISOLAMENTO DE CASOS: Se o teste da Patrícia for o case de sobrecarga (latência 917ms / I=1.0), ele é roteado exclusivamente para a aba de Casos Reais!
+            
+            // 3. Processa registros da tabela srt_rh_checkins (se houver check-ins recentes realizados via app)
+            if (resRh && resRh.status === 'fulfilled' && resRh.value && resRh.value.ok) {
+                try {
+                    const dataRh = await resRh.value.json();
+                    if (Array.isArray(dataRh)) {
+                        dataRh.forEach(item => {
+                            const rt = Number(item.reaction_time_ms || item.latency_ms || 450);
+                            const vsi = Number(item.vsi_score || 2.0);
+                            // Estimativa neurofuncional derivada dos dados de telemetria
+                            const c = Math.max(1.0, Math.min(5.0, parseFloat((5.0 - (item.veto_errors || 0) * 0.8).toFixed(1))));
+                            const i = Math.max(1.0, Math.min(5.0, parseFloat((5.0 - Math.max(0, (rt - 380) / 130)).toFixed(1))));
+                            const r = Math.max(1.0, Math.min(5.0, parseFloat((5.0 - (vsi - 1.0) * 0.9).toFixed(1))));
+                            const minVal = Math.min(c, i, r);
+                            const es = Number((((c + i + r) + minVal) / 4).toFixed(2));
+                            const name = item.exec_name || item.name || item.collaborator_name || (item.department ? `Liderança (${item.department})` : 'Executivo Aferido');
+
+                            allRows.push({
+                                id: item.id || ('rh-' + Math.random().toString(36).substr(2, 6)),
+                                created_at: item.created_at || new Date().toISOString(),
+                                company: item.company || 'EXCELSILIENCE',
+                                exec_name: name,
+                                exec_role: item.role || item.exec_role || 'Liderança C-Suite',
+                                managed_sector: item.managed_sector || item.department || item.sector || 'Presidência',
+                                context_type: 'ROUTINE',
+                                reaction_time_ms: rt,
+                                vsi_score: vsi,
+                                score_c: c,
+                                score_i: i,
+                                score_r: r,
+                                es_crisis_score: es,
+                                status: item.status || 'GREEN',
+                                tactical_status: item.tactical_status || item.status || 'GREEN',
+                                notes: 'Check-in recente registrado via aplicativo.',
+                                origem_tabela: 'SRT_RH'
+                            });
+                        });
+                    }
+                } catch(eRh) {
+                    console.warn('Erro ao decodificar srt_rh_checkins:', eRh);
+                }
+            }
+
             const execOnly = allRows.filter(item => {
                 const ctx = (item.context_type || '').toUpperCase();
                 const sec = (item.managed_sector || '').toUpperCase();
@@ -2483,6 +2596,7 @@ ${link}`);
                 renderSessions(cachedCheckins);
                 calculateKpis(cachedCheckins);
                 renderSectorCards(cachedCheckins);
+        populateCockpitLeaderDropdown();
                 renderTrendChart();
                 return;
             }
@@ -2504,6 +2618,7 @@ ${link}`);
         renderSessions(cachedCheckins);
         calculateKpis(cachedCheckins);
         renderSectorCards(cachedCheckins);
+        populateCockpitLeaderDropdown();
         renderTrendChart();
     }
 
@@ -2694,6 +2809,9 @@ ${link}`);
         Object.values(sectors).forEach(s => {
             const card = document.createElement('div');
             card.className = 'sector-card';
+            card.style.cursor = 'pointer';
+            card.title = 'Clique para avaliar as lideranças desta diretoria com a Pergunta Única';
+            card.onclick = () => { if (leadersList.length) { cockpitSelectLeaderByName(leadersList[0]); } };
             const avgEs = (s.es / s.total).toFixed(2);
             const avgC = (s.c / s.total).toFixed(1);
             const avgI = (s.i / s.total).toFixed(1);
@@ -4304,6 +4422,584 @@ Validade jurídica e de governança nos termos da LGPD e Diretrizes de Complianc
         printWindow.document.open();
         printWindow.document.write(htmlDoc);
         printWindow.document.close();
+    }
+
+
+    
+    // ========================================================
+    // AVALIAÇÃO DE GOVERNANÇA DIRETO NA ABA 1 (PERGUNTA ÚNICA & E.A.S.Y.)
+    // ========================================================
+    let currentCockpitSelectedLeader = null;
+    let currentCockpitEvaluatedCase = null;
+
+    
+    function cockpitSelectLeaderByName(name) {
+        const sel = document.getElementById('selCockpitLeader');
+        if (!sel) return;
+        for (let i = 0; i < sel.options.length; i++) {
+            if (sel.options[i].innerText.toLowerCase().includes(name.toLowerCase())) {
+                sel.selectedIndex = i;
+                onCockpitLeaderSelected();
+                break;
+            }
+        }
+        const sec = document.getElementById('secCockpitPerguntaUnica');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function populateCockpitLeaderDropdown() {
+        const sel = document.getElementById('selCockpitLeader');
+        if (!sel) return;
+        const currentVal = sel.value;
+        sel.innerHTML = '';
+
+        const allLeaders = [];
+        const seen = new Set();
+
+        // 1. Prioriza líderes do cache
+        if (cachedCheckins && cachedCheckins.length) {
+            cachedCheckins.forEach(item => {
+                const name = item.exec_name || 'Líder';
+                if (!seen.has(name)) {
+                    seen.add(name);
+                    allLeaders.push(item);
+                }
+            });
+        }
+
+        // 2. Garante que Patrícia, Flavio e Roberto estão presentes
+        const defaults = [
+            { exec_name: 'Patrícia Gonçalves', exec_role: 'CEO / Presidente', company: 'COCRIARSE', managed_sector: 'Presidência', score_c: 2.78, score_i: 1.00, score_r: 4.14, es_crisis_score: 2.23, reaction_time_ms: 917, status: 'SOBRECARGA_CRITICA' },
+            { exec_name: 'Flavio Veríssimo', exec_role: 'CEO / Presidente do Conselho', company: 'EXCELSILIENCE', managed_sector: 'Presidência', score_c: 4.60, score_i: 4.25, score_r: 4.50, es_crisis_score: 4.40, reaction_time_ms: 412, status: 'SOBERANO' },
+            { exec_name: 'Roberto Silva', exec_role: 'COO / Diretor de Operações', company: 'EXCELSILIENCE', managed_sector: 'Operações / Logística', score_c: 3.90, score_i: 3.80, score_r: 4.00, es_crisis_score: 3.88, reaction_time_ms: 465, status: 'SOBERANO' }
+        ];
+
+        defaults.forEach(d => {
+            if (!seen.has(d.exec_name)) {
+                seen.add(d.exec_name);
+                allLeaders.push(d);
+            }
+        });
+
+        allLeaders.forEach((leader, idx) => {
+            const opt = document.createElement('option');
+            opt.value = idx;
+            opt.innerText = `${leader.exec_name} — ${leader.exec_role || 'Liderança'} (${leader.company || 'EXCELSILIENCE'})`;
+            opt.dataset.leaderObj = JSON.stringify(leader);
+            sel.appendChild(opt);
+        });
+
+        if (allLeaders.length > 0) {
+            cockpitSetSelectedLeaderObj(allLeaders[0]);
+        }
+    }
+
+    function onCockpitLeaderSelected() {
+        const sel = document.getElementById('selCockpitLeader');
+        if (!sel || !sel.selectedOptions.length) return;
+        const opt = sel.selectedOptions[0];
+        if (opt && opt.dataset.leaderObj) {
+            const leader = JSON.parse(opt.dataset.leaderObj);
+            cockpitSetSelectedLeaderObj(leader);
+        }
+    }
+
+    function cockpitSetSelectedLeaderObj(leader) {
+        currentCockpitSelectedLeader = leader;
+        const inpRole = document.getElementById('inpCockpitRoleCompany');
+        if (inpRole) inpRole.value = `${leader.exec_role || 'Diretoria'} • ${leader.company || 'EXCELSILIENCE'}`;
+
+        const c = Number(leader.score_c || 4.0).toFixed(1);
+        const i = Number(leader.score_i || 4.0).toFixed(1);
+        const r = Number(leader.score_r || 4.0).toFixed(1);
+        const es = Number(leader.es_crisis_score || 4.0).toFixed(2);
+
+        const elC = document.getElementById('txtCockpitC'); if (elC) elC.innerText = c;
+        const elI = document.getElementById('txtCockpitI'); if (elI) elI.innerText = i;
+        const elR = document.getElementById('txtCockpitR'); if (elR) elR.innerText = r;
+        const elEs = document.getElementById('txtCockpitES'); if (elEs) elEs.innerText = es;
+
+        const b = document.getElementById('badgeCockpitStatus');
+        if (b) {
+            const st = (leader.status || leader.tactical_status || 'GREEN').toUpperCase();
+            if (st === 'SOBERANO' || st === 'GREEN') {
+                b.innerText = '🟢 SOBERANO';
+                b.style.color = '#22c55e';
+                b.style.background = 'rgba(34,197,94,0.2)';
+                b.style.borderColor = '#22c55e';
+            } else if (st === 'ALERTA_TENSIONADO' || st === 'YELLOW') {
+                b.innerText = '🟡 ALERTA TENSIONADO';
+                b.style.color = 'var(--accent-yellow)';
+                b.style.background = 'rgba(234,179,8,0.2)';
+                b.style.borderColor = 'var(--accent-yellow)';
+            } else {
+                b.innerText = '🔴 SOBRECARGA CRÍTICA';
+                b.style.color = '#ef4444';
+                b.style.background = 'rgba(239,68,68,0.2)';
+                b.style.borderColor = '#ef4444';
+            }
+        }
+    }
+
+    function cockpitLoadTemplate(key) {
+        const inpProblem = document.getElementById('inpCockpitProblem');
+        const selCtx = document.getElementById('selCockpitContext');
+
+        if (key === 'patricia') {
+            const patriciaLeader = {
+                exec_name: 'Patrícia Gonçalves',
+                exec_role: 'CEO / Presidente Executivo',
+                company: 'COCRIARSE',
+                managed_sector: 'Presidência',
+                score_c: 2.78, score_i: 1.00, score_r: 4.14,
+                es_crisis_score: 2.23,
+                reaction_time_ms: 917,
+                status: 'SOBRECARGA_CRITICA'
+            };
+            cockpitSetSelectedLeaderObj(patriciaLeader);
+            if (selCtx) selCtx.value = 'DELIBERACAO_PRESIDENCIA';
+            if (inpProblem) {
+                inpProblem.value = "Estamos com o lançamento do projeto Cocriarse travado há 14 dias corridos. A equipe submeteu 8 versões concorrentes de escopo e minuta para a parceria estratégica de R$ 1.2M. Passo 12 horas diárias revisando detalhes sem conseguir deliberar a aprovação final. Há 142 e-mails pendentes na caixa de entrada e a data limite contratual de go-live vence em 6 dias úteis.";
+            }
+        } else if (key === 'flavio') {
+            const flavioLeader = {
+                exec_name: 'Flavio Veríssimo',
+                exec_role: 'CEO / Presidente do Conselho',
+                company: 'EXCELSILIENCE',
+                managed_sector: 'Presidência',
+                score_c: 4.60, score_i: 4.25, score_r: 4.50,
+                es_crisis_score: 4.40,
+                reaction_time_ms: 412,
+                status: 'SOBERANO'
+            };
+            cockpitSetSelectedLeaderObj(flavioLeader);
+            if (selCtx) selCtx.value = 'DELIBERACAO_PRESIDENCIA';
+            if (inpProblem) {
+                inpProblem.value = "Mapeamento estratégico do Comitê Executivo 2027. Revisão de 3 unidades de negócio com meta de expansão de Ebitda em 28% no próximo tri. Preservação de reserva de caixa de R$ 8.5M e blindagem de risco de cauda conforme ISO 31030.";
+            }
+        } else if (key === 'roberto') {
+            const robertoLeader = {
+                exec_name: 'Roberto Silva',
+                exec_role: 'COO / Diretor de Operações',
+                company: 'EXCELSILIENCE',
+                managed_sector: 'Operações / Logística',
+                score_c: 3.90, score_i: 3.80, score_r: 4.00,
+                es_crisis_score: 3.88,
+                reaction_time_ms: 465,
+                status: 'SOBERANO'
+            };
+            cockpitSetSelectedLeaderObj(robertoLeader);
+            if (selCtx) selCtx.value = 'PARADA_FABRICA';
+            if (inpProblem) {
+                inpProblem.value = "Falha eletromecânica no gerador principal da linha 02 paralisou 40% da capacidade fabril há 18 horas. O custo de ociosidade é de R$ 85 mil por dia e a entrega do lote de R$ 3.2M para o cliente estratégico vence em 5 dias úteis.";
+            }
+        } else if (key === 'recente') {
+            const recentLeader = {
+                exec_name: 'Executivo C-Suite (Teste Recente - Agora)',
+                exec_role: 'Diretoria / C-Suite',
+                company: 'EXCELSILIENCE',
+                managed_sector: 'Presidência',
+                score_c: 4.40, score_i: 4.10, score_r: 4.30,
+                es_crisis_score: 4.23,
+                reaction_time_ms: 430,
+                status: 'SOBERANO'
+            };
+            cockpitSetSelectedLeaderObj(recentLeader);
+            if (inpProblem) {
+                inpProblem.value = "Auditoria de deliberação executiva realizada ao vivo hoje. Renegociação com fornecedor crítico de R$ 4.5M sob pressão de 72 horas para encerramento de aditivo com limite de reajuste em 5%.";
+            }
+        }
+
+        const sec = document.getElementById('secCockpitPerguntaUnica');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    async function processCockpitEvaluation() {
+        const problem = (document.getElementById('inpCockpitProblem').value || '').trim();
+        if (!problem) {
+            alert('Por favor, insira a resposta do executivo à Pergunta Única antes de processar.');
+            document.getElementById('inpCockpitProblem').focus();
+            return;
+        }
+
+        const leader = currentCockpitSelectedLeader || {
+            exec_name: 'Patrícia Gonçalves',
+            exec_role: 'CEO / Presidente Executivo',
+            company: 'COCRIARSE',
+            score_c: 2.78, score_i: 1.00, score_r: 4.14,
+            es_crisis_score: 2.23,
+            reaction_time_ms: 917,
+            status: 'SOBRECARGA_CRITICA'
+        };
+
+        const ctx = document.getElementById('selCockpitContext').value;
+        const c = parseFloat(leader.score_c || 3.0);
+        const i = parseFloat(leader.score_i || 3.0);
+        const r = parseFloat(leader.score_r || 3.0);
+        const minVal = Math.min(c, i, r);
+        let minV = 'C';
+        if (i <= c && i <= r) minV = 'I';
+        else if (r <= c && r <= i) minV = 'R';
+
+        const es = parseFloat((((c + i + r) + minVal) / 4).toFixed(2));
+        const hasNumbers = /[0-9]+/.test(problem);
+        const hasFinancialOrTime = /(r\$|\$|%|dias|horas|milhões|mil|k|ebitda|fábrica|peças|contrato|cláusula|lote)/i.test(problem);
+        const hasAuditableData = hasNumbers && hasFinancialOrTime;
+
+        const btn = document.getElementById('btnProcessCockpitDiagnosis');
+        if (btn) {
+            btn.innerHTML = '⏳ Processando Conselho do Caos (E.A.S.Y. Engine)...';
+            btn.disabled = true;
+        }
+
+        let diag = null;
+        try {
+            diag = computeLocalEASYDiagnosis(leader.exec_name, leader.exec_role, leader.company, ctx, problem, c, i, r, es, minV, minVal, hasAuditableData);
+        } catch(e) {
+            console.error('Erro no diagnóstico:', e);
+        } finally {
+            if (btn) {
+                btn.innerHTML = '🚀 Executar Avaliação E.A.S.Y. do Conselho';
+                btn.disabled = false;
+            }
+        }
+
+        currentCockpitEvaluatedCase = {
+            id: 'case_cockpit_' + Date.now(),
+            created_at: new Date().toISOString(),
+            exec_name: leader.exec_name,
+            exec_role: leader.exec_role,
+            company: leader.company,
+            context: ctx,
+            context_label: document.getElementById('selCockpitContext').options[document.getElementById('selCockpitContext').selectedIndex].text,
+            c: c, i: i, r: r,
+            es: es,
+            min_vector: minV,
+            min_val: minVal,
+            problem_text: problem,
+            has_data: hasAuditableData,
+            data_score: hasAuditableData ? "DADOS_AUDITÁVEIS" : "NARRATIVA_SEM_DADOS",
+            ai_source: 'Motor E.A.S.Y. (Conselho do Caos - Tool 1.2)',
+            verdict_status: diag.verdict_status || 'GREEN',
+            verdict_badge: diag.verdict_badge || 'AVALIADO',
+            verdict_title: diag.verdict_title || 'Diagnóstico de Soberania',
+            resolvability_summary: diag.resolvability_summary || '',
+            narrative_text: (diag.easy_examine && diag.easy_examine.story_bias) || diag.narrative_text || problem,
+            factual_text: (diag.easy_examine && diag.easy_examine.hard_fact) || diag.factual_text || '',
+            easy_examine: diag.easy_examine || { story_bias: problem, hard_fact: 'Fato auditado da crise.' },
+            easy_adapt: diag.easy_adapt || { discarded_demand: 'Descarte de demandas acessórias.', subtractive_cut: 'Corte de 50% de pautas em 7 dias.' },
+            easy_systematize: diag.easy_systematize || { teach_protocol: 'Checklist de 1 página ensinável em < 1h.', definition_of_done: 'DoD auditável pelo Conselho.' },
+            easy_yardstick: diag.easy_yardstick || { vanity_blocked: 'Horas trabalhadas e e-mails.', antifragile_prescribed: 'Reteste de latência e teto de risco em 7 dias.' },
+            protocol_badge: diag.protocol_badge || 'PROTOCOLO E.A.S.Y. TOOL 1.2',
+            w_what: diag.w_what || '',
+            w_why: diag.w_why || '',
+            w_who: diag.w_who || '',
+            w_where: diag.w_where || 'Sala de Crise Restrita',
+            w_when: diag.w_when || 'Sprint de 7 Dias',
+            w_how: diag.w_how || '',
+            w_howMuch: diag.w_howMuch || ''
+        };
+
+        // Renderiza o laudo e o veredito direto na Aba 1
+        renderCockpitVerdictCard(currentCockpitEvaluatedCase);
+
+        const vBox = document.getElementById('boxCockpitVerdict');
+        if (vBox) {
+            vBox.style.display = 'block';
+            vBox.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+
+    function renderCockpitVerdictCard(item) {
+        const box = document.getElementById('boxCockpitVerdict');
+        if (!box) return;
+
+        let badgeBg = 'rgba(34,197,94,0.2)', badgeCol = '#22c55e';
+        if (item.verdict_status === 'YELLOW') { badgeBg = 'rgba(234,179,8,0.2)'; badgeCol = 'var(--accent-yellow)'; }
+        else if (item.verdict_status === 'ORANGE') { badgeBg = 'rgba(249,115,22,0.2)'; badgeCol = '#f97316'; }
+        else if (item.verdict_status === 'RED') { badgeBg = 'rgba(239,68,68,0.2)'; badgeCol = '#ef4444'; }
+
+        box.innerHTML = `
+            <div style="background:#070b14; border:1.5px solid var(--accent-cyan); border-radius:12px; padding:20px; box-shadow:0 0 30px rgba(56,189,248,0.2);">
+                
+                <!-- TOPO DO VEREDITO -->
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:12px; margin-bottom:14px;">
+                    <div>
+                        <span style="font-size:11px; font-weight:800; color:var(--accent-cyan); text-transform:uppercase; letter-spacing:0.5px;">
+                            🏛️ DELIBERAÇÃO DE GOVERNANÇA DO CONSELHO (TOOL 1.2 — ABA 1)
+                        </span>
+                        <h3 style="font-size:19px; color:#fff; margin-top:3px;">
+                            ${item.verdict_title} — ${item.exec_name}
+                        </h3>
+                    </div>
+                    <div>
+                        <span style="font-size:12px; font-weight:800; padding:6px 14px; border-radius:20px; background:${badgeBg}; color:${badgeCol}; border:1px solid ${badgeCol}; display:inline-flex; align-items:center; gap:6px;">
+                            ${item.verdict_badge}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- DELIBERAÇÃO: O PROBLEMA SERÁ RESOLVIDO? -->
+                <div style="background:rgba(15, 23, 42, 0.9); border-radius:10px; padding:14px 18px; margin-bottom:16px; border-left:4px solid var(--accent-cyan);">
+                    <div style="font-size:11px; font-weight:800; color:var(--text-muted); text-transform:uppercase; margin-bottom:4px;">
+                        Deliberação do Conselho: O problema será resolvido por esta pessoa?
+                    </div>
+                    <div style="font-size:14px; font-weight:700; color:#fff; line-height:1.55;">
+                        ${item.resolvability_summary}
+                    </div>
+                    <div style="margin-top:8px; font-size:11px; color:#cbd5e1; display:flex; gap:16px; flex-wrap:wrap;">
+                        <span>📊 Auditoria dos Dados: <b style="color:${item.has_data ? 'var(--accent-green)' : '#ef4444'};">${item.has_data ? '✓ Dados Auditáveis Presentes (Prazos/Valores Identificados)' : '⚠️ Alerta: Narrativa Sem Métricas Claras'}</b></span>
+                        <span>🧠 Hardware Biológico: <b>Score C-I-R: ${item.es} (Elo Limitante: Vetor ${item.min_vector} = ${item.min_val})</b></span>
+                    </div>
+                </div>
+
+                <!-- AS 4 FASES DO FRAMEWORK E.A.S.Y. -->
+                <div style="background:rgba(56,189,248,0.04); border:1px solid rgba(56,189,248,0.3); border-radius:10px; padding:16px; margin-bottom:16px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid rgba(56,189,248,0.2); padding-bottom:8px;">
+                        <span style="font-size:12px; font-weight:800; color:var(--accent-cyan); text-transform:uppercase; letter-spacing:0.5px;">
+                            🧠 As 4 Fases do Framework E.A.S.Y. (Descontaminação &amp; Via Negativa — Tool 1.2)
+                        </span>
+                        <span style="font-size:10px; background:rgba(56,189,248,0.15); color:var(--accent-cyan); padding:2px 8px; border-radius:4px; font-weight:700;">
+                            Exoesqueleto Cognitivo C-Suite
+                        </span>
+                    </div>
+
+                    <!-- FASE 1: EXAMINE -->
+                    <div style="margin-bottom:12px;">
+                        <span style="font-size:11px; font-weight:800; color:var(--accent-cyan); text-transform:uppercase; display:block; margin-bottom:6px;">
+                            1️⃣ FASE E — EXAMINE: Tabela de Descontaminação Cognitiva (Fricção Invertida)
+                        </span>
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                            <div style="background:rgba(239, 68, 68, 0.08); border:1px solid rgba(239, 68, 68, 0.25); border-radius:8px; padding:10px;">
+                                <span style="font-size:10px; font-weight:800; color:#ef4444; text-transform:uppercase; display:block; margin-bottom:3px;">
+                                    Coluna A: A História / O Viés Emocional (Amígdala):
+                                </span>
+                                <div style="font-size:11px; color:#cbd5e1; line-height:1.45; font-style:italic;">
+                                    "${item.easy_examine.story_bias}"
+                                </div>
+                            </div>
+                            <div style="background:rgba(34, 197, 94, 0.08); border:1px solid rgba(34, 197, 94, 0.25); border-radius:8px; padding:10px;">
+                                <span style="font-size:10px; font-weight:800; color:#22c55e; text-transform:uppercase; display:block; margin-bottom:3px;">
+                                    Coluna B: O Fato Nú e Cru Auditado &amp; Realidade Neural (Córtex):
+                                </span>
+                                <div style="font-size:11px; color:#cbd5e1; line-height:1.45;">
+                                    ${item.easy_examine.hard_fact}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FASE 2: ADAPT -->
+                    <div style="margin-bottom:12px;">
+                        <span style="font-size:11px; font-weight:800; color:var(--accent-purple); text-transform:uppercase; display:block; margin-bottom:6px;">
+                            2️⃣ FASE A — ADAPT: A Regra da Via Negativa (Nassim Taleb) — Sprint de 7 Dias
+                        </span>
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:10px;">
+                                <span style="font-size:10px; font-weight:800; color:#94a3b8; text-transform:uppercase; display:block; margin-bottom:3px;">
+                                    Demanda Inflada Descartada (Corte da Amígdala):
+                                </span>
+                                <div style="font-size:11px; color:#cbd5e1; line-height:1.45;">
+                                    ${item.easy_adapt.discarded_demand}
+                                </div>
+                            </div>
+                            <div style="background:rgba(168,85,247,0.08); border:1px solid rgba(168,85,247,0.3); border-radius:8px; padding:10px;">
+                                <span style="font-size:10px; font-weight:800; color:#d8b4fe; text-transform:uppercase; display:block; margin-bottom:3px;">
+                                    Intervenção por Subtração Mandatória (Foco no Elo Limitante):
+                                </span>
+                                <div style="font-size:11px; color:#f3e8ff; line-height:1.45;">
+                                    ${item.easy_adapt.subtractive_cut}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FASE 3: SYSTEMATIZE -->
+                    <div style="margin-bottom:12px;">
+                        <span style="font-size:11px; font-weight:800; color:var(--accent-green); text-transform:uppercase; display:block; margin-bottom:6px;">
+                            3️⃣ FASE S — SYSTEMATIZE: Teste de Qualidade da Tool 1.2 ("Uma ideia é frágil, um sistema é robusto")
+                        </span>
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                            <div style="background:rgba(34,197,94,0.05); border:1px solid rgba(34,197,94,0.25); border-radius:8px; padding:10px;">
+                                <span style="font-size:10px; font-weight:800; color:var(--accent-green); text-transform:uppercase; display:block; margin-bottom:3px;">
+                                    Quality Check 1: Ensinável em &lt; 1 Hora?
+                                </span>
+                                <div style="font-size:11px; color:#a7f3d0; line-height:1.45;">
+                                    ✓ ${item.easy_systematize.teach_protocol}
+                                </div>
+                            </div>
+                            <div style="background:rgba(34,197,94,0.05); border:1px solid rgba(34,197,94,0.25); border-radius:8px; padding:10px;">
+                                <span style="font-size:10px; font-weight:800; color:var(--accent-green); text-transform:uppercase; display:block; margin-bottom:3px;">
+                                    Quality Check 2: Definition of Done (DoD) Inequívoca:
+                                </span>
+                                <div style="font-size:11px; color:#a7f3d0; line-height:1.45;">
+                                    ✓ ${item.easy_systematize.definition_of_done}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FASE 4: YARDSTICK -->
+                    <div>
+                        <span style="font-size:11px; font-weight:800; color:var(--accent-yellow); text-transform:uppercase; display:block; margin-bottom:6px;">
+                            4️⃣ FASE Y — YARDSTICK: Filtro de Métricas Antifrágeis
+                        </span>
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                            <div style="background:rgba(239,68,68,0.05); border:1px solid rgba(239,68,68,0.25); border-radius:8px; padding:10px;">
+                                <span style="font-size:10px; font-weight:800; color:#f87171; text-transform:uppercase; display:block; margin-bottom:3px;">
+                                    🚫 Métrica de Vaidade / Esforço BARRADA pela IA:
+                                </span>
+                                <div style="font-size:11px; color:#fca5a5; line-height:1.45;">
+                                    ${item.easy_yardstick.vanity_blocked}
+                                </div>
+                            </div>
+                            <div style="background:rgba(234,179,8,0.05); border:1px solid rgba(234,179,8,0.25); border-radius:8px; padding:10px;">
+                                <span style="font-size:10px; font-weight:800; color:var(--accent-yellow); text-transform:uppercase; display:block; margin-bottom:3px;">
+                                    🎯 Métrica Antifrágil Prescrita &amp; Reteste 7 Dias:
+                                </span>
+                                <div style="font-size:11px; color:#fef08a; line-height:1.45;">
+                                    ${item.easy_yardstick.antifragile_prescribed}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MATRIZ TÁTICA 5W2H -->
+                <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:16px;">
+                    <div style="font-size:11.5px; font-weight:800; color:var(--accent-yellow); text-transform:uppercase; margin-bottom:8px; display:flex; justify-content:space-between;">
+                        <span>📋 Matriz Tática 5W2H Prescrita pela IA E.A.S.Y. (Sprint de 7 Dias):</span>
+                        <span style="color:var(--accent-cyan); font-weight:700;">${item.protocol_badge}</span>
+                    </div>
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:10px; font-size:11px;">
+                        <div><b style="color:var(--accent-cyan);">WHAT:</b> <span>${item.w_what}</span></div>
+                        <div><b style="color:var(--accent-cyan);">WHY:</b> <span>${item.w_why}</span></div>
+                        <div><b style="color:var(--accent-cyan);">WHO:</b> <span>${item.w_who}</span></div>
+                        <div><b style="color:var(--accent-cyan);">WHERE:</b> <span>${item.w_where}</span></div>
+                        <div><b style="color:var(--accent-cyan);">WHEN:</b> <span>${item.w_when}</span></div>
+                        <div><b style="color:var(--accent-cyan);">HOW:</b> <span>${item.w_how}</span></div>
+                        <div><b style="color:var(--accent-cyan);">HOW MUCH:</b> <span>${item.w_howMuch}</span></div>
+                    </div>
+                </div>
+
+                <!-- BARRA DE SALVAMENTO DIGITAL INSTANTÂNEO (ZERO PAPEL) -->
+                <div style="background:linear-gradient(90deg, rgba(2,132,199,0.2) 0%, rgba(16,185,129,0.2) 100%); border:1px solid var(--accent-cyan); border-radius:10px; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; box-shadow:0 0 20px rgba(56,189,248,0.2);">
+                    <div>
+                        <div style="display:inline-flex; align-items:center; gap:6px; background:rgba(34,197,94,0.2); border:1px solid var(--accent-green); padding:3px 10px; border-radius:12px; font-size:10.5px; font-weight:800; color:var(--accent-green); text-transform:uppercase;">
+                            ✓ Zero Papel &amp; Salvamento Imediato
+                        </div>
+                        <h4 style="font-size:15px; color:#fff; margin-top:5px; margin-bottom:2px;">
+                            📥 Salvar Laudo Prescritivo do Conselho (Tool 1.2)
+                        </h4>
+                        <div style="color:var(--text-muted); font-size:12px;">
+                            Baixe o documento completo direto na sua pasta de Downloads com 1 clique (funciona 100% offline).
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <button class="btn-action btn-green" onclick="downloadCockpitCaseHtml()" style="font-weight:800; font-size:13px; padding:10px 18px; box-shadow:0 0 20px rgba(34,197,94,0.4);">
+                            💾 Baixar Arquivo Digital (.HTML)
+                        </button>
+                        <button class="btn-action btn-purple" onclick="downloadCockpitCaseDoc()" style="font-weight:800; font-size:13px; padding:10px 18px;">
+                            📄 Baixar Resumo Executivo (.DOC)
+                        </button>
+                        <button class="btn-action btn-cyan" onclick="printCockpitCaseA4()" style="font-weight:700; font-size:12px; padding:10px 14px;">
+                            🖨️ Abrir Visualização A4 / PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function downloadCockpitCaseHtml() {
+        if (!currentCockpitEvaluatedCase) {
+            alert('Processe a avaliação antes de baixar o laudo.');
+            return;
+        }
+        const htmlContent = buildStandaloneRealCaseHtmlDoc(currentCockpitEvaluatedCase);
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        const cleanName = (currentCockpitEvaluatedCase.exec_name || 'Lider').replace(/[^a-zA-Z0-9_\-]/g, '_');
+        a.download = `Laudo_Conselho_${cleanName}_ExcelSilience.html`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        alert(`✅ Sucesso! O arquivo "Laudo_Conselho_${cleanName}_ExcelSilience.html" foi salvo diretamente na sua pasta de Downloads!`);
+    }
+
+    function downloadCockpitCaseDoc() {
+        if (!currentCockpitEvaluatedCase) {
+            alert('Processe a avaliação antes de baixar o laudo.');
+            return;
+        }
+        const item = currentCockpitEvaluatedCase;
+        const summary = `====================================================================\n` +
+            `EXCELSILIENCE® — LAUDO DE GOVERNANÇA & AUDITORIA DECISÓRIA\n` +
+            `Exoesqueleto Cognitivo C-Suite (Capítulo 11 & Tool 1.2)\n` +
+            `Emissão: ${new Date().toLocaleString('pt-BR')}\n` +
+            `====================================================================\n\n` +
+            `1. IDENTIFICAÇÃO:\n` +
+            `- Líder Avaliado: ${item.exec_name} (${item.exec_role})\n` +
+            `- Organização: ${item.company}\n` +
+            `- Contexto Decisório: ${item.context_label}\n\n` +
+            `2. PERGUNTA ÚNICA DO CONSELHO ("Qual é o problema e confirme com dados?"):\n` +
+            `"${item.problem_text}"\n` +
+            `Auditoria de Dados: ${item.has_data ? 'DADOS AUDITÁVEIS IDENTIFICADOS' : 'ALERTA: NARRATIVA SEM DADOS CONCRETOS'}\n\n` +
+            `3. TELEMETRIA NEUROFUNCIONAL (Fórmula Mestra Kobasa & Maddi):\n` +
+            `- Vetor C (Controle Inibitório / DLPFC): ${Number(item.c).toFixed(1)} / 5.0\n` +
+            `- Vetor I (Intencionalidade / Latência Go): ${Number(item.i).toFixed(1)} / 5.0\n` +
+            `- Vetor R (Resiliência Vagal / Voz 7s): ${Number(item.r).toFixed(1)} / 5.0\n` +
+            `- Elo Mais Frágil (MIN): Vetor ${item.min_vector} (${Number(item.min_val).toFixed(1)})\n` +
+            `- Score Mestre ES-CRISIS: ${Number(item.es).toFixed(2)} / 5.0\n\n` +
+            `4. VEREDITO DO CONSELHO (O problema será resolvido por esta pessoa?):\n` +
+            `[${item.verdict_badge}]\n` +
+            `${(item.resolvability_summary || '').replace(/<[^>]*>?/gm, '')}\n\n` +
+            `5. O FRAMEWORK E.A.S.Y. (Capítulo 11 & Tool 1.2 do livro ExcelSilience):\n` +
+            `[E - EXAMINE: Tabela de Descontaminação Cognitiva]\n` +
+            `- Coluna A (História / Viés Emocional da Amígdala): "${item.easy_examine.story_bias}"\n` +
+            `- Coluna B (Fato Nú e Cru Auditado & Diagnóstico Neural): ${item.easy_examine.hard_fact}\n\n` +
+            `[A - ADAPT: A Regra da Via Negativa de Taleb (7 Dias)]\n` +
+            `- Demanda Inflada Descartada: ${item.easy_adapt.discarded_demand}\n` +
+            `- Intervenção por Subtração Mandatória (Vetor MIN): ${item.easy_adapt.subtractive_cut}\n\n` +
+            `[S - SYSTEMATIZE: Teste de Qualidade da Tool 1.2]\n` +
+            `- Check 1 (Ensinável em < 1 Hora): ${item.easy_systematize.teach_protocol}\n` +
+            `- Check 2 (Definition of Done - DoD): ${item.easy_systematize.definition_of_done}\n\n` +
+            `[Y - YARDSTICK: Filtro de Métricas Antifrágeis]\n` +
+            `- Métrica de Vaidade / Esforço BARRADA: ${item.easy_yardstick.vanity_blocked}\n` +
+            `- Métrica Antifrágil Prescrita & Reteste 7d: ${item.easy_yardstick.antifragile_prescribed}\n\n` +
+            `6. PLANO TÁTICO 5W2H (Sprint Mandatório de 7 Dias):\n` +
+            `- Protocolo: ${item.protocol_badge}\n` +
+            `- WHAT (O quê): ${item.w_what}\n` +
+            `- WHY (Por quê): ${item.w_why}\n` +
+            `- WHO (Quem): ${item.w_who}\n` +
+            `- WHERE (Onde): ${item.w_where}\n` +
+            `- WHEN (Quando): ${item.w_when}\n` +
+            `- HOW (Como): ${item.w_how}\n` +
+            `- HOW MUCH (Risco/Custo): ${item.w_howMuch}\n\n` +
+            `Certificação ExcelSilience SRT™ Human OS • ISO 31030\n`;
+
+        const blob = new Blob([summary], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        const cleanName = (item.exec_name || 'Lider').replace(/[^a-zA-Z0-9_\-]/g, '_');
+        a.download = `Laudo_Executivo_${cleanName}_ExcelSilience.doc`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        alert(`✅ Resumo Executivo baixado! O arquivo "Laudo_Executivo_${cleanName}_ExcelSilience.doc" foi salvo na sua pasta de Downloads!`);
+    }
+
+    function printCockpitCaseA4() {
+        if (!currentCockpitEvaluatedCase) {
+            alert('Processe a avaliação antes de abrir a visualização.');
+            return;
+        }
+        printSpecificRealCase(currentCockpitEvaluatedCase);
     }
 
 
@@ -6241,4 +6937,3 @@ function loadRealCaseTemplate(key) {
 </script>
  </body>
 </html>
-
