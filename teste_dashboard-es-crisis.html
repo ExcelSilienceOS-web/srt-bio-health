@@ -2491,11 +2491,11 @@ ${link}`);
         if (tb) tb.innerHTML = '<tr><td colspan="14" style="text-align:center; color:var(--accent-cyan); padding:24px;">📡 <b>Conectando ao Supabase (uywfcrhryrzmhrukxgaf)...</b><br><span style="font-size:11px; color:var(--text-muted);">Consultando tabelas es_crisis_exec_checkins e es_crisis_backup_checkins com Token JWT Oficial...</span></td></tr>';
 
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 8000);
+        const timeoutId = setTimeout(() => controller.abort(), 30000);
 
         try {
-            let urlExec = `${SUPABASE_URL}/rest/v1/es_crisis_exec_checkins?select=*&order=created_at.desc&limit=150`;
-            let urlBackup = `${SUPABASE_URL}/rest/v1/es_crisis_backup_checkins?select=*&order=created_at.desc&limit=150`;
+            let urlExec = `${SUPABASE_URL}/rest/v1/es_crisis_exec_checkins?select=*&order=created_at.desc&limit=30`;
+            let urlBackup = `${SUPABASE_URL}/rest/v1/es_crisis_backup_checkins?select=*&order=created_at.desc&limit=30`;
 
             if (currentCompany !== 'ALL' && currentCompany !== 'TODAS' && currentCompany) {
                 const compFilter = `&company=ilike.%25${encodeURIComponent(currentCompany)}%25`;
@@ -2557,7 +2557,7 @@ ${link}`);
                     let errExec = ''; try { errExec = await resExec.value.text(); } catch(_) {} statusLog.push(`es_crisis_exec_checkins HTTP ${resExec.value.status} ${errExec.slice(0,120)}`);
                 }
             } else {
-                statusLog.push(`es_crisis_exec_checkins erro de rede`);
+                const rExec = resExec.reason ? `${resExec.reason.name || 'Erro'}: ${resExec.reason.message || resExec.reason}` : 'desconhecido'; statusLog.push(`es_crisis_exec_checkins erro de rede (${rExec})`);
             }
 
             // 2. Processa registros da tabela de backup: es_crisis_backup_checkins (onde estão os testes com photo_url)
@@ -2580,7 +2580,7 @@ ${link}`);
                                     created_at: item.created_at,
                                     photo_url: pUrlBackup,
                                     company: fixMojibake(item.company || payload.company || 'ExcelSilience'),
-                                    exec_name: item.name || item.exec_name || payload.name || payload.exec_name || 'Flavio Veríssimo',
+                                    exec_name: fixMojibake(item.name || item.exec_name || payload.name || payload.exec_name || 'Executivo (sem nome)'),
                                     exec_role: item.role || item.exec_role || payload.role || payload.exec_role || 'CEO / Presidente',
                                     managed_sector: item.department || item.managed_sector || item.sector || payload.department || payload.sector || 'Presidência',
                                     context_type: item.context_type || item.module_type || payload.context_type || 'ROUTINE',
@@ -2605,7 +2605,7 @@ ${link}`);
                     let errBkp = ''; try { errBkp = await resBackup.value.text(); } catch(_) {} statusLog.push(`es_crisis_backup_checkins HTTP ${resBackup.value.status} ${errBkp.slice(0,120)}`);
                 }
             } else {
-                statusLog.push(`es_crisis_backup_checkins erro de rede`);
+                const rBackup = resBackup.reason ? `${resBackup.reason.name || 'Erro'}: ${resBackup.reason.message || resBackup.reason}` : 'desconhecido'; statusLog.push(`es_crisis_backup_checkins erro de rede (${rBackup})`);
             }
 
             console.log("Status completo das consultas:", statusLog.join(" | "));
@@ -6953,4 +6953,3 @@ function loadRealCaseTemplate(key) {
   </div>
  </body>
 </html>
-
