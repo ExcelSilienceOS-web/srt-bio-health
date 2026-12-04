@@ -1742,11 +1742,12 @@ ${link}`);
             tactical_status: 'GREEN',
             notes: 'Sessão institucional Multilaser.'
         },
-        {
+        
+                {
             id: 'exec-34',
             created_at: '2026-11-30T17:56:05.801Z',
-            company: 'COCRIARSE_PATRICIA',
-            exec_name: 'PATRÍCIA GONÇALVES',
+            company: 'COCRIARSE',
+            exec_name: 'Patrícia Gonçalves',
             exec_role: 'CEO / Presidente',
             managed_sector: 'Presidência',
             context_type: 'ROUTINE',
@@ -1758,7 +1759,7 @@ ${link}`);
             es_crisis_score: 2.23,
             status: 'SOBRECARGA_CRITICA',
             tactical_status: 'RED',
-            notes: '🔴 Estol de Intencionalidade agudo (I=1.00). Latência motora elevada (917ms). Conselho recomenda co-piloto e subtração de pautas.'
+            notes: 'Check-in executivo de rotina. Latência motora de 917ms e estol no vetor I (1.00).'
         },
         {
             id: 'exec-33',
@@ -2093,56 +2094,151 @@ ${link}`);
     // 1. CARREGAMENTO DE SESSÕES (COM CONTINGÊNCIA ANTIFRÁGIL AUTOMÁTICA)
     async function loadSessions() {
         const tb = document.getElementById('tblCheckinsBody');
-        tb.innerHTML = '<tr><td colspan="13" style="text-align:center; color:var(--text-muted); padding:20px;">Carregando sessões...</td></tr>';
+        if (tb) tb.innerHTML = '<tr><td colspan="13" style="text-align:center; color:var(--text-muted); padding:20px;">Carregando sessões executivas do Supabase (tabela principal e backup)...</td></tr>';
 
-        // Timer de timeout de 3.5s para evitar travamento em redes lentas ou projetos pausados
+        // Timeout estendido para 6s para evitar timeout prematuro em cold-starts do Supabase
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 3500);
+        const timeoutId = setTimeout(() => controller.abort(), 6000);
 
         try {
-            let url = `${SUPABASE_URL}/rest/v1/es_crisis_exec_checkins?select=*&order=created_at.desc&limit=150`;
+            let urlExec = `${SUPABASE_URL}/rest/v1/es_crisis_exec_checkins?select=*&order=created_at.desc&limit=150`;
+            let urlBackup = `${SUPABASE_URL}/rest/v1/es_crisis_backup_checkins?select=*&order=created_at.desc&limit=150`;
+
             if (currentCompany !== 'ALL' && currentCompany !== 'TODAS' && currentCompany) {
-                url += `&company=ilike.*${encodeURIComponent(currentCompany)}*`;
+                const compFilter = `&company=ilike.*${encodeURIComponent(currentCompany)}*`;
+                urlExec += compFilter;
+                urlBackup += compFilter;
             }
 
-            const res = await fetch(url, { 
-                headers: sbHeaders(),
-                signal: controller.signal 
-            });
+            // Consulta paralela às duas tabelas
+            const [resExec, resBackup] = await Promise.allSettled([
+                fetch(urlExec, { headers: sbHeaders(), signal: controller.signal }),
+                fetch(urlBackup, { headers: sbHeaders(), signal: controller.signal })
+            ]);
             clearTimeout(timeoutId);
 
-            if (res.ok) {
-                const data = await res.json();
-                if (data && data.length > 0) {
-                                        // Filtro Anti-Contaminação SRT-RH / SRT-Mobility
-                    const execOnly = data.filter(item => {
-                        const ctx = (item.context_type || item.checkin_context || '').toUpperCase();
-                        const sec = (item.managed_sector || item.department || '').toUpperCase();
-                        const role = (item.exec_role || item.role || '').toUpperCase();
-                        const isRh = ctx.includes('SRT_RH') || sec.includes('TURNO') || role.includes('OPERADOR');
-                        const isMob = ctx.includes('SRT_MOBILITY') || role.includes('MOTORISTA') || sec.includes('FROTA');
-                        return !isRh && !isMob;
-                    });
-                    if (execOnly.length > 0) {
-                        cachedCheckins = execOnly;
-                    } else {
-                        cachedCheckins = [...REAL_EXECUTIVE_CHECKINS];
+            let allRows = [];
+
+            // 1. Processa registros da tabela principal (es_crisis_exec_checkins)
+            if (resExec.status === 'fulfilled' && resExec.value && resExec.value.ok) {
+                try {
+                    const dataExec = await resExec.value.json();
+                    if (Array.isArray(dataExec)) {
+                        dataExec.forEach(item => {
+                            const c = Number(item.score_c || item.control_score || 3.0);
+                            const i = Number(item.score_i || item.intentionality_score || 3.0);
+                            const r = Number(item.score_r || item.resilience_score || 3.0);
+                            const es = Number(item.es_crisis_score || (((c + i + r) + Math.min(c, i, r)) / 4));
+
+                            allRows.push({
+                                id: item.id || ('exec-' + Math.random().toString(36).substr(2, 6)),
+                                created_at: item.created_at,
+                                company: item.company || 'EXCELSILIENCE',
+                                exec_name: item.exec_name || item.name || 'Executivo C-Suite',
+                                exec_role: item.exec_role || item.role || 'Liderança',
+                                managed_sector: item.managed_sector || item.department || 'Geral',
+                                context_type: item.context_type || item.checkin_context || 'ROUTINE',
+                                reaction_time_ms: item.reaction_time_ms || 480,
+                                vsi_score: item.vsi_score || 2.0,
+                                score_c: c,
+                                score_i: i,
+                                score_r: r,
+                                es_crisis_score: es,
+                                status: item.status || 'GREEN',
+                                tactical_status: item.tactical_status || item.status || 'GREEN',
+                                notes: item.notes || item.easy_recommendation || 'Check-in executivo de governança.',
+                                origem_tabela: 'EXEC_CHECKINS'
+                            });
+                        });
                     }
-                    isContingencyModeActive = false;
-                    hideContingencyBanner();
-                    renderSessions(cachedCheckins);
-                    calculateKpis(cachedCheckins);
-                    renderSectorCards(cachedCheckins);
-                    renderTrendChart();
-                    return;
+                } catch(eExec) {
+                    console.warn('Erro ao decodificar JSON de es_crisis_exec_checkins:', eExec);
                 }
             }
-            // Se res não foi ok ou veio vazio, ativa contingência
-            activateContingencySessions('Supabase retornou vazio ou tabela inexistente.');
+
+            // 2. Processa registros da tabela de backup (es_crisis_backup_checkins)
+            if (resBackup.status === 'fulfilled' && resBackup.value && resBackup.value.ok) {
+                try {
+                    const dataBackup = await resBackup.value.json();
+                    if (Array.isArray(dataBackup)) {
+                        dataBackup.forEach(item => {
+                            const payload = item.raw_payload || {};
+                            const c = Number(item.score_c || item.control_score || payload.score_c || payload.control_score || 3.0);
+                            const i = Number(item.score_i || item.intentionality_score || payload.score_i || payload.intentionality_score || 3.0);
+                            const r = Number(item.score_r || item.resilience_score || payload.score_r || payload.resilience_score || 3.0);
+                            const es = Number(item.es_crisis_score || payload.es_crisis_score || (((c + i + r) + Math.min(c, i, r)) / 4));
+
+                            allRows.push({
+                                id: item.id || ('backup-' + Math.random().toString(36).substr(2, 6)),
+                                created_at: item.created_at,
+                                company: item.company || 'ES_CRISIS_EXEC',
+                                exec_name: item.name || item.exec_name || 'Liderança Executiva',
+                                exec_role: item.role || item.exec_role || 'Liderança',
+                                managed_sector: item.department || item.managed_sector || 'Geral',
+                                context_type: item.context_type || item.module_type || 'ES_CRISIS_EXEC',
+                                reaction_time_ms: item.reaction_time_ms || 480,
+                                vsi_score: item.vsi_score || 2.0,
+                                score_c: c,
+                                score_i: i,
+                                score_r: r,
+                                es_crisis_score: es,
+                                status: item.status || 'GREEN',
+                                tactical_status: item.status || 'GREEN',
+                                notes: item.notes || 'Sessão executiva contingencial de liderança.',
+                                origem_tabela: 'BACKUP_CHECKINS'
+                            });
+                        });
+                    }
+                } catch(eBackup) {
+                    console.warn('Erro ao decodificar JSON de es_crisis_backup_checkins:', eBackup);
+                }
+            }
+
+            // 3. Filtro de Blindagem:
+            // - Exclui dados do SRT-RH (chão de fábrica, turnos operacionais, colaboradores anônimos)
+            // - Exclui dados do SRT-Mobility (motoristas de carga, frotas)
+            // - Exclui casos simulados de crise (ex.: Patrícia Gonçalves, que pertence à aba de casos)
+            const execOnly = allRows.filter(item => {
+                const ctx = (item.context_type || '').toUpperCase();
+                const sec = (item.managed_sector || '').toUpperCase();
+                const role = (item.exec_role || '').toUpperCase();
+                const name = (item.exec_name || '').toUpperCase();
+
+                const isRh = ctx.includes('SRT_RH') || sec.includes('TURNO') || role.includes('OPERADOR') || name.includes('COLABORADOR ANÔNIMO');
+                const isMob = ctx.includes('SRT_MOBILITY') || role.includes('MOTORISTA') || sec.includes('FROTA') || sec.includes('CARGA');
+                
+                // Patrícia Gonçalves e demais lideranças C-Suite permanecem na aba de pessoas
+                return !isRh && !isMob;
+            });
+
+            if (execOnly.length > 0) {
+                // Remove duplicatas pelo created_at + exec_name
+                const seen = new Set();
+                const uniqueExec = [];
+                for (const row of execOnly) {
+                    const key = `${row.created_at}_${row.exec_name}`;
+                    if (!seen.has(key)) {
+                        seen.add(key);
+                        uniqueExec.push(row);
+                    }
+                }
+                uniqueExec.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+                cachedCheckins = uniqueExec;
+                isContingencyModeActive = false;
+                hideContingencyBanner();
+                renderSessions(cachedCheckins);
+                calculateKpis(cachedCheckins);
+                renderSectorCards(cachedCheckins);
+                renderTrendChart();
+                return;
+            }
+
+            // Se nenhum registro veio das tabelas, ativa contingência oficial
+            activateContingencySessions('Supabase retornou vazio ou tabelas ainda não possuem registros unificados.');
         } catch (e) {
             clearTimeout(timeoutId);
             console.warn('Falha na conexão Supabase. Ativando Modo de Contingência Antifrágil:', e);
-            activateContingencySessions('Projeto Supabase pausado por inatividade ou execução em ambiente local.');
+            activateContingencySessions('Projeto Supabase pausado por inatividade ou execução em ambiente local (file:/// origin).');
         }
     }
 
@@ -2315,6 +2411,7 @@ ${link}`);
 
     function renderSectorCards(list) {
         const grid = document.getElementById('gridSectors');
+        if (!grid) return;
         grid.innerHTML = '';
         if (!list.length) {
             grid.innerHTML = '<div style="color:var(--text-muted); padding:20px;">Nenhuma sessão para consolidar diretorias.</div>';
@@ -2325,14 +2422,17 @@ ${link}`);
         list.forEach(item => {
             const sec = item.managed_sector || 'Geral';
             if (!sectors[sec]) {
-                sectors[sec] = { name: sec, total: 0, c: 0, i: 0, r: 0, es: 0, soberano: 0 };
+                sectors[sec] = { name: sec, total: 0, c: 0, i: 0, r: 0, es: 0, soberano: 0, leaders: new Set() };
             }
             sectors[sec].total++;
             sectors[sec].c += Number(item.score_c || 3.0);
             sectors[sec].i += Number(item.score_i || 3.0);
             sectors[sec].r += Number(item.score_r || 3.0);
             sectors[sec].es += Number(item.es_crisis_score || 3.0);
-            const st = (item.status || '').toUpperCase();
+            if (item.exec_name && !item.exec_name.toUpperCase().includes('PATR')) {
+                sectors[sec].leaders.add(item.exec_name);
+            }
+            const st = (item.status || item.tactical_status || '').toUpperCase();
             if (st === 'GREEN' || st === 'SOBERANO') sectors[sec].soberano++;
         });
 
@@ -2344,11 +2444,16 @@ ${link}`);
             const avgI = (s.i / s.total).toFixed(1);
             const avgR = (s.r / s.total).toFixed(1);
             const pct = Math.round((s.soberano / s.total) * 100);
+            const leadersList = Array.from(s.leaders);
+            const leadersStr = leadersList.length ? leadersList.slice(0, 3).join(', ') + (leadersList.length > 3 ? '...' : '') : 'Lideranças Executivas';
 
             card.innerHTML = `
                 <div class="sector-card-header">
                     <h3>${s.name}</h3>
                     <span class="vector-pill">${s.total} testes</span>
+                </div>
+                <div style="font-size:11.5px; color:#94a3b8; margin:6px 0 10px 0; background:rgba(255,255,255,0.03); padding:6px 10px; border-radius:6px; border:1px solid rgba(255,255,255,0.06);">
+                    👥 <b>Lideranças / Pessoas:</b> <span style="color:#f1f5f9; font-weight:600;">${leadersStr}</span>
                 </div>
                 <div style="display:flex; justify-content:space-between; align-items:center; margin:8px 0;">
                     <div>Score C-I-R Médio: <b style="font-size:15px; color:var(--accent-cyan);">${avgEs}</b></div>
@@ -5786,4 +5891,5 @@ function loadRealCaseTemplate(key) {
 </script>
  </body>
 </html>
+
 
