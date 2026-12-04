@@ -720,7 +720,7 @@
          </div>
         </div>
         <div style="margin-bottom:10px;">
-         <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Selecione o Líder:</label> <select id="selCockpitLeader" class="input-filter" style="width:100%; font-weight:700;" onchange="cockpitOnSelectLeader(this.value)"> <option value="Flávio Veríssimo (14:26)">Flávio Veríssimo (Teste 14:26 — Hoje)</option> <option value="Flavio Veríssimo (14:00)">Flavio Veríssimo (Teste 14:00 — Hoje)</option> <option value="Liderança C-Suite (Teste 13:30)">Liderança C-Suite (Teste das 13:30)</option> <option value="Liderança C-Suite (Teste 10:40)">Liderança C-Suite (Teste das 10:40)</option> <option value="Patrícia Gonçalves">Patrícia Gonçalves (CEO — Cocriarse)</option> <option value="Roberto Silva">Roberto Silva (COO — Operações)</option> <option value="Mariana Costa">Mariana Costa (CFO — Financeiro)</option> <option value="Fernanda Alves">Fernanda Alves (CTO — TI)</option> <option value="Carlos Mendes">Carlos Mendes (CEO / Presidente)</option> <option value="OUTRO">➕ Digitar Outro Nome...</option> </select>
+         <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Selecione o Líder:</label> <select id="selCockpitLeader" class="input-filter" style="width:100%; font-weight:700;" onchange="cockpitOnSelectLeader(this.value)"> <option value="">⏳ Carregando líderes reais do Supabase...</option> </select>
         </div>
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
          <div>
@@ -2464,6 +2464,16 @@ ${link}`);
     }
 
     
+    function fixMojibake(str) {
+        if (!str || typeof str !== 'string') return str || '';
+        try {
+            if (/[ÃÂ]/.test(str)) {
+                return decodeURIComponent(escape(str));
+            }
+        } catch (e) {}
+        return str;
+    }
+
     function formatPhotoSrc(raw) {
         if (!raw || typeof raw !== 'string') return '';
         raw = raw.trim();
@@ -2521,9 +2531,9 @@ ${link}`);
                                     id: item.id || ('exec-' + Math.random().toString(36).substr(2, 6)),
                                     created_at: item.created_at,
                                     photo_url: pUrlExec,
-                                    company: item.company || 'ExcelSilience',
-                                    exec_name: item.exec_name || item.name || 'Executivo',
-                                    exec_role: item.exec_role || item.role || 'Liderança',
+                                    company: fixMojibake(item.company || 'ExcelSilience'),
+                                    exec_name: fixMojibake(item.exec_name || item.name || 'Executivo'),
+                                    exec_role: fixMojibake(item.exec_role || item.role || 'Liderança'),
                                     managed_sector: item.managed_sector || item.department || item.sector || 'Presidência',
                                     context_type: item.context_type || item.checkin_context || 'ROUTINE',
                                     reaction_time_ms: item.reaction_time_ms || 450,
@@ -2544,7 +2554,7 @@ ${link}`);
                         statusLog.push(`es_crisis_exec_checkins erro JSON`);
                     }
                 } else {
-                    statusLog.push(`es_crisis_exec_checkins HTTP ${resExec.value.status}`);
+                    let errExec = ''; try { errExec = await resExec.value.text(); } catch(_) {} statusLog.push(`es_crisis_exec_checkins HTTP ${resExec.value.status} ${errExec.slice(0,120)}`);
                 }
             } else {
                 statusLog.push(`es_crisis_exec_checkins erro de rede`);
@@ -2569,7 +2579,7 @@ ${link}`);
                                     id: item.id || ('backup-' + Math.random().toString(36).substr(2, 6)),
                                     created_at: item.created_at,
                                     photo_url: pUrlBackup,
-                                    company: item.company || payload.company || 'ExcelSilience',
+                                    company: fixMojibake(item.company || payload.company || 'ExcelSilience'),
                                     exec_name: item.name || item.exec_name || payload.name || payload.exec_name || 'Flavio Veríssimo',
                                     exec_role: item.role || item.exec_role || payload.role || payload.exec_role || 'CEO / Presidente',
                                     managed_sector: item.department || item.managed_sector || item.sector || payload.department || payload.sector || 'Presidência',
@@ -2592,7 +2602,7 @@ ${link}`);
                         statusLog.push(`es_crisis_backup_checkins erro JSON`);
                     }
                 } else {
-                    statusLog.push(`es_crisis_backup_checkins HTTP ${resBackup.value.status}`);
+                    let errBkp = ''; try { errBkp = await resBackup.value.text(); } catch(_) {} statusLog.push(`es_crisis_backup_checkins HTTP ${resBackup.value.status} ${errBkp.slice(0,120)}`);
                 }
             } else {
                 statusLog.push(`es_crisis_backup_checkins erro de rede`);
@@ -2657,12 +2667,38 @@ ${link}`);
 
     function activateContingencySessions(reasonText) {
         isContingencyModeActive = true;
-        const localItems = getLocalExecutiveCheckins();
-        cachedCheckins = [...localItems, ...REAL_EXECUTIVE_CHECKINS];
+        cachedCheckins = [];
         showContingencyBanner(reasonText);
-        renderSessions(cachedCheckins);
-        calculateKpis(cachedCheckins);
-        renderSectorCards(cachedCheckins);
+
+        const tb = document.getElementById('tblCheckinsBody');
+        if (tb) {
+            tb.innerHTML = `<tr><td colspan="14" style="text-align:center; padding:28px; color:#fca5a5; background:rgba(239,68,68,0.08); border-radius:8px;">
+                <div style="font-size:16px; font-weight:800; margin-bottom:8px;">⚠️ Nenhum registro carregado do Supabase</div>
+                <div style="font-size:12.5px; color:#e2e8f0; margin-bottom:10px;">${reasonText}</div>
+                <div style="font-size:11.5px; color:#94a3b8; max-width:720px; margin:0 auto 12px auto; line-height:1.5;">
+                    <b>Dica de diagnóstico:</b> Se o status acima for <b>HTTP 200 (0 registros)</b>, o <b>RLS (Row Level Security)</b> do Supabase pode estar bloqueando a leitura pela chave pública (<code>anon</code>). Nesse caso, execute no SQL Editor do Supabase:<br>
+                    <code style="display:inline-block; margin-top:6px; background:#0f172a; padding:6px 10px; border-radius:6px; color:#38bdf8;">ALTER TABLE public.es_crisis_exec_checkins DISABLE ROW LEVEL SECURITY; ALTER TABLE public.es_crisis_backup_checkins DISABLE ROW LEVEL SECURITY;</code>
+                </div>
+                <button class="btn-action" onclick="loadSessions()">🔄 Tentar Reconectar ao Supabase</button>
+            </td></tr>`;
+        }
+
+        const sel = document.getElementById('selCockpitLeader');
+        if (sel) {
+            sel.innerHTML = '<option value="">⚠️ Sem dados do Supabase (verifique Aba 2)</option>';
+        }
+
+        let liveStatusEl = document.getElementById('liveSyncBadge');
+        if (liveStatusEl) {
+            liveStatusEl.style.background = 'rgba(239,68,68,0.12)';
+            liveStatusEl.style.borderColor = '#ef4444';
+            liveStatusEl.style.color = '#fca5a5';
+            liveStatusEl.innerHTML = `🔴 <b>Falha / Vazio no Supabase:</b> ${reasonText}`;
+            liveStatusEl.style.display = 'block';
+        }
+
+        calculateKpis([]);
+        renderSectorCards([]);
         renderTrendChart();
     }
 
@@ -6917,3 +6953,4 @@ function loadRealCaseTemplate(key) {
   </div>
  </body>
 </html>
+
