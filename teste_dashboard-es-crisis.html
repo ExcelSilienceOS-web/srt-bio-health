@@ -706,8 +706,21 @@
        <!-- COLUNA 1: DADOS DA LIDERANÇA -->
        <div style="background:rgba(255,255,255,0.02); border:1px solid var(--border); border-radius:10px; padding:14px;">
         <div style="font-size:11px; font-weight:800; color:var(--accent-cyan); text-transform:uppercase; margin-bottom:8px;">1. Identificação do Líder em Avaliação</div>
+        <!-- CONTAINER FOTOGRÁFICO DO LÍDER -->
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:12px; background:rgba(56,189,248,0.06); padding:10px 14px; border-radius:10px; border:1px solid rgba(56,189,248,0.2);">
+         <div id="cockpitLeaderPhotoWrapper" style="position:relative;">
+          <img id="cockpitLeaderPhoto" src="" style="width:58px; height:58px; border-radius:50%; object-fit:cover; border:2px solid var(--accent-cyan); display:none; cursor:pointer;" onclick="if(this.src) openPhotoModal(this.src, document.getElementById('cockpitLeaderDisplayName').innerText)" title="Clique para ampliar">
+          <div id="cockpitLeaderAvatar" class="avatar-fallback" style="width:58px; height:58px; border-radius:50%; background:#1e293b; color:var(--accent-cyan); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px; border:2px solid var(--accent-cyan);">FV</div>
+         </div>
+         <div style="flex:1;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+           <b id="cockpitLeaderDisplayName" style="font-size:15px; color:#fff;">Flávio Veríssimo</b> <label for="inpUploadLeaderPhoto" class="btn-action" style="padding:3px 8px; font-size:10px; cursor:pointer;" title="Carregar foto deste líder">📷 Foto</label> <input type="file" id="inpUploadLeaderPhoto" accept="image/*" style="display:none;" onchange="handleUploadLeaderPhoto(event)">
+          </div>
+          <div id="cockpitLeaderDisplayRole" style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">CEO / Presidente • Presidência</div>
+         </div>
+        </div>
         <div style="margin-bottom:10px;">
-         <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Selecione o Líder:</label> <select id="selCockpitLeader" class="input-filter" style="width:100%; font-weight:700;" onchange="cockpitOnSelectLeader(this.value)"> <option value="Flavio Veríssimo">Flavio Veríssimo (CEO / Presidente — 14:00)</option> <option value="Liderança C-Suite (Teste 13:30)">Liderança C-Suite (Teste das 13:30)</option> <option value="Liderança C-Suite (Teste 10:40)">Liderança C-Suite (Teste das 10:40)</option> <option value="Patrícia Gonçalves">Patrícia Gonçalves (CEO — Cocriarse)</option> <option value="Roberto Silva">Roberto Silva (COO — Operações)</option> <option value="Mariana Costa">Mariana Costa (CFO — Financeiro)</option> <option value="Fernanda Alves">Fernanda Alves (CTO — TI)</option> <option value="Carlos Mendes">Carlos Mendes (CEO / Presidente)</option> <option value="OUTRO">➕ Digitar Outro Nome...</option> </select>
+         <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Selecione o Líder:</label> <select id="selCockpitLeader" class="input-filter" style="width:100%; font-weight:700;" onchange="cockpitOnSelectLeader(this.value)"> <option value="Flávio Veríssimo (14:26)">Flávio Veríssimo (Teste 14:26 — Hoje)</option> <option value="Flavio Veríssimo (14:00)">Flavio Veríssimo (Teste 14:00 — Hoje)</option> <option value="Liderança C-Suite (Teste 13:30)">Liderança C-Suite (Teste das 13:30)</option> <option value="Liderança C-Suite (Teste 10:40)">Liderança C-Suite (Teste das 10:40)</option> <option value="Patrícia Gonçalves">Patrícia Gonçalves (CEO — Cocriarse)</option> <option value="Roberto Silva">Roberto Silva (COO — Operações)</option> <option value="Mariana Costa">Mariana Costa (CFO — Financeiro)</option> <option value="Fernanda Alves">Fernanda Alves (CTO — TI)</option> <option value="Carlos Mendes">Carlos Mendes (CEO / Presidente)</option> <option value="OUTRO">➕ Digitar Outro Nome...</option> </select>
         </div>
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
          <div>
@@ -780,6 +793,7 @@
       <table>
        <thead>
         <tr>
+         <th>Foto</th>
          <th>Data / Hora</th>
          <th>Empresa</th>
          <th>Executivo (Líder)</th>
@@ -2486,9 +2500,11 @@ ${link}`);
                             const r = Number(item.score_r || item.resilience_score || 3.0);
                             const es = Number(item.es_crisis_score || (((c + i + r) + Math.min(c, i, r)) / 4));
 
+                            const pUrlExec = item.photo_url || item.face_verification_mode || (item.raw_payload && item.raw_payload.photo_url) || '';
                             allRows.push({
                                 id: item.id || ('exec-' + Math.random().toString(36).substr(2, 6)),
                                 created_at: item.created_at,
+                                photo_url: pUrlExec,
                                 company: item.company || 'EXCELSILIENCE',
                                 exec_name: item.exec_name || item.name || 'Executivo C-Suite',
                                 exec_role: item.exec_role || item.role || 'Liderança',
@@ -2524,9 +2540,11 @@ ${link}`);
                             const r = Number(item.score_r || item.resilience_score || payload.score_r || payload.resilience_score || 3.0);
                             const es = Number(item.es_crisis_score || payload.es_crisis_score || (((c + i + r) + Math.min(c, i, r)) / 4));
 
+                            const pUrl = item.photo_url || (item.raw_payload && item.raw_payload.photo_url) || item.avatar || '';
                             allRows.push({
                                 id: item.id || ('backup-' + Math.random().toString(36).substr(2, 6)),
                                 created_at: item.created_at,
+                                photo_url: pUrl,
                                 company: item.company || 'ES_CRISIS_EXEC',
                                 exec_name: item.name || item.exec_name || 'Liderança Executiva',
                                 exec_role: item.role || item.exec_role || 'Liderança',
@@ -2744,7 +2762,12 @@ ${link}`);
             const rt = item.reaction_time_ms ? `${item.reaction_time_ms} ms` : '--';
             const vsi = item.vsi_score ? `${Number(item.vsi_score).toFixed(2)}` : '--';
 
+            const photoCell = item.photo_url 
+                ? `<img src="${item.photo_url}" class="user-photo" alt="${item.exec_name || 'Líder'}" onclick="openPhotoModal('${item.photo_url}', '${item.exec_name || 'Líder'}')" style="width:38px; height:38px; border-radius:50%; object-fit:cover; border:2px solid var(--accent-cyan); cursor:pointer; display:block; margin:0 auto;" title="Clique para ampliar a foto">`
+                : `<div class="avatar-fallback" style="width:38px; height:38px; border-radius:50%; background:#1e293b; color:var(--accent-cyan); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; margin:0 auto; border:1px solid rgba(56,189,248,0.4);">${(item.exec_name || 'EX').split(' ').map(n=>n[0]).slice(0,2).join('')}</div>`;
+
             tr.innerHTML = `
+                <td style="text-align:center;">${photoCell}</td>
                 <td><b>${dt}</b></td>
                 <td><span class="badge-company">${item.company || 'EXCELSILIENCE'}</span></td>
                 <td><b>${item.exec_name || 'Executivo'}</b></td>
@@ -2998,7 +3021,12 @@ ${link}`);
             const st = p.status || 'EM_ANDAMENTO';
             const bCls = st === 'CONCLUIDO' ? 'b-soberano' : (st === 'ATRASADO' ? 'b-sobrecarga' : 'b-alerta');
 
+            const photoCell = item.photo_url 
+                ? `<img src="${item.photo_url}" class="user-photo" alt="${item.exec_name || 'Líder'}" onclick="openPhotoModal('${item.photo_url}', '${item.exec_name || 'Líder'}')" style="width:38px; height:38px; border-radius:50%; object-fit:cover; border:2px solid var(--accent-cyan); cursor:pointer; display:block; margin:0 auto;" title="Clique para ampliar a foto">`
+                : `<div class="avatar-fallback" style="width:38px; height:38px; border-radius:50%; background:#1e293b; color:var(--accent-cyan); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; margin:0 auto; border:1px solid rgba(56,189,248,0.4);">${(item.exec_name || 'EX').split(' ').map(n=>n[0]).slice(0,2).join('')}</div>`;
+
             tr.innerHTML = `
+                <td style="text-align:center;">${photoCell}</td>
                 <td><b>${dt}</b></td>
                 <td><span class="badge-company">${p.company}</span><br>${p.target_sector}</td>
                 <td><span class="vector-pill">${p.origin_source || 'ES_CRISIS_360'}</span></td>
@@ -3367,7 +3395,23 @@ Validade jurídica e de governança nos termos da LGPD e Diretrizes de Complianc
     function printActiveReport() {
         const content = document.getElementById('boxReportOutput').innerText;
         const win = window.open('', '_blank');
-        win.document.write(`<html><head><title>Laudo_Executivo</title><style>body{font-family:monospace;padding:30px;white-space:pre-wrap;}</style></head><body>${content}</body></html>`);
+        win.document.write(`<html><head><title>Laudo_Executivo</title><style>body{font-family:monospace;padding:30px;white-space:pre-wrap;}</style></head><body>${content}
+<!-- MODAL DE PREVIEW DA FOTO DO EXECUTIVO -->
+<div id="modalPhotoPreview" class="modal-backdrop" style="display:none;" onclick="closeModal('modalPhotoPreview')">
+    <div class="modal-box" style="max-width:400px; text-align:center; padding:22px; background:var(--panel-bg); border:1px solid var(--accent-cyan); box-shadow:0 0 35px rgba(56,189,248,0.3);" onclick="event.stopPropagation()">
+        <div class="modal-header" style="border-bottom:1px solid rgba(255,255,255,0.08); margin-bottom:14px; padding-bottom:8px;">
+            <h3 id="photoModalTitle" style="color:var(--accent-cyan); font-size:15px; margin:0;">Registro Biométrico do Executivo</h3>
+            <button class="modal-close" onclick="closeModal('modalPhotoPreview')">&times;</button>
+        </div>
+        <div style="margin:16px 0;">
+            <img id="photoModalImg" src="" style="width:200px; height:200px; border-radius:50%; object-fit:cover; border:3px solid var(--accent-cyan); box-shadow:0 0 30px rgba(56,189,248,0.4); margin:0 auto; display:block;">
+        </div>
+        <div id="photoModalSub" style="color:var(--text-muted); font-size:12px; margin-top:10px;">Identificação Facial Validada no Teste Neurocognitivo (Tool 1.2)</div>
+        <button class="btn-action" style="margin-top:16px; padding:6px 18px;" onclick="closeModal('modalPhotoPreview')">Fechar</button>
+    </div>
+</div>
+
+</body></html>`);
         win.document.close();
         win.print();
     }
@@ -4403,6 +4447,22 @@ Validade jurídica e de governança nos termos da LGPD e Diretrizes de Complianc
             window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(msg), '_blank');
         }
     <\/script>
+
+<!-- MODAL DE PREVIEW DA FOTO DO EXECUTIVO -->
+<div id="modalPhotoPreview" class="modal-backdrop" style="display:none;" onclick="closeModal('modalPhotoPreview')">
+    <div class="modal-box" style="max-width:400px; text-align:center; padding:22px; background:var(--panel-bg); border:1px solid var(--accent-cyan); box-shadow:0 0 35px rgba(56,189,248,0.3);" onclick="event.stopPropagation()">
+        <div class="modal-header" style="border-bottom:1px solid rgba(255,255,255,0.08); margin-bottom:14px; padding-bottom:8px;">
+            <h3 id="photoModalTitle" style="color:var(--accent-cyan); font-size:15px; margin:0;">Registro Biométrico do Executivo</h3>
+            <button class="modal-close" onclick="closeModal('modalPhotoPreview')">&times;</button>
+        </div>
+        <div style="margin:16px 0;">
+            <img id="photoModalImg" src="" style="width:200px; height:200px; border-radius:50%; object-fit:cover; border:3px solid var(--accent-cyan); box-shadow:0 0 30px rgba(56,189,248,0.4); margin:0 auto; display:block;">
+        </div>
+        <div id="photoModalSub" style="color:var(--text-muted); font-size:12px; margin-top:10px;">Identificação Facial Validada no Teste Neurocognitivo (Tool 1.2)</div>
+        <button class="btn-action" style="margin-top:16px; padding:6px 18px;" onclick="closeModal('modalPhotoPreview')">Fechar</button>
+    </div>
+</div>
+
 </body>
 </html>`;
 
@@ -5169,7 +5229,12 @@ function initRealCasesDatabase() {
 
             const probSnippet = (item.problem_text || 'Sem relato').length > 105 ? item.problem_text.substring(0, 105) + '...' : item.problem_text;
 
+            const photoCell = item.photo_url 
+                ? `<img src="${item.photo_url}" class="user-photo" alt="${item.exec_name || 'Líder'}" onclick="openPhotoModal('${item.photo_url}', '${item.exec_name || 'Líder'}')" style="width:38px; height:38px; border-radius:50%; object-fit:cover; border:2px solid var(--accent-cyan); cursor:pointer; display:block; margin:0 auto;" title="Clique para ampliar a foto">`
+                : `<div class="avatar-fallback" style="width:38px; height:38px; border-radius:50%; background:#1e293b; color:var(--accent-cyan); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; margin:0 auto; border:1px solid rgba(56,189,248,0.4);">${(item.exec_name || 'EX').split(' ').map(n=>n[0]).slice(0,2).join('')}</div>`;
+
             tr.innerHTML = `
+                <td style="text-align:center;">${photoCell}</td>
                 <td><b>${dt}</b></td>
                 <td><b>${item.exec_name || 'Executivo'}</b><br><span style="font-size:11px; color:var(--text-muted);">${item.exec_role || 'Liderança'}</span></td>
                 <td><span class="badge-company">${item.company || 'EXCELSILIENCE'}</span><br><span style="font-size:10.5px; color:#94a3b8;">${item.context_label || item.context || 'Crise'}</span></td>
@@ -6237,6 +6302,22 @@ Retorne RIGOROSAMENTE apenas um JSON válido com o formato:
             ISO 31030 / Compliance Corporativo
         </div>
     </div>
+
+<!-- MODAL DE PREVIEW DA FOTO DO EXECUTIVO -->
+<div id="modalPhotoPreview" class="modal-backdrop" style="display:none;" onclick="closeModal('modalPhotoPreview')">
+    <div class="modal-box" style="max-width:400px; text-align:center; padding:22px; background:var(--panel-bg); border:1px solid var(--accent-cyan); box-shadow:0 0 35px rgba(56,189,248,0.3);" onclick="event.stopPropagation()">
+        <div class="modal-header" style="border-bottom:1px solid rgba(255,255,255,0.08); margin-bottom:14px; padding-bottom:8px;">
+            <h3 id="photoModalTitle" style="color:var(--accent-cyan); font-size:15px; margin:0;">Registro Biométrico do Executivo</h3>
+            <button class="modal-close" onclick="closeModal('modalPhotoPreview')">&times;</button>
+        </div>
+        <div style="margin:16px 0;">
+            <img id="photoModalImg" src="" style="width:200px; height:200px; border-radius:50%; object-fit:cover; border:3px solid var(--accent-cyan); box-shadow:0 0 30px rgba(56,189,248,0.4); margin:0 auto; display:block;">
+        </div>
+        <div id="photoModalSub" style="color:var(--text-muted); font-size:12px; margin-top:10px;">Identificação Facial Validada no Teste Neurocognitivo (Tool 1.2)</div>
+        <button class="btn-action" style="margin-top:16px; padding:6px 18px;" onclick="closeModal('modalPhotoPreview')">Fechar</button>
+    </div>
+</div>
+
 </body>
 </html>`;
     }
@@ -6709,6 +6790,22 @@ function loadRealCaseTemplate(key) {
             window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(msg), '_blank');
         }
     <\/script>
+
+<!-- MODAL DE PREVIEW DA FOTO DO EXECUTIVO -->
+<div id="modalPhotoPreview" class="modal-backdrop" style="display:none;" onclick="closeModal('modalPhotoPreview')">
+    <div class="modal-box" style="max-width:400px; text-align:center; padding:22px; background:var(--panel-bg); border:1px solid var(--accent-cyan); box-shadow:0 0 35px rgba(56,189,248,0.3);" onclick="event.stopPropagation()">
+        <div class="modal-header" style="border-bottom:1px solid rgba(255,255,255,0.08); margin-bottom:14px; padding-bottom:8px;">
+            <h3 id="photoModalTitle" style="color:var(--accent-cyan); font-size:15px; margin:0;">Registro Biométrico do Executivo</h3>
+            <button class="modal-close" onclick="closeModal('modalPhotoPreview')">&times;</button>
+        </div>
+        <div style="margin:16px 0;">
+            <img id="photoModalImg" src="" style="width:200px; height:200px; border-radius:50%; object-fit:cover; border:3px solid var(--accent-cyan); box-shadow:0 0 30px rgba(56,189,248,0.4); margin:0 auto; display:block;">
+        </div>
+        <div id="photoModalSub" style="color:var(--text-muted); font-size:12px; margin-top:10px;">Identificação Facial Validada no Teste Neurocognitivo (Tool 1.2)</div>
+        <button class="btn-action" style="margin-top:16px; padding:6px 18px;" onclick="closeModal('modalPhotoPreview')">Fechar</button>
+    </div>
+</div>
+
 </body>
 </html>`;
 
@@ -6718,5 +6815,19 @@ function loadRealCaseTemplate(key) {
     }
 
 </script>
+  <!-- MODAL DE PREVIEW DA FOTO DO EXECUTIVO -->
+  <div id="modalPhotoPreview" class="modal-backdrop" style="display:none;" onclick="closeModal('modalPhotoPreview')">
+   <div class="modal-box" style="max-width:400px; text-align:center; padding:22px; background:var(--panel-bg); border:1px solid var(--accent-cyan); box-shadow:0 0 35px rgba(56,189,248,0.3);" onclick="event.stopPropagation()">
+    <div class="modal-header" style="border-bottom:1px solid rgba(255,255,255,0.08); margin-bottom:14px; padding-bottom:8px;">
+     <h3 id="photoModalTitle" style="color:var(--accent-cyan); font-size:15px; margin:0;">Registro Biométrico do Executivo</h3>
+     <button class="modal-close" onclick="closeModal('modalPhotoPreview')">×</button>
+    </div>
+    <div style="margin:16px 0;">
+     <img id="photoModalImg" src="" style="width:200px; height:200px; border-radius:50%; object-fit:cover; border:3px solid var(--accent-cyan); box-shadow:0 0 30px rgba(56,189,248,0.4); margin:0 auto; display:block;">
+    </div>
+    <div id="photoModalSub" style="color:var(--text-muted); font-size:12px; margin-top:10px;">Identificação Facial Validada no Teste Neurocognitivo (Tool 1.2)</div>
+    <button class="btn-action" style="margin-top:16px; padding:6px 18px;" onclick="closeModal('modalPhotoPreview')">Fechar</button>
+   </div>
+  </div>
  </body>
 </html>
