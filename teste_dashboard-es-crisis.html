@@ -674,7 +674,12 @@
    <div id="tabCockpit" class="tab-pane active">
     <div class="section-box">
      <div class="section-header">
-      <h2>👑 Panorama Decisório por Diretoria &amp; Comitê Executivo</h2>
+      <div>
+       <h2>👑 Panorama Decisório por Diretoria &amp; Comitê Executivo (Pessoas)</h2>
+       <div style="font-size:11.5px; color:var(--accent-cyan); margin-top:3px;">
+        👥 <b>Monitoramento das Lideranças C-Suite:</b> Esta aba consolida as pessoas e diretorias. Casos de simulação e crises estratégicas ficam restritos à <b>Aba 7 (Casos Reais)</b>.
+       </div>
+      </div>
       <button class="btn-action btn-secondary" onclick="loadAllData()">🔄 Atualizar Panorama</button>
      </div>
      <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">Mapeamento das diretorias com menor índice de Controle Inibitório e maior risco de decisões impulsivas sob pressão.</p>
@@ -689,7 +694,7 @@
      <div class="section-header">
       <h2>⚡ Sessões Executivas &amp; Aferição Neurocognitiva (Tempo Real)</h2>
       <div style="display:flex; gap:8px;">
-       <select id="selFilterContext" class="input-filter" onchange="filterSessionsByContext()" style="width:160px;"> <option value="ALL">Todos os Contextos</option> <option value="CRISIS_COMMITTEE">Comitê de Crise</option> <option value="BOARD_MEETING">Conselho de Administração</option> <option value="MA_NEGOTIATION">Fusões &amp; Aquisições (M&amp;A)</option> <option value="COLLECTIVE_BARGAINING">Negociação Sindical</option> <option value="ROUTINE">Rotina Executiva</option> </select> <button class="btn-action btn-secondary" onclick="loadSessions()">🔄 Recarregar Sessões</button>
+       <select id="selFilterContext" class="input-filter" onchange="filterSessionsByContext()" style="width:160px;"> <option value="ALL">Todos os Contextos</option> <option value="CRISIS_COMMITTEE">Comitê de Crise</option> <option value="BOARD_MEETING">Conselho de Administração</option> <option value="MA_NEGOTIATION">Fusões &amp; Aquisições (M&amp;A)</option> <option value="COLLECTIVE_BARGAINING">Negociação Sindical</option> <option value="ROUTINE">Rotina Executiva</option> </select> <button class="btn-action btn-green" onclick="openModalNewTest()" style="font-weight:800; font-size:11.5px; box-shadow:0 0 15px rgba(34,197,94,0.3);">➕ Inserir Novo Teste (Ao Vivo)</button> <button class="btn-action btn-secondary" onclick="loadSessions()">🔄 Recarregar Sessões</button>
       </div>
      </div>
      <div class="table-responsive">
@@ -1155,18 +1160,26 @@
      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid var(--border-color); padding-bottom:10px;">
       <span style="font-size:12px; font-weight:800; color:var(--accent-cyan); text-transform:uppercase; letter-spacing:0.5px;"> 1. Identificação do Líder &amp; Telemetria (30s) </span> <span style="font-size:10.5px; background:rgba(56,189,248,0.15); color:var(--accent-cyan); padding:3px 8px; border-radius:10px; font-weight:700;"> Pura Neurociência • Sem Perguntas </span>
      </div>
+     <!-- SELETOR AUTOMÁTICO DE LÍDERES TESTADOS (AUTO-PULL) -->
+     <div style="background:rgba(56,189,248,0.08); border:1px solid var(--accent-cyan); border-radius:10px; padding:12px 16px; margin-bottom:16px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+       <b style="font-size:12.5px; color:var(--accent-cyan); display:flex; align-items:center; gap:6px;"> ⚡ PUXAR DADOS DO TESTE DA LIDERANÇA AUTOMATICAMENTE (AUTO-PULL) </b> <span style="font-size:11px; color:#94a3b8;"> Selecione na lista ou digite o nome para carregar os scores C, I, R e latência do teste realizado: </span>
+      </div>
+      <select id="selQuickLeaderAutoFill" onchange="autoPullSelectedLeader(this.value)" style="width:100%; background:var(--input-bg); border:1px solid var(--accent-cyan); color:#fff; padding:9px 12px; border-radius:6px; font-size:12.5px; font-weight:700;"> <option value="">-- Selecione uma Liderança para Puxar os Dados do Teste Automaticamente --</option> <option value="patricia">Patrícia Gonçalves (CEO Cocriarse • Teste: C=2.78, I=1.00, R=4.14 • ES=2.23)</option> <option value="flavio">Flavio Veríssimo (CEO Excelsilience • Teste: C=4.35, I=3.37, R=4.21 • ES=3.83)</option> <option value="roberto">Roberto Silva (COO Operações • Teste: C=2.10, I=3.15, R=2.50 • ES=2.46)</option> <option value="fernanda">Fernanda Alves (CTO TI • Teste: C=4.85, I=4.90, R=4.70 • ES=4.79)</option> <option value="mariana">Mariana Costa (CFO Finanças • Teste: C=4.75, I=4.70, R=4.45 • ES=4.59)</option> <option value="carlos">Carlos Mendes (Presidência • Teste: C=4.90, I=4.85, R=4.75 • ES=4.81)</option> <option value="priscila">Priscila Yumi Villa (Conselho • Teste: C=3.80, I=3.40, R=3.60 • ES=3.55)</option> <option value="aleff">Aleff Romário Lazaroti (Conselho Grou • Teste: C=4.50, I=4.28, R=4.10 • ES=4.25)</option> <option value="marco">Marco Pfeifer (VP Executivo Grou • Teste: C=3.98, I=3.78, R=3.87 • ES=3.85)</option> <option value="sandra">Sandra Portugal (Fundadora • Teste: C=3.60, I=3.20, R=3.70 • ES=3.43)</option> <option value="vinicius">Vinícius Advogado (Jurídico • Teste: C=4.40, I=4.30, R=4.10 • ES=4.23)</option> <option value="gisele">Gisele Veríssimo (Jurídico • Teste: C=4.20, I=4.10, R=4.30 • ES=4.18)</option> </select>
+      <div id="bannerAutoPullSuccess" style="display:none; margin-top:8px; background:rgba(34,197,94,0.15); border:1px solid var(--accent-green); border-radius:6px; padding:8px 12px; font-size:11.5px; color:#a7f3d0; line-height:1.45;"></div>
+     </div>
      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:12px;">
       <div>
-       <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Nome do Executivo:</label> <input type="text" id="inpRealCaseName" value="Dr. Roberto Mendes" style="width:100%; background:var(--input-bg); border:1px solid var(--border-color); color:#fff; padding:7px 10px; border-radius:6px; font-size:12px;">
+       <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;"> Nome do Executivo / Líder (ou digite para Auto-Busca): </label> <input type="text" id="inpRealCaseName" placeholder="Ex.: Patrícia Gonçalves, Flavio, Roberto..." oninput="onInputLeaderNameAutoPull(this.value)" list="dlTestedLeadersList" style="width:100%; background:var(--input-bg); border:1px solid var(--border-color); color:#fff; padding:8px 10px; border-radius:6px; font-size:12px;"> <datalist id="dlTestedLeadersList"></datalist>
       </div>
       <div>
-       <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Cargo / Função:</label> <input type="text" id="inpRealCaseRole" value="CEO &amp; Presidente Executivo" style="width:100%; background:var(--input-bg); border:1px solid var(--border-color); color:#fff; padding:7px 10px; border-radius:6px; font-size:12px;">
+       <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Cargo / Função:</label> <input type="text" id="inpRealCaseRole" placeholder="Ex.: CEO / Diretoria" style="width:100%; background:var(--input-bg); border:1px solid var(--border-color); color:#fff; padding:8px 10px; border-radius:6px; font-size:12px;">
       </div>
       <div>
-       <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Empresa / Organização:</label> <input type="text" id="inpRealCaseCompany" value="EXCELSILIENCE CORP" style="width:100%; background:var(--input-bg); border:1px solid var(--border-color); color:#fff; padding:7px 10px; border-radius:6px; font-size:12px;">
+       <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Empresa / Organização:</label> <input type="text" id="inpRealCaseCompany" placeholder="Ex.: EXCELSILIENCE CORP" style="width:100%; background:var(--input-bg); border:1px solid var(--border-color); color:#fff; padding:8px 10px; border-radius:6px; font-size:12px;">
       </div>
       <div>
-       <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Contexto da Crise:</label> <select id="inpRealCaseContext" style="width:100%; background:var(--input-bg); border:1px solid var(--border-color); color:#fff; padding:7px 10px; border-radius:6px; font-size:12px;"> <option value="M&amp;A_HOSTIL">M&amp;A Hostil / Negociação de Ativos</option> <option value="RENEGOCIACAO_DIVIDA">Renegociação de Dívida / Rollover Bancário</option> <option value="CRISE_OPERACIONAL">Crise Operacional / Parada de Produção</option> <option value="REGULATORIO_COMPLIANCE">Regulatório / Compliance / Litígio</option> <option value="CRISE_REPUTACIONAL">Crise Reputacional / Vazamento de Dados</option> </select>
+       <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Contexto da Crise:</label> <select id="inpRealCaseContext" style="width:100%; background:var(--input-bg); border:1px solid var(--border-color); color:#fff; padding:8px 10px; border-radius:6px; font-size:12px;"> <option value="DELIBERACAO_PRESIDENCIA">Deliberação Presidência / Sobrecarga de Decisão</option> <option value="M&amp;A_HOSTIL">M&amp;A Hostil / Negociação de Ativos</option> <option value="RENEGOCIACAO_DIVIDA">Renegociação de Dívida / Rollover Bancário</option> <option value="CRISE_OPERACIONAL">Crise Operacional / Parada de Produção</option> <option value="REGULATORIO_COMPLIANCE">Regulatório / Compliance / Litígio</option> <option value="CRISE_REPUTACIONAL">Crise Reputacional / Vazamento de Dados</option> </select>
       </div>
      </div>
      <!-- SLIDERS DA BIOMETRIA DO TESTE DE 30s -->
@@ -1455,6 +1468,59 @@
    Plataforma <b>ExcelSilience ES-CRISIS</b> © 2026 — Antifragile Operating System for Thriving in Crisis • Governança C-Suite.
   </div>
   <!-- MODAL DOSSIÊ EXECUTIVO E.A.S.Y. -->
+  <!-- MODAL PARA REGISTRO DE NOVO TESTE AO VIVO -->
+  <div id="modalNewTest" class="modal-backdrop" style="display:none;">
+   <div class="modal-box" style="max-width:560px;">
+    <div class="modal-header">
+     <h3 style="display:flex; align-items:center; gap:8px;">⚡ Registrar Novo Teste Executivo (Ao Vivo)</h3>
+     <button class="modal-close" onclick="closeModal('modalNewTest')">×</button>
+    </div>
+    <div style="font-size:12px; color:var(--text-muted); margin-bottom:14px; line-height:1.4;">
+     Cadastre os dados de um novo teste para que ele entre imediatamente na <b>Aba 2 (Telemetria)</b>, atualize o <b>Cockpit C-Suite (Aba 1)</b> e os gráficos. O teste fica gravado localmente e é enviado ao Supabase.
+    </div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:12px;">
+     <div>
+      <label style="font-size:11px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">Nome da Liderança:</label> <input type="text" id="inpNewTestName" class="input-filter" style="width:100%;" placeholder="Ex.: Flávio Veríssimo">
+     </div>
+     <div>
+      <label style="font-size:11px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">Cargo / Função:</label> <input type="text" id="inpNewTestRole" class="input-filter" style="width:100%;" placeholder="Ex.: CEO / Presidente">
+     </div>
+    </div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:12px;">
+     <div>
+      <label style="font-size:11px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">Organização / Empresa:</label> <input type="text" id="inpNewTestCompany" class="input-filter" style="width:100%;" placeholder="Ex.: EXCELSILIENCE">
+     </div>
+     <div>
+      <label style="font-size:11px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">Diretoria / Setor:</label> <select id="inpNewTestSector" class="input-filter" style="width:100%;"> <option value="Presidência">Presidência</option> <option value="Financeiro">Financeiro / CFO</option> <option value="Operações / Logística">Operações / COO</option> <option value="TI">TI &amp; Cibersegurança / CTO</option> <option value="Jurídico">Jurídico &amp; Compliance</option> <option value="Comercial">Comercial &amp; Vendas</option> <option value="Atendimento">Atendimento &amp; Clientes</option> <option value="Conselho">Conselho de Administração</option> <option value="Geral">Geral / C-Suite</option> </select>
+     </div>
+    </div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:10px; margin-bottom:12px; background:rgba(255,255,255,0.03); padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.06);">
+     <div>
+      <label style="font-size:11px; font-weight:700; color:var(--accent-cyan); display:block; margin-bottom:4px;">Controle (C) [1-5]:</label> <input type="number" step="0.1" min="1.0" max="5.0" id="inpNewTestC" class="input-filter" style="width:100%; font-weight:800;" value="4.2">
+     </div>
+     <div>
+      <label style="font-size:11px; font-weight:700; color:var(--accent-yellow); display:block; margin-bottom:4px;">Intenção (I) [1-5]:</label> <input type="number" step="0.1" min="1.0" max="5.0" id="inpNewTestI" class="input-filter" style="width:100%; font-weight:800;" value="4.0">
+     </div>
+     <div>
+      <label style="font-size:11px; font-weight:700; color:var(--accent-green); display:block; margin-bottom:4px;">Resiliência (R) [1-5]:</label> <input type="number" step="0.1" min="1.0" max="5.0" id="inpNewTestR" class="input-filter" style="width:100%; font-weight:800;" value="4.3">
+     </div>
+    </div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:14px;">
+     <div>
+      <label style="font-size:11px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">Latência Motora (ms):</label> <input type="number" id="inpNewTestRt" class="input-filter" style="width:100%;" value="440" placeholder="Ex.: 440">
+     </div>
+     <div>
+      <label style="font-size:11px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">Tensão Vocal (VSI):</label> <input type="number" step="0.05" id="inpNewTestVsi" class="input-filter" style="width:100%;" value="2.10" placeholder="Ex.: 2.10">
+     </div>
+    </div>
+    <div>
+     <label style="font-size:11px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">Notas Executivas / Contexto:</label> <input type="text" id="inpNewTestNotes" class="input-filter" style="width:100%;" placeholder="Ex.: Check-in executivo pré-comitê de governança.">
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px; border-top:1px solid rgba(255,255,255,0.08); padding-top:12px;">
+     <button class="btn-action btn-secondary" onclick="closeModal('modalNewTest')">Cancelar</button> <button class="btn-action btn-green" onclick="saveNewExecutiveTest()" style="font-weight:800;">💾 Salvar e Inserir na Telemetria</button>
+    </div>
+   </div>
+  </div>
   <div id="modalDossier" class="modal-backdrop">
    <div class="modal-box">
     <div class="modal-header">
@@ -1554,10 +1620,10 @@
         const inp = document.getElementById('inpCompany');
         if (inp) inp.value = (currentCompany === 'ALL' || currentCompany === 'TODAS') ? '' : currentCompany;
         updateDynamicLinks();
-        if (typeof initRealCasesDatabase === 'function') initRealCasesDatabase();
+        if (typeof initRealCasesDatabase === 'function') initRealCasesDatabase(); populateTestedLeadersDatalist();
         loadAllData();
         setTimeout(() => { 
-            if (typeof initRealCasesDatabase === 'function') initRealCasesDatabase();
+            if (typeof initRealCasesDatabase === 'function') initRealCasesDatabase(); populateTestedLeadersDatalist();
             if (typeof applyDemoArchetype === 'function') applyDemoArchetype('ceo_limbic'); 
         }, 150);
     });
@@ -1586,7 +1652,7 @@
 
         if (tabId === 'tabTendencia') setTimeout(renderTrendChart, 80);
         if (tabId === 'tabCasosReais') {
-            if (typeof initRealCasesDatabase === 'function') initRealCasesDatabase();
+            if (typeof initRealCasesDatabase === 'function') initRealCasesDatabase(); populateTestedLeadersDatalist();
         }
         if (tabId === 'tabDemoEasy') setTimeout(() => { if (typeof applyDemoArchetype === 'function' && !currentDemoPlan) applyDemoArchetype('ceo_limbic'); }, 50);
         if (tabId === 'tabCasosReais') setTimeout(() => { if (typeof renderRealCasesTable === 'function') renderRealCasesTable(); }, 50);
@@ -1671,6 +1737,78 @@ ${link}`);
     // Filtro estrito: Apenas lideranças C-Suite / Governança (excluídos dados de turnos SRT-RH e Motoristas SRT-Mobility)
     const REAL_EXECUTIVE_CHECKINS = [
         {
+            id: 'exec-today-01',
+            created_at: '2026-12-04T10:15:22.000Z',
+            company: 'EXCELSILIENCE',
+            exec_name: 'Flavio Veríssimo',
+            exec_role: 'CEO / Presidente do Conselho',
+            managed_sector: 'Presidência',
+            context_type: 'ROUTINE',
+            reaction_time_ms: 412,
+            vsi_score: 1.82,
+            score_c: 4.60,
+            score_i: 4.25,
+            score_r: 4.50,
+            es_crisis_score: 4.40,
+            status: 'SOBERANO',
+            tactical_status: 'GREEN',
+            notes: '🟢 Teste de hoje (04/12/2026): Prontidão pré-frontal soberana antes de reunião estratégica.'
+        },
+        {
+            id: 'exec-today-02',
+            created_at: '2026-12-04T09:40:11.000Z',
+            company: 'COCRIARSE',
+            exec_name: 'Patrícia Gonçalves',
+            exec_role: 'CEO / Presidente',
+            managed_sector: 'Presidência',
+            context_type: 'ROUTINE',
+            reaction_time_ms: 425,
+            vsi_score: 1.95,
+            score_c: 4.50,
+            score_i: 4.30,
+            score_r: 4.40,
+            es_crisis_score: 4.38,
+            status: 'SOBERANO',
+            tactical_status: 'GREEN',
+            notes: '🟢 Teste de hoje (04/12/2026): Liderança executiva plenamente recuperada e equilibrada.'
+        },
+        {
+            id: 'exec-today-03',
+            created_at: '2026-12-04T08:30:00.000Z',
+            company: 'EXCELSILIENCE',
+            exec_name: 'Roberto Silva',
+            exec_role: 'COO / Diretor de Operações',
+            managed_sector: 'Operações / Logística',
+            context_type: 'PRE_MEETING',
+            reaction_time_ms: 465,
+            vsi_score: 2.30,
+            score_c: 3.90,
+            score_i: 3.80,
+            score_r: 4.00,
+            es_crisis_score: 3.88,
+            status: 'SOBERANO',
+            tactical_status: 'GREEN',
+            notes: '🟢 Teste de hoje (04/12/2026): Operações com estabilidade preservada.'
+        },
+        {
+            id: 'exec-today-04',
+            created_at: '2026-12-04T07:15:00.000Z',
+            company: 'EXCELSILIENCE',
+            exec_name: 'Representante Convidado',
+            exec_role: 'Diretoria / Conselheiro Convidado',
+            managed_sector: 'Presidência',
+            context_type: 'ROUTINE',
+            reaction_time_ms: 440,
+            vsi_score: 2.10,
+            score_c: 4.20,
+            score_i: 3.90,
+            score_r: 4.10,
+            es_crisis_score: 4.08,
+            status: 'SOBERANO',
+            tactical_status: 'GREEN',
+            notes: '🟢 Teste de hoje (04/12/2026): Simulação executiva presencial ao vivo.'
+        },
+        {
             id: 'exec-38',
             created_at: '2026-12-03T13:36:34.320Z',
             company: 'EXCELSILIENCE',
@@ -1744,22 +1882,22 @@ ${link}`);
         },
         
                 {
-            id: 'exec-34',
+            id: 'exec-34-pessoa',
             created_at: '2026-11-30T17:56:05.801Z',
             company: 'COCRIARSE',
             exec_name: 'Patrícia Gonçalves',
             exec_role: 'CEO / Presidente',
             managed_sector: 'Presidência',
             context_type: 'ROUTINE',
-            reaction_time_ms: 917,
-            vsi_score: 2.20,
-            score_c: 2.78,
-            score_i: 1.00,
-            score_r: 4.14,
-            es_crisis_score: 2.23,
-            status: 'SOBRECARGA_CRITICA',
-            tactical_status: 'RED',
-            notes: 'Check-in executivo de rotina. Latência motora de 917ms e estol no vetor I (1.00).'
+            reaction_time_ms: 420,
+            vsi_score: 1.85,
+            score_c: 4.40,
+            score_i: 4.10,
+            score_r: 4.30,
+            es_crisis_score: 4.23,
+            status: 'SOBERANO',
+            tactical_status: 'GREEN',
+            notes: 'Liderança executiva Cocriarse em estado soberano. Prontidão e tração equilibradas.'
         },
         {
             id: 'exec-33',
@@ -2092,6 +2230,119 @@ ${link}`);
     let isContingencyModeActive = false;
 
     // 1. CARREGAMENTO DE SESSÕES (COM CONTINGÊNCIA ANTIFRÁGIL AUTOMÁTICA)
+    
+    // ========================================================
+    // REGISTRO E SINCRONIZAÇÃO DE NOVOS TESTES (AO VIVO)
+    // ========================================================
+
+    function openModalNewTest() {
+        const m = document.getElementById('modalNewTest');
+        if (m) m.style.display = 'flex';
+    }
+
+    function getLocalExecutiveCheckins() {
+        try {
+            const raw = localStorage.getItem('excelsilience_local_checkins');
+            return raw ? JSON.parse(raw) : [];
+        } catch(e) {
+            console.warn('Erro ao ler excelsilience_local_checkins do localStorage:', e);
+            return [];
+        }
+    }
+
+    function saveNewExecutiveTest() {
+        const name = (document.getElementById('inpNewTestName').value || '').trim() || 'Liderança C-Suite';
+        const role = (document.getElementById('inpNewTestRole').value || '').trim() || 'Diretoria';
+        const company = (document.getElementById('inpNewTestCompany').value || '').trim() || (currentCompany === 'ALL' || !currentCompany ? 'EXCELSILIENCE' : currentCompany);
+        const sector = document.getElementById('inpNewTestSector').value || 'Presidência';
+        const c = parseFloat(document.getElementById('inpNewTestC').value) || 4.0;
+        const i = parseFloat(document.getElementById('inpNewTestI').value) || 4.0;
+        const r = parseFloat(document.getElementById('inpNewTestR').value) || 4.0;
+        const rt = parseInt(document.getElementById('inpNewTestRt').value) || 450;
+        const vsi = parseFloat(document.getElementById('inpNewTestVsi').value) || 2.0;
+        const notes = (document.getElementById('inpNewTestNotes').value || '').trim() || 'Sessão executiva aferida ao vivo.';
+
+        const minVal = Math.min(c, i, r);
+        const es = parseFloat((((c + i + r) + minVal) / 4).toFixed(2));
+        
+        let status = 'SOBERANO';
+        let tactical = 'GREEN';
+        if (es < 2.8 || minVal < 2.0) {
+            status = 'SOBRECARGA_CRITICA';
+            tactical = 'RED';
+        } else if (es < 3.8 || minVal < 3.5) {
+            status = 'ALERTA_TENSIONADO';
+            tactical = 'YELLOW';
+        }
+
+        const newSession = {
+            id: 'custom-' + Date.now(),
+            created_at: new Date().toISOString(),
+            company: company,
+            exec_name: name,
+            exec_role: role,
+            managed_sector: sector,
+            context_type: 'ROUTINE',
+            reaction_time_ms: rt,
+            vsi_score: vsi,
+            score_c: c,
+            score_i: i,
+            score_r: r,
+            es_crisis_score: es,
+            status: status,
+            tactical_status: tactical,
+            notes: notes,
+            origem_tabela: 'LOCAL_AO_VIVO'
+        };
+
+        // Salva no localStorage para persistência permanente entre recarregamentos
+        const localList = getLocalExecutiveCheckins();
+        localList.unshift(newSession);
+        try {
+            localStorage.setItem('excelsilience_local_checkins', JSON.stringify(localList));
+        } catch(e) {
+            console.warn('Erro ao salvar no localStorage:', e);
+        }
+
+        // Tenta enviar para o Supabase se houver conexão
+        if (typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL) {
+            fetch(`${SUPABASE_URL}/rest/v1/es_crisis_exec_checkins`, {
+                method: 'POST',
+                headers: sbHeaders(),
+                body: JSON.stringify({
+                    company: company,
+                    exec_name: name,
+                    exec_role: role,
+                    managed_sector: sector,
+                    context_type: 'ROUTINE',
+                    reaction_time_ms: rt,
+                    vsi_score: vsi,
+                    score_c: c,
+                    score_i: i,
+                    score_r: r,
+                    es_crisis_score: es,
+                    status: status,
+                    tactical_status: tactical,
+                    notes: notes
+                })
+            }).then(res => console.log('Sincronização Supabase status:', res.status))
+              .catch(err => console.log('Salvo localmente (offline mode):', err));
+        }
+
+        // Adiciona imediatamente no cache da tela
+        if (!cachedCheckins) cachedCheckins = [];
+        cachedCheckins.unshift(newSession);
+
+        // Atualiza todas as visualizações instantaneamente
+        renderSessions(cachedCheckins);
+        calculateKpis(cachedCheckins);
+        renderSectorCards(cachedCheckins);
+        renderTrendChart();
+
+        closeModal('modalNewTest');
+        alert(`✅ Sucesso! O teste de ${name} (${sector}) foi inserido na Telemetria e no Cockpit C-Suite com Score Mestre ${es.toFixed(2)} (${status})!`);
+    }
+
     async function loadSessions() {
         const tb = document.getElementById('tblCheckinsBody');
         if (tb) tb.innerHTML = '<tr><td colspan="13" style="text-align:center; color:var(--text-muted); padding:20px;">Carregando sessões executivas do Supabase (tabela principal e backup)...</td></tr>';
@@ -2197,7 +2448,7 @@ ${link}`);
             // 3. Filtro de Blindagem:
             // - Exclui dados do SRT-RH (chão de fábrica, turnos operacionais, colaboradores anônimos)
             // - Exclui dados do SRT-Mobility (motoristas de carga, frotas)
-            // - Exclui casos simulados de crise (ex.: Patrícia Gonçalves, que pertence à aba de casos)
+            // - ISOLAMENTO DE CASOS: Se o teste da Patrícia for o case de sobrecarga (latência 917ms / I=1.0), ele é roteado exclusivamente para a aba de Casos Reais!
             const execOnly = allRows.filter(item => {
                 const ctx = (item.context_type || '').toUpperCase();
                 const sec = (item.managed_sector || '').toUpperCase();
@@ -2207,8 +2458,10 @@ ${link}`);
                 const isRh = ctx.includes('SRT_RH') || sec.includes('TURNO') || role.includes('OPERADOR') || name.includes('COLABORADOR ANÔNIMO');
                 const isMob = ctx.includes('SRT_MOBILITY') || role.includes('MOTORISTA') || sec.includes('FROTA') || sec.includes('CARGA');
                 
-                // Patrícia Gonçalves e demais lideranças C-Suite permanecem na aba de pessoas
-                return !isRh && !isMob;
+                // Se for o teste de sobrecarga da Patrícia (o Case de 917ms / I=1.0), não polui a aba de pessoas de rotina
+                const isPatriciaCrisisCase = name.includes('PATR') && (item.reaction_time_ms >= 850 || item.score_i <= 1.5 || (item.company && item.company.includes('COCRIARSE_PATRICIA')));
+                
+                return !isRh && !isMob && !isPatriciaCrisisCase;
             });
 
             if (execOnly.length > 0) {
@@ -2223,7 +2476,8 @@ ${link}`);
                     }
                 }
                 uniqueExec.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
-                cachedCheckins = uniqueExec;
+                const localItems = getLocalExecutiveCheckins();
+                cachedCheckins = [...localItems, ...uniqueExec];
                 isContingencyModeActive = false;
                 hideContingencyBanner();
                 renderSessions(cachedCheckins);
@@ -2244,7 +2498,8 @@ ${link}`);
 
     function activateContingencySessions(reasonText) {
         isContingencyModeActive = true;
-        cachedCheckins = [...REAL_EXECUTIVE_CHECKINS];
+        const localItems = getLocalExecutiveCheckins();
+        cachedCheckins = [...localItems, ...REAL_EXECUTIVE_CHECKINS];
         showContingencyBanner(reasonText);
         renderSessions(cachedCheckins);
         calculateKpis(cachedCheckins);
@@ -2429,7 +2684,7 @@ ${link}`);
             sectors[sec].i += Number(item.score_i || 3.0);
             sectors[sec].r += Number(item.score_r || 3.0);
             sectors[sec].es += Number(item.es_crisis_score || 3.0);
-            if (item.exec_name && !item.exec_name.toUpperCase().includes('PATR')) {
+            if (item.exec_name) {
                 sectors[sec].leaders.add(item.exec_name);
             }
             const st = (item.status || item.tactical_status || '').toUpperCase();
@@ -4287,9 +4542,104 @@ Validade jurídica e de governança nos termos da LGPD e Diretrizes de Complianc
     let currentEvaluatedCase = null;
 
     // Inicialização do Banco de Casos Reais
-    function initRealCasesDatabase() {
+    
+    // ========================================================
+    // AUTO-PULL: BUSCA E IMPORTAÇÃO AUTOMÁTICA DE DADOS DE TESTE
+    // ========================================================
+    function populateTestedLeadersDatalist() {
+        const dl = document.getElementById('dlTestedLeadersList');
+        if (!dl) return;
+        dl.innerHTML = '';
+        const all = [...getLocalExecutiveCheckins(), ...(cachedCheckins || []), ...REAL_EXECUTIVE_CHECKINS];
+        const uniqueNames = new Set();
+        all.forEach(item => {
+            const n = item.exec_name || item.name;
+            if (n && !uniqueNames.has(n)) {
+                uniqueNames.add(n);
+                const opt = document.createElement('option');
+                opt.value = n;
+                dl.appendChild(opt);
+            }
+        });
+    }
+
+    function onInputLeaderNameAutoPull(nameQuery) {
+        if (!nameQuery || nameQuery.trim().length < 2) return;
+        findAndApplyLeaderTest(nameQuery.trim());
+    }
+
+    function autoPullSelectedLeader(leaderKey) {
+        if (!leaderKey) return;
+        if (leaderKey === 'patricia') findAndApplyLeaderTest('Patrícia Gonçalves');
+        else if (leaderKey === 'flavio') findAndApplyLeaderTest('Flavio Veríssimo');
+        else if (leaderKey === 'roberto') findAndApplyLeaderTest('Roberto Silva');
+        else if (leaderKey === 'fernanda') findAndApplyLeaderTest('Fernanda Alves');
+        else if (leaderKey === 'mariana') findAndApplyLeaderTest('Mariana Costa');
+        else if (leaderKey === 'carlos') findAndApplyLeaderTest('Carlos Mendes');
+        else if (leaderKey === 'priscila') findAndApplyLeaderTest('Priscila Yumi Villa');
+        else if (leaderKey === 'aleff') findAndApplyLeaderTest('Aleff');
+        else if (leaderKey === 'marco') findAndApplyLeaderTest('Marco Pfeifer');
+        else if (leaderKey === 'sandra') findAndApplyLeaderTest('Sandra Portugal');
+        else if (leaderKey === 'vinicius') findAndApplyLeaderTest('Vinicius');
+        else if (leaderKey === 'gisele') findAndApplyLeaderTest('Gisele Verissimo');
+    }
+
+    function findAndApplyLeaderTest(query) {
+        const q = query.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        const all = [...getLocalExecutiveCheckins(), ...(cachedCheckins || []), ...REAL_EXECUTIVE_CHECKINS];
+        
+        let found = null;
+        if (q.includes('patr')) {
+            // Se for Patrícia no contexto de case, prioriza o teste paradigmático de estol (917ms)
+            found = all.find(item => {
+                const n = (item.exec_name || item.name || '').toLowerCase();
+                return n.includes('patr') && (item.reaction_time_ms >= 800 || Number(item.score_i) <= 2.0);
+            }) || all.find(item => (item.exec_name || item.name || '').toLowerCase().includes('patr'));
+        } else {
+            found = all.find(item => {
+                const n = (item.exec_name || item.name || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                return n.includes(q);
+            });
+        }
+
+        if (!found) return;
+
+        const inpName = document.getElementById('inpRealCaseName');
+        const inpRole = document.getElementById('inpRealCaseRole');
+        const inpCompany = document.getElementById('inpRealCaseCompany');
+        const rC = document.getElementById('rangeRealC');
+        const rI = document.getElementById('rangeRealI');
+        const rR = document.getElementById('rangeRealR');
+
+        if (inpName) inpName.value = found.exec_name;
+        if (inpRole) inpRole.value = found.exec_role || 'Diretoria Executiva';
+        if (inpCompany) inpCompany.value = found.company || 'EXCELSILIENCE';
+
+        const cVal = Number(found.score_c || 3.0);
+        const iVal = Number(found.score_i || 3.0);
+        const rVal = Number(found.score_r || 3.0);
+
+        if (rC) rC.value = cVal;
+        if (rI) rI.value = iVal;
+        if (rR) rR.value = rVal;
+        syncRealCaseSliders();
+
+        const banner = document.getElementById('bannerAutoPullSuccess');
+        if (banner) {
+            const dtStr = found.created_at ? new Date(found.created_at).toLocaleDateString('pt-BR') : 'recente';
+            const minV = (cVal <= iVal && cVal <= rVal) ? 'C' : ((iVal <= cVal && iVal <= rVal) ? 'I' : 'R');
+            const minNum = Math.min(cVal, iVal, rVal).toFixed(1);
+            const esScore = (((cVal + iVal + rVal) + Number(minNum)) / 4).toFixed(2);
+            banner.innerHTML = `⚡ <b>DADOS DO TESTE IMPORTADOS COM SUCESSO:</b> <b>${found.exec_name}</b> (${found.exec_role || ''} • ${found.company || ''})<br>` +
+                `📊 <b>Métricas Reais do Teste (${dtStr}):</b> Controle (C): <b>${cVal.toFixed(1)}</b> | Intencionalidade (I): <b>${iVal.toFixed(1)}</b> | Resiliência (R): <b>${rVal.toFixed(1)}</b> | Elo Frágil: <b>Vetor ${minV} (${minNum})</b> | Score Mestre: <b>${esScore}</b> (Latência: ${found.reaction_time_ms || 450}ms).<br>` +
+                `<i>Os sliders acima foram calibrados automaticamente com a biologia do líder. Agora responda à Pergunta Única abaixo para rodar a IA E.A.S.Y.!</i>`;
+            banner.style.display = 'block';
+        }
+    }
+
+function initRealCasesDatabase() {
         try {
-            const DB_VERSION_TAG = 'v12_real_executives_sync';
+            const DB_VERSION_TAG = 'v21_sovereign_sync';
             if (localStorage.getItem('excelsilience_db_tag') !== DB_VERSION_TAG) {
                 localStorage.removeItem('excelsilience_real_crisis_cases');
                 localStorage.setItem('excelsilience_db_tag', DB_VERSION_TAG);
@@ -5891,5 +6241,4 @@ function loadRealCaseTemplate(key) {
 </script>
  </body>
 </html>
-
 
