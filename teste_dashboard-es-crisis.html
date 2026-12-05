@@ -548,7 +548,7 @@
      <p>Cockpit de Governança Executiva &amp; Conselho de Administração • Tríade C-I-R &amp; Projeto Aristóteles</p>
     </div>
     <div class="header-controls">
-     <span class="badge-company" id="lblCompanyBadge">TODAS AS EMPRESAS (ALL)</span> <span class="badge-env">📡 LIVE SUPABASE (v33-LEVE)</span>
+     <span class="badge-company" id="lblCompanyBadge">TODAS AS EMPRESAS (ALL)</span> <span class="badge-env">📡 LIVE SUPABASE (v34-MOBILITY)</span>
      <div class="period-group">
       <button class="period-btn" onclick="setDays(7)" id="btn7d">7D</button> <button class="period-btn active" onclick="setDays(30)" id="btn30d">30D</button> <button class="period-btn" onclick="setDays(90)" id="btn90d">90D</button>
      </div>
@@ -689,10 +689,10 @@
      <div class="section-header">
       <h2>⚡ Sessões Executivas &amp; Aferição Neurocognitiva (Tempo Real)</h2>
       <div style="display:flex; gap:8px;">
-       <select id="selFilterContext" class="input-filter" onchange="filterSessionsByContext()" style="width:160px;"> <option value="ALL">Todos os Contextos</option> <option value="CRISIS_COMMITTEE">Comitê de Crise</option> <option value="BOARD_MEETING">Conselho de Administração</option> <option value="MA_NEGOTIATION">Fusões &amp; Aquisições (M&amp;A)</option> <option value="COLLECTIVE_BARGAINING">Negociação Sindical</option> <option value="ROUTINE">Rotina Executiva</option> </select> <input type="file" id="csvImportInput" accept=".csv" style="display:none" onchange="handleCsvImport(event)"><button class="btn-action btn-purple" onclick="document.getElementById('csvImportInput').click()" title="Carregar CSV exportado do Supabase">📂 Importar CSV</button><button class="btn-action btn-secondary" onclick="loadSessions()">🔄 Recarregar Sessões</button>
+       <select id="selFilterContext" class="input-filter" onchange="filterSessionsByContext()" style="width:160px;"> <option value="ALL">Todos os Contextos</option> <option value="CRISIS_COMMITTEE">Comitê de Crise</option> <option value="BOARD_MEETING">Conselho de Administração</option> <option value="MA_NEGOTIATION">Fusões &amp; Aquisições (M&amp;A)</option> <option value="COLLECTIVE_BARGAINING">Negociação Sindical</option> <option value="ROUTINE">Rotina Executiva</option> </select> <label class="btn-action btn-green" style="cursor:pointer; margin:0;" title="Importar CSV exportado do Supabase">📂 Importar CSV<input type="file" id="inpCsvImport" accept=".csv" style="display:none;" onchange="importSupabaseCsv(event)"></label> <button class="btn-action btn-secondary" onclick="loadSessions()">🔄 Recarregar Sessões</button>
       </div>
      </div>
-     <div id="liveSyncBadge" style="display:none; padding:10px 14px; border-radius:8px; font-size:12px; margin-bottom:12px;"></div>
+     <div id="liveSyncBadge" style="display:none; padding:10px 14px; border-radius:10px; font-size:12px; margin-bottom:12px;"></div>
      <div class="table-responsive">
       <table>
        <thead>
@@ -1470,15 +1470,43 @@
   </div>
   <script>
     const SUPABASE_URL = 'https://uywfcrhryrzmhrukxgaf.supabase.co';
-    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV5d2ZjcmhyeXJ6bWhydWt4Z2FmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAwNjY1NTIsImV4cCI6MjEwNTY0MjU1Mn0.cPPbkJW6CBfw673FWD7N1nRRLqhsbz8wyz7DFzHt9tI';
+    const SUPABASE_JWT = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV5d2ZjcmhyeXJ6bWhydWt4Z2FmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAwNjY1NTIsImV4cCI6MjEwNTY0MjU1Mn0.cPPbkJW6CBfw673FWD7N1nRRLqhsbz8wyz7DFzHt9tI';
+    const SUPABASE_PUB = 'sb_publishable_o9kI6CRx6XzKNABTVef4Bw_dgaSyl3b';
+    const SUPABASE_KEY = SUPABASE_JWT;
 
-    function sbHeaders(includeAuthBearer = true) {
+    function buildHeaders(token = SUPABASE_KEY, includeAuthBearer = false) {
         const h = new Headers({ 'Content-Type': 'application/json' });
-        h.set('apikey', SUPABASE_KEY);
-        if (includeAuthBearer && SUPABASE_KEY.startsWith('eyJ')) {
-            h.set('Authorization', 'Bearer ' + SUPABASE_KEY);
+        h.set('apikey', token);
+        if (includeAuthBearer || token.startsWith('eyJ')) {
+            h.set('Authorization', `Bearer ${token}`);
         }
         return h;
+    }
+
+    function sbHeaders() {
+        return {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_KEY,
+            'Authorization': 'Bearer ' + SUPABASE_KEY
+        };
+    }
+
+    function fixMojibake(str) {
+        if (!str || typeof str !== 'string') return str || '';
+        try {
+            if (/[ÃÂ]/.test(str)) {
+                return decodeURIComponent(escape(str));
+            }
+        } catch (_) {}
+        return str;
+    }
+
+    function formatPhotoSrc(raw) {
+        if (!raw || typeof raw !== 'string') return '';
+        const s = raw.trim();
+        if (s.startsWith('http://') || s.startsWith('https://') || s.startsWith('data:image/')) return s;
+        if (s.length > 50 && !s.includes(' ') && !s.includes('<')) return 'data:image/jpeg;base64,' + s;
+        return '';
     }
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -1600,83 +1628,68 @@ ${link}`);
         ]);
     }
 
-    // 1. CARREGAMENTO DE SESSÕES (ENGINE MOBILITY + SONDA LEVE + IMPORTADOR CSV)
-    function fixMojibake(str) {
-        if (!str || typeof str !== 'string') return str || '';
-        try {
-            if (/[ÃÂ]/.test(str)) {
-                return decodeURIComponent(escape(str));
-            }
-        } catch (_) {}
-        return str;
-    }
-
-    function formatPhotoSrc(raw) {
-        if (!raw || typeof raw !== 'string') return '';
-        const s = raw.trim();
-        if (s.startsWith('http://') || s.startsWith('https://') || s.startsWith('data:image/')) return s;
-        if (s.length > 60 && !s.includes(' ') && !s.includes('<')) return 'data:image/jpeg;base64,' + s;
-        return '';
+    // 1. CARREGAMENTO DE SESSÕES
+    async function supabaseMobilityFetch(path, token, includeBearer = false) {
+        const cleanPath = path.startsWith('/') ? path : '/' + path;
+        const url = `${SUPABASE_URL}${cleanPath}`;
+        const res = await fetch(url, { headers: buildHeaders(token, includeBearer) });
+        const raw = await res.text();
+        let parsed = null;
+        try { parsed = raw ? JSON.parse(raw) : null; } catch (_) { parsed = raw; }
+        if (!res.ok) {
+            const detail = (parsed && (parsed.message || parsed.error || parsed.msg || parsed.hint)) || (typeof parsed === 'string' && parsed) || `HTTP ${res.status}`;
+            throw new Error(`HTTP ${res.status}: ${detail}`);
+        }
+        return parsed;
     }
 
     async function fetchTableSmart(tableName, compFilter) {
-        const basePath = `${SUPABASE_URL}/rest/v1/${tableName}`;
-        const attempts = [
-            { label: 'limit=15', url: `${basePath}?select=*&order=created_at.desc&limit=15${compFilter}`, headers: sbHeaders(true) },
-            { label: 'limit=3', url: `${basePath}?select=*&order=created_at.desc&limit=3${compFilter}`, headers: sbHeaders(true) },
-            { label: 'SimpleGET', url: `${basePath}?apikey=${encodeURIComponent(SUPABASE_KEY)}&select=*&order=created_at.desc&limit=5${compFilter}`, headers: null }
-        ];
-
-        let lastErr = '';
-        for (const att of attempts) {
+        const logs = [];
+        const limits = [25, 5];
+        for (const lim of limits) {
+            const path = `/rest/v1/${tableName}?select=*&${compFilter}order=created_at.desc&limit=${lim}`;
+            // 1. Mobility style com JWT
             try {
-                const opts = att.headers ? { headers: att.headers } : {};
-                const res = await fetch(att.url, opts);
-                const raw = await res.text();
-                let parsed = null;
-                try { parsed = raw ? JSON.parse(raw) : null; } catch (_) { parsed = raw; }
-                if (res.ok && Array.isArray(parsed)) {
-                    return { ok: true, rows: parsed, status: `HTTP ${res.status} (${parsed.length} reg via ${att.label})` };
-                }
-                const detail = (parsed && (parsed.message || parsed.error || parsed.hint)) || (typeof parsed === 'string' ? parsed.slice(0, 100) : '');
-                lastErr = `HTTP ${res.status}${detail ? ': ' + detail : ''}`;
-            } catch (err) {
-                lastErr = `${err.name || 'Error'}: ${err.message || err}`;
+                const data = await supabaseMobilityFetch(path, SUPABASE_JWT, true);
+                if (Array.isArray(data)) return { ok: true, rows: data, info: `${tableName}: ${data.length} reg (JWT lim=${lim})` };
+            } catch (e) {
+                logs.push(`JWT(lim=${lim}): ${e.message}`);
+            }
+            // 2. Mobility style com sb_publishable (sem Authorization Bearer)
+            try {
+                const data = await supabaseMobilityFetch(path, SUPABASE_PUB, false);
+                if (Array.isArray(data)) return { ok: true, rows: data, info: `${tableName}: ${data.length} reg (PUB lim=${lim})` };
+            } catch (e) {
+                logs.push(`PUB(lim=${lim}): ${e.message}`);
             }
         }
-
-        // Sonda leve sem colunas de foto/JSON para diagnosticar se o erro é peso de payload
+        // 3. Simple GET sem headers customizados (sem CORS preflight)
         try {
-            const probeRes = await fetch(`${basePath}?select=id,created_at&order=created_at.desc&limit=5`, { headers: sbHeaders(true) });
-            const probeText = await probeRes.text();
-            if (probeRes.ok) {
-                let probeRows = [];
-                try { probeRows = JSON.parse(probeText); } catch (_) {}
-                return { ok: false, rows: [], status: `${lastErr} | Sonda leve OK (${probeRows.length} IDs existem — foto/payload grande bloqueando select=*)` };
-            } else {
-                return { ok: false, rows: [], status: `${lastErr} | Sonda leve HTTP ${probeRes.status}` };
-            }
-        } catch (probeErr) {
-            return { ok: false, rows: [], status: `${lastErr} | Sonda leve falhou (${probeErr.message})` };
+            const simpleUrl = `${SUPABASE_URL}/rest/v1/${tableName}?select=id,created_at&limit=1&apikey=${encodeURIComponent(SUPABASE_JWT)}`;
+            const res = await fetch(simpleUrl);
+            const txt = await res.text();
+            logs.push(`Sonda-SimpleGET: HTTP ${res.status} (${txt.slice(0, 80)})`);
+        } catch (e) {
+            logs.push(`Sonda-SimpleGET: ${e.message}`);
         }
+        return { ok: false, rows: [], info: `${tableName}: ${logs.join(' | ')}` };
     }
 
-    function normalizeExecRow(item, origem) {
+    function normalizeExecRow(item, origin) {
         const payload = (item.raw_payload && typeof item.raw_payload === 'object') ? item.raw_payload : {};
-        const c = Number(item.score_c != null ? item.score_c : (item.control_score != null ? item.control_score : (payload.score_c != null ? payload.score_c : 3.0)));
-        const i = Number(item.score_i != null ? item.score_i : (item.intentionality_score != null ? item.intentionality_score : (payload.score_i != null ? payload.score_i : 3.0)));
-        const r = Number(item.score_r != null ? item.score_r : (item.resilience_score != null ? item.resilience_score : (payload.score_r != null ? payload.score_r : 3.0)));
-        const es = Number(item.es_crisis_score != null ? item.es_crisis_score : (payload.es_crisis_score != null ? payload.es_crisis_score : (((c + i + r) + Math.min(c, i, r)) / 4)));
-        const pUrl = formatPhotoSrc(item.photo_url || item.face_verification_mode || payload.photo_url || item.avatar || '');
-
+        const c = Number(item.score_c ?? item.control_score ?? payload.score_c ?? 3.0);
+        const i = Number(item.score_i ?? item.intentionality_score ?? payload.score_i ?? 3.0);
+        const r = Number(item.score_r ?? item.resilience_score ?? payload.score_r ?? 3.0);
+        const es = Number(item.es_crisis_score ?? payload.es_crisis_score ?? (((c + i + r) + Math.min(c, i, r)) / 4));
+        const rawPhoto = item.photo_url || item.face_verification_mode || payload.photo_url || item.avatar || '';
         return {
-            id: item.id || (origem + '-' + Math.random().toString(36).substr(2, 6)),
+            id: item.id || `${origin}-${Math.random().toString(36).slice(2, 8)}`,
             created_at: item.created_at,
-            photo_url: pUrl,
+            photo_url: formatPhotoSrc(rawPhoto),
             company: fixMojibake(item.company || payload.company || 'EXCELSILIENCE'),
             exec_name: fixMojibake(item.exec_name || item.name || payload.exec_name || payload.name || 'Executivo'),
             exec_role: fixMojibake(item.exec_role || item.role || payload.exec_role || payload.role || 'Liderança'),
-            managed_sector: fixMojibake(item.managed_sector || item.department || item.sector || payload.managed_sector || 'Presidência'),
+            managed_sector: fixMojibake(item.managed_sector || item.department || item.sector || payload.department || 'Presidência'),
             context_type: item.context_type || item.checkin_context || item.module_type || payload.context_type || 'ROUTINE',
             reaction_time_ms: item.reaction_time_ms || payload.reaction_time_ms || null,
             vsi_score: item.vsi_score || payload.vsi_score || null,
@@ -1686,21 +1699,21 @@ ${link}`);
             es_crisis_score: es,
             status: item.status || item.tactical_status || payload.status || 'GREEN',
             tactical_status: item.tactical_status || item.status || payload.status || 'GREEN',
-            veto_errors: item.veto_errors || 0,
-            green_lapses: item.green_lapses || 0,
+            veto_errors: item.veto_errors ?? payload.veto_errors ?? 0,
+            green_lapses: item.green_lapses ?? payload.green_lapses ?? 0,
             easy_recommendation: fixMojibake(item.easy_recommendation || item.notes || payload.notes || ''),
-            origem_tabela: origem
+            origem_tabela: origin
         };
     }
 
     async function loadSessions() {
         const tb = document.getElementById('tblCheckinsBody');
         const badge = document.getElementById('liveSyncBadge');
-        if (tb) tb.innerHTML = '<tr><td colspan="14" style="text-align:center; color:var(--accent-cyan); padding:24px;">📡 <b>Conectando ao Supabase (v33-LEVE)...</b></td></tr>';
+        if (tb) tb.innerHTML = '<tr><td colspan="14" style="text-align:center; color:var(--accent-cyan); padding:22px;">📡 Conectando ao Supabase (Engine Mobility v34)...</td></tr>';
         if (badge) badge.style.display = 'none';
 
         const compFilter = (currentCompany !== 'ALL' && currentCompany !== 'TODAS' && currentCompany)
-            ? `&company=ilike.*${encodeURIComponent(currentCompany)}*`
+            ? `company=ilike.*${encodeURIComponent(currentCompany)}*&`
             : '';
 
         const [resExec, resBackup] = await Promise.all([
@@ -1708,40 +1721,35 @@ ${link}`);
             fetchTableSmart('es_crisis_backup_checkins', compFilter)
         ]);
 
-        const allRows = [];
-        if (resExec.ok) resExec.rows.forEach(row => allRows.push(normalizeExecRow(row, 'es_crisis_exec_checkins')));
-        if (resBackup.ok) resBackup.rows.forEach(row => allRows.push(normalizeExecRow(row, 'es_crisis_backup_checkins')));
+        let allRows = [];
+        if (resExec.ok) resExec.rows.forEach(r => allRows.push(normalizeExecRow(r, 'es_crisis_exec_checkins')));
+        if (resBackup.ok) resBackup.rows.forEach(r => allRows.push(normalizeExecRow(r, 'es_crisis_backup_checkins')));
 
+        // Filtro seguro: remove apenas operadores anônimos ou motoristas explícitos
         const execOnly = allRows.filter(item => {
-            const ctx = (item.context_type || '').toUpperCase();
             const role = (item.exec_role || '').toUpperCase();
+            const ctx = (item.context_type || '').toUpperCase();
             const name = (item.exec_name || '').toUpperCase();
             if (role.includes('MOTORISTA') && ctx.includes('SRT_MOBILITY')) return false;
             if (role.includes('OPERADOR') && name.includes('COLABORADOR ANÔNIMO')) return false;
             return true;
         });
 
-        const diag = `es_crisis_exec_checkins: ${resExec.status} • es_crisis_backup_checkins: ${resBackup.status}`;
-
         if (execOnly.length > 0) {
             const seen = new Set();
-            const uniqueExec = [];
+            const unique = [];
             for (const row of execOnly) {
                 const key = `${row.created_at}_${row.exec_name}`;
                 if (!seen.has(key)) {
                     seen.add(key);
-                    uniqueExec.push(row);
+                    unique.push(row);
                 }
             }
-            uniqueExec.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
-            cachedCheckins = uniqueExec;
-
+            unique.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+            cachedCheckins = unique;
             if (badge) {
-                badge.style.background = 'rgba(16,185,129,0.12)';
-                badge.style.border = '1px solid #10b981';
-                badge.style.color = '#34d399';
-                badge.innerHTML = `🟢 <b>Supabase Conectado ao Vivo:</b> ${uniqueExec.length} testes reais carregados (${diag})`;
-                badge.style.display = 'block';
+                badge.style.cssText = 'display:block; background:rgba(16,185,129,0.12); border:1px solid #10b981; color:#34d399; padding:10px 14px; border-radius:10px; font-size:12px; margin-bottom:12px;';
+                badge.innerHTML = `🟢 <b>Supabase Conectado ao Vivo:</b> ${unique.length} testes reais carregados (${resExec.info} • ${resBackup.info})`;
             }
             renderSessions(cachedCheckins);
             calculateKpis(cachedCheckins);
@@ -1750,74 +1758,80 @@ ${link}`);
             return;
         }
 
-        cachedCheckins = [];
+        // Se ambas falharam ou vieram vazias, faz sonda na tabela srt_checkins (usada pelo Mobility) para diagnóstico exato
+        let mobProbe = '';
+        try {
+            const mData = await supabaseMobilityFetch('/rest/v1/srt_checkins?select=id&limit=1', SUPABASE_PUB, false);
+            mobProbe = `Sonda srt_checkins (Mobility): OK (${Array.isArray(mData) ? mData.length : 0} reg)`;
+        } catch (e) {
+            mobProbe = `Sonda srt_checkins (Mobility): ${e.message}`;
+        }
+
+        const diagMsg = `${resExec.info} • ${resBackup.info} • ${mobProbe}`;
         if (badge) {
-            badge.style.background = 'rgba(239,68,68,0.12)';
-            badge.style.border = '1px solid #ef4444';
-            badge.style.color = '#fca5a5';
-            badge.innerHTML = `🔴 <b>Falha / Vazio no Supabase:</b> ${diag}`;
-            badge.style.display = 'block';
+            badge.style.cssText = 'display:block; background:rgba(239,68,68,0.12); border:1px solid #ef4444; color:#fca5a5; padding:10px 14px; border-radius:10px; font-size:12px; margin-bottom:12px;';
+            badge.innerHTML = `🔴 <b>Falha / Vazio no Supabase:</b> ${diagMsg}`;
         }
-        if (tb) {
-            tb.innerHTML = `<tr><td colspan="14" style="text-align:center; padding:26px; color:#fca5a5;">
-                <div style="font-size:15px; font-weight:800; margin-bottom:8px;">⚠️ Nenhum registro retornado do Supabase</div>
-                <div style="font-size:12px; color:#e2e8f0; margin-bottom:12px;">${diag}</div>
-                <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-                    <button class="btn-action" onclick="loadSessions()">🔄 Tentar Reconectar</button>
-                    <button class="btn-action btn-purple" onclick="document.getElementById('csvImportInput').click()">📂 Importar CSV do Supabase</button>
-                </div>
-            </td></tr>`;
-        }
+        cachedCheckins = [];
         calculateKpis([]);
         renderSectorCards([]);
         renderTrendChart();
+        if (tb) {
+            tb.innerHTML = `<tr><td colspan="14" style="text-align:center; padding:26px; color:#fca5a5;">
+                <div style="font-size:15px; font-weight:800; margin-bottom:8px;">⚠️ Nenhum registro retornado do Supabase</div>
+                <div style="font-size:12px; color:#e2e8f0; margin-bottom:12px; word-break:break-word;">${diagMsg}</div>
+                <div style="font-size:11.5px; color:#94a3b8; margin-bottom:12px;">
+                    Dica: Você pode usar o botão verde <b>📂 Importar CSV</b> acima para carregar imediatamente o CSV exportado do Table Editor do Supabase.
+                </div>
+                <button class="btn-action" onclick="loadSessions()">🔄 Tentar Reconectar</button>
+            </td></tr>`;
+        }
     }
 
-    function parseCsvLine(line, sep) {
-        const out = [];
+    function parseCsvLine(line) {
+        const res = [];
         let cur = '';
         let inQuotes = false;
         for (let i = 0; i < line.length; i++) {
             const ch = line[i];
             if (ch === '"') {
                 if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
-                else { inQuotes = !inQuotes; }
-            } else if (ch === sep && !inQuotes) {
-                out.push(cur); cur = '';
+                else inQuotes = !inQuotes;
+            } else if (ch === ',' && !inQuotes) {
+                res.push(cur); cur = '';
             } else {
                 cur += ch;
             }
         }
-        out.push(cur);
-        return out;
+        res.push(cur);
+        return res;
     }
 
-    function handleCsvImport(evt) {
+    function importSupabaseCsv(evt) {
         const file = evt.target.files && evt.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = () => {
-            const text = String(reader.result || '').replace(/^\uFEFF/, '');
+        reader.onload = (e) => {
+            const text = e.target.result || '';
             const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
-            if (lines.length < 2) { alert('CSV vazio ou inválido.'); return; }
-            const sep = lines[0].includes(';') && !lines[0].includes(',') ? ';' : ',';
-            const headers = parseCsvLine(lines[0], sep).map(h => h.trim().toLowerCase());
-            const imported = [];
-            for (let idx = 1; idx < lines.length; idx++) {
-                const cols = parseCsvLine(lines[idx], sep);
+            if (lines.length < 2) { alert('Arquivo CSV vazio ou inválido.'); return; }
+            const headers = parseCsvLine(lines[0]).map(h => h.trim().replace(/^"|"$/g, ''));
+            const rows = [];
+            for (let i = 1; i < lines.length; i++) {
+                const cols = parseCsvLine(lines[i]);
                 const obj = {};
-                headers.forEach((h, i) => { obj[h] = cols[i] !== undefined ? cols[i].trim() : ''; });
-                imported.push(normalizeExecRow(obj, 'CSV_SUPABASE'));
+                headers.forEach((h, idx) => { obj[h] = cols[idx] !== undefined ? cols[idx] : ''; });
+                if (obj.raw_payload && typeof obj.raw_payload === 'string' && obj.raw_payload.startsWith('{')) {
+                    try { obj.raw_payload = JSON.parse(obj.raw_payload); } catch (_) {}
+                }
+                rows.push(normalizeExecRow(obj, 'CSV_IMPORTADO'));
             }
-            imported.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
-            cachedCheckins = imported;
+            rows.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+            cachedCheckins = rows;
             const badge = document.getElementById('liveSyncBadge');
             if (badge) {
-                badge.style.background = 'rgba(56,189,248,0.12)';
-                badge.style.border = '1px solid #38bdf8';
-                badge.style.color = '#7dd3fc';
-                badge.innerHTML = `📂 <b>CSV Importado do Supabase:</b> ${imported.length} registros reais carregados de "${file.name}".`;
-                badge.style.display = 'block';
+                badge.style.cssText = 'display:block; background:rgba(16,185,129,0.12); border:1px solid #10b981; color:#34d399; padding:10px 14px; border-radius:10px; font-size:12px; margin-bottom:12px;';
+                badge.innerHTML = `🟢 <b>CSV Carregado com Sucesso:</b> ${rows.length} testes reais importados de ${file.name}.`;
             }
             renderSessions(cachedCheckins);
             calculateKpis(cachedCheckins);
@@ -1905,7 +1919,7 @@ ${link}`);
         const tb = document.getElementById('tblCheckinsBody');
         tb.innerHTML = '';
         if (!list.length) {
-            tb.innerHTML = '<tr><td colspan="14" style="text-align:center; color:var(--text-muted); padding:20px;">Nenhuma sessão executiva encontrada.</td></tr>';
+            tb.innerHTML = '<tr><td colspan="13" style="text-align:center; color:var(--text-muted); padding:20px;">Nenhuma sessão executiva encontrada.</td></tr>';
             return;
         }
 
@@ -1926,13 +1940,13 @@ ${link}`);
             const ctx = item.context_type ? item.context_type.replace(/_/g, ' ') : 'Rotina';
             const rt = item.reaction_time_ms ? `${item.reaction_time_ms} ms` : '--';
             const vsi = item.vsi_score ? `${Number(item.vsi_score).toFixed(2)}` : '--';
-            const initials = (item.exec_name || 'EX').split(' ').map(w => w[0]).filter(Boolean).slice(0, 2).join('').toUpperCase();
+
             const photoCell = item.photo_url
-                ? `<img src="${item.photo_url}" alt="${item.exec_name}" onclick="window.open('${item.photo_url}','_blank')" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--accent-cyan);cursor:pointer;" title="Clique para abrir foto">`
-                : `<div style="width:36px;height:36px;border-radius:50%;background:#1e293b;color:var(--accent-cyan);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;border:1px solid rgba(56,189,248,0.4);">${initials}</div>`;
+                ? `<img src="${item.photo_url}" alt="${item.exec_name || 'Líder'}" onclick="window.open('${item.photo_url}', '_blank')" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--accent-cyan);cursor:pointer;display:block;margin:0 auto;" title="Clique para ampliar">`
+                : `<div style="width:36px;height:36px;border-radius:50%;background:#1e293b;color:var(--accent-cyan);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;margin:0 auto;border:1px solid rgba(56,189,248,0.35);">${(item.exec_name || 'EX').split(' ').map(n=>n[0]).slice(0,2).join('').toUpperCase()}</div>`;
 
             tr.innerHTML = `
-                <td>${photoCell}</td>
+                <td style="text-align:center;">${photoCell}</td>
                 <td><b>${dt}</b></td>
                 <td><span class="badge-company">${item.company || 'EXCELSILIENCE'}</span></td>
                 <td><b>${item.exec_name || 'Executivo'}</b></td>
