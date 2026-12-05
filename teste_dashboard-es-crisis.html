@@ -548,7 +548,7 @@
      <p>Cockpit de Governança Executiva &amp; Conselho de Administração • Tríade C-I-R &amp; Projeto Aristóteles</p>
     </div>
     <div class="header-controls">
-     <span class="badge-company" id="lblCompanyBadge">TODAS AS EMPRESAS (ALL)</span> <span class="badge-env" id="badgeVersion">📡 LIVE SUPABASE (v31-JWT)</span>
+     <span class="badge-company" id="lblCompanyBadge">TODAS AS EMPRESAS (ALL)</span> <span class="badge-env" id="lblEnvBadge">📡 LIVE SUPABASE (v32)</span>
      <div class="period-group">
       <button class="period-btn" onclick="setDays(7)" id="btn7d">7D</button> <button class="period-btn active" onclick="setDays(30)" id="btn30d">30D</button> <button class="period-btn" onclick="setDays(90)" id="btn90d">90D</button>
      </div>
@@ -692,7 +692,7 @@
        <select id="selFilterContext" class="input-filter" onchange="filterSessionsByContext()" style="width:160px;"> <option value="ALL">Todos os Contextos</option> <option value="CRISIS_COMMITTEE">Comitê de Crise</option> <option value="BOARD_MEETING">Conselho de Administração</option> <option value="MA_NEGOTIATION">Fusões &amp; Aquisições (M&amp;A)</option> <option value="COLLECTIVE_BARGAINING">Negociação Sindical</option> <option value="ROUTINE">Rotina Executiva</option> </select> <button class="btn-action btn-secondary" onclick="loadSessions()">🔄 Recarregar Sessões</button>
       </div>
      </div>
-     <div id="liveSyncBadge" style="display:none; background:rgba(16,185,129,0.12); border:1px solid #10b981; color:#34d399; padding:10px 14px; border-radius:8px; font-size:12px; margin-bottom:12px;"></div>
+     <div id="liveSyncBadge" style="display:none; padding:10px 14px; border-radius:10px; font-size:12px; margin-bottom:12px;"></div>
      <div class="table-responsive">
       <table>
        <thead>
@@ -715,7 +715,7 @@
        </thead>
        <tbody id="tblCheckinsBody">
         <tr>
-         <td colspan="14" style="text-align:center; color:var(--text-muted); padding:20px;">Carregando telemetria executiva...</td>
+         <td colspan="13" style="text-align:center; color:var(--text-muted); padding:20px;">Carregando telemetria executiva...</td>
         </tr>
        </tbody>
       </table>
@@ -1468,18 +1468,18 @@
     </div>
    </div>
   </div>
-  <div id="modalPhotoZoom" class="modal-backdrop" onclick="if(event.target===this) closeModal('modalPhotoZoom')">
-   <div class="modal-box" style="max-width:440px; text-align:center;">
-    <div class="modal-header">
-     <h3 id="mdlPhotoTitle">Foto do Executivo</h3>
-     <button class="modal-close" onclick="closeModal('modalPhotoZoom')">×</button>
-    </div>
-    <img id="mdlPhotoImg" src="" alt="Foto" style="max-width:100%; max-height:360px; border-radius:12px; border:2px solid var(--accent-cyan); object-fit:cover;">
-   </div>
-  </div>
   <script>
     const SUPABASE_URL = 'https://uywfcrhryrzmhrukxgaf.supabase.co';
     const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV5d2ZjcmhyeXJ6bWhydWt4Z2FmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAwNjY1NTIsImV4cCI6MjEwNTY0MjU1Mn0.cPPbkJW6CBfw673FWD7N1nRRLqhsbz8wyz7DFzHt9tI';
+
+    function buildHeaders(includeAuthBearer = false) {
+        const h = new Headers({ 'Content-Type': 'application/json' });
+        h.set('apikey', SUPABASE_KEY);
+        if (includeAuthBearer || SUPABASE_KEY.startsWith('eyJ')) {
+            h.set('Authorization', 'Bearer ' + SUPABASE_KEY);
+        }
+        return h;
+    }
 
     function sbHeaders() {
         return {
@@ -1487,6 +1487,42 @@
             'apikey': SUPABASE_KEY,
             'Authorization': 'Bearer ' + SUPABASE_KEY
         };
+    }
+
+    async function supabaseFetch(path, options = {}) {
+        const cleanPath = path.startsWith('/') ? path : '/' + path;
+        const url = SUPABASE_URL + cleanPath;
+        const isEdge = cleanPath.startsWith('/functions/v1/');
+        let res = await fetch(url, { ...options, headers: buildHeaders(isEdge) });
+        if (res.status === 401 && !SUPABASE_KEY.startsWith('eyJ')) {
+            res = await fetch(url, { ...options, headers: buildHeaders(!isEdge) });
+        }
+        const raw = await res.text();
+        let parsed = null;
+        try { parsed = raw ? JSON.parse(raw) : null; } catch (_) { parsed = raw; }
+        if (!res.ok) {
+            const detail = (parsed && (parsed.message || parsed.error || parsed.msg || parsed.hint)) || (typeof parsed === 'string' && parsed) || ('HTTP ' + res.status);
+            throw new Error('HTTP ' + res.status + ': ' + detail);
+        }
+        return parsed;
+    }
+
+    function fixMojibake(str) {
+        if (!str || typeof str !== 'string') return str || '';
+        try {
+            if (/[ÃÂ]/.test(str)) {
+                return decodeURIComponent(escape(str));
+            }
+        } catch (_) {}
+        return str;
+    }
+
+    function formatPhotoSrc(raw) {
+        if (!raw || typeof raw !== 'string') return '';
+        const s = raw.trim();
+        if (s.startsWith('http://') || s.startsWith('https://') || s.startsWith('data:image/')) return s;
+        if (s.length > 50 && !s.includes(' ') && !s.includes('<')) return 'data:image/jpeg;base64,' + s;
+        return '';
     }
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -1608,183 +1644,122 @@ ${link}`);
         ]);
     }
 
-    function fixMojibake(str) {
-        if (!str || typeof str !== 'string') return str || '';
-        try {
-            if (/[ÃÂ]/.test(str)) {
-                return decodeURIComponent(escape(str));
-            }
-        } catch (_) {}
-        return str
-            .replace(/FlÃ¡vio/g, 'Flávio')
-            .replace(/VerÃ­ssimo/g, 'Veríssimo')
-            .replace(/PatrÃ­cia/g, 'Patrícia')
-            .replace(/GonÃ§alves/g, 'Gonçalves')
-            .replace(/Ã¡/g, 'á').replace(/Ã©/g, 'é').replace(/Ã­/g, 'í')
-            .replace(/Ã³/g, 'ó').replace(/Ãº/g, 'ú').replace(/Ã£/g, 'ã')
-            .replace(/Ãµ/g, 'õ').replace(/Ã§/g, 'ç');
-    }
-
-    function formatPhotoSrc(raw) {
-        if (!raw || typeof raw !== 'string') return '';
-        const s = raw.trim();
-        if (s.startsWith('http://') || s.startsWith('https://') || s.startsWith('data:image/')) return s;
-        if (s.length > 60 && !s.includes(' ') && !s.includes('<')) {
-            return 'data:image/jpeg;base64,' + s;
-        }
-        return '';
-    }
-
-    function openPhotoModal(src, name) {
-        const img = document.getElementById('mdlPhotoImg');
-        const ttl = document.getElementById('mdlPhotoTitle');
-        if (img) img.src = src;
-        if (ttl) ttl.innerText = 'Biometria Visual — ' + (name || 'Executivo');
-        openModal('modalPhotoZoom');
-    }
-
-    async function fetchSupabaseTableResilient(tableName, compFilter) {
-        const attempts = [30, 10, 3];
-        let lastErr = '';
-        for (const lim of attempts) {
-            const baseUrl = `${SUPABASE_URL}/rest/v1/${tableName}?select=*&order=created_at.desc&limit=${lim}${compFilter}`;
-            // Tentativa 1: fetch padrão com headers JWT
-            try {
-                const res = await fetch(baseUrl, { headers: sbHeaders() });
-                if (res.ok) {
-                    const data = await res.json();
-                    return { ok: true, data: Array.isArray(data) ? data : [], info: `${tableName}: ${Array.isArray(data) ? data.length : 0} registros (limit ${lim})` };
-                }
-                const txt = await res.text().catch(() => '');
-                return { ok: false, data: [], info: `${tableName}: HTTP ${res.status} ${txt.slice(0, 100)}` };
-            } catch (err1) {
-                lastErr = err1 && err1.message ? err1.message : String(err1);
-                // Tentativa 2: Simple GET sem headers customizados (evita preflight OPTIONS)
-                try {
-                    const simpleUrl = `${baseUrl}&apikey=${encodeURIComponent(SUPABASE_KEY)}`;
-                    const res2 = await fetch(simpleUrl);
-                    if (res2.ok) {
-                        const data2 = await res2.json();
-                        return { ok: true, data: Array.isArray(data2) ? data2 : [], info: `${tableName}: ${Array.isArray(data2) ? data2.length : 0} registros (SimpleGET)` };
-                    }
-                    const txt2 = await res2.text().catch(() => '');
-                    return { ok: false, data: [], info: `${tableName}: SimpleGET HTTP ${res2.status} ${txt2.slice(0, 100)}` };
-                } catch (err2) {
-                    lastErr = err2 && err2.message ? err2.message : String(err2);
-                }
-            }
-        }
-        // Sonda mínima sem fotos (apenas id e created_at) para diagnosticar peso vs bloqueio de rede
-        try {
-            const probeUrl = `${SUPABASE_URL}/rest/v1/${tableName}?select=id,created_at&order=created_at.desc&limit=5&apikey=${encodeURIComponent(SUPABASE_KEY)}`;
-            const probeRes = await fetch(probeUrl);
-            if (probeRes.ok) {
-                const probeRows = await probeRes.json();
-                return { ok: false, data: [], info: `${tableName}: Sonda leve HTTP 200 (${Array.isArray(probeRows) ? probeRows.length : 0} IDs), mas select=* falhou por tamanho de foto (${lastErr})` };
-            }
-            return { ok: false, data: [], info: `${tableName}: Sonda HTTP ${probeRes.status}` };
-        } catch (errProbe) {
-            return { ok: false, data: [], info: `${tableName}: erro de rede (${lastErr})` };
-        }
-    }
-
-    // 1. CARREGAMENTO DE SESSÕES (REAL SUPABASE — v31-JWT)
+    // 1. CARREGAMENTO DE SESSÕES (ENGINE IDÊNTICA AO DASHBOARD MOBILITY)
     async function loadSessions() {
         const tb = document.getElementById('tblCheckinsBody');
         const badge = document.getElementById('liveSyncBadge');
-        if (tb) tb.innerHTML = '<tr><td colspan="14" style="text-align:center; color:var(--accent-cyan); padding:20px;">📡 Conectando ao Supabase (es_crisis_exec_checkins e es_crisis_backup_checkins)...</td></tr>';
-        if (badge) badge.style.display = 'none';
-
-        let compFilter = '';
-        if (currentCompany !== 'ALL' && currentCompany !== 'TODAS' && currentCompany) {
-            compFilter = `&company=ilike.*${encodeURIComponent(currentCompany)}*`;
+        if (badge) {
+            badge.style.display = 'block';
+            badge.style.background = 'rgba(56,189,248,0.12)';
+            badge.style.border = '1px solid #38bdf8';
+            badge.style.color = '#38bdf8';
+            badge.innerHTML = '📡 Conectando ao Supabase via supabaseFetch (padrão Mobility)...';
         }
+        tb.innerHTML = '<tr><td colspan="14" style="text-align:center; color:var(--text-muted); padding:20px;">Carregando sessões reais do Supabase...</td></tr>';
 
-        const [rExec, rBackup] = await Promise.all([
-            fetchSupabaseTableResilient('es_crisis_exec_checkins', compFilter),
-            fetchSupabaseTableResilient('es_crisis_backup_checkins', compFilter)
+        const compFilter = (currentCompany !== 'ALL' && currentCompany !== 'TODAS' && currentCompany)
+            ? `company=ilike.*${encodeURIComponent(currentCompany)}*&`
+            : '';
+
+        const [execRes, bkpRes] = await Promise.allSettled([
+            supabaseFetch(`/rest/v1/es_crisis_exec_checkins?${compFilter}order=created_at.desc&limit=50`),
+            supabaseFetch(`/rest/v1/es_crisis_backup_checkins?${compFilter}order=created_at.desc&limit=50`)
         ]);
 
-        const statusLog = [rExec.info, rBackup.info];
         let allRows = [];
+        let logs = [];
 
-        if (rExec.ok && Array.isArray(rExec.data)) {
-            rExec.data.forEach(item => {
-                const c = Number(item.score_c != null ? item.score_c : (item.control_score != null ? item.control_score : 3.0));
-                const i = Number(item.score_i != null ? item.score_i : (item.intentionality_score != null ? item.intentionality_score : 3.0));
-                const r = Number(item.score_r != null ? item.score_r : (item.resilience_score != null ? item.resilience_score : 3.0));
-                const es = Number(item.es_crisis_score != null ? item.es_crisis_score : (((c + i + r) + Math.min(c, i, r)) / 4));
+        if (execRes.status === 'fulfilled' && Array.isArray(execRes.value)) {
+            logs.push(`es_crisis_exec_checkins: ${execRes.value.length}`);
+            execRes.value.forEach(item => {
+                const c = Number(item.score_c ?? item.control_score ?? 3.0);
+                const i = Number(item.score_i ?? item.intentionality_score ?? 3.0);
+                const r = Number(item.score_r ?? item.resilience_score ?? 3.0);
+                const es = Number(item.es_crisis_score ?? (((c + i + r) + Math.min(c, i, r)) / 4));
                 const rawPhoto = item.photo_url || item.face_verification_mode || (item.raw_payload && item.raw_payload.photo_url) || '';
                 allRows.push({
-                    id: item.id || ('exec-' + Math.random().toString(36).substr(2, 6)),
+                    id: item.id,
                     created_at: item.created_at,
                     photo_url: formatPhotoSrc(rawPhoto),
                     company: fixMojibake(item.company || 'ExcelSilience'),
                     exec_name: fixMojibake(item.exec_name || item.name || 'Executivo'),
                     exec_role: fixMojibake(item.exec_role || item.role || 'Liderança'),
-                    managed_sector: fixMojibake(item.managed_sector || item.department || item.sector || 'Geral'),
+                    managed_sector: fixMojibake(item.managed_sector || item.department || item.sector || 'Presidência'),
                     context_type: item.context_type || item.checkin_context || 'ROUTINE',
-                    reaction_time_ms: item.reaction_time_ms || null,
-                    vsi_score: item.vsi_score || null,
+                    reaction_time_ms: item.reaction_time_ms,
+                    vsi_score: item.vsi_score,
                     score_c: c,
                     score_i: i,
                     score_r: r,
                     es_crisis_score: es,
                     status: item.status || item.tactical_status || 'GREEN',
                     tactical_status: item.tactical_status || item.status || 'GREEN',
-                    notes: fixMojibake(item.notes || item.easy_recommendation || ''),
-                    easy_recommendation: fixMojibake(item.easy_recommendation || item.notes || ''),
                     veto_errors: item.veto_errors || 0,
                     green_lapses: item.green_lapses || 0,
-                    origem_tabela: 'es_crisis_exec_checkins'
+                    easy_recommendation: item.easy_recommendation || item.notes || ''
                 });
             });
+        } else {
+            const msg = execRes.status === 'rejected' ? (execRes.reason?.message || 'Erro') : 'Resposta inválida';
+            logs.push(`es_crisis_exec_checkins: ERRO (${msg})`);
         }
 
-        if (rBackup.ok && Array.isArray(rBackup.data)) {
-            rBackup.data.forEach(item => {
-                const payload = item.raw_payload || {};
-                const c = Number(item.score_c != null ? item.score_c : (item.control_score != null ? item.control_score : (payload.score_c != null ? payload.score_c : 3.0)));
-                const i = Number(item.score_i != null ? item.score_i : (item.intentionality_score != null ? item.intentionality_score : (payload.score_i != null ? payload.score_i : 3.0)));
-                const r = Number(item.score_r != null ? item.score_r : (item.resilience_score != null ? item.resilience_score : (payload.score_r != null ? payload.score_r : 3.0)));
-                const es = Number(item.es_crisis_score != null ? item.es_crisis_score : (payload.es_crisis_score != null ? payload.es_crisis_score : (((c + i + r) + Math.min(c, i, r)) / 4)));
-                const rawPhoto = item.photo_url || payload.photo_url || item.avatar || '';
+        if (bkpRes.status === 'fulfilled' && Array.isArray(bkpRes.value)) {
+            logs.push(`es_crisis_backup_checkins: ${bkpRes.value.length}`);
+            bkpRes.value.forEach(item => {
+                const p = item.raw_payload || {};
+                const c = Number(item.score_c ?? item.control_score ?? p.score_c ?? 3.0);
+                const i = Number(item.score_i ?? item.intentionality_score ?? p.score_i ?? 3.0);
+                const r = Number(item.score_r ?? item.resilience_score ?? p.score_r ?? 3.0);
+                const es = Number(item.es_crisis_score ?? p.es_crisis_score ?? (((c + i + r) + Math.min(c, i, r)) / 4));
+                const rawPhoto = item.photo_url || p.photo_url || item.avatar || '';
                 allRows.push({
-                    id: item.id || ('backup-' + Math.random().toString(36).substr(2, 6)),
+                    id: item.id,
                     created_at: item.created_at,
                     photo_url: formatPhotoSrc(rawPhoto),
-                    company: fixMojibake(item.company || payload.company || 'ExcelSilience'),
-                    exec_name: fixMojibake(item.name || item.exec_name || payload.name || payload.exec_name || 'Executivo'),
-                    exec_role: fixMojibake(item.role || item.exec_role || payload.role || payload.exec_role || 'Liderança'),
-                    managed_sector: fixMojibake(item.department || item.managed_sector || item.sector || payload.department || 'Geral'),
-                    context_type: item.context_type || item.module_type || payload.context_type || 'ROUTINE',
-                    reaction_time_ms: item.reaction_time_ms || payload.reaction_time_ms || null,
-                    vsi_score: item.vsi_score || payload.vsi_score || null,
+                    company: fixMojibake(item.company || p.company || 'ExcelSilience'),
+                    exec_name: fixMojibake(item.name || item.exec_name || p.name || p.exec_name || 'Executivo'),
+                    exec_role: fixMojibake(item.role || item.exec_role || p.role || p.exec_role || 'Liderança'),
+                    managed_sector: fixMojibake(item.department || item.managed_sector || item.sector || p.department || 'Presidência'),
+                    context_type: item.context_type || item.module_type || p.context_type || 'ROUTINE',
+                    reaction_time_ms: item.reaction_time_ms ?? p.reaction_time_ms,
+                    vsi_score: item.vsi_score ?? p.vsi_score,
                     score_c: c,
                     score_i: i,
                     score_r: r,
                     es_crisis_score: es,
-                    status: item.status || payload.status || 'GREEN',
-                    tactical_status: item.tactical_status || item.status || payload.status || 'GREEN',
-                    notes: fixMojibake(item.notes || payload.notes || ''),
-                    easy_recommendation: fixMojibake(item.easy_recommendation || payload.easy_recommendation || item.notes || ''),
-                    veto_errors: item.veto_errors || payload.veto_errors || 0,
-                    green_lapses: item.green_lapses || payload.green_lapses || 0,
-                    origem_tabela: 'es_crisis_backup_checkins'
+                    status: item.status || p.status || 'GREEN',
+                    tactical_status: item.status || p.status || 'GREEN',
+                    veto_errors: item.veto_errors || p.veto_errors || 0,
+                    green_lapses: item.green_lapses || p.green_lapses || 0,
+                    easy_recommendation: item.easy_recommendation || item.notes || p.notes || ''
                 });
             });
+        } else {
+            const msg = bkpRes.status === 'rejected' ? (bkpRes.reason?.message || 'Erro') : 'Resposta inválida';
+            logs.push(`es_crisis_backup_checkins: ERRO (${msg})`);
         }
 
+        // Deduplica por created_at + exec_name e ordena mais recente primeiro
+        const seen = new Set();
+        const uniqueRows = [];
         allRows.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
-        cachedCheckins = allRows;
+        for (const row of allRows) {
+            const key = `${row.created_at}_${row.exec_name}`;
+            if (!seen.has(key)) {
+                seen.add(key);
+                uniqueRows.push(row);
+            }
+        }
 
-        if (allRows.length > 0) {
+        cachedCheckins = uniqueRows;
+
+        if (uniqueRows.length > 0) {
             if (badge) {
                 badge.style.background = 'rgba(16,185,129,0.12)';
-                badge.style.borderColor = '#10b981';
+                badge.style.border = '1px solid #10b981';
                 badge.style.color = '#34d399';
-                badge.innerHTML = `🟢 <b>Supabase Conectado ao Vivo:</b> ${allRows.length} testes reais carregados (${statusLog.join(' • ')})`;
-                badge.style.display = 'block';
+                badge.innerHTML = `🟢 <b>Supabase Conectado ao Vivo:</b> ${uniqueRows.length} sessões reais carregadas (${logs.join(' • ')})`;
             }
             renderSessions(cachedCheckins);
             calculateKpis(cachedCheckins);
@@ -1793,18 +1768,15 @@ ${link}`);
         } else {
             if (badge) {
                 badge.style.background = 'rgba(239,68,68,0.12)';
-                badge.style.borderColor = '#ef4444';
+                badge.style.border = '1px solid #ef4444';
                 badge.style.color = '#fca5a5';
-                badge.innerHTML = `🔴 <b>Falha / Vazio no Supabase:</b> ${statusLog.join(' • ')}`;
-                badge.style.display = 'block';
+                badge.innerHTML = `🔴 <b>Falha / Vazio no Supabase:</b> ${logs.join(' • ')}`;
             }
-            if (tb) {
-                tb.innerHTML = `<tr><td colspan="14" style="text-align:center; padding:24px; color:#fca5a5;">
-                    <div style="font-size:15px; font-weight:800; margin-bottom:6px;">⚠️ Nenhum registro retornado do Supabase</div>
-                    <div style="font-size:12px; color:#cbd5e1; margin-bottom:10px;">${statusLog.join(' • ')}</div>
-                    <button class="btn-action" onclick="loadSessions()">🔄 Tentar Reconectar</button>
-                </td></tr>`;
-            }
+            tb.innerHTML = `<tr><td colspan="14" style="text-align:center; padding:24px; color:#fca5a5;">
+                <b>⚠️ Nenhum registro carregado do Supabase</b><br>
+                <small style="color:#cbd5e1;">${logs.join(' • ')}</small><br><br>
+                <button class="btn-action" onclick="loadSessions()">🔄 Tentar Reconectar</button>
+            </td></tr>`;
             calculateKpis([]);
             renderSectorCards([]);
             renderTrendChart();
@@ -1910,16 +1882,16 @@ ${link}`);
             const ctx = item.context_type ? item.context_type.replace(/_/g, ' ') : 'Rotina';
             const rt = item.reaction_time_ms ? `${item.reaction_time_ms} ms` : '--';
             const vsi = item.vsi_score ? `${Number(item.vsi_score).toFixed(2)}` : '--';
-            const initials = (item.exec_name || 'EX').split(' ').filter(Boolean).map(n => n[0]).slice(0, 2).join('').toUpperCase();
-            const safeName = (item.exec_name || 'Executivo').replace(/'/g, "\\'");
+
+            const initials = (item.exec_name || 'EX').split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
             const photoCell = item.photo_url
-                ? `<img src="${item.photo_url}" alt="${initials}" onclick="openPhotoModal('${item.photo_url}', '${safeName}')" style="width:38px; height:38px; border-radius:50%; object-fit:cover; border:2px solid var(--accent-cyan); cursor:pointer; display:block; margin:0 auto;" title="Clique para ampliar">`
-                : `<div style="width:38px; height:38px; border-radius:50%; background:#1e293b; color:var(--accent-cyan); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; margin:0 auto; border:1px solid rgba(56,189,248,0.35);">${initials}</div>`;
+                ? `<img src="${item.photo_url}" alt="${item.exec_name || 'Líder'}" style="width:36px; height:36px; border-radius:50%; object-fit:cover; border:2px solid var(--accent-cyan); display:block; margin:0 auto; cursor:pointer;" onclick="window.open('${item.photo_url}', '_blank')">`
+                : `<div style="width:36px; height:36px; border-radius:50%; background:#1e293b; color:var(--accent-cyan); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:11px; margin:0 auto;">${initials}</div>`;
 
             tr.innerHTML = `
                 <td style="text-align:center;">${photoCell}</td>
                 <td><b>${dt}</b></td>
-                <td><span class="badge-company">${item.company || 'ExcelSilience'}</span></td>
+                <td><span class="badge-company">${item.company || 'EXCELSILIENCE'}</span></td>
                 <td><b>${item.exec_name || 'Executivo'}</b></td>
                 <td>${item.exec_role || 'Liderança'} • ${item.managed_sector || 'Geral'}</td>
                 <td><span class="vector-pill">${ctx}</span></td>
@@ -1932,8 +1904,9 @@ ${link}`);
                 <td><span class="badge-status ${bClass}">${bText}</span></td>
                 <td>
                     <div style="display:flex; gap:4px; flex-wrap:wrap;">
-                        <button class="btn-action" style="padding:4px 8px; font-size:10.5px;" onclick="showDossier(${idx})">📋 Dossiê</button>
-                        <button class="btn-action btn-green" style="padding:4px 8px; font-size:10.5px;" onclick="createPlanFromCheckin(${idx})">➕ 5W2H</button>
+                        <button class="btn-action" style="padding:4px 7px; font-size:10.5px;" onclick="showDossier(${idx})" title="Ver Dossiê Executivo Individual">📄 Dossiê</button>
+                        <button class="btn-action btn-purple" style="padding:4px 7px; font-size:10.5px;" onclick="evaluateTestWithEasyAI(${idx})" title="Processar resultado deste teste na IA Framework E.A.S.Y.">🧠 Avaliar na IA</button>
+                        <button class="btn-action btn-green" style="padding:4px 7px; font-size:10.5px;" onclick="quickGeneratePlanPDF(${idx})" title="Gerar PDF do Plano de Ação 5W2H">📑 PDF 5W2H</button>
                     </div>
                 </td>
             `;
