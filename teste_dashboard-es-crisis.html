@@ -1700,6 +1700,16 @@
         };
     }
 
+    async function sbGet(url, signal) {
+        const sep = url.includes('?') ? '&' : '?';
+        const simpleUrl = `${url}${sep}apikey=${encodeURIComponent(SUPABASE_KEY)}`;
+        try {
+            return await fetch(simpleUrl, signal ? { signal } : undefined);
+        } catch (err) {
+            return await fetch(url, signal ? { headers: sbHeaders(), signal } : { headers: sbHeaders() });
+        }
+    }
+
     const urlParams = new URLSearchParams(window.location.search);
     let currentCompany = (urlParams.get('company') || 'ALL').toUpperCase();
     let currentDays = 30;
@@ -2505,8 +2515,8 @@ ${link}`);
 
             console.log("Iniciando requisições Supabase com Token JWT...");
             const [resExec, resBackup] = await Promise.allSettled([
-                fetch(urlExec, { headers: sbHeaders(), signal: controller.signal }),
-                fetch(urlBackup, { headers: sbHeaders(), signal: controller.signal })
+                sbGet(urlExec, controller.signal),
+                sbGet(urlBackup, controller.signal)
             ]);
             clearTimeout(timeoutId);
 
@@ -2955,7 +2965,7 @@ ${link}`);
                 render360Matrix(cached360);
             } else {
                 // Fallback para cycles
-                const cycRes = await fetch(`${SUPABASE_URL}/rest/v1/es_crisis_360_cycles?select=*&order=created_at.desc&limit=30`, { headers: sbHeaders() });
+                const cycRes = await sbGet(`${SUPABASE_URL}/rest/v1/es_crisis_360_cycles?select=*&order=created_at.desc&limit=30`);
                 if (cycRes.ok) {
                     cached360 = await cycRes.json();
                     render360Fallback(cached360);
@@ -3080,7 +3090,7 @@ ${link}`);
                 url += `&company=eq.${encodeURIComponent(currentCompany)}`;
             }
 
-            const res = await fetch(url, { headers: sbHeaders() });
+            const res = await sbGet(url);
             if (res.ok) {
                 cachedPlans = await res.json();
                 renderActionPlans(cachedPlans);
@@ -5424,9 +5434,7 @@ function initRealCasesDatabase() {
     async function loadRealCasesFromSupabase() {
         if (typeof SUPABASE_URL === 'undefined' || !SUPABASE_URL || SUPABASE_URL.includes('SEU_PROJETO')) return;
         try {
-            const res = await fetch(`${SUPABASE_URL}/rest/v1/real_crisis_cases?select=*&order=created_at.desc&limit=100`, {
-                headers: sbHeaders()
-            });
+            const res = await sbGet(`${SUPABASE_URL}/rest/v1/real_crisis_cases?select=*&order=created_at.desc&limit=100`);
             if (!res.ok) return;
             const rows = await res.json();
             if (!Array.isArray(rows) || !rows.length) return;
