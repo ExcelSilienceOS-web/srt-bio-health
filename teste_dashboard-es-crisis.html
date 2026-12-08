@@ -2491,7 +2491,7 @@ ${link}`);
         if (tb) tb.innerHTML = '<tr><td colspan="14" style="text-align:center; color:var(--accent-cyan); padding:24px;">📡 <b>Conectando ao Supabase (uywfcrhryrzmhrukxgaf)...</b><br><span style="font-size:11px; color:var(--text-muted);">Consultando tabelas es_crisis_exec_checkins e es_crisis_backup_checkins com Token JWT Oficial...</span></td></tr>';
 
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 8000);
+        const timeoutId = setTimeout(() => controller.abort(), 15000);
 
         try {
             let urlExec = `${SUPABASE_URL}/rest/v1/es_crisis_exec_checkins?select=*&order=created_at.desc&limit=150`;
@@ -2557,7 +2557,7 @@ ${link}`);
                     let errExec = ''; try { errExec = await resExec.value.text(); } catch(_) {} statusLog.push(`es_crisis_exec_checkins HTTP ${resExec.value.status} ${errExec.slice(0,120)}`);
                 }
             } else {
-                statusLog.push(`es_crisis_exec_checkins erro de rede`);
+                statusLog.push(`es_crisis_exec_checkins erro de rede (${resExec.reason ? (resExec.reason.name === 'AbortError' ? 'timeout 15s' : (resExec.reason.message || resExec.reason)) : 'desconhecido'})`);
             }
 
             // 2. Processa registros da tabela de backup: es_crisis_backup_checkins (onde estão os testes com photo_url)
@@ -2605,7 +2605,7 @@ ${link}`);
                     let errBkp = ''; try { errBkp = await resBackup.value.text(); } catch(_) {} statusLog.push(`es_crisis_backup_checkins HTTP ${resBackup.value.status} ${errBkp.slice(0,120)}`);
                 }
             } else {
-                statusLog.push(`es_crisis_backup_checkins erro de rede`);
+                statusLog.push(`es_crisis_backup_checkins erro de rede (${resBackup.reason ? (resBackup.reason.name === 'AbortError' ? 'timeout 15s' : (resBackup.reason.message || resBackup.reason)) : 'desconhecido'})`);
             }
 
             console.log("Status completo das consultas:", statusLog.join(" | "));
@@ -2669,34 +2669,44 @@ ${link}`);
 
     function activateContingencySessions(reasonText) {
         isContingencyModeActive = true;
-        cachedCheckins = [];
+        const localItems = (typeof getLocalExecutiveCheckins === 'function') ? getLocalExecutiveCheckins() : [];
+        const fallbackRows = (typeof CONTINGENCY_CHECKINS !== 'undefined' && Array.isArray(CONTINGENCY_CHECKINS)) ? CONTINGENCY_CHECKINS : [];
+        cachedCheckins = [...localItems, ...fallbackRows];
+
         showContingencyBanner(reasonText);
+
+        let liveStatusEl = document.getElementById('liveSyncBadge');
+        if (liveStatusEl) {
+            liveStatusEl.style.background = 'rgba(245,158,11,0.12)';
+            liveStatusEl.style.borderColor = '#f59e0b';
+            liveStatusEl.style.color = '#fcd34d';
+            liveStatusEl.innerHTML = `🟡 <b>Modo de Contingência (${cachedCheckins.length} sessões):</b> ${reasonText} <button class="btn-action" style="margin-left:10px; padding:3px 10px; font-size:11px;" onclick="loadSessions()">🔄 Tentar Reconectar</button>`;
+            liveStatusEl.style.display = 'block';
+        }
+
+        if (cachedCheckins.length > 0) {
+            renderSessions(cachedCheckins);
+            calculateKpis(cachedCheckins);
+            renderSectorCards(cachedCheckins);
+            renderTrendChart();
+            populateCockpitLeaderSelect(cachedCheckins);
+            if (typeof populateQuickLeaderAutoFill === 'function') populateQuickLeaderAutoFill(cachedCheckins);
+            if (typeof populateTestedLeadersDatalist === 'function') populateTestedLeadersDatalist();
+            return;
+        }
 
         const tb = document.getElementById('tblCheckinsBody');
         if (tb) {
             tb.innerHTML = `<tr><td colspan="14" style="text-align:center; padding:28px; color:#fca5a5; background:rgba(239,68,68,0.08); border-radius:8px;">
                 <div style="font-size:16px; font-weight:800; margin-bottom:8px;">⚠️ Nenhum registro carregado do Supabase</div>
                 <div style="font-size:12.5px; color:#e2e8f0; margin-bottom:10px;">${reasonText}</div>
-                <div style="font-size:11.5px; color:#94a3b8; max-width:720px; margin:0 auto 12px auto; line-height:1.5;">
-                    <b>Dica de diagnóstico:</b> Se o status acima for <b>HTTP 200 (0 registros)</b>, o <b>RLS (Row Level Security)</b> do Supabase pode estar bloqueando a leitura pela chave pública (<code>anon</code>). Nesse caso, execute no SQL Editor do Supabase:<br>
-                    <code style="display:inline-block; margin-top:6px; background:#0f172a; padding:6px 10px; border-radius:6px; color:#38bdf8;">ALTER TABLE public.es_crisis_exec_checkins DISABLE ROW LEVEL SECURITY; ALTER TABLE public.es_crisis_backup_checkins DISABLE ROW LEVEL SECURITY;</code>
-                </div>
                 <button class="btn-action" onclick="loadSessions()">🔄 Tentar Reconectar ao Supabase</button>
             </td></tr>`;
         }
 
         const sel = document.getElementById('selCockpitLeader');
         if (sel) {
-            sel.innerHTML = '<option value="">⚠️ Sem dados do Supabase (verifique Aba 2)</option>';
-        }
-
-        let liveStatusEl = document.getElementById('liveSyncBadge');
-        if (liveStatusEl) {
-            liveStatusEl.style.background = 'rgba(239,68,68,0.12)';
-            liveStatusEl.style.borderColor = '#ef4444';
-            liveStatusEl.style.color = '#fca5a5';
-            liveStatusEl.innerHTML = `🔴 <b>Falha / Vazio no Supabase:</b> ${reasonText}`;
-            liveStatusEl.style.display = 'block';
+            sel.innerHTML = '<option value="">⚠️ Sem dados disponíveis</option>';
         }
 
         calculateKpis([]);
