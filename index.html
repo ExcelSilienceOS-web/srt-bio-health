@@ -345,6 +345,7 @@ Enquadre o rosto em local iluminado para conferência no CCO (sem leitura pupila
 <button type="button" id="btnCaptureFace" class="btn btn-green" onclick="captureAndAnalyzeFace()">📸 Capturar Foto Agora</button>
 <button type="button" id="btnSkipFace" class="btn btn-secondary" onclick="continueWithoutFace()">⏭️ Seguir sem Foto / Ir para Teste de Voz</button>
 <canvas id="photoCanvas" width="240" height="240" style="display:none;"></canvas>
+<canvas id="detectCanvas" width="480" height="480" style="display:none;"></canvas>
 </div>
 
 <!-- PASSO 3: VOZ BRUTA (6 SEGUNDOS) -->
@@ -449,6 +450,7 @@ let selectedCheckinType = (urlParams.get("type") || "CHECKIN_1_PARTIDA").toUpper
 let mediaStream = null;
 let camCountdownTimer = null;
 let faceModelsReady = false;
+let faceModelsPromise = null;
 let photoBase64 = null;
 let faceCaptureStatus = "NOT_CAPTURED";
 let faceEmbedding128 = null;
@@ -471,7 +473,13 @@ let isRoundProcessing = false;
 let checkinSubmitted = false;
 
 async function preloadFaceModels() {
-if (typeof faceapi === "undefined") return;
+if (faceModelsReady) return true;
+if (faceModelsPromise) return faceModelsPromise;
+faceModelsPromise = (async () => {
+for (let i = 0; i < 20 && typeof faceapi === "undefined"; i++) {
+await new Promise((r) => setTimeout(r, 250));
+}
+if (typeof faceapi === "undefined") return false;
 try {
 await Promise.race([
 Promise.all([
@@ -479,12 +487,16 @@ faceapi.nets.tinyFaceDetector.loadFromUri(FACE_MODELS_URL),
 faceapi.nets.faceLandmark68Net.loadFromUri(FACE_MODELS_URL),
 faceapi.nets.faceRecognitionNet.loadFromUri(FACE_MODELS_URL),
 ]),
-new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 8000)),
+new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 20000)),
 ]);
 faceModelsReady = true;
+return true;
 } catch (err) {
 console.warn("Modelos faciais indisponíveis neste dispositivo:", err);
+return false;
 }
+})();
+return faceModelsPromise;
 }
 
 window.addEventListener("DOMContentLoaded", () => {
@@ -505,7 +517,7 @@ tPill.style.background = "rgba(239, 68, 68, 0.2)";
 tPill.style.color = "#f87171";
 tPill.style.borderColor = "#ef4444";
 }
-setTimeout(preloadFaceModels, 1000);
+setTimeout(preloadFaceModels, 300);
 });
 
 function selectCheckinType(type) {
@@ -547,6 +559,7 @@ audioFrames = [];
 submitToServer();
 return;
 }
+preloadFaceModels();
 showStep("stepFace");
 startFaceCamera();
 }
@@ -601,6 +614,7 @@ return sum / (data.length / 16);
 async function captureAndAnalyzeFace() {
 const video = document.getElementById("webcamVideo");
 const canvas = document.getElementById("photoCanvas");
+const detectCanvas = document.getElementById("detectCanvas");
 const lbl = document.getElementById("lblFaceStatus");
 const btnCap = document.getElementById("btnCaptureFace");
 if (camCountdownTimer) { clearInterval(camCountdownTimer); camCountdownTimer = null; }
@@ -612,29 +626,46 @@ stopCamera();
 showStep("stepVoz");
 return;
 }
-const targetSize = 240;
-canvas.width = targetSize;
-canvas.height = targetSize;
-const ctx = canvas.getContext("2d");
+
+const detectSize = 480;
+detectCanvas.width = detectSize;
+detectCanvas.height = detectSize;
+const dCtx = detectCanvas.getContext("2d");
 const vw = video.videoWidth;
 const vh = video.videoHeight;
 const cropSize = Math.min(vw, vh);
 const sx = Math.floor((vw - cropSize) / 2);
 const sy = Math.floor((vh - cropSize) / 2);
-ctx.save();
-ctx.translate(targetSize, 0);
-ctx.scale(-1, 1);
-ctx.drawImage(video, sx, sy, cropSize, cropSize, 0, 0, targetSize, targetSize);
-ctx.restore();
+dCtx.save();
+dCtx.translate(detectSize, 0);
+dCtx.scale(-1, 1);
+dCtx.drawImage(video, sx, sy, cropSize, cropSize, 0, 0, detectSize, detectSize);
+dCtx.restore();
+
+const targetSize = 240;
+canvas.width = targetSize;
+canvas.height = targetSize;
+const ctx = canvas.getContext("2d");
+ctx.drawImage(detectCanvas, 0, 0, targetSize, targetSize);
+
 const avgLux = computeAverageBrightness(ctx, targetSize, targetSize);
 photoBase64 = canvas.toDataURL("image/jpeg", 0.6);
+
+if (!faceModelsReady) {
+lbl.innerText = "Finalizando leitor facial...";
+await Promise.race([
+preloadFaceModels(),
+new Promise((r) => setTimeout(r, 4000)),
+]);
+}
+
 if (avgLux < 25) {
 faceCaptureStatus = "POOR_LIGHTING";
 faceQualityNote = "Imagem com iluminação reduzida na cabine — registrada para conferência do CCO.";
 } else if (faceModelsReady && typeof faceapi !== "undefined") {
 try {
 const det = await faceapi
-.detectSingleFace(canvas, new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.35 }))
+.detectSingleFace(detectCanvas, new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.25 }))
 .withFaceLandmarks()
 .withFaceDescriptor();
 if (det && det.descriptor) {
@@ -642,9 +673,9 @@ faceEmbedding128 = Array.from(det.descriptor).map((v) => Number(v.toFixed(5)));
 faceCaptureStatus = "CAPTURED_WITH_EMBEDDING";
 faceQualityNote = "Rosto capturado com leitura biométrica regular.";
 } else {
-faceCaptureStatus = "CAPTURED_NO_MODEL";
+faceCaptureStatus = "NO_FACE_DETECTED";
 faceEmbedding128 = null;
-faceQualityNote = "Foto registrada para conferência visual humana pelo CCO.";
+faceQualityNote = "Rosto não identificado com nitidez — foto enviada para conferência visual no CCO.";
 }
 } catch (e) {
 faceCaptureStatus = "CAPTURED_NO_MODEL";
@@ -654,12 +685,13 @@ faceQualityNote = "Foto capturada para auditoria visual humana no CCO.";
 } else {
 faceCaptureStatus = "CAPTURED_NO_MODEL";
 faceEmbedding128 = null;
-faceQualityNote = "Foto capturada para auditoria visual humana no CCO.";
+faceQualityNote = "Leitor facial indisponível no momento — foto enviada para conferência visual no CCO.";
 }
-lbl.innerText = "✅ Foto confirmada com sucesso!";
+
+lbl.innerText = faceEmbedding128 ? "✅ Face identificada com sucesso!" : "📸 Foto registrada para conferência no CCO!";
 lbl.style.color = "#34d399";
 stopCamera();
-setTimeout(() => showStep("stepVoz"), 400);
+setTimeout(() => showStep("stepVoz"), 450);
 }
 
 function continueWithoutFace() {
@@ -871,7 +903,7 @@ if (isRoundProcessing) return;
 isRoundProcessing = true;
 area.innerHTML = "";
 if (isGo) {
-reactionTimes.push(680);
+reactionTimes.push(850);
 greenLapses++;
 document.getElementById("lblErrors").innerText = String(vetoErrors + greenLapses);
 }
