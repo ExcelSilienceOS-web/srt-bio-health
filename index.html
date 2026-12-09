@@ -347,11 +347,11 @@ Enquadre o rosto em local iluminado para conferência no CCO (sem leitura pupila
 <canvas id="photoCanvas" width="240" height="240" style="display:none;"></canvas>
 </div>
 
-<!-- PASSO 3: VOZ BRUTA (6 SEGUNDOS SEM FILTROS) -->
+<!-- PASSO 3: VOZ BRUTA (6 SEGUNDOS) -->
 <div id="stepVoz" class="step">
 <h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:8px; font-size:15px;">🎙️ Captação Bioacústica da Voz (6s)</h3>
 <p style="font-size:12px; text-align:center; color:var(--text-muted); margin-bottom:10px;">
-Leia em voz firme e clara (sem filtros automáticos de ganho):
+Leia em voz firme e clara:
 </p>
 <div style="background:var(--input-bg); padding:15px; border-radius:12px; text-align:center; font-weight:700; color:var(--accent-yellow-bright); margin-bottom:14px; border:1px solid var(--input-border); font-size:14px;">
 "Pronto para operar hoje com foco, energia e segurança."
@@ -696,7 +696,7 @@ try {
 let audioStream = null;
 try {
 audioStream = await navigator.mediaDevices.getUserMedia({
-audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true },
 });
 } catch (_) {
 audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
