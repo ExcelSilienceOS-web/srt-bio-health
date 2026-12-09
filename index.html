@@ -1,1190 +1,968 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>ExcelSilience SRT Mobility — Aferição Preventiva de Bordo</title>
-    <script defer src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
-    <style>
-        :root {
-            --bg-dark: #0b0f19;
-            --card-bg: #111827;
-            --input-bg: #1e293b;
-            --input-border: #334155;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent-cyan: #38bdf8;
-            --accent-green-bright: #34d399;
-            --accent-red-bright: #f87171;
-            --accent-yellow-bright: #fbbf24;
-            --accent-purple-bright: #c084fc;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            min-height: 100vh;
-            min-height: 100dvh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            padding: 10px 12px;
-            overflow-x: hidden;
-        }
-
-        .app-shell {
-            width: 100%;
-            max-width: 440px;
-            background: var(--card-bg);
-            border: 1px solid var(--input-border);
-            border-radius: 20px;
-            padding: 18px 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            display: flex;
-            flex-direction: column;
-            margin: auto 0;
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 14px;
-            border-bottom: 1px solid var(--input-border);
-            padding-bottom: 12px;
-        }
-
-        .header h1 {
-            font-size: 19px;
-            color: #fff;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-        }
-
-        .header h1 span {
-            color: var(--accent-cyan);
-        }
-
-        .header p {
-            font-size: 11.5px;
-            color: var(--text-muted);
-            margin-top: 3px;
-        }
-
-        .step { display: none; animation: fadeIn 0.25s ease-in-out forwards; }
-        .step.active { display: block; }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .type-selector {
-            display: flex;
-            gap: 6px;
-            margin-bottom: 12px;
-            background: var(--input-bg);
-            padding: 4px;
-            border-radius: 12px;
-            border: 1px solid var(--input-border);
-        }
-
-        .type-pill {
-            flex: 1;
-            text-align: center;
-            padding: 8px 6px;
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--text-muted);
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .type-pill.active {
-            background: #0284c7;
-            color: #ffffff;
-            box-shadow: 0 2px 8px rgba(2, 132, 199, 0.4);
-        }
-
-        .form-group { margin-bottom: 12px; }
-        label { display: block; font-size: 11.5px; font-weight: 600; margin-bottom: 5px; color: var(--accent-cyan); }
-
-        input[type="text"], select {
-            width: 100%;
-            background: var(--input-bg);
-            border: 1px solid var(--input-border);
-            border-radius: 10px;
-            padding: 12px 14px;
-            color: #fff;
-            font-size: 16px;
-            outline: none;
-            transition: border-color 0.15s;
-        }
-
-        input[type="text"]:focus, select:focus {
-            border-color: var(--accent-cyan);
-        }
-
-        .chk-box {
-            display: flex;
-            gap: 8px;
-            margin: 12px 0;
-            align-items: flex-start;
-        }
-
-        .chk-box input {
-            margin-top: 3px;
-            accent-color: var(--accent-cyan);
-            width: 16px;
-            height: 16px;
-        }
-
-        .chk-box label {
-            font-size: 10.5px;
-            line-height: 1.4;
-            color: var(--text-muted);
-            font-weight: 400;
-        }
-
-        .btn {
-            width: 100%;
-            background: #0284c7;
-            color: #fff;
-            border: none;
-            border-radius: 12px;
-            padding: 13px;
-            font-size: 13.5px;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: 0.15s;
-            margin-top: 8px;
-            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
-        }
-
-        .btn:active { transform: scale(0.98); }
-        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-        .btn-green { background: #059669; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3); }
-        .btn-secondary { background: #334155; color: #cbd5e1; box-shadow: none; }
-
-        .face-scanner {
-            width: 220px;
-            height: 220px;
-            margin: 0 auto 12px auto;
-            background: #020617;
-            border: 2px dashed var(--input-border);
-            border-radius: 16px;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .camera-video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transform: scaleX(-1);
-        }
-
-        .face-oval-guide {
-            position: absolute;
-            top: 10px;
-            left: 25px;
-            width: 170px;
-            height: 200px;
-            border: 2px solid var(--accent-cyan);
-            border-radius: 50%;
-            box-shadow: 0 0 16px rgba(56, 189, 248, 0.4);
-            pointer-events: none;
-            animation: pulseOval 2s infinite ease-in-out;
-        }
-
-        @keyframes pulseOval {
-            0%, 100% { opacity: 0.8; }
-            50% { opacity: 0.4; }
-        }
-
-        .face-status-pill {
-            position: absolute;
-            bottom: 8px;
-            left: 10px;
-            right: 10px;
-            background: rgba(15, 23, 42, 0.85);
-            font-size: 10.5px;
-            padding: 4px;
-            border-radius: 8px;
-            text-align: center;
-            color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .meter-bar {
-            width: 100%;
-            height: 8px;
-            background: #1e293b;
-            border-radius: 4px;
-            overflow: hidden;
-            margin-bottom: 12px;
-        }
-
-        .meter-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-green-bright));
-            width: 0%;
-            transition: width 0.15s linear;
-        }
-
-        .audio-vis-box {
-            width: 100%;
-            height: 80px;
-            background: #020617;
-            border: 1px solid var(--input-border);
-            border-radius: 12px;
-            margin-bottom: 12px;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .audio-canvas { width: 100%; height: 100%; display: block; }
-
-        .game-box {
-            width: 100%;
-            height: 240px;
-            background: #020617;
-            border: 1px solid var(--input-border);
-            border-radius: 14px;
-            position: relative;
-            overflow: hidden;
-            user-select: none;
-            touch-action: none;
-        }
-
-        .target-shape {
-            width: 76px;
-            height: 76px;
-            border-radius: 50%;
-            position: absolute;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-weight: 900;
-            font-size: 13px;
-            cursor: pointer;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
-            transform: scale(0.92);
-            animation: popIn 0.12s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
-        }
-
-        @keyframes popIn { to { transform: scale(1); } }
-
-        .shape-go {
-            background: radial-gradient(circle, #34d399, #059669);
-            color: #ffffff;
-            box-shadow: 0 0 22px rgba(52, 211, 153, 0.6);
-        }
-
-        .shape-nogo {
-            background: radial-gradient(circle, #f87171, #dc2626);
-            color: #ffffff;
-            box-shadow: 0 0 22px rgba(248, 113, 113, 0.6);
-        }
-
-        .target-shape .ico { font-size: 20px; line-height: 1; margin-bottom: 2px; }
-
-        .info-card {
-            background: var(--input-bg);
-            border: 1px solid var(--input-border);
-            border-radius: 12px;
-            padding: 12px;
-            margin-bottom: 12px;
-            font-size: 12px;
-        }
-
-        .info-card h4 {
-            color: var(--accent-cyan);
-            font-size: 12px;
-            margin-bottom: 6px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .badge-status {
-            padding: 10px;
-            border-radius: 10px;
-            font-weight: 800;
-            font-size: 13px;
-            text-align: center;
-            margin: 10px 0;
-            border: 1px solid transparent;
-        }
-
-        .b-verde { background: rgba(5, 150, 105, 0.2); color: #34d399; border-color: #059669; }
-        .b-amarelo { background: rgba(217, 119, 6, 0.2); color: #fbbf24; border-color: #d97706; }
-        .b-roxo { background: rgba(126, 34, 206, 0.2); color: #c084fc; border-color: #7e22ce; }
-        .b-vermelho { background: rgba(220, 38, 38, 0.2); color: #f87171; border-color: #dc2626; }
-
-        .sync-banner {
-            padding: 9px;
-            border-radius: 8px;
-            font-size: 11.5px;
-            text-align: center;
-            font-weight: 700;
-            margin-bottom: 12px;
-            background: rgba(56, 189, 248, 0.1);
-            color: var(--accent-cyan);
-            border: 1px solid rgba(56, 189, 248, 0.3);
-        }
-
-        .hint-box { font-size: 11px; text-align: center; color: var(--text-muted); margin-top: 6px; }
-
-        .footer-brand {
-            margin-top: 14px;
-            text-align: center;
-            font-size: 10.5px;
-            color: var(--text-muted);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ExcelSilience SRT Mobility — Aferição Preventiva de Bordo</title>
+<script defer src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+<style>
+:root {
+--bg-dark: #0b0f19;
+--card-bg: #111827;
+--input-bg: #1e293b;
+--input-border: #334155;
+--text-main: #f8fafc;
+--text-muted: #94a3b8;
+--accent-cyan: #38bdf8;
+--accent-green-bright: #34d399;
+--accent-red-bright: #f87171;
+--accent-yellow-bright: #fbbf24;
+--accent-purple-bright: #c084fc;
+}
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+-webkit-tap-highlight-color: transparent;
+}
+body {
+background-color: var(--bg-dark);
+color: var(--text-main);
+min-height: 100vh;
+min-height: 100dvh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: flex-start;
+padding: 10px 12px;
+overflow-x: hidden;
+}
+.app-shell {
+width: 100%;
+max-width: 440px;
+background: var(--card-bg);
+border: 1px solid var(--input-border);
+border-radius: 20px;
+padding: 18px 16px;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+display: flex;
+flex-direction: column;
+margin: auto 0;
+}
+.header {
+text-align: center;
+margin-bottom: 14px;
+border-bottom: 1px solid var(--input-border);
+padding-bottom: 12px;
+}
+.header h1 {
+font-size: 19px;
+color: #fff;
+font-weight: 800;
+letter-spacing: -0.5px;
+}
+.header h1 span { color: var(--accent-cyan); }
+.header p { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; }
+.step { display: none; animation: fadeIn 0.25s ease-in-out forwards; }
+.step.active { display: block; }
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(4px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.type-selector {
+display: flex;
+gap: 6px;
+margin-bottom: 12px;
+background: var(--input-bg);
+padding: 4px;
+border-radius: 12px;
+border: 1px solid var(--input-border);
+}
+.type-pill {
+flex: 1;
+text-align: center;
+padding: 8px 6px;
+font-size: 11px;
+font-weight: 700;
+color: var(--text-muted);
+border-radius: 8px;
+cursor: pointer;
+transition: all 0.2s ease;
+}
+.type-pill.active {
+background: #0284c7;
+color: #ffffff;
+box-shadow: 0 2px 8px rgba(2, 132, 199, 0.4);
+}
+.form-group { margin-bottom: 12px; }
+label { display: block; font-size: 11.5px; font-weight: 600; margin-bottom: 5px; color: var(--accent-cyan); }
+input[type="text"], select {
+width: 100%;
+background: var(--input-bg);
+border: 1px solid var(--input-border);
+border-radius: 10px;
+padding: 12px 14px;
+color: #fff;
+font-size: 16px;
+outline: none;
+transition: border-color 0.15s;
+}
+input[type="text"]:focus, select:focus { border-color: var(--accent-cyan); }
+.chk-box { display: flex; gap: 8px; margin: 12px 0; align-items: flex-start; }
+.chk-box input { margin-top: 3px; accent-color: var(--accent-cyan); width: 16px; height: 16px; }
+.chk-box label { font-size: 10.5px; line-height: 1.4; color: var(--text-muted); font-weight: 400; }
+.btn {
+width: 100%;
+background: #0284c7;
+color: #fff;
+border: none;
+border-radius: 12px;
+padding: 13px;
+font-size: 13.5px;
+font-weight: 700;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+transition: 0.15s;
+margin-top: 8px;
+box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+}
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-green { background: #059669; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3); }
+.btn-secondary { background: #334155; color: #cbd5e1; box-shadow: none; }
+.face-scanner {
+width: 220px;
+height: 220px;
+margin: 0 auto 12px auto;
+background: #020617;
+border: 2px dashed var(--input-border);
+border-radius: 16px;
+position: relative;
+overflow: hidden;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.camera-video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.face-oval-guide {
+position: absolute;
+top: 10px;
+left: 25px;
+width: 170px;
+height: 200px;
+border: 2px solid var(--accent-cyan);
+border-radius: 50%;
+box-shadow: 0 0 16px rgba(56, 189, 248, 0.4);
+pointer-events: none;
+animation: pulseOval 2s infinite ease-in-out;
+}
+@keyframes pulseOval { 0%, 100% { opacity: 0.8; } 50% { opacity: 0.4; } }
+.face-status-pill {
+position: absolute;
+bottom: 8px;
+left: 10px;
+right: 10px;
+background: rgba(15, 23, 42, 0.85);
+font-size: 10.5px;
+padding: 4px;
+border-radius: 8px;
+text-align: center;
+color: #fff;
+border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.meter-bar {
+width: 100%;
+height: 8px;
+background: #1e293b;
+border-radius: 4px;
+overflow: hidden;
+margin-bottom: 12px;
+}
+.meter-fill {
+height: 100%;
+background: linear-gradient(90deg, var(--accent-cyan), var(--accent-green-bright));
+width: 0%;
+transition: width 0.15s linear;
+}
+.audio-vis-box {
+width: 100%;
+height: 80px;
+background: #020617;
+border: 1px solid var(--input-border);
+border-radius: 12px;
+margin-bottom: 12px;
+overflow: hidden;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.audio-canvas { width: 100%; height: 100%; display: block; }
+.game-box {
+width: 100%;
+height: 240px;
+background: #020617;
+border: 1px solid var(--input-border);
+border-radius: 14px;
+position: relative;
+overflow: hidden;
+user-select: none;
+touch-action: none;
+}
+.target-shape {
+width: 76px;
+height: 76px;
+border-radius: 50%;
+position: absolute;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+font-weight: 900;
+font-size: 13px;
+cursor: pointer;
+box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+transform: scale(0.92);
+animation: popIn 0.12s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+@keyframes popIn { to { transform: scale(1); } }
+.shape-go {
+background: radial-gradient(circle, #34d399, #059669);
+color: #ffffff;
+box-shadow: 0 0 22px rgba(52, 211, 153, 0.6);
+}
+.shape-nogo {
+background: radial-gradient(circle, #f87171, #dc2626);
+color: #ffffff;
+box-shadow: 0 0 22px rgba(248, 113, 113, 0.6);
+}
+.target-shape .ico { font-size: 20px; line-height: 1; margin-bottom: 2px; }
+.info-card {
+background: var(--input-bg);
+border: 1px solid var(--input-border);
+border-radius: 12px;
+padding: 12px;
+margin-bottom: 12px;
+font-size: 12px;
+}
+.info-card h4 { color: var(--accent-cyan); font-size: 12px; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+.badge-status {
+padding: 10px;
+border-radius: 10px;
+font-weight: 800;
+font-size: 13px;
+text-align: center;
+margin: 10px 0;
+border: 1px solid transparent;
+}
+.b-verde { background: rgba(5, 150, 105, 0.2); color: #34d399; border-color: #059669; }
+.b-amarelo { background: rgba(217, 119, 6, 0.2); color: #fbbf24; border-color: #d97706; }
+.b-roxo { background: rgba(126, 34, 206, 0.2); color: #c084fc; border-color: #7e22ce; }
+.b-vermelho { background: rgba(220, 38, 38, 0.2); color: #f87171; border-color: #dc2626; }
+.sync-banner {
+padding: 9px;
+border-radius: 8px;
+font-size: 11.5px;
+text-align: center;
+font-weight: 700;
+margin-bottom: 12px;
+background: rgba(56, 189, 248, 0.1);
+color: var(--accent-cyan);
+border: 1px solid rgba(56, 189, 248, 0.3);
+}
+.hint-box { font-size: 11px; text-align: center; color: var(--text-muted); margin-top: 6px; }
+.footer-brand { margin-top: 14px; text-align: center; font-size: 10.5px; color: var(--text-muted); }
+</style>
 </head>
 <body>
-
 <div class="app-shell">
-    <div class="header">
-        <h1>ExcelSilience <span>SRT Mobility</span></h1>
-        <p id="lblSubHeader">Telemetria Preventiva de Prontidão &amp; Conferência de Bordo</p>
-    </div>
+<div class="header">
+<h1>ExcelSilience <span>SRT Mobility</span></h1>
+<p id="lblSubHeader">Telemetria Preventiva de Prontidão &amp; Conferência de Bordo</p>
+</div>
 
-    <!-- PASSO 1: IDENTIFICAÇÃO E TIPO DE CHECK-IN -->
-    <div id="stepForm" class="step active">
-        <div class="type-selector">
-            <div class="type-pill active" id="optPartida" onclick="selectCheckinType('CHECKIN_1_PARTIDA')">
-                ☀️ 1. Partida (Portaria)
-            </div>
-            <div class="type-pill" id="optRota" onclick="selectCheckinType('CHECKIN_2_ROTA_60MIN')">
-                ⏱️ 2. Rota (Parada >60m)
-            </div>
-        </div>
+<!-- PASSO 1: IDENTIFICAÇÃO E TIPO DE CHECK-IN -->
+<div id="stepForm" class="step active">
+<div class="type-selector">
+<div class="type-pill active" id="optPartida" onclick="selectCheckinType('CHECKIN_1_PARTIDA')">
+☀️ 1. Partida (Portaria)
+</div>
+<div class="type-pill" id="optRota" onclick="selectCheckinType('CHECKIN_2_ROTA_60MIN')">
+⏱️ 2. Rota (Parada >60m)
+</div>
+</div>
+<div id="triggerPill" style="display:none; margin-bottom:10px;" class="sync-banner">
+🚨 Gatilho Telemétrico Detectado no Veículo
+</div>
+<div class="form-group">
+<label for="txtName">Nome Completo do Condutor:</label>
+<input type="text" id="txtName" placeholder="Ex.: Flavio Verissimo">
+</div>
+<div class="form-group">
+<label for="txtRole">Categoria Operacional:</label>
+<select id="txtRole">
+<option value="Motorista de Carga Pesada (CNH C/E)">Motorista de Carga Pesada (CNH C/E)</option>
+<option value="Motorista de Carga Perigosa / Tanque (MOPP)">Motorista de Carga Perigosa / Tanque (MOPP)</option>
+<option value="Operador de Distribuição Urbana (VUC/Toco)">Operador de Distribuição Urbana (VUC/Toco)</option>
+<option value="Condutor de Passageiros / Ônibus">Condutor de Passageiros / Ônibus</option>
+<option value="Condutor de Veículo Leve / Frota Apoio">Condutor de Veículo Leve / Frota Apoio</option>
+</select>
+</div>
+<div class="form-group">
+<label for="txtDept">Placa do Veículo / Unidade Operacional:</label>
+<input type="text" id="txtDept" placeholder="Ex.: ABC-1234 • Frota Sul">
+</div>
+<div class="chk-box">
+<input type="checkbox" id="chkAuth" checked>
+<label for="chkAuth">
+<b>Governança &amp; LGPD (Art. 11, II, 'e'):</b> Autorizo a captura de foto de bordo para conferência de identidade pelo CCO (com descarte automático em 30 dias) e a aferição não-invasiva da minha prontidão antes de assumir o volante.
+</label>
+</div>
+<div class="chk-box">
+<input type="checkbox" id="chkAccessExempt">
+<label for="chkAccessExempt">
+<b>Acessibilidade / Isenção:</b> Caso possua limitação visual, motora, de fala ou câmera indisponível, marque aqui para encaminhar conferência presencial direta ao Supervisor / CCO.
+</label>
+</div>
+<button class="btn" onclick="startCheckinFlow()">Iniciar Aferição de Bordo (30s) 🚀</button>
+</div>
 
-        <div id="triggerPill" style="display:none; margin-bottom:10px;" class="sync-banner">
-            🚨 Gatilho Telemétrico Detectado no Veículo
-        </div>
+<!-- PASSO 2: FOTO DE BORDO -->
+<div id="stepFace" class="step">
+<h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:6px; font-size:15px;">📸 Conferência Facial de Bordo</h3>
+<p style="font-size:12px; text-align:center; color:var(--text-muted); margin-bottom:12px;">
+Enquadre o rosto em local iluminado para conferência no CCO (sem leitura pupilar):
+</p>
+<div class="face-scanner">
+<video id="webcamVideo" class="camera-video" autoplay playsinline muted></video>
+<div class="face-oval-guide"></div>
+<span class="face-status-pill" id="lblFaceStatus">Solicitando câmera...</span>
+</div>
+<div class="meter-bar"><div class="meter-fill" id="progressCam"></div></div>
+<button type="button" id="btnCaptureFace" class="btn btn-green" onclick="captureAndAnalyzeFace()">📸 Capturar Foto Agora</button>
+<button type="button" id="btnSkipFace" class="btn btn-secondary" onclick="continueWithoutFace()">⏭️ Seguir sem Foto / Ir para Teste de Voz</button>
+<canvas id="photoCanvas" width="240" height="240" style="display:none;"></canvas>
+</div>
 
-        <div class="form-group">
-            <label for="txtName">Nome Completo do Condutor:</label>
-            <input type="text" id="txtName" placeholder="Ex.: Flavio Verissimo">
-        </div>
+<!-- PASSO 3: VOZ BRUTA (6 SEGUNDOS SEM FILTROS) -->
+<div id="stepVoz" class="step">
+<h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:8px; font-size:15px;">🎙️ Captação Bioacústica da Voz (6s)</h3>
+<p style="font-size:12px; text-align:center; color:var(--text-muted); margin-bottom:10px;">
+Leia em voz firme e clara (sem filtros automáticos de ganho):
+</p>
+<div style="background:var(--input-bg); padding:15px; border-radius:12px; text-align:center; font-weight:700; color:var(--accent-yellow-bright); margin-bottom:14px; border:1px solid var(--input-border); font-size:14px;">
+"Pronto para operar hoje com foco, energia e segurança."
+</div>
+<div class="audio-vis-box"><canvas id="audioCanvas" class="audio-canvas"></canvas></div>
+<div id="audioHint" class="hint-box" style="color:var(--accent-yellow-bright);"></div>
+<button id="btnRec" class="btn" onclick="runAudioTest()">🔴 Gravar e Analisar Voz (6s)</button>
+<button id="btnSkipAudio" class="btn btn-secondary" style="display:none;" onclick="skipAudioToVisuomotor()">⏭️ Seguir sem Áudio (CCO será notificado)</button>
+<div class="meter-bar" style="margin-top:12px;"><div class="meter-fill" id="progressAudio"></div></div>
+</div>
 
-        <div class="form-group">
-            <label for="txtRole">Categoria Operacional:</label>
-            <select id="txtRole">
-                <option value="Motorista de Carga Pesada (CNH C/E)">Motorista de Carga Pesada (CNH C/E)</option>
-                <option value="Motorista de Carga Perigosa / Tanque (MOPP)">Motorista de Carga Perigosa / Tanque (MOPP)</option>
-                <option value="Operador de Distribuição Urbana (VUC/Toco)">Operador de Distribuição Urbana (VUC/Toco)</option>
-                <option value="Condutor de Passageiros / Ônibus">Condutor de Passageiros / Ônibus</option>
-                <option value="Condutor de Veículo Leve / Frota Apoio">Condutor de Veículo Leve / Frota Apoio</option>
-            </select>
-        </div>
+<!-- PASSO 4: DESAFIO VISUOMOTOR (18 RODADAS — 680ms) -->
+<div id="stepInstruction" class="step">
+<h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:12px; font-size:15px;">🎯 Tempo de Reação e Controle de Veto</h3>
+<div class="info-card">
+<h4>📋 Como Funciona (15 segundos):</h4>
+<p style="margin-bottom:8px; color:var(--accent-green-bright);">● <b>CÍRCULO VERDE (GO!):</b> Toque na bola o mais rápido que puder!</p>
+<p style="color:var(--accent-red-bright);">● <b>CÍRCULO VERMELHO (NO-GO!):</b> NÃO TOQUE! Segure o dedo e espere sumir.</p>
+</div>
+<div class="info-card">
+<h4>⚡ Desafio de Alto Rendimento:</h4>
+<p style="color:var(--text-muted); font-size:11px;">
+São 18 rodadas rápidas. A bola surge e desaparece em fração de segundo. Mantenha os olhos na tela.
+</p>
+</div>
+<button class="btn btn-green" onclick="startVisuomotorGame()">Começar Desafio Motor (18 Rodadas) ⚡</button>
+</div>
 
-        <div class="form-group">
-            <label for="txtDept">Placa do Veículo / Unidade Operacional:</label>
-            <input type="text" id="txtDept" placeholder="Ex.: ABC-1234 • Frota Sul">
-        </div>
+<div id="stepBolinhas" class="step">
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:12px; color:var(--text-muted);">
+<span>Rodada: <b id="lblRound" style="color:var(--accent-cyan); font-size:14px;">1 / 18</b></span>
+<span>Faltas: <b id="lblErrors" style="color:var(--accent-red-bright); font-size:14px;">0</b></span>
+</div>
+<div id="gameArea" class="game-box"></div>
+</div>
 
-        <div class="chk-box">
-            <input type="checkbox" id="chkAuth" checked>
-            <label for="chkAuth">
-                <b>Governança &amp; LGPD (Art. 11, II, 'e'):</b> Autorizo a captura de foto de bordo para conferência de identidade pelo CCO (com descarte automático em 30 dias) e a aferição não-invasiva da minha prontidão antes de assumir o volante.
-            </label>
-        </div>
+<!-- PASSO 5: RESULTADO DO CONDUTOR -->
+<div id="stepResult" class="step">
+<div id="syncStatus" class="sync-banner">⏳ Registrando parâmetros no CCO...</div>
+<div style="text-align:center; margin-bottom:16px;">
+<img id="resPhoto" src="" alt="Foto" style="width:72px; height:72px; border-radius:50%; object-fit:cover; border:2px solid var(--accent-cyan); display:none; margin:0 auto 8px auto;">
+<h3 style="color:var(--accent-cyan); font-size:16px;" id="resName">--</h3>
+<p style="font-size:11px; color:var(--text-muted);" id="resRole">--</p>
+<div id="resBadge" class="badge-status b-verde" style="margin-top:8px;">⏳ PROCESSANDO NO SERVIDOR...</div>
+</div>
+<div class="info-card">
+<h4>📊 Parâmetros Aferidos:</h4>
+<div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; font-size:11.5px;">
+<div>⚡ <b>Latência Média:</b> <span id="resLatency" style="color:#fff; font-weight:700;">-- ms</span></div>
+<div>🛑 <b>Erros Inibitórios:</b> <span id="resErrors" style="color:#fff; font-weight:700;">--</span></div>
+<div>🎙️ <b>Voz VSI:</b> <span id="resVsi" style="color:#fff; font-weight:700;">--</span></div>
+<div>📷 <b>Conferência Facial:</b> <span id="resFace" style="color:#fff; font-weight:700;">--</span></div>
+</div>
+</div>
+<div class="info-card" style="border-color:var(--accent-cyan);">
+<h4>📋 Sugestão Técnica ao Comando (Decisão Humana no CCO):</h4>
+<p id="resAction" style="font-weight:700; color:#fff; font-size:12.5px; margin-top:2px;">--</p>
+<p style="font-size:10.5px; color:var(--text-muted); margin-top:6px;">
+Decisão soberana do CCO/Supervisor nos termos do Art. 20 da LGPD e NR-01. Aferição telemétrica de prontidão, sem finalidade médica diagnóstica.
+</p>
+</div>
+<button class="btn" onclick="location.reload()">🔄 Concluir &amp; Liberar Aplicativo</button>
+</div>
 
-        <div class="chk-box">
-            <input type="checkbox" id="chkAccessExempt">
-            <label for="chkAccessExempt">
-                <b>Acessibilidade / Isenção:</b> Caso possua limitação visual, motora, de fala ou câmera indisponível, marque aqui para encaminhar conferência presencial direta ao Supervisor / CCO.
-            </label>
-        </div>
-
-        <button class="btn" onclick="startCheckinFlow()">Iniciar Aferição de Bordo (30s) 🚀</button>
-    </div>
-
-    <!-- PASSO 2: FOTO DE BORDO -->
-    <div id="stepFace" class="step">
-        <h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:6px; font-size:15px;">📸 Conferência Facial de Bordo</h3>
-        <p style="font-size:12px; text-align:center; color:var(--text-muted); margin-bottom:12px;">
-            Enquadre o rosto em local iluminado para conferência no CCO (sem leitura pupilar):
-        </p>
-
-        <div class="face-scanner">
-            <video id="webcamVideo" class="camera-video" autoplay playsinline muted></video>
-            <div class="face-oval-guide"></div>
-            <span class="face-status-pill" id="lblFaceStatus">Solicitando câmera...</span>
-        </div>
-
-        <div class="meter-bar"><div class="meter-fill" id="progressCam"></div></div>
-        <button type="button" id="btnCaptureFace" class="btn btn-green" onclick="captureAndAnalyzeFace()">📸 Capturar Foto Agora</button>
-        <button type="button" id="btnSkipFace" class="btn btn-secondary" onclick="continueWithoutFace()">⏭️ Seguir sem Foto / Ir para Teste de Voz</button>
-        <canvas id="photoCanvas" width="240" height="240" style="display:none;"></canvas>
-    </div>
-
-    <!-- PASSO 3: VOZ (5 SEGUNDOS COM EQUALIZADOR FFT) -->
-    <div id="stepVoz" class="step">
-        <h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:8px; font-size:15px;">🎙️ Captação Bioacústica da Voz (5s)</h3>
-        <p style="font-size:12px; text-align:center; color:var(--text-muted); margin-bottom:10px;">
-            Leia em voz firme e clara (sem filtros automáticos de ganho):
-        </p>
-
-        <div style="background:var(--input-bg); padding:15px; border-radius:12px; text-align:center; font-weight:700; color:var(--accent-yellow-bright); margin-bottom:14px; border:1px solid var(--input-border); font-size:14px;">
-            "Pronto para operar hoje com foco, energia e segurança."
-        </div>
-
-        <div class="audio-vis-box"><canvas id="audioCanvas" class="audio-canvas"></canvas></div>
-        <div id="audioHint" class="hint-box" style="color:var(--accent-yellow-bright);"></div>
-        <button id="btnRec" class="btn" onclick="runAudioTest()">🔴 Gravar e Analisar Voz (5s)</button>
-        <button id="btnSkipAudio" class="btn btn-secondary" style="display:none;" onclick="skipAudioToVisuomotor()">⏭️ Seguir sem Áudio (CCO será notificado)</button>
-        <div class="meter-bar" style="margin-top:12px;"><div class="meter-fill" id="progressAudio"></div></div>
-    </div>
-
-    <!-- PASSO 4: DESAFIO VISUOMOTOR (18 RODADAS — 680ms) -->
-    <div id="stepInstruction" class="step">
-        <h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:12px; font-size:15px;">🎯 Tempo de Reação e Controle de Veto</h3>
-        <div class="info-card">
-            <h4>📋 Como Funciona (15 segundos):</h4>
-            <p style="margin-bottom:8px; color:var(--accent-green-bright);">● <b>CÍRCULO VERDE (GO!):</b> Toque na bola o mais rápido que puder!</p>
-            <p style="color:var(--accent-red-bright);">● <b>CÍRCULO VERMELHO (NO-GO!):</b> NÃO TOQUE! Segure o dedo e espere sumir.</p>
-        </div>
-        <div class="info-card">
-            <h4>⚡ Desafio de Alto Rendimento:</h4>
-            <p style="color:var(--text-muted); font-size:11px;">
-                São 18 rodadas rápidas. A bola surge e desaparece em fração de segundo. Mantenha os olhos na tela.
-            </p>
-        </div>
-        <button class="btn btn-green" onclick="startVisuomotorGame()">Começar Desafio Motor (18 Rodadas) ⚡</button>
-    </div>
-
-    <div id="stepBolinhas" class="step">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:12px; color:var(--text-muted);">
-            <span>Rodada: <b id="lblRound" style="color:var(--accent-cyan); font-size:14px;">1 / 18</b></span>
-            <span>Faltas: <b id="lblErrors" style="color:var(--accent-red-bright); font-size:14px;">0</b></span>
-        </div>
-        <div id="gameArea" class="game-box"></div>
-    </div>
-
-    <!-- PASSO 5: RESULTADO DO CONDUTOR (DESENHO INSTANTÂNEO + GRAVAÇÃO CCO) -->
-    <div id="stepResult" class="step">
-        <div id="syncStatus" class="sync-banner">⏳ Registrando parâmetros no CCO...</div>
-
-        <div style="text-align:center; margin-bottom:16px;">
-            <img id="resPhoto" src="" alt="Foto" style="width:72px; height:72px; border-radius:50%; object-fit:cover; border:2px solid var(--accent-cyan); display:none; margin:0 auto 8px auto;">
-            <h3 style="color:var(--accent-cyan); font-size:16px;" id="resName">--</h3>
-            <p style="font-size:11px; color:var(--text-muted);" id="resRole">--</p>
-            <div id="resBadge" class="badge-status b-verde" style="margin-top:8px;">🟢 SUGESTÃO: PRONTIDÃO PRESERVADA</div>
-        </div>
-
-        <div class="info-card">
-            <h4>📊 Parâmetros Aferidos:</h4>
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; font-size:11.5px;">
-                <div>⚡ <b>Latência Média:</b> <span id="resLatency" style="color:#fff; font-weight:700;">-- ms</span></div>
-                <div>🛑 <b>Erros Inibitórios:</b> <span id="resErrors" style="color:#fff; font-weight:700;">--</span></div>
-                <div>🎙️ <b>Voz VSI:</b> <span id="resVsi" style="color:#fff; font-weight:700;">--</span></div>
-                <div>📷 <b>Conferência Facial:</b> <span id="resFace" style="color:#fff; font-weight:700;">--</span></div>
-            </div>
-        </div>
-
-        <div class="info-card" style="border-color:var(--accent-cyan);">
-            <h4>📋 Sugestão Técnica ao Comando (Decisão Humana no CCO):</h4>
-            <p id="resAction" style="font-weight:700; color:#fff; font-size:12.5px; margin-top:2px;">--</p>
-            <p style="font-size:10.5px; color:var(--text-muted); margin-top:6px;">
-                Decisão soberana do CCO/Supervisor nos termos do Art. 20 da LGPD e NR-01. Aferição telemétrica de prontidão, sem finalidade médica diagnóstica.
-            </p>
-        </div>
-
-        <button class="btn" onclick="location.reload()">🔄 Concluir &amp; Liberar Aplicativo</button>
-    </div>
-
-    <div class="footer-brand">
-        Plataforma <b>ExcelSilience SRT Mobility</b> &copy; 2026 — Decisão Privativa do Comando do CCO.
-    </div>
+<div class="footer-brand">
+Plataforma <b>ExcelSilience SRT Mobility</b> &copy; 2026 — Decisão Privativa do Comando do CCO.
+</div>
 </div>
 
 <script>
-    const PROJECT_ENDPOINT = "https://uywfcrhryrzmhrukxgaf.supabase.co";
-    const PUBLIC_TOKEN = "sb_publishable_o9kI6CRx6XzKNABTVef4Bw_dgaSyl3b";
-    const FACE_MODELS_URL = "https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model";
-
-    function buildHeaders() {
-        return {
-            "Content-Type": "application/json",
-            "apikey": PUBLIC_TOKEN,
-            "Authorization": "Bearer " + PUBLIC_TOKEN
-        };
-    }
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const companyParam = (urlParams.get("company") || "EXCELSILIENCE").toUpperCase();
-    const envMode = ["SANDBOX", "TESTE", "TEST"].includes((urlParams.get("env") || "").toUpperCase()) ? "SANDBOX" : "PRODUCAO";
-    const triggerEventId = urlParams.get("event_id") || null;
-    const triggerType = urlParams.get("trigger") || null;
-
-    let selectedCheckinType = (urlParams.get("type") || "CHECKIN_1_PARTIDA").toUpperCase() === "CHECKIN_2_ROTA_60MIN"
-        ? "CHECKIN_2_ROTA_60MIN"
-        : "CHECKIN_1_PARTIDA";
-
-    let mediaStream = null;
-    let camCountdownTimer = null;
-    let faceModelsReady = false;
-    let photoBase64 = null;
-    let faceCaptureStatus = "NOT_CAPTURED";
-    let faceEmbedding128 = null;
-    let faceQualityNote = null;
-
-    let audioQualityOk = false;
-    let audioRetries = 0;
-    let audioMetricsPayload = null;
-
-    let roundPlan = [];
-    let reactionTimes = [];
-    let vetoErrors = 0;
-    let greenLapses = 0;
-    let anticipationCount = 0;
-    let currentRound = 0;
-    const totalRounds = 18;
-    let ballTimer = null;
-    let ballSpawnTime = 0;
-    let isRoundProcessing = false;
-    let checkinSubmitted = false;
-
-    async function preloadFaceModels() {
-        if (typeof faceapi === "undefined") return;
-        try {
-            await Promise.race([
-                Promise.all([
-                    faceapi.nets.tinyFaceDetector.loadFromUri(FACE_MODELS_URL),
-                    faceapi.nets.faceLandmark68Net.loadFromUri(FACE_MODELS_URL),
-                    faceapi.nets.faceRecognitionNet.loadFromUri(FACE_MODELS_URL),
-                ]),
-                new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 8000)),
-            ]);
-            faceModelsReady = true;
-        } catch (err) {
-            console.warn("Modelos faciais indisponíveis neste dispositivo:", err);
-        }
-    }
-
-    window.addEventListener("DOMContentLoaded", () => {
-        document.getElementById("lblSubHeader").innerText = `${companyParam} • Prontidão Operacional (${envMode})`;
-        selectCheckinType(selectedCheckinType);
-
-        const qDriver = urlParams.get("driver");
-        const qPlate = urlParams.get("plate");
-        if (qDriver) document.getElementById("txtName").value = qDriver;
-        else if (localStorage.getItem("srt_driver_name")) document.getElementById("txtName").value = localStorage.getItem("srt_driver_name");
-
-        if (localStorage.getItem("srt_driver_role")) document.getElementById("txtRole").value = localStorage.getItem("srt_driver_role");
-        if (qPlate) document.getElementById("txtDept").value = qPlate;
-        else if (localStorage.getItem("srt_driver_dept")) document.getElementById("txtDept").value = localStorage.getItem("srt_driver_dept");
-
-        if (triggerType) {
-            const tPill = document.getElementById("triggerPill");
-            tPill.style.display = "block";
-            tPill.innerText = `🚨 Gatilho Telemétrico Detectado: ${triggerType.replace(/_/g, " ")}`;
-            tPill.style.background = "rgba(239, 68, 68, 0.2)";
-            tPill.style.color = "#f87171";
-            tPill.style.borderColor = "#ef4444";
-        }
-
-        setTimeout(preloadFaceModels, 1000);
-    });
-
-    function selectCheckinType(type) {
-        selectedCheckinType = type;
-        const p1 = document.getElementById("optPartida");
-        const p2 = document.getElementById("optRota");
-        if (type === "CHECKIN_2_ROTA_60MIN") {
-            p2.classList.add("active");
-            p1.classList.remove("active");
-        } else {
-            p1.classList.add("active");
-            p2.classList.remove("active");
-        }
-    }
-
-    function showStep(id) {
-        document.querySelectorAll(".step").forEach((s) => s.classList.remove("active"));
-        const target = document.getElementById(id);
-        if (target) target.classList.add("active");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function startCheckinFlow() {
-        const nameEl = document.getElementById("txtName");
-        const roleEl = document.getElementById("txtRole");
-        const deptEl = document.getElementById("txtDept");
-        if (!nameEl.value.trim()) { alert("Informe o nome completo do condutor."); nameEl.focus(); return; }
-        if (!deptEl.value.trim()) { alert("Informe a frota / placa do veículo."); deptEl.focus(); return; }
-        if (!document.getElementById("chkAuth").checked) { alert("É necessário confirmar o termo de governança e LGPD."); return; }
-
-        localStorage.setItem("srt_driver_name", nameEl.value.trim());
-        localStorage.setItem("srt_driver_role", roleEl.value);
-        localStorage.setItem("srt_driver_dept", deptEl.value.trim());
-
-        if (document.getElementById("chkAccessExempt").checked) {
-            photoBase64 = null;
-            faceCaptureStatus = "NOT_CAPTURED";
-            faceQualityNote = "Condutor optou por conferência presencial (Acessibilidade).";
-            audioQualityOk = false;
-            submitToServer();
-            return;
-        }
-
-        showStep("stepFace");
-        startFaceCamera();
-    }
-
-    async function startFaceCamera() {
-        const video = document.getElementById("webcamVideo");
-        const lbl = document.getElementById("lblFaceStatus");
-        const bar = document.getElementById("progressCam");
-        const btnCap = document.getElementById("btnCaptureFace");
-        bar.style.width = "0%";
-
-        if (camCountdownTimer) { clearInterval(camCountdownTimer); camCountdownTimer = null; }
-        try {
-            mediaStream = await navigator.mediaDevices.getUserMedia({
-                video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: "user" },
-                audio: false,
-            });
-            video.srcObject = mediaStream;
-            video.setAttribute("playsinline", "true");
-            video.muted = true;
-            try { await video.play(); } catch (_) {}
-
-            lbl.innerText = "Olhe de frente para a câmera dentro do oval... Captura em 4s";
-            lbl.style.color = "#34d399";
-            btnCap.disabled = false;
-
-            let p = 0;
-            camCountdownTimer = setInterval(() => {
-                p += 25;
-                bar.style.width = Math.min(100, p) + "%";
-                if (p >= 100) {
-                    clearInterval(camCountdownTimer);
-                    camCountdownTimer = null;
-                    captureAndAnalyzeFace();
-                }
-            }, 800);
-        } catch (err) {
-            console.warn("Câmera indisponível:", err);
-            faceCaptureStatus = "CAMERA_UNAVAILABLE";
-            faceQualityNote = "Dispositivo sem acesso à câmera ou permissão bloqueada.";
-            lbl.innerText = "⚠️ Câmera indisponível. O CCO será avisado para conferência presencial.";
-            lbl.style.color = "#fbbf24";
-        }
-    }
-
-    function computeAverageBrightness(ctx, w, h) {
-        const data = ctx.getImageData(0, 0, w, h).data;
-        let sum = 0;
-        for (let i = 0; i < data.length; i += 16) {
-            sum += 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
-        }
-        return sum / (data.length / 16);
-    }
-
-    async function captureAndAnalyzeFace() {
-        const video = document.getElementById("webcamVideo");
-        const canvas = document.getElementById("photoCanvas");
-        const lbl = document.getElementById("lblFaceStatus");
-        const btnCap = document.getElementById("btnCaptureFace");
-
-        if (camCountdownTimer) { clearInterval(camCountdownTimer); camCountdownTimer = null; }
-        btnCap.disabled = true;
-        if (!video || !video.videoWidth) {
-            faceCaptureStatus = "CAMERA_DENIED";
-            faceQualityNote = "Sinal de vídeo não inicializado.";
-            stopCamera();
-            showStep("stepVoz");
-            return;
-        }
-
-        const targetSize = 240;
-        canvas.width = targetSize;
-        canvas.height = targetSize;
-        const ctx = canvas.getContext("2d");
-        const vw = video.videoWidth;
-        const vh = video.videoHeight;
-        const cropSize = Math.min(vw, vh);
-        const sx = Math.floor((vw - cropSize) / 2);
-        const sy = Math.floor((vh - cropSize) / 2);
-
-        ctx.save();
-        ctx.translate(targetSize, 0);
-        ctx.scale(-1, 1);
-        ctx.drawImage(video, sx, sy, cropSize, cropSize, 0, 0, targetSize, targetSize);
-        ctx.restore();
-
-        const avgLux = computeAverageBrightness(ctx, targetSize, targetSize);
-        photoBase64 = canvas.toDataURL("image/jpeg", 0.6);
-
-        if (avgLux < 25) {
-            faceCaptureStatus = "POOR_LIGHTING";
-            faceQualityNote = "Imagem com iluminação reduzida na cabine — registrada para conferência do CCO.";
-        } else if (faceModelsReady && typeof faceapi !== "undefined") {
-            try {
-                const det = await faceapi
-                    .detectSingleFace(canvas, new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.35 }))
-                    .withFaceLandmarks()
-                    .withFaceDescriptor();
-
-                if (det && det.descriptor) {
-                    faceEmbedding128 = Array.from(det.descriptor).map((v) => Number(v.toFixed(5)));
-                    faceCaptureStatus = "CAPTURED_WITH_EMBEDDING";
-                    faceQualityNote = "Rosto capturado com leitura biométrica regular.";
-                } else {
-                    faceCaptureStatus = "CAPTURED_NO_MODEL";
-                    faceEmbedding128 = null;
-                    faceQualityNote = "Foto registrada para conferência visual humana pelo CCO.";
-                }
-            } catch (e) {
-                faceCaptureStatus = "CAPTURED_NO_MODEL";
-                faceEmbedding128 = null;
-                faceQualityNote = "Foto capturada para auditoria visual humana no CCO.";
-            }
-        } else {
-            faceCaptureStatus = "CAPTURED_NO_MODEL";
-            faceEmbedding128 = null;
-            faceQualityNote = "Foto capturada para auditoria visual humana no CCO.";
-        }
-
-        lbl.innerText = "✅ Foto confirmada com sucesso!";
-        lbl.style.color = "#34d399";
-        stopCamera();
-        setTimeout(() => showStep("stepVoz"), 400);
-    }
-
-    function continueWithoutFace() {
-        stopCamera();
-        photoBase64 = null;
-        faceCaptureStatus = "NOT_CAPTURED";
-        faceQualityNote = "Condutor optou por seguir sem foto.";
-        showStep("stepVoz");
-    }
-
-    function stopCamera() {
-        if (camCountdownTimer) { clearInterval(camCountdownTimer); camCountdownTimer = null; }
-        if (mediaStream) {
-            mediaStream.getTracks().forEach((t) => t.stop());
-            mediaStream = null;
-        }
-    }
-
-    function estimatePitchHz(buf, sampleRate) {
-        let rms = 0;
-        for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
-        rms = Math.sqrt(rms / buf.length);
-        if (rms < 0.004) return { f0: null, rms };
-
-        const minLag = Math.floor(sampleRate / 450);
-        const maxLag = Math.floor(sampleRate / 70);
-        let bestCorr = 0;
-        let bestLag = -1;
-
-        for (let lag = minLag; lag <= maxLag; lag++) {
-            let corr = 0;
-            for (let i = 0; i < buf.length - lag; i++) corr += buf[i] * buf[i + lag];
-            if (corr > bestCorr) { bestCorr = corr; bestLag = lag; }
-        }
-
-        if (bestLag > 0 && bestCorr > 0.08) {
-            return { f0: sampleRate / bestLag, rms };
-        }
-        return { f0: null, rms };
-    }
-
-    async function runAudioTest() {
-        const btn = document.getElementById("btnRec");
-        const skipBtn = document.getElementById("btnSkipAudio");
-        const hint = document.getElementById("audioHint");
-        const progress = document.getElementById("progressAudio");
-        const canvas = document.getElementById("audioCanvas");
-
-        btn.disabled = true;
-        btn.innerText = "🎙️ Captando voz (5s)... Fale a frase em tom firme!";
-        hint.innerText = "";
-        progress.style.width = "0%";
-
-        try {
-            let audioStream = null;
-            try {
-                audioStream = await navigator.mediaDevices.getUserMedia({
-                    audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true },
-                });
-            } catch (_) {
-                audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            }
-
-            const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
-            const audioCtx = new AudioCtxClass();
-            if (audioCtx.state === "suspended") {
-                await audioCtx.resume();
-            }
-            const analyser = audioCtx.createAnalyser();
-            audioCtx.createMediaStreamSource(audioStream).connect(analyser);
-            analyser.fftSize = 1024;
-
-            const timeData = new Float32Array(analyser.fftSize);
-            const freqData = new Uint8Array(analyser.frequencyBinCount);
-            const rmsFrames = [];
-            const f0Frames = [];
-            let animId = null;
-
-            const ctx = canvas.getContext("2d");
-            function drawEq() {
-                animId = requestAnimationFrame(drawEq);
-                analyser.getFloatTimeDomainData(timeData);
-                analyser.getByteFrequencyData(freqData);
-
-                const est = estimatePitchHz(timeData, audioCtx.sampleRate);
-                if (est.rms >= 0.004) {
-                    rmsFrames.push(est.rms);
-                    if (est.f0) f0Frames.push(est.f0);
-                }
-
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                const bw = canvas.width / 32;
-                for (let i = 0; i < 32; i++) {
-                    const bh = (freqData[i] / 255) * canvas.height * 0.9;
-                    ctx.fillStyle = "#38bdf8";
-                    ctx.fillRect(i * bw, canvas.height - bh, bw - 2, bh);
-                }
-            }
-            drawEq();
-
-            let p = 0;
-            const timer = setInterval(() => {
-                p += 20;
-                progress.style.width = Math.min(100, p) + "%";
-                if (p >= 100) {
-                    clearInterval(timer);
-                    if (animId) cancelAnimationFrame(animId);
-                    audioStream.getTracks().forEach((t) => t.stop());
-                    try { audioCtx.close(); } catch (_) {}
-
-                    if (rmsFrames.length < 5) {
-                        audioRetries++;
-                        audioQualityOk = false;
-                        audioMetricsPayload = null;
-                        btn.disabled = false;
-                        btn.innerText = "🔄 Voz não identificada — Repita a leitura (5s)";
-                        hint.innerText = "Não foi possível identificar sua voz com clareza. Fale mais próximo ao microfone.";
-                        if (audioRetries >= 2) skipBtn.style.display = "flex";
-                        return;
-                    }
-
-                    const meanRms = rmsFrames.reduce((a, b) => a + b, 0) / rmsFrames.length;
-                    let ampDiff = 0;
-                    for (let i = 1; i < rmsFrames.length; i++) ampDiff += Math.abs(rmsFrames[i] - rmsFrames[i - 1]);
-                    const relShimmer = (ampDiff / rmsFrames.length) / Math.max(0.001, meanRms);
-
-                    let relJitter = 0.045;
-                    let meanF0 = 135.0;
-                    if (f0Frames.length >= 4) {
-                        meanF0 = f0Frames.reduce((a, b) => a + b, 0) / f0Frames.length;
-                        let fDiff = 0;
-                        for (let i = 1; i < f0Frames.length; i++) fDiff += Math.abs(f0Frames[i] - f0Frames[i - 1]);
-                        relJitter = (fDiff / f0Frames.length) / Math.max(50, meanF0);
-                    }
-
-                    audioQualityOk = true;
-                    audioMetricsPayload = {
-                        speech_frames: rmsFrames.length,
-                        f0_frames: f0Frames.length,
-                        mean_f0: Number(meanF0.toFixed(1)),
-                        rel_jitter: Number(relJitter.toFixed(4)),
-                        rel_shimmer: Number(relShimmer.toFixed(4)),
-                    };
-
-                    btn.innerText = "✅ Captação Vocal Válida!";
-                    btn.className = "btn btn-green";
-                    setTimeout(() => showStep("stepInstruction"), 500);
-                }
-            }, 1000);
-        } catch (err) {
-            audioRetries++;
-            audioQualityOk = false;
-            audioMetricsPayload = null;
-            btn.disabled = false;
-            btn.innerText = "🔄 Microfone bloqueado — Tentar novamente";
-            hint.innerText = "Microfone indisponível. Verifique as permissões do navegador.";
-            skipBtn.style.display = "flex";
-        }
-    }
-
-    function skipAudioToVisuomotor() {
-        audioQualityOk = false;
-        audioMetricsPayload = null;
-        showStep("stepInstruction");
-    }
-
-    function startVisuomotorGame() {
-        roundPlan = [];
-        for (let i = 0; i < 12; i++) roundPlan.push(true);
-        for (let i = 0; i < 6; i++) roundPlan.push(false);
-
-        for (let i = roundPlan.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [roundPlan[i], roundPlan[j]] = [roundPlan[j], roundPlan[i]];
-        }
-
-        currentRound = 0;
-        reactionTimes = [];
-        vetoErrors = 0;
-        greenLapses = 0;
-        anticipationCount = 0;
-        isRoundProcessing = false;
-
-        document.getElementById("lblErrors").innerText = "0";
-        showStep("stepBolinhas");
-        setTimeout(nextRound, 400);
-    }
-
-    function nextRound() {
-        if (ballTimer) { clearTimeout(ballTimer); ballTimer = null; }
-        if (currentRound >= totalRounds) {
-            submitToServer();
-            return;
-        }
-
-        const isGo = roundPlan[currentRound];
-        currentRound++;
-        isRoundProcessing = false;
-        document.getElementById("lblRound").innerText = `${currentRound} / ${totalRounds}`;
-
-        const area = document.getElementById("gameArea");
-        area.innerHTML = "";
-
-        const el = document.createElement("div");
-        el.className = "target-shape " + (isGo ? "shape-go" : "shape-nogo");
-        el.innerHTML = isGo
-            ? '<span class="ico">✓</span><span>GO!</span>'
-            : '<span class="ico">✕</span><span>NO-GO!</span>';
-
-        const maxX = Math.max(40, (area.clientWidth || 300) - 76);
-        const maxY = Math.max(40, (area.clientHeight || 200) - 76);
-        el.style.left = Math.max(10, Math.floor(Math.random() * maxX)) + "px";
-        el.style.top = Math.max(10, Math.floor(Math.random() * maxY)) + "px";
-
-        ballSpawnTime = performance.now();
-
-        function handleHit(e) {
-            if (e) { try { e.preventDefault(); e.stopPropagation(); } catch (_) {} }
-            if (isRoundProcessing) return;
-
-            const rt = Math.round(performance.now() - ballSpawnTime);
-            if (rt < 100) {
-                anticipationCount++;
-                return;
-            }
-            isRoundProcessing = true;
-            if (ballTimer) { clearTimeout(ballTimer); ballTimer = null; }
-
-            if (isGo) {
-                reactionTimes.push(rt);
-                if (rt >= 750) {
-                    greenLapses++;
-                    document.getElementById("lblErrors").innerText = String(vetoErrors + greenLapses);
-                }
-            } else {
-                vetoErrors++;
-                document.getElementById("lblErrors").innerText = String(vetoErrors + greenLapses);
-            }
-
-            area.innerHTML = "";
-            const isi = Math.floor(Math.random() * (350 - 180 + 1)) + 180;
-            setTimeout(nextRound, isi);
-        }
-
-        el.addEventListener("pointerdown", handleHit, { passive: false });
-        area.appendChild(el);
-
-        ballTimer = setTimeout(() => {
-            if (isRoundProcessing) return;
-            isRoundProcessing = true;
-            area.innerHTML = "";
-            if (isGo) {
-                reactionTimes.push(680);
-                greenLapses++;
-                document.getElementById("lblErrors").innerText = String(vetoErrors + greenLapses);
-            }
-            const isi = 200;
-            setTimeout(nextRound, isi);
-        }, 680);
-    }
-
-    async function submitToServer() {
-        if (checkinSubmitted) return;
-        checkinSubmitted = true;
-        showStep("stepResult");
-
-        const name = document.getElementById("txtName").value.trim() || "Condutor Operacional";
-        const role = document.getElementById("txtRole").value || "Motorista de Carga Pesada (CNH C/E)";
-        const dept = document.getElementById("txtDept").value.trim() || "Frota Geral";
-
-        document.getElementById("resName").innerText = name;
-        document.getElementById("resRole").innerText = `${role} • ${dept}`;
-
-        const resPhotoEl = document.getElementById("resPhoto");
-        if (photoBase64) {
-            resPhotoEl.src = photoBase64;
-            resPhotoEl.style.display = "block";
-        } else {
-            resPhotoEl.style.display = "none";
-        }
-
-        const syncEl = document.getElementById("syncStatus");
-        syncEl.innerText = "⏳ Transmitindo ao servidor seguro...";
-
-        // 1. CÁLCULO LOCAL IMEDIATO
-        const computedRt = reactionTimes.length > 0 ? Math.round(reactionTimes.reduce((a, b) => a + b, 0) / reactionTimes.length) : 460;
-        let status = "GREEN";
-        if (vetoErrors >= 2 || computedRt >= 800) status = "RED";
-        else if (vetoErrors === 1 || computedRt >= 650) status = "YELLOW";
-
-        let calculatedVsi = null;
-        if (audioQualityOk && audioMetricsPayload) {
-            calculatedVsi = Number(Math.min(5.0, Math.max(1.0, 1.40 + (audioMetricsPayload.rel_jitter || 0.04) * 3.5 + (audioMetricsPayload.rel_shimmer || 0.08) * 1.9)).toFixed(2));
-        }
-
-        const vsiStatusTxt = audioQualityOk && calculatedVsi ? `Voz calibrada (VSI ${calculatedVsi})` : "Sem leitura vocal";
-        const actionTxt = status === "GREEN"
-            ? "Viagem liberada com prontidão preservada."
-            : (status === "YELLOW" ? "Pausa tática preventiva recomendada (15 min)." : "Apresentar-se ao CCO para conferência presencial.");
-
-        // 2. DESENHO INSTANTÂNEO NA TELA
-        const badgeMap = {
-            GREEN: { cls: "b-verde", txt: "🟢 SUGESTÃO: PRONTIDÃO PRESERVADA" },
-            YELLOW: { cls: "b-amarelo", txt: "🟡 SUGESTÃO: PAUSA TÁTICA (15 MIN)" },
-            PURPLE: { cls: "b-roxo", txt: "🟣 SUGESTÃO: PAUSA COMPULSÓRIA (45 MIN)" },
-            RED: { cls: "b-vermelho", txt: "🔴 SUGESTÃO: CONFERÊNCIA PRESENCIAL CCO" },
-        };
-        const b = badgeMap[status] || badgeMap.GREEN;
-        const resBadge = document.getElementById("resBadge");
-        resBadge.className = `badge-status ${b.cls}`;
-        resBadge.innerText = b.txt;
-
-        document.getElementById("resLatency").innerText = `${computedRt} ms`;
-        document.getElementById("resErrors").innerText = `${vetoErrors} veto | ${greenLapses} lapsos`;
-        document.getElementById("resVsi").innerText = vsiStatusTxt;
-        document.getElementById("resFace").innerText = photoBase64
-            ? "Foto de bordo confirmada e vinculada ao CCO"
-            : "Conferência presencial no CCO";
-        document.getElementById("resAction").innerText = actionTxt;
-
-        // 3. TENTATIVA 1: EDGE FUNCTION OFICIAL DO MOBILITY
-        const efPayload = {
-            company: companyParam,
-            environment_mode: envMode,
-            checkin_type: selectedCheckinType,
-            trigger_source: triggerType ? "TELEMETRIA_EXTERNA" : "MANUAL_APP",
-            trigger_event_id: triggerEventId,
-            driver_name: name,
-            role: role,
-            department: dept,
-            reaction_times_ms: reactionTimes,
-            veto_errors: vetoErrors,
-            green_lapses: greenLapses,
-            anticipation_count: anticipationCount,
-            audio_quality_ok: audioQualityOk,
-            audio_retries: audioRetries,
-            audio_metrics: audioMetricsPayload,
-            photo_url: photoBase64,
-            face_capture_status: faceCaptureStatus,
-            face_embedding_128: faceEmbedding128,
-            face_quality_note: faceQualityNote
-        };
-
-        try {
-            const efRes = await fetch(`${PROJECT_ENDPOINT}/functions/v1/mobility-checkin-engine`, {
-                method: "POST",
-                headers: buildHeaders(),
-                body: JSON.stringify(efPayload)
-            });
-
-            if (efRes.ok) {
-                syncEl.innerText = "✅ PARÂMETROS REGISTRADOS NO CCO COM SUCESSO!";
-                syncEl.style.background = "rgba(16, 185, 129, 0.2)";
-                syncEl.style.color = "#34d399";
-                syncEl.style.borderColor = "#10b981";
-                return;
-            }
-        } catch (_) {}
-
-        // 4. TENTATIVA 2 (FALLBACK SE A EDGE FUNCTION NÃO RESPONDER): REST DIRETO COM COLUNAS ESTUPIDAMENTE EXATAS
-        const directPayload = {
-            company: companyParam,
-            name: name,
-            role: role,
-            department: dept,
-            reaction_time_ms: computedRt,
-            veto_errors: vetoErrors,
-            green_lapses: greenLapses,
-            anticipation_count: anticipationCount,
-            audio_quality_ok: audioQualityOk,
-            vsi_score: calculatedVsi,
-            vsi_status: vsiStatusTxt,
-            status: status,
-            action: actionTxt,
-            photo_url: photoBase64,
-            face_match: photoBase64 ? "CONFIRMADA" : "NAO_CONFERIDA",
-            module_type: "SRT_MOBILITY",
-            checkin_type: selectedCheckinType,
-            environment_mode: envMode
-        };
-
-        try {
-            const restRes = await fetch(`${PROJECT_ENDPOINT}/rest/v1/srt_checkins`, {
-                method: "POST",
-                headers: {
-                    ...buildHeaders(),
-                    "Prefer": "return=minimal"
-                },
-                body: JSON.stringify(directPayload)
-            });
-
-            if (restRes.ok) {
-                syncEl.innerText = "✅ PARÂMETROS REGISTRADOS NO CCO COM SUCESSO!";
-                syncEl.style.background = "rgba(16, 185, 129, 0.2)";
-                syncEl.style.color = "#34d399";
-                syncEl.style.borderColor = "#10b981";
-            } else {
-                const errTxt = await restRes.text();
-                syncEl.innerText = `⚠️ Supabase HTTP ${restRes.status}: ${errTxt}`;
-                syncEl.style.background = "rgba(239, 68, 68, 0.2)";
-                syncEl.style.color = "#f87171";
-                syncEl.style.borderColor = "#ef4444";
-            }
-        } catch (err) {
-            syncEl.innerText = `⚠️ Falha de rede: ${err.message}`;
-            syncEl.style.background = "rgba(239, 68, 68, 0.2)";
-            syncEl.style.color = "#f87171";
-            syncEl.style.borderColor = "#ef4444";
-        }
-    }
+const PROJECT_ENDPOINT = "https://uywfcrhryrzmhrukxgaf.supabase.co";
+const PUBLIC_TOKEN = "sb_publishable_o9kI6CRx6XzKNABTVef4Bw_dgaSyl3b";
+const EDGE_MOBILITY_URL = `${PROJECT_ENDPOINT}/functions/v1/mobility-checkin-engine`;
+const FACE_MODELS_URL = "https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model";
+const VOICE_WINDOW_MS = 6000;
+
+function buildHeaders() {
+return {
+"Content-Type": "application/json",
+"apikey": PUBLIC_TOKEN,
+"Authorization": "Bearer " + PUBLIC_TOKEN
+};
+}
+
+const urlParams = new URLSearchParams(window.location.search);
+const companyParam = (urlParams.get("company") || "EXCELSILIENCE").toUpperCase();
+const envMode = ["SANDBOX", "TESTE", "TEST"].includes((urlParams.get("env") || "").toUpperCase()) ? "SANDBOX" : "PRODUCAO";
+const triggerEventId = urlParams.get("event_id") || null;
+const triggerType = urlParams.get("trigger") || null;
+
+let selectedCheckinType = (urlParams.get("type") || "CHECKIN_1_PARTIDA").toUpperCase() === "CHECKIN_2_ROTA_60MIN"
+? "CHECKIN_2_ROTA_60MIN"
+: "CHECKIN_1_PARTIDA";
+
+let mediaStream = null;
+let camCountdownTimer = null;
+let faceModelsReady = false;
+let photoBase64 = null;
+let faceCaptureStatus = "NOT_CAPTURED";
+let faceEmbedding128 = null;
+let faceQualityNote = null;
+
+let audioQualityOk = false;
+let audioRetries = 0;
+let audioFrames = [];
+
+let roundPlan = [];
+let reactionTimes = [];
+let vetoErrors = 0;
+let greenLapses = 0;
+let anticipationCount = 0;
+let currentRound = 0;
+const totalRounds = 18;
+let ballTimer = null;
+let ballSpawnTime = 0;
+let isRoundProcessing = false;
+let checkinSubmitted = false;
+
+async function preloadFaceModels() {
+if (typeof faceapi === "undefined") return;
+try {
+await Promise.race([
+Promise.all([
+faceapi.nets.tinyFaceDetector.loadFromUri(FACE_MODELS_URL),
+faceapi.nets.faceLandmark68Net.loadFromUri(FACE_MODELS_URL),
+faceapi.nets.faceRecognitionNet.loadFromUri(FACE_MODELS_URL),
+]),
+new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 8000)),
+]);
+faceModelsReady = true;
+} catch (err) {
+console.warn("Modelos faciais indisponíveis neste dispositivo:", err);
+}
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+document.getElementById("lblSubHeader").innerText = `${companyParam} • Telemetria Preventiva (${envMode})`;
+selectCheckinType(selectedCheckinType);
+const qDriver = urlParams.get("driver");
+const qPlate = urlParams.get("plate");
+if (qDriver) document.getElementById("txtName").value = qDriver;
+else if (localStorage.getItem("srt_driver_name")) document.getElementById("txtName").value = localStorage.getItem("srt_driver_name");
+if (localStorage.getItem("srt_driver_role")) document.getElementById("txtRole").value = localStorage.getItem("srt_driver_role");
+if (qPlate) document.getElementById("txtDept").value = qPlate;
+else if (localStorage.getItem("srt_driver_dept")) document.getElementById("txtDept").value = localStorage.getItem("srt_driver_dept");
+if (triggerType) {
+const tPill = document.getElementById("triggerPill");
+tPill.style.display = "block";
+tPill.innerText = `🚨 Gatilho Telemétrico Detectado: ${triggerType.replace(/_/g, " ")}`;
+tPill.style.background = "rgba(239, 68, 68, 0.2)";
+tPill.style.color = "#f87171";
+tPill.style.borderColor = "#ef4444";
+}
+setTimeout(preloadFaceModels, 1000);
+});
+
+function selectCheckinType(type) {
+selectedCheckinType = type;
+const p1 = document.getElementById("optPartida");
+const p2 = document.getElementById("optRota");
+if (type === "CHECKIN_2_ROTA_60MIN") {
+p2.classList.add("active");
+p1.classList.remove("active");
+} else {
+p1.classList.add("active");
+p2.classList.remove("active");
+}
+}
+
+function showStep(id) {
+document.querySelectorAll(".step").forEach((s) => s.classList.remove("active"));
+const target = document.getElementById(id);
+if (target) target.classList.add("active");
+window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function startCheckinFlow() {
+const nameEl = document.getElementById("txtName");
+const roleEl = document.getElementById("txtRole");
+const deptEl = document.getElementById("txtDept");
+if (!nameEl.value.trim()) { alert("Informe o nome completo do condutor."); nameEl.focus(); return; }
+if (!deptEl.value.trim()) { alert("Informe a frota / placa do veículo."); deptEl.focus(); return; }
+if (!document.getElementById("chkAuth").checked) { alert("É necessário confirmar o termo de governança e LGPD."); return; }
+localStorage.setItem("srt_driver_name", nameEl.value.trim());
+localStorage.setItem("srt_driver_role", roleEl.value);
+localStorage.setItem("srt_driver_dept", deptEl.value.trim());
+if (document.getElementById("chkAccessExempt").checked) {
+photoBase64 = null;
+faceCaptureStatus = "NOT_CAPTURED";
+faceQualityNote = "Condutor optou por conferência presencial (Acessibilidade).";
+audioQualityOk = false;
+audioFrames = [];
+submitToServer();
+return;
+}
+showStep("stepFace");
+startFaceCamera();
+}
+
+async function startFaceCamera() {
+const video = document.getElementById("webcamVideo");
+const lbl = document.getElementById("lblFaceStatus");
+const bar = document.getElementById("progressCam");
+const btnCap = document.getElementById("btnCaptureFace");
+bar.style.width = "0%";
+if (camCountdownTimer) { clearInterval(camCountdownTimer); camCountdownTimer = null; }
+try {
+mediaStream = await navigator.mediaDevices.getUserMedia({
+video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: "user" },
+audio: false,
+});
+video.srcObject = mediaStream;
+video.setAttribute("playsinline", "true");
+video.muted = true;
+try { await video.play(); } catch (_) {}
+lbl.innerText = "Olhe de frente para a câmera dentro do oval... Captura em 4s";
+lbl.style.color = "#34d399";
+btnCap.disabled = false;
+let p = 0;
+camCountdownTimer = setInterval(() => {
+p += 25;
+bar.style.width = Math.min(100, p) + "%";
+if (p >= 100) {
+clearInterval(camCountdownTimer);
+camCountdownTimer = null;
+captureAndAnalyzeFace();
+}
+}, 800);
+} catch (err) {
+console.warn("Câmera indisponível:", err);
+faceCaptureStatus = "CAMERA_UNAVAILABLE";
+faceQualityNote = "Dispositivo sem acesso à câmera ou permissão bloqueada.";
+lbl.innerText = "⚠️ Câmera indisponível. O CCO será avisado para conferência presencial.";
+lbl.style.color = "#fbbf24";
+}
+}
+
+function computeAverageBrightness(ctx, w, h) {
+const data = ctx.getImageData(0, 0, w, h).data;
+let sum = 0;
+for (let i = 0; i < data.length; i += 16) {
+sum += 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+}
+return sum / (data.length / 16);
+}
+
+async function captureAndAnalyzeFace() {
+const video = document.getElementById("webcamVideo");
+const canvas = document.getElementById("photoCanvas");
+const lbl = document.getElementById("lblFaceStatus");
+const btnCap = document.getElementById("btnCaptureFace");
+if (camCountdownTimer) { clearInterval(camCountdownTimer); camCountdownTimer = null; }
+btnCap.disabled = true;
+if (!video || !video.videoWidth) {
+faceCaptureStatus = "CAMERA_DENIED";
+faceQualityNote = "Sinal de vídeo não inicializado.";
+stopCamera();
+showStep("stepVoz");
+return;
+}
+const targetSize = 240;
+canvas.width = targetSize;
+canvas.height = targetSize;
+const ctx = canvas.getContext("2d");
+const vw = video.videoWidth;
+const vh = video.videoHeight;
+const cropSize = Math.min(vw, vh);
+const sx = Math.floor((vw - cropSize) / 2);
+const sy = Math.floor((vh - cropSize) / 2);
+ctx.save();
+ctx.translate(targetSize, 0);
+ctx.scale(-1, 1);
+ctx.drawImage(video, sx, sy, cropSize, cropSize, 0, 0, targetSize, targetSize);
+ctx.restore();
+const avgLux = computeAverageBrightness(ctx, targetSize, targetSize);
+photoBase64 = canvas.toDataURL("image/jpeg", 0.6);
+if (avgLux < 25) {
+faceCaptureStatus = "POOR_LIGHTING";
+faceQualityNote = "Imagem com iluminação reduzida na cabine — registrada para conferência do CCO.";
+} else if (faceModelsReady && typeof faceapi !== "undefined") {
+try {
+const det = await faceapi
+.detectSingleFace(canvas, new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.35 }))
+.withFaceLandmarks()
+.withFaceDescriptor();
+if (det && det.descriptor) {
+faceEmbedding128 = Array.from(det.descriptor).map((v) => Number(v.toFixed(5)));
+faceCaptureStatus = "CAPTURED_WITH_EMBEDDING";
+faceQualityNote = "Rosto capturado com leitura biométrica regular.";
+} else {
+faceCaptureStatus = "CAPTURED_NO_MODEL";
+faceEmbedding128 = null;
+faceQualityNote = "Foto registrada para conferência visual humana pelo CCO.";
+}
+} catch (e) {
+faceCaptureStatus = "CAPTURED_NO_MODEL";
+faceEmbedding128 = null;
+faceQualityNote = "Foto capturada para auditoria visual humana no CCO.";
+}
+} else {
+faceCaptureStatus = "CAPTURED_NO_MODEL";
+faceEmbedding128 = null;
+faceQualityNote = "Foto capturada para auditoria visual humana no CCO.";
+}
+lbl.innerText = "✅ Foto confirmada com sucesso!";
+lbl.style.color = "#34d399";
+stopCamera();
+setTimeout(() => showStep("stepVoz"), 400);
+}
+
+function continueWithoutFace() {
+stopCamera();
+photoBase64 = null;
+faceCaptureStatus = "NOT_CAPTURED";
+faceQualityNote = "Condutor optou por seguir sem foto.";
+showStep("stepVoz");
+}
+
+function stopCamera() {
+if (camCountdownTimer) { clearInterval(camCountdownTimer); camCountdownTimer = null; }
+if (mediaStream) {
+mediaStream.getTracks().forEach((t) => t.stop());
+mediaStream = null;
+}
+}
+
+async function runAudioTest() {
+const btn = document.getElementById("btnRec");
+const skipBtn = document.getElementById("btnSkipAudio");
+const hint = document.getElementById("audioHint");
+const progress = document.getElementById("progressAudio");
+const canvas = document.getElementById("audioCanvas");
+
+btn.disabled = true;
+btn.innerText = "🎙️ Captando voz (6s)... Fale a frase em tom firme!";
+hint.innerText = "";
+progress.style.width = "0%";
+audioFrames = [];
+skipBtn.style.display = "none";
+
+try {
+let audioStream = null;
+try {
+audioStream = await navigator.mediaDevices.getUserMedia({
+audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+});
+} catch (_) {
+audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+}
+
+const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
+const audioCtx = new AudioCtxClass();
+if (audioCtx.state === "suspended") {
+await audioCtx.resume();
+}
+
+const analyser = audioCtx.createAnalyser();
+audioCtx.createMediaStreamSource(audioStream).connect(analyser);
+analyser.fftSize = 1024;
+
+const timeByteData = new Uint8Array(analyser.frequencyBinCount);
+const freqData = new Uint8Array(analyser.frequencyBinCount);
+let animId = null;
+const ctx = canvas.getContext("2d");
+
+function drawEq() {
+animId = requestAnimationFrame(drawEq);
+analyser.getByteFrequencyData(freqData);
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+const bw = canvas.width / 32;
+for (let i = 0; i < 32; i++) {
+const bh = (freqData[i] / 255) * canvas.height * 0.9;
+ctx.fillStyle = "#38bdf8";
+ctx.fillRect(i * bw, canvas.height - bh, bw - 2, bh);
+}
+}
+drawEq();
+
+const startTime = Date.now();
+const timer = setInterval(() => {
+const elapsed = Date.now() - startTime;
+const pct = Math.min(100, Math.round((elapsed / VOICE_WINDOW_MS) * 100));
+progress.style.width = pct + "%";
+
+analyser.getByteTimeDomainData(timeByteData);
+let sumSq = 0;
+for (let i = 0; i < timeByteData.length; i++) {
+const v = timeByteData[i] - 128;
+sumSq += v * v;
+}
+const rms = Math.sqrt(sumSq / timeByteData.length);
+audioFrames.push(Number(rms.toFixed(3)));
+
+if (elapsed >= VOICE_WINDOW_MS) {
+clearInterval(timer);
+if (animId) cancelAnimationFrame(animId);
+audioStream.getTracks().forEach((t) => t.stop());
+try { audioCtx.close(); } catch (_) {}
+
+const speechFrames = audioFrames.filter((v) => v > 5.0).length;
+if (speechFrames < 8) {
+audioRetries++;
+audioQualityOk = false;
+audioFrames = [];
+btn.disabled = false;
+btn.innerText = "🔄 Voz não identificada — Repita a leitura (6s)";
+hint.innerText = "Silêncio ou volume baixo. Fale mais próximo ao microfone.";
+if (audioRetries >= 2) skipBtn.style.display = "flex";
+return;
+}
+
+audioQualityOk = true;
+btn.innerText = "✅ Captação Vocal Válida!";
+btn.className = "btn btn-green";
+setTimeout(() => showStep("stepInstruction"), 500);
+}
+}, 100);
+} catch (err) {
+audioRetries++;
+audioQualityOk = false;
+audioFrames = [];
+btn.disabled = false;
+btn.innerText = "🔄 Microfone bloqueado — Tentar novamente (6s)";
+hint.innerText = "Microfone indisponível. Verifique as permissões do navegador.";
+skipBtn.style.display = "flex";
+}
+}
+
+function skipAudioToVisuomotor() {
+audioQualityOk = false;
+audioFrames = [];
+showStep("stepInstruction");
+}
+
+function startVisuomotorGame() {
+roundPlan = [];
+for (let i = 0; i < 12; i++) roundPlan.push(true);
+for (let i = 0; i < 6; i++) roundPlan.push(false);
+for (let i = roundPlan.length - 1; i > 0; i--) {
+const j = Math.floor(Math.random() * (i + 1));
+[roundPlan[i], roundPlan[j]] = [roundPlan[j], roundPlan[i]];
+}
+currentRound = 0;
+reactionTimes = [];
+vetoErrors = 0;
+greenLapses = 0;
+anticipationCount = 0;
+isRoundProcessing = false;
+document.getElementById("lblErrors").innerText = "0";
+showStep("stepBolinhas");
+setTimeout(nextRound, 400);
+}
+
+function nextRound() {
+if (ballTimer) { clearTimeout(ballTimer); ballTimer = null; }
+if (currentRound >= totalRounds) {
+submitToServer();
+return;
+}
+const isGo = roundPlan[currentRound];
+currentRound++;
+isRoundProcessing = false;
+document.getElementById("lblRound").innerText = `${currentRound} / ${totalRounds}`;
+const area = document.getElementById("gameArea");
+area.innerHTML = "";
+const el = document.createElement("div");
+el.className = "target-shape " + (isGo ? "shape-go" : "shape-nogo");
+el.innerHTML = isGo
+? '<span class="ico">✓</span><span>GO!</span>'
+: '<span class="ico">✕</span><span>NO-GO!</span>';
+const maxX = Math.max(40, (area.clientWidth || 300) - 76);
+const maxY = Math.max(40, (area.clientHeight || 200) - 76);
+el.style.left = Math.max(10, Math.floor(Math.random() * maxX)) + "px";
+el.style.top = Math.max(10, Math.floor(Math.random() * maxY)) + "px";
+ballSpawnTime = performance.now();
+
+function handleHit(e) {
+if (e) { try { e.preventDefault(); e.stopPropagation(); } catch (_) {} }
+if (isRoundProcessing) return;
+const rt = Math.round(performance.now() - ballSpawnTime);
+if (rt < 100) {
+anticipationCount++;
+return;
+}
+isRoundProcessing = true;
+if (ballTimer) { clearTimeout(ballTimer); ballTimer = null; }
+if (isGo) {
+reactionTimes.push(rt);
+if (rt >= 750) {
+greenLapses++;
+document.getElementById("lblErrors").innerText = String(vetoErrors + greenLapses);
+}
+} else {
+vetoErrors++;
+document.getElementById("lblErrors").innerText = String(vetoErrors + greenLapses);
+}
+area.innerHTML = "";
+const isi = Math.floor(Math.random() * (350 - 180 + 1)) + 180;
+setTimeout(nextRound, isi);
+}
+
+el.addEventListener("pointerdown", handleHit, { passive: false });
+area.appendChild(el);
+ballTimer = setTimeout(() => {
+if (isRoundProcessing) return;
+isRoundProcessing = true;
+area.innerHTML = "";
+if (isGo) {
+reactionTimes.push(680);
+greenLapses++;
+document.getElementById("lblErrors").innerText = String(vetoErrors + greenLapses);
+}
+setTimeout(nextRound, 200);
+}, 680);
+}
+
+function renderMobilityResult(data, fallbackRt) {
+const badgeMap = {
+GREEN: { cls: "b-verde", txt: "🟢 SUGESTÃO: PRONTIDÃO PRESERVADA" },
+YELLOW: { cls: "b-amarelo", txt: "🟡 SUGESTÃO: PAUSA TÁTICA (15 MIN)" },
+PURPLE: { cls: "b-roxo", txt: "🟣 SUGESTÃO: PAUSA COMPULSÓRIA (45 MIN)" },
+RED: { cls: "b-vermelho", txt: "🔴 SUGESTÃO: CONFERÊNCIA PRESENCIAL CCO" },
+};
+const b = badgeMap[data.status] || badgeMap.GREEN;
+const resBadge = document.getElementById("resBadge");
+resBadge.className = `badge-status ${b.cls}`;
+resBadge.innerText = b.txt;
+
+document.getElementById("resLatency").innerText = `${data.reaction_time_ms ?? fallbackRt} ms`;
+document.getElementById("resErrors").innerText = `${data.veto_errors ?? vetoErrors} veto | ${data.green_lapses ?? greenLapses} lapsos`;
+document.getElementById("resVsi").innerText = (data.audio_quality_ok && data.vsi_score != null)
+? `Voz calibrada (VSI ${Number(data.vsi_score).toFixed(2)})`
+: (data.vsi_status || "Sem leitura vocal");
+document.getElementById("resFace").innerText = data.face_badge || (photoBase64 ? "Foto vinculada ao CCO" : "Conferência presencial no CCO");
+document.getElementById("resAction").innerText = data.action || "Aguardando deliberação do CCO.";
+}
+
+async function submitToServer() {
+if (checkinSubmitted) return;
+checkinSubmitted = true;
+showStep("stepResult");
+
+const name = document.getElementById("txtName").value.trim() || "Condutor Operacional";
+const role = document.getElementById("txtRole").value || "Motorista de Carga Pesada (CNH C/E)";
+const dept = document.getElementById("txtDept").value.trim() || "Frota Geral";
+const computedRt = reactionTimes.length > 0
+? Math.round(reactionTimes.reduce((a, b) => a + b, 0) / reactionTimes.length)
+: 460;
+
+document.getElementById("resName").innerText = name;
+document.getElementById("resRole").innerText = `${role} • ${dept}`;
+const resPhotoEl = document.getElementById("resPhoto");
+if (photoBase64) {
+resPhotoEl.src = photoBase64;
+resPhotoEl.style.display = "block";
+} else {
+resPhotoEl.style.display = "none";
+}
+
+const syncEl = document.getElementById("syncStatus");
+syncEl.innerText = "⏳ Processando biomarcadores no servidor seguro...";
+
+const efPayload = {
+company: companyParam,
+environment_mode: envMode,
+checkin_type: selectedCheckinType,
+trigger_source: triggerType ? "TELEMETRIA_EXTERNA" : "MANUAL_APP",
+trigger_event_id: triggerEventId,
+driver_name: name,
+role: role,
+department: dept,
+reaction_times_ms: reactionTimes,
+reaction_time_ms: computedRt,
+veto_errors: vetoErrors,
+green_lapses: greenLapses,
+anticipation_count: anticipationCount,
+audio_quality_ok: audioQualityOk,
+audio_retries: audioRetries,
+audio_frames: audioFrames,
+photo_url: photoBase64,
+face_capture_status: faceCaptureStatus,
+face_embedding_128: faceEmbedding128,
+face_quality_note: faceQualityNote
+};
+
+try {
+const efRes = await fetch(EDGE_MOBILITY_URL, {
+method: "POST",
+headers: buildHeaders(),
+body: JSON.stringify(efPayload)
+});
+const data = await efRes.json();
+if (efRes.ok && data.ok) {
+renderMobilityResult(data, computedRt);
+syncEl.innerText = "✅ PARÂMETROS REGISTRADOS NO CCO COM SUCESSO!";
+syncEl.style.background = "rgba(16, 185, 129, 0.2)";
+syncEl.style.color = "#34d399";
+syncEl.style.borderColor = "#10b981";
+return;
+}
+syncEl.innerText = `⚠️ Erro ${efRes.status}: ${data.error || "Falha ao processar no servidor."}`;
+syncEl.style.background = "rgba(239, 68, 68, 0.2)";
+syncEl.style.color = "#f87171";
+syncEl.style.borderColor = "#ef4444";
+} catch (err) {
+syncEl.innerText = `⚠️ Falha de rede: ${err.message}`;
+syncEl.style.background = "rgba(239, 68, 68, 0.2)";
+syncEl.style.color = "#f87171";
+syncEl.style.borderColor = "#ef4444";
+}
+}
 </script>
 </body>
 </html>
