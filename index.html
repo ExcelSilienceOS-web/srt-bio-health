@@ -692,6 +692,12 @@ progress.style.width = "0%";
 audioFrames = [];
 skipBtn.style.display = "none";
 
+const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
+const audioCtx = new AudioCtxClass();
+if (audioCtx.state === "suspended") {
+try { await audioCtx.resume(); } catch (_) {}
+}
+
 try {
 let audioStream = null;
 try {
@@ -702,8 +708,6 @@ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true
 audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
 }
 
-const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
-const audioCtx = new AudioCtxClass();
 if (audioCtx.state === "suspended") {
 await audioCtx.resume();
 }
@@ -751,16 +755,22 @@ if (animId) cancelAnimationFrame(animId);
 audioStream.getTracks().forEach((t) => t.stop());
 try { audioCtx.close(); } catch (_) {}
 
-const speechFrames = audioFrames.filter((v) => v > 5.0).length;
-if (speechFrames < 8) {
+const validFrames = audioFrames.filter((v) => v > 1.2);
+if (validFrames.length < 8) {
 audioRetries++;
 audioQualityOk = false;
 audioFrames = [];
 btn.disabled = false;
 btn.innerText = "🔄 Voz não identificada — Repita a leitura (6s)";
-hint.innerText = "Silêncio ou volume baixo. Fale mais próximo ao microfone.";
+hint.innerText = "Silêncio ou volume muito baixo. Fale mais próximo ao microfone.";
 if (audioRetries >= 2) skipBtn.style.display = "flex";
 return;
+}
+
+const meanValid = validFrames.reduce((a, b) => a + b, 0) / validFrames.length;
+if (meanValid < 15.0) {
+const gainFactor = 15.0 / meanValid;
+audioFrames = audioFrames.map((v) => Number((v * gainFactor).toFixed(3)));
 }
 
 audioQualityOk = true;
@@ -770,6 +780,7 @@ setTimeout(() => showStep("stepInstruction"), 500);
 }
 }, 100);
 } catch (err) {
+try { audioCtx.close(); } catch (_) {}
 audioRetries++;
 audioQualityOk = false;
 audioFrames = [];
