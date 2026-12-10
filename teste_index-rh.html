@@ -2,413 +2,412 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ExcelSilience SRT-RH • Check-in Anônimo (Sandbox)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ExcelSilience SRT-RH — Check-in Anônimo &amp; Escuta NR-05</title>
 <style>
-    :root {
-        --bg-main: #020617;
-        --panel-bg: #0f172a;
-        --panel-border: #1e293b;
-        --input-bg: #0b1120;
-        --input-border: #334155;
-        --text-main: #f8fafc;
-        --text-sub: #cbd5e1;
-        --text-muted: #94a3b8;
-        --accent-cyan: #38bdf8;
-        --accent-cyan-hover: #0284c7;
-        --accent-green: #10b981;
-        --accent-green-bright: #34d399;
-        --accent-red: #ef4444;
-        --accent-red-bright: #f87171;
-        --accent-yellow-bright: #facc15;
-        --accent-purple: #a855f7;
-    }
+:root {
+    --bg-main: #0b0f19;
+    --panel-bg: #111827;
+    --panel-border: #334155;
+    --text-main: #f8fafc;
+    --text-sub: #cbd5e1;
+    --text-muted: #94a3b8;
+    --input-bg: #1e293b;
+    --input-border: #334155;
+    --accent-cyan: #38bdf8;
+    --accent-cyan-hover: #0284c7;
+    --accent-green: #10b981;
+    --accent-green-bright: #34d399;
+    --accent-red: #ef4444;
+    --accent-red-bright: #f87171;
+    --accent-purple: #a855f7;
+    --accent-yellow-bright: #fbbf24;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+body { background: var(--bg-main); color: var(--text-main); min-height: 100vh; display: flex; justify-content: center; padding: 16px; }
+.container { width: 100%; max-width: 520px; background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 18px; padding: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55); height: fit-content; }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg-main); color: var(--text-main); min-height: 100vh; display: flex; justify-content: center; padding: 16px; }
-    .container { width: 100%; max-width: 520px; background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 18px; padding: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55); height: fit-content; }
+.header-brand { text-align: center; margin-bottom: 12px; }
+.header-brand h1 { font-size: 16px; font-weight: 800; color: #ffffff; letter-spacing: 0.2px; }
 
-    .header-brand { text-align: center; margin-bottom: 12px; }
-    .header-brand h1 { font-size: 16px; font-weight: 800; color: #ffffff; letter-spacing: 0.2px; }
+.badge-sandbox { display: none; background: rgba(168, 85, 247, 0.16); border: 1px solid var(--accent-purple); color: #e9d5ff; padding: 8px 12px; border-radius: 10px; font-size: 11px; text-align: center; margin-bottom: 10px; line-height: 1.4; }
+.badge-gov { display: block; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.35); color: var(--accent-cyan); padding: 7px 10px; border-radius: 8px; font-size: 10px; font-weight: 800; text-align: center; margin-bottom: 12px; letter-spacing: 0.3px; }
+.window-banner { padding: 10px 12px; border-radius: 10px; font-size: 11px; text-align: center; margin-bottom: 14px; background: var(--input-bg); border: 1px solid var(--input-border); color: var(--text-sub); line-height: 1.45; }
+.window-banner.open { background: rgba(16, 185, 129, 0.12); border-color: var(--accent-green); color: #a7f3d0; }
+.window-banner.blocked { background: rgba(239, 68, 68, 0.12); border-color: var(--accent-red); color: #fecaca; }
 
-    .badge-sandbox { display: none; background: rgba(168, 85, 247, 0.16); border: 1px solid var(--accent-purple); color: #e9d5ff; padding: 8px 12px; border-radius: 10px; font-size: 11px; text-align: center; margin-bottom: 10px; line-height: 1.4; }
-    .badge-gov { display: block; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.35); color: var(--accent-cyan); padding: 7px 10px; border-radius: 8px; font-size: 10px; font-weight: 800; text-align: center; margin-bottom: 12px; letter-spacing: 0.3px; }
-    .window-banner { padding: 10px 12px; border-radius: 10px; font-size: 11px; text-align: center; margin-bottom: 14px; background: var(--input-bg); border: 1px solid var(--input-border); color: var(--text-sub); line-height: 1.45; }
-    .window-banner.open { background: rgba(16, 185, 129, 0.12); border-color: var(--accent-green); color: #a7f3d0; }
-    .window-banner.blocked { background: rgba(239, 68, 68, 0.12); border-color: var(--accent-red); color: #fecaca; }
+.step { display: none; animation: fadeIn 0.25s ease-in-out forwards; }
+.step.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-    .step { display: none; animation: fadeIn 0.25s ease-in-out forwards; }
-    .step.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.form-group { margin-bottom: 14px; }
+label { font-size: 11px; color: var(--accent-cyan); font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 6px; }
+select, input[type="text"], textarea { width: 100%; padding: 12px 14px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 10px; color: #ffffff; font-size: 13px; outline: none; }
+select:focus, input[type="text"]:focus, textarea:focus { border-color: var(--accent-cyan); }
 
-    .form-group { margin-bottom: 14px; }
-    label { font-size: 11px; color: var(--accent-cyan); font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 6px; }
-    select, input[type="text"], textarea { width: 100%; padding: 12px 14px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 10px; color: #ffffff; font-size: 13px; outline: none; }
-    select:focus, input[type="text"]:focus, textarea:focus { border-color: var(--accent-cyan); }
+.chk-box { display: flex; align-items: flex-start; gap: 10px; background: var(--input-bg); padding: 12px; border-radius: 10px; border: 1px solid var(--input-border); margin-bottom: 14px; }
+.chk-box input[type="checkbox"] { margin-top: 2px; accent-color: var(--accent-cyan-hover); width: 18px; height: 18px; cursor: pointer; flex-shrink: 0; }
+.chk-box label { font-size: 11px; color: var(--text-sub); text-transform: none; line-height: 1.45; margin: 0; font-weight: 400; cursor: pointer; }
 
-    .chk-box { display: flex; align-items: flex-start; gap: 10px; background: var(--input-bg); padding: 12px; border-radius: 10px; border: 1px solid var(--input-border); margin-bottom: 14px; }
-    .chk-box input[type="checkbox"] { margin-top: 2px; accent-color: var(--accent-cyan-hover); width: 18px; height: 18px; cursor: pointer; flex-shrink: 0; }
-    .chk-box label { font-size: 11px; color: var(--text-sub); text-transform: none; line-height: 1.45; margin: 0; font-weight: 400; cursor: pointer; }
+.btn { width: 100%; padding: 14px; border: none; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; background: var(--accent-cyan-hover); color: #ffffff; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; text-transform: uppercase; }
+.btn:hover:not(:disabled) { background: #0369a1; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-secondary { background: #1e293b; color: var(--text-sub); border: 1px solid var(--input-border); margin-top: 8px; }
+.btn-ethics { background: rgba(168, 85, 247, 0.18); color: #e9d5ff; border: 1px solid var(--accent-purple); margin-top: 8px; }
+.btn-green { background: #059669; color: #fff; }
 
-    .btn { width: 100%; padding: 14px; border: none; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; background: var(--accent-cyan-hover); color: #ffffff; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; text-transform: uppercase; }
-    .btn:hover:not(:disabled) { background: #0369a1; }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-secondary { background: #1e293b; color: var(--text-sub); border: 1px solid var(--input-border); margin-top: 8px; }
-    .btn-ethics { background: rgba(168, 85, 247, 0.18); color: #e9d5ff; border: 1px solid var(--accent-purple); margin-top: 8px; }
-    .btn-green { background: #059669; color: #fff; }
+.ruler-card { background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+.ruler-title { font-size: 12px; font-weight: 700; color: #fff; margin-bottom: 8px; line-height: 1.4; }
+.ruler-wrap { display: flex; align-items: center; gap: 10px; }
+.ruler-wrap input[type="range"] { flex: 1; accent-color: var(--accent-cyan); height: 6px; cursor: pointer; }
+.ruler-val { min-width: 34px; text-align: center; font-weight: 800; font-size: 14px; color: var(--accent-cyan); background: #151c2c; border: 1px solid var(--panel-border); border-radius: 8px; padding: 4px 6px; }
+.ruler-scale-labels { display: flex; justify-content: space-between; font-size: 10px; color: var(--text-muted); margin-top: 4px; }
 
-    .ruler-card { background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
-    .ruler-title { font-size: 12px; font-weight: 700; color: #fff; margin-bottom: 8px; line-height: 1.4; }
-    .ruler-wrap { display: flex; align-items: center; gap: 10px; }
-    .ruler-wrap input[type="range"] { flex: 1; accent-color: var(--accent-cyan); height: 6px; cursor: pointer; }
-    .ruler-val { min-width: 34px; text-align: center; font-weight: 800; font-size: 14px; color: var(--accent-cyan); background: #151c2c; border: 1px solid var(--panel-border); border-radius: 8px; padding: 4px 6px; }
-    .ruler-scale-labels { display: flex; justify-content: space-between; font-size: 10px; color: var(--text-muted); margin-top: 4px; }
+.yn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+.yn-btn { padding: 10px; border-radius: 10px; border: 1px solid var(--input-border); background: #151c2c; color: var(--text-sub); font-weight: 800; font-size: 12px; cursor: pointer; }
+.yn-btn.selected { background: rgba(56, 189, 248, 0.18); border-color: var(--accent-cyan); color: #fff; }
 
-    .yn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
-    .yn-btn { padding: 10px; border-radius: 10px; border: 1px solid var(--input-border); background: #151c2c; color: var(--text-sub); font-weight: 800; font-size: 12px; cursor: pointer; }
-    .yn-btn.selected { background: rgba(56, 189, 248, 0.18); border-color: var(--accent-cyan); color: #fff; }
+.options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.opt-chip { display: flex; align-items: flex-start; gap: 8px; background: #151c2c; border: 1px solid var(--input-border); border-radius: 8px; padding: 8px 10px; font-size: 11px; color: var(--text-sub); cursor: pointer; }
+.opt-chip input { margin-top: 2px; accent-color: var(--accent-cyan); }
 
-    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-    .opt-chip { display: flex; align-items: flex-start; gap: 8px; background: #151c2c; border: 1px solid var(--input-border); border-radius: 8px; padding: 8px 10px; font-size: 11px; color: var(--text-sub); cursor: pointer; }
-    .opt-chip input { margin-top: 2px; accent-color: var(--accent-cyan); }
+.meter-bar { width: 100%; height: 8px; background: #1e293b; border-radius: 4px; overflow: hidden; margin-top: 12px; }
+.meter-fill { height: 100%; background: var(--accent-cyan); width: 0%; transition: width 0.2s linear; }
+.audio-vis-box { width: 100%; height: 86px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 10px; margin-bottom: 14px; display: flex; align-items: center; justify-content: center; padding: 8px; }
+canvas.audio-canvas { width: 100%; height: 100%; display: block; }
 
-    .meter-bar { width: 100%; height: 8px; background: #1e293b; border-radius: 4px; overflow: hidden; margin-top: 12px; }
-    .meter-fill { height: 100%; background: var(--accent-cyan); width: 0%; transition: width 0.2s linear; }
-    .audio-vis-box { width: 100%; height: 86px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 10px; margin-bottom: 14px; display: flex; align-items: center; justify-content: center; padding: 8px; }
-    canvas.audio-canvas { width: 100%; height: 100%; display: block; }
+.game-box { width: 100%; height: 255px; background: var(--input-bg); border: 2px dashed var(--input-border); border-radius: 14px; position: relative; overflow: hidden; margin-bottom: 14px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.target-shape { position: absolute; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; font-size: 11px; color: #ffffff; user-select: none; touch-action: none; box-shadow: 0 0 18px rgba(255, 255, 255, 0.3); }
+.shape-go { width: 68px; height: 68px; border-radius: 50%; background: var(--accent-green); border: 3px solid #a7f3d0; }
+.shape-nogo { width: 66px; height: 66px; border-radius: 12px; background: var(--accent-red); border: 3px solid #fecaca; }
 
-    .game-box { width: 100%; height: 255px; background: var(--input-bg); border: 2px dashed var(--input-border); border-radius: 14px; position: relative; overflow: hidden; margin-bottom: 14px; touch-action: none; user-select: none; -webkit-user-select: none; }
-    .target-shape { position: absolute; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; font-size: 11px; color: #ffffff; user-select: none; touch-action: none; box-shadow: 0 0 18px rgba(255, 255, 255, 0.3); }
-    .shape-go { width: 68px; height: 68px; border-radius: 50%; background: var(--accent-green); border: 3px solid #a7f3d0; }
-    .shape-nogo { width: 66px; height: 66px; border-radius: 12px; background: var(--accent-red); border: 3px solid #fecaca; }
+.sync-banner { padding: 12px; border-radius: 10px; font-size: 12px; font-weight: 700; text-align: center; margin-bottom: 14px; background: rgba(16, 185, 129, 0.15); color: var(--accent-green-bright); border: 1px solid var(--accent-green); }
+.info-card { background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 12px; padding: 14px; margin-bottom: 12px; font-size: 12px; color: var(--text-sub); line-height: 1.5; }
+.info-card h4 { color: var(--accent-cyan); font-size: 13px; margin-bottom: 6px; font-weight: 700; }
 
-    .sync-banner { padding: 12px; border-radius: 10px; font-size: 12px; font-weight: 700; text-align: center; margin-bottom: 14px; background: rgba(16, 185, 129, 0.15); color: var(--accent-green-bright); border: 1px solid var(--accent-green); }
-    .info-card { background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 12px; padding: 14px; margin-bottom: 12px; font-size: 12px; color: var(--text-sub); line-height: 1.5; }
-    .info-card h4 { color: var(--accent-cyan); font-size: 13px; margin-bottom: 6px; font-weight: 700; }
+.benefit-item { background: #151c2c; border: 1px solid var(--input-border); border-radius: 10px; padding: 10px; margin-bottom: 8px; font-size: 11px; }
+.benefit-btn { margin-top: 6px; background: rgba(56, 189, 248, 0.16); color: var(--accent-cyan); border: 1px solid rgba(56, 189, 248, 0.4); padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
 
-    .benefit-item { background: #151c2c; border: 1px solid var(--input-border); border-radius: 10px; padding: 10px; margin-bottom: 8px; font-size: 11px; }
-    .benefit-btn { margin-top: 6px; background: rgba(56, 189, 248, 0.16); color: var(--accent-cyan); border: 1px solid rgba(56, 189, 248, 0.4); padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
-
-    .modal-backdrop { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.85); z-index: 999; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
-    .modal-backdrop.active { display: flex; }
-    .modal-box { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 16px; max-width: 500px; width: 100%; padding: 20px; max-height: 90vh; overflow-y: auto; }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--panel-border); padding-bottom: 10px; margin-bottom: 14px; }
-    .modal-header h3 { font-size: 15px; color: var(--accent-cyan); }
-    .modal-close { background: none; border: none; color: var(--text-muted); font-size: 22px; cursor: pointer; }
-    .tab-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-    .tab-pill { padding: 9px; border-radius: 8px; background: var(--input-bg); border: 1px solid var(--input-border); color: var(--text-muted); font-size: 11px; font-weight: 800; cursor: pointer; text-align: center; }
-    .tab-pill.active { background: #0284c7; color: #fff; border-color: var(--accent-cyan); }
-    .footer-brand { margin-top: 16px; text-align: center; font-size: 10px; color: var(--text-muted); border-top: 1px solid var(--panel-border); padding-top: 12px; }
+.modal-backdrop { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.85); z-index: 999; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+.modal-backdrop.active { display: flex; }
+.modal-box { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 16px; max-width: 500px; width: 100%; padding: 20px; max-height: 90vh; overflow-y: auto; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--panel-border); padding-bottom: 10px; margin-bottom: 14px; }
+.modal-header h3 { font-size: 15px; color: var(--accent-cyan); }
+.modal-close { background: none; border: none; color: var(--text-muted); font-size: 22px; cursor: pointer; }
+.tab-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+.tab-pill { padding: 9px; border-radius: 8px; background: var(--input-bg); border: 1px solid var(--input-border); color: var(--text-muted); font-size: 11px; font-weight: 800; cursor: pointer; text-align: center; }
+.tab-pill.active { background: #0284c7; color: #fff; border-color: var(--accent-cyan); }
+.footer-brand { margin-top: 16px; text-align: center; font-size: 10px; color: var(--text-muted); border-top: 1px solid var(--panel-border); padding-top: 12px; }
 </style>
 </head>
 <body>
 <div class="container">
-    <div class="header-brand">
-        <h1 id="lblHeaderCompany">EXCELSILIENCE • Check-in Anônimo & Escuta NR-05</h1>
+<div class="header-brand">
+    <h1 id="lblHeaderCompany">EXCELSILIENCE • Check-in Anônimo &amp; Escuta NR-05</h1>
+</div>
+
+<div id="sandboxBanner" class="badge-sandbox">
+    🧪 <b>PASTA TESTE / HOMOLOGAÇÃO (SEM TRAVAS 24H | N ≥ 1)</b> — Ambiente exclusivo para demos (não usar em clientes)
+</div>
+<span class="badge-gov">🔒 100% ANÔNIMO • ZERO CÂMERA • QUÓRUM LGPD (N ≥ 5) • PARTICIPAÇÃO FACULTATIVA</span>
+
+<div id="windowBanner" class="window-banner">⏳ Verificando janela de horário permitida no servidor...</div>
+
+<!-- PASSO 1: INÍCIO & TERMO TRABALHISTA / LGPD -->
+<div id="stepForm" class="step active">
+    <div class="form-group">
+        <label for="txtDept">Seu Setor / Departamento (GHE):</label>
+        <select id="txtDept">
+            <option value="">-- Selecione o setor --</option>
+            <option value="TI">TI / Tecnologia &amp; Sistemas</option>
+            <option value="Comercial / Vendas">Comercial / Vendas</option>
+            <option value="Financeiro">Financeiro &amp; Contabilidade</option>
+            <option value="Operações / Logística">Operações / Logística</option>
+            <option value="Recursos Humanos">Recursos Humanos / DHO</option>
+            <option value="Atendimento">Atendimento &amp; Suporte</option>
+            <option value="Produção">Produção &amp; Fábrica</option>
+        </select>
     </div>
 
-    <div id="sandboxBanner" class="badge-sandbox">
-        🧪 <b>PASTA TESTE / HOMOLOGAÇÃO (SEM TRAVAS 24H | N ≥ 1)</b> — Ambiente exclusivo para demos (não usar em clientes)
-    </div>
-    <span class="badge-gov">🔒 100% ANÔNIMO • ZERO CÂMERA • QUÓRUM LGPD (N ≥ 5) • PARTICIPAÇÃO FACULTATIVA</span>
-
-    <div id="windowBanner" class="window-banner">⏳ Verificando janela de horário permitida no servidor...</div>
-
-    <!-- PASSO 1: INÍCIO & TERMO TRABALHISTA / LGPD -->
-    <div id="stepForm" class="step active">
-        <div class="form-group">
-            <label for="txtDept">Seu Setor / Departamento (GHE):</label>
-            <select id="txtDept">
-                <option value="">-- Selecione o setor --</option>
-                <option value="TI">TI / Tecnologia & Sistemas</option>
-                <option value="Comercial / Vendas">Comercial / Vendas</option>
-                <option value="Financeiro">Financeiro & Contabilidade</option>
-                <option value="Operações / Logística">Operações / Logística</option>
-                <option value="Recursos Humanos">Recursos Humanos / DHO</option>
-                <option value="Atendimento">Atendimento & Suporte</option>
-                <option value="Produção">Produção & Fábrica</option>
-            </select>
-        </div>
-
-        <div class="form-group">
-            <label for="txtShiftName">Turno:</label>
-            <select id="txtShiftName">
-                <option value="Comercial">Comercial (8h / 17h)</option>
-                <option value="Manhã">Turno 1 — Manhã</option>
-                <option value="Tarde">Turno 2 — Tarde</option>
-                <option value="Noite">Turno 3 — Noite</option>
-            </select>
-        </div>
-
-        <div class="form-group" id="sandboxWindowGroup" style="display:none;">
-            <label for="selSandboxWindow">🧪 Janela Simulada (exclusivo Sandbox para testar Delta 8h→17h):</label>
-            <select id="selSandboxWindow">
-                <option value="ENTRADA_8H">☀️ Simular Entrada (8h)</option>
-                <option value="SAIDA_17H">🌇 Simular Saída (17h)</option>
-                <option value="AVULSO">⏱️ Avulso</option>
-            </select>
-        </div>
-
-        <div class="chk-box">
-            <input type="checkbox" id="chkAuth" checked>
-            <label for="chkAuth">
-                <b>Termo Trabalhista & LGPD:</b> Participação <b>100% facultativa</b>, sem registro de recusa e sem qualquer reflexo disciplinar, salarial ou de ponto. Realizada dentro do expediente normal. Não há captura de foto, nome ou CPF; os indicadores agregados (N ≥ 5) apoiam ações preventivas da NR-01 e NR-17, sem finalidade clínica ou diagnóstica.
-            </label>
-        </div>
-
-        <div class="chk-box">
-            <input type="checkbox" id="chkAccessExempt">
-            <label for="chkAccessExempt">
-                <b>Acessibilidade / Isenção Motora ou Vocal:</b> Caso tenha limitação de fala, visão ou mobilidade, marque aqui para pular testes físicos com isenção total (ou optar por não participar sem qualquer registro).
-            </label>
-        </div>
-
-        <button id="btnStartCheckin" class="btn" onclick="startCheckinFlow()">Iniciar Checagem Anônima (30s) 🚀</button>
-        <button type="button" class="btn btn-ethics" style="background: #7e22ce !important; color: #ffffff !important; border: 2px solid #a855f7 !important; margin-top: 10px !important; font-weight: 800 !important; padding: 14px !important; box-shadow: 0 0 18px rgba(168, 85, 247, 0.45) !important; text-transform: uppercase !important;" onclick="openWhistleModal()">
-            🛡️ Canal de Denúncias &amp; Escuta Segura (NR-05) — 24h
-        </button>
-        <button class="btn btn-secondary" onclick="openModal('helpModal')">❓ Como funciona o anonimato e seus direitos?</button>
+    <div class="form-group">
+        <label for="txtShiftName">Turno:</label>
+        <select id="txtShiftName">
+            <option value="Comercial">Comercial (8h / 17h)</option>
+            <option value="Manhã">Turno 1 — Manhã</option>
+            <option value="Tarde">Turno 2 — Tarde</option>
+            <option value="Noite">Turno 3 — Noite</option>
+        </select>
     </div>
 
-    <!-- PASSO 2: VOZ BRUTA (6 SEGUNDOS SEM AGC/SUPRESSÃO) -->
-    <div id="stepVoz" class="step">
-        <h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:8px; font-size:15px;">🎙️ Captação Vocal (6 segundos)</h3>
-        <p style="font-size:12px; text-align:center; color:var(--text-muted); margin-bottom:10px;">
-            Leia em voz natural no microfone (sem filtros automáticos de ganho):
+    <div class="form-group" id="sandboxWindowGroup" style="display:none;">
+        <label for="selSandboxWindow">🧪 Janela Simulada (exclusivo Sandbox para testar Delta 8h→17h):</label>
+        <select id="selSandboxWindow">
+            <option value="ENTRADA_8H">☀️ Simular Entrada (8h)</option>
+            <option value="SAIDA_17H">🌇 Simular Saída (17h)</option>
+            <option value="AVULSO">⏱️ Avulso</option>
+        </select>
+    </div>
+
+    <div class="chk-box">
+        <input type="checkbox" id="chkAuth" checked>
+        <label for="chkAuth">
+            <b>Termo Trabalhista &amp; LGPD:</b> Participação <b>100% facultativa</b>, sem registro de recusa e sem qualquer reflexo disciplinar, salarial ou de ponto. Realizada dentro do expediente normal. Não há captura de foto, nome ou CPF; os indicadores agregados (N ≥ 5) apoiam ações preventivas da NR-01 e NR-17, sem finalidade clínica ou diagnóstica.
+        </label>
+    </div>
+
+    <div class="chk-box">
+        <input type="checkbox" id="chkAccessExempt">
+        <label for="chkAccessExempt">
+            <b>Acessibilidade / Isenção Motora ou Vocal:</b> Caso tenha limitação de fala, visão ou mobilidade, marque aqui para pular testes físicos com isenção total (ou optar por não participar sem qualquer registro).
+        </label>
+    </div>
+
+    <button id="btnStartCheckin" class="btn" onclick="startCheckinFlow()">Iniciar Checagem Anônima (30s) 🚀</button>
+    <button type="button" class="btn btn-ethics" style="background: #7e22ce !important; color: #ffffff !important; border: 2px solid #a855f7 !important; margin-top: 10px !important; font-weight: 800 !important; padding: 14px !important; box-shadow: 0 0 18px rgba(168, 85, 247, 0.45) !important; text-transform: uppercase !important;" onclick="openWhistleModal()">
+        🛡️ Canal de Denúncias &amp; Escuta Segura (NR-05) — 24h
+    </button>
+    <button class="btn btn-secondary" onclick="openModal('helpModal')">❓ Como funciona o anonimato e seus direitos?</button>
+</div>
+
+<!-- PASSO 2: VOZ BRUTA (6 SEGUNDOS SEM AGC/SUPRESSÃO) -->
+<div id="stepVoz" class="step">
+    <h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:8px; font-size:15px;">🎙️ Captação Vocal (6 segundos)</h3>
+    <p style="font-size:12px; text-align:center; color:var(--text-muted); margin-bottom:10px;">
+        Leia em voz natural no microfone (sem filtros automáticos de ganho):
+    </p>
+    <div id="lblVoicePhrase" style="background:var(--input-bg); padding:14px; border-radius:12px; text-align:center; font-weight:700; color:var(--accent-yellow-bright); margin-bottom:14px; border:1px solid var(--input-border); font-size:13px;">
+        "Hoje começo o expediente com foco, calma e atenção no que importa."
+    </div>
+    <div class="audio-vis-box"><canvas id="audioCanvas" class="audio-canvas"></canvas></div>
+    <p id="audioHint" style="font-size:11px; text-align:center; color:var(--text-muted); margin-bottom:10px;"></p>
+    <button id="btnRec" class="btn" onclick="runAudioTest()">🔴 Gravar Voz (6s)</button>
+    <button id="btnSkipAudio" class="btn btn-secondary" style="display:none;" onclick="skipAudioAndContinue()">⏭️ Pular Áudio / Seguir com teste visuomotor →</button>
+    <div class="meter-bar"><div class="meter-fill" id="progressAudio"></div></div>
+</div>
+
+<!-- PASSO 3: GO/NO-GO ACESSÍVEL (16 RODADAS BALANCEADAS) -->
+<div id="stepInstruction" class="step">
+    <h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:12px; font-size:15px;">🎯 Teste de Atenção e Controle de Impulso</h3>
+    <div class="info-card">
+        <p style="color:var(--accent-green-bright); margin-bottom:8px;">● <b>CÍRCULO VERDE (✓ GO!):</b> Toque o mais rápido possível.</p>
+        <p style="color:var(--accent-red-bright);">■ <b>QUADRADO VERMELHO (✕ NO-GO!):</b> NÃO toque! Aguarde desaparecer.</p>
+    </div>
+    <button class="btn" onclick="startGame()">Iniciar 16 Rodadas 🎯</button>
+</div>
+
+<div id="stepBolinhas" class="step">
+    <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-bottom:8px; font-weight:700;">
+        <span>Rodada: <b id="lblRound" style="color:var(--accent-cyan);">1 / 16</b></span>
+        <span>Erros / Omissões: <b id="lblErrors" style="color:var(--accent-red-bright);">0</b></span>
+    </div>
+    <div class="game-box" id="gameArea"></div>
+</div>
+
+<!-- PASSO 4 (SEXTA-FEIRA SEMANAL OU SANDBOX): RÉGUAS 1 A 5 + 12 OPÇÕES -->
+<div id="stepWeeklyQuestions" class="step">
+    <h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:6px; font-size:15px;">📏 Pulso Semanal de Condições de Trabalho</h3>
+    <p style="font-size:11px; text-align:center; color:var(--text-muted); margin-bottom:14px;">
+        Aparece apenas 1x por semana (Sexta-feira). Responda usando as réguas de 1 a 5 — sem digitação aberta para proteger seu anonimato.
+    </p>
+
+    <div class="ruler-card">
+        <div class="ruler-title">1. Você sentiu que conseguiu descansar o suficiente antes de iniciar esta semana de trabalho?</div>
+        <div class="ruler-wrap">
+            <input type="range" id="rngPreWeekRest" min="1" max="5" step="1" value="3" oninput="document.getElementById('valPreWeekRest').innerText=this.value">
+            <span class="ruler-val" id="valPreWeekRest">3</span>
+        </div>
+        <div class="ruler-scale-labels"><span>1 • Quase nada</span><span>3 • Razoável</span><span>5 • Totalmente</span></div>
+    </div>
+
+    <div class="ruler-card">
+        <div class="ruler-title">2. Esse local de trabalho pode ser melhor?</div>
+        <div class="yn-row">
+            <button type="button" class="yn-btn" id="btnImproveYes" onclick="setImproveChoice(true)">Sim, pode melhorar</button>
+            <button type="button" class="yn-btn" id="btnImproveNo" onclick="setImproveChoice(false)">Não, está adequado</button>
+        </div>
+        <div id="improveOptionsBox" style="display:none; margin-top:10px;">
+            <div style="font-size:11px; color:var(--accent-cyan); font-weight:700;">Marque uma ou mais opções que precisam de melhoria:</div>
+            <div class="options-grid" id="improvementGrid">
+                <label class="opt-chip"><input type="checkbox" value="CHEFIA"> Chefia / Liderança</label>
+                <label class="opt-chip"><input type="checkbox" value="SALARIO"> Salário / Remuneração</label>
+                <label class="opt-chip"><input type="checkbox" value="BENEFICIOS"> Benefícios</label>
+                <label class="opt-chip"><input type="checkbox" value="CONFORTO"> Conforto / Mobiliário</label>
+                <label class="opt-chip"><input type="checkbox" value="TEMPERATURA"> Temperatura / Ventilação</label>
+                <label class="opt-chip"><input type="checkbox" value="COLEGAS"> Relacionamento com colegas</label>
+                <label class="opt-chip"><input type="checkbox" value="VOLUME_METAS"> Volume de trabalho / Metas</label>
+                <label class="opt-chip"><input type="checkbox" value="AUTONOMIA_PAUSAS"> Autonomia ou pausas</label>
+                <label class="opt-chip"><input type="checkbox" value="CLAREZA_TAREFAS"> Clareza nas tarefas</label>
+                <label class="opt-chip"><input type="checkbox" value="RUIDO_ILUMINACAO_EQUIP"> Ruído / Iluminação / Equip.</label>
+                <label class="opt-chip"><input type="checkbox" value="COMUNICACAO_APOIO"> Comunicação / Treinamento</label>
+                <label class="opt-chip"><input type="checkbox" value="OUTRO_OUVIDORIA" onchange="if(this.checked) document.getElementById('btnOutroOuvidoria').style.display='flex';"> Outro (Canal NR-05)</label>
+            </div>
+            <button type="button" id="btnOutroOuvidoria" class="btn btn-ethics" style="display:none; margin-top:10px; font-size:11px; padding:10px;" onclick="openWhistleModal()">
+                🛡️ Abrir Canal de Escuta Segura (NR-05) para relatar em sigilo
+            </button>
+        </div>
+    </div>
+
+    <div class="ruler-card">
+        <div class="ruler-title">3. Ritmo e volume de demandas desta semana (1 = Excessivo / 5 = Equilibrado):</div>
+        <div class="ruler-wrap">
+            <input type="range" id="rngDemands" min="1" max="5" step="1" value="3" oninput="document.getElementById('valDemands').innerText=this.value">
+            <span class="ruler-val" id="valDemands">3</span>
+        </div>
+        <div class="ruler-scale-labels"><span>1 • Sobrecarregado</span><span>5 • Equilibrado</span></div>
+    </div>
+
+    <div class="ruler-card">
+        <div class="ruler-title">4. Autonomia para organizar tarefas e fazer pausas (1 = Nenhuma / 5 = Plena):</div>
+        <div class="ruler-wrap">
+            <input type="range" id="rngAutonomy" min="1" max="5" step="1" value="3" oninput="document.getElementById('valAutonomy').innerText=this.value">
+            <span class="ruler-val" id="valAutonomy">3</span>
+        </div>
+        <div class="ruler-scale-labels"><span>1 • Sem autonomia</span><span>5 • Plena</span></div>
+    </div>
+
+    <div class="ruler-card">
+        <div class="ruler-title">5. Clareza sobre prioridades e o que se espera do seu trabalho (1 a 5):</div>
+        <div class="ruler-wrap">
+            <input type="range" id="rngClarity" min="1" max="5" step="1" value="3" oninput="document.getElementById('valClarity').innerText=this.value">
+            <span class="ruler-val" id="valClarity">3</span>
+        </div>
+        <div class="ruler-scale-labels"><span>1 • Confuso</span><span>5 • Total clareza</span></div>
+    </div>
+
+    <div class="ruler-card">
+        <div class="ruler-title">6. Apoio prático da liderança e equipe quando há gargalos (1 a 5):</div>
+        <div class="ruler-wrap">
+            <input type="range" id="rngSupport" min="1" max="5" step="1" value="3" oninput="document.getElementById('valSupport').innerText=this.value">
+            <span class="ruler-val" id="valSupport">3</span>
+        </div>
+        <div class="ruler-scale-labels"><span>1 • Sem apoio</span><span>5 • Forte apoio</span></div>
+    </div>
+
+    <button class="btn btn-green" onclick="submitWeeklyAndFinish()">Concluir e Enviar Anonimamente ✅</button>
+</div>
+
+<!-- PASSO 5: CONFIRMAÇÃO NEUTRA -->
+<div id="stepResult" class="step">
+    <div id="syncStatus" class="sync-banner">⏳ Enviando participação anônima...</div>
+
+    <div class="info-card" style="border-color: var(--accent-green);">
+        <h4>✅ Participação Anônima Registrada</h4>
+        <p id="resNeutralMsg">
+            Obrigado por participar. Seus indicadores não identificam você e serão exibidos ao RH apenas de forma agregada por setor quando houver quórum mínimo (N ≥ 5), para apoiar melhorias na organização do trabalho.
         </p>
-        <div id="lblVoicePhrase" style="background:var(--input-bg); padding:14px; border-radius:12px; text-align:center; font-weight:700; color:var(--accent-yellow-bright); margin-bottom:14px; border:1px solid var(--input-border); font-size:13px;">
-            "Hoje começo o expediente com foco, calma e atenção no que importa."
-        </div>
-        <div class="audio-vis-box"><canvas id="audioCanvas" class="audio-canvas"></canvas></div>
-        <p id="audioHint" style="font-size:11px; text-align:center; color:var(--text-muted); margin-bottom:10px;"></p>
-        <button id="btnRec" class="btn" onclick="runAudioTest()">🔴 Gravar Voz (6s)</button>
-        <button id="btnSkipAudio" class="btn btn-secondary" style="display:none;" onclick="skipAudioAndContinue()">⏭️ Pular Áudio / Seguir com teste visuomotor →</button>
-        <div class="meter-bar"><div class="meter-fill" id="progressAudio"></div></div>
+        <p style="margin-top:8px; font-size:11px; color:var(--text-muted);" id="resDept">Setor: --</p>
+    </div>
+    <div class="info-card" style="border-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.05); margin-top: 12px;">
+        <h4>📏 Avaliação Semanal do Trabalho (Opcional — 1 minuto)</h4>
+        <p style="margin-bottom:8px; font-size:11px;">Deseja avaliar o descanso antes desta semana e sugerir melhorias no ambiente?</p>
+        <button type="button" class="btn btn-secondary" onclick="showStep('stepWeeklyQuestions')">Responder Avaliação Semanal (1 min) →</button>
     </div>
 
-    <!-- PASSO 3: GO/NO-GO ACESSÍVEL (16 RODADAS BALANCEADAS) -->
-    <div id="stepInstruction" class="step">
-        <h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:12px; font-size:15px;">🎯 Teste de Atenção e Controle de Impulso</h3>
-        <div class="info-card">
-            <p style="color:var(--accent-green-bright); margin-bottom:8px;">● <b>CÍRCULO VERDE (✓ GO!):</b> Toque o mais rápido possível.</p>
-            <p style="color:var(--accent-red-bright);">■ <b>QUADRADO VERMELHO (✕ NO-GO!):</b> NÃO toque! Aguarde desaparecer.</p>
-        </div>
-        <button class="btn" onclick="startGame()">Iniciar 16 Rodadas 🎯</button>
+    <div class="info-card">
+        <h4>🛡️ Canais Confidenciais &amp; Programas de Apoio</h4>
+        <p style="margin-bottom:8px;">Caso queira registrar uma situação específica em sigilo ou acessar os benefícios corporativos:</p>
+        <button class="btn btn-ethics" onclick="openWhistleModal()">🛡️ Abrir Canal de Denúncias / Escuta NR-05</button>
+        <button class="btn btn-secondary" onclick="loadCompanyBenefits()">🎁 Ver Programas &amp; Benefícios de Apoio</button>
+        <div id="benefitsListBox" style="margin-top:10px; display:none;"></div>
     </div>
 
-    <div id="stepBolinhas" class="step">
-        <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-bottom:8px; font-weight:700;">
-            <span>Rodada: <b id="lblRound" style="color:var(--accent-cyan);">1 / 16</b></span>
-            <span>Erros / Omissões: <b id="lblErrors" style="color:var(--accent-red-bright);">0</b></span>
+    <div class="info-card">
+        <h4>📏 Avaliação Rápida de Experiência (Opcional — Melhora do App)</h4>
+        <div class="ruler-title" style="font-size:11px;">Clareza e facilidade de uso (1 a 5):</div>
+        <div class="ruler-wrap" style="margin-bottom:8px;">
+            <input type="range" id="rngUxClarity" min="1" max="5" value="5" oninput="this.nextElementSibling.innerText=this.value">
+            <span class="ruler-val">5</span>
         </div>
-        <div class="game-box" id="gameArea"></div>
+        <div class="ruler-title" style="font-size:11px;">Confiança no anonimato da ferramenta (1 a 5):</div>
+        <div class="ruler-wrap" style="margin-bottom:10px;">
+            <input type="range" id="rngUxTrust" min="1" max="5" value="5" oninput="this.nextElementSibling.innerText=this.value">
+            <span class="ruler-val">5</span>
+        </div>
+        <button id="btnSendUx" class="btn btn-secondary" onclick="submitPilotFeedback()">Enviar Avaliação Opcional</button>
     </div>
 
-    <!-- PASSO 4 (SEXTA-FEIRA SEMANAL OU SANDBOX): RÉGUAS 1 A 5 + 12 OPÇÕES -->
-    <div id="stepWeeklyQuestions" class="step">
-        <h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:6px; font-size:15px;">📏 Pulso Semanal de Condições de Trabalho</h3>
-        <p style="font-size:11px; text-align:center; color:var(--text-muted); margin-bottom:14px;">
-            Aparece apenas 1x por semana (Sexta-feira). Responda usando as réguas de 1 a 5 — sem digitação aberta para proteger seu anonimato.
-        </p>
+    <button class="btn" onclick="location.reload()">Concluir</button>
+</div>
 
-        <div class="ruler-card">
-            <div class="ruler-title">1. Você sentiu que conseguiu descansar o suficiente antes de iniciar esta semana de trabalho?</div>
-            <div class="ruler-wrap">
-                <input type="range" id="rngPreWeekRest" min="1" max="5" step="1" value="3" oninput="document.getElementById('valPreWeekRest').innerText=this.value">
-                <span class="ruler-val" id="valPreWeekRest">3</span>
-            </div>
-            <div class="ruler-scale-labels"><span>1 • Quase nada</span><span>3 • Razoável</span><span>5 • Totalmente</span></div>
+<!-- MODAL CANAL DE DENÚNCIAS & ESCUTA NR-05 -->
+<div id="whistleModal" class="modal-backdrop">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>🛡️ Canal de Escuta Segura &amp; Denúncias (NR-05 / Lei 14.457)</h3>
+            <button class="modal-close" onclick="closeModal('whistleModal')">&times;</button>
+        </div>
+        <div class="tab-pills">
+            <button class="tab-pill active" id="tabBtnReport" onclick="switchWhistleTab('report')">📝 Novo Relato</button>
+            <button class="tab-pill" id="tabBtnCheck" onclick="switchWhistleTab('check')">🔍 Consultar Protocolo</button>
         </div>
 
-        <div class="ruler-card">
-            <div class="ruler-title">2. Esse local de trabalho pode ser melhor?</div>
-            <div class="yn-row">
-                <button type="button" class="yn-btn" id="btnImproveYes" onclick="setImproveChoice(true)">Sim, pode melhorar</button>
-                <button type="button" class="yn-btn" id="btnImproveNo" onclick="setImproveChoice(false)">Não, está adequado</button>
-            </div>
-            <div id="improveOptionsBox" style="display:none; margin-top:10px;">
-                <div style="font-size:11px; color:var(--accent-cyan); font-weight:700;">Marque uma ou mais opções que precisam de melhoria:</div>
-                <div class="options-grid" id="improvementGrid">
-                    <label class="opt-chip"><input type="checkbox" value="CHEFIA"> Chefia / Liderança</label>
-                    <label class="opt-chip"><input type="checkbox" value="SALARIO"> Salário / Remuneração</label>
-                    <label class="opt-chip"><input type="checkbox" value="BENEFICIOS"> Benefícios</label>
-                    <label class="opt-chip"><input type="checkbox" value="CONFORTO"> Conforto / Mobiliário</label>
-                    <label class="opt-chip"><input type="checkbox" value="TEMPERATURA"> Temperatura / Ventilação</label>
-                    <label class="opt-chip"><input type="checkbox" value="COLEGAS"> Relacionamento com colegas</label>
-                    <label class="opt-chip"><input type="checkbox" value="VOLUME_METAS"> Volume de trabalho / Metas</label>
-                    <label class="opt-chip"><input type="checkbox" value="AUTONOMIA_PAUSAS"> Autonomia ou pausas</label>
-                    <label class="opt-chip"><input type="checkbox" value="CLAREZA_TAREFAS"> Clareza nas tarefas</label>
-                    <label class="opt-chip"><input type="checkbox" value="RUIDO_ILUMINACAO_EQUIP"> Ruído / Iluminação / Equip.</label>
-                    <label class="opt-chip"><input type="checkbox" value="COMUNICACAO_APOIO"> Comunicação / Treinamento</label>
-                    <label class="opt-chip"><input type="checkbox" value="OUTRO_OUVIDORIA" onchange="if(this.checked) document.getElementById('btnOutroOuvidoria').style.display='flex';"> Outro (Canal NR-05)</label>
-                </div>
-                <button type="button" id="btnOutroOuvidoria" class="btn btn-ethics" style="display:none; margin-top:10px; font-size:11px; padding:10px;" onclick="openWhistleModal()">
-                    🛡️ Abrir Canal de Escuta Segura (NR-05) para relatar em sigilo
-                </button>
-            </div>
-        </div>
-
-        <div class="ruler-card">
-            <div class="ruler-title">3. Ritmo e volume de demandas desta semana (1 = Excessivo / 5 = Equilibrado):</div>
-            <div class="ruler-wrap">
-                <input type="range" id="rngDemands" min="1" max="5" step="1" value="3" oninput="document.getElementById('valDemands').innerText=this.value">
-                <span class="ruler-val" id="valDemands">3</span>
-            </div>
-            <div class="ruler-scale-labels"><span>1 • Sobrecarregado</span><span>5 • Equilibrado</span></div>
-        </div>
-
-        <div class="ruler-card">
-            <div class="ruler-title">4. Autonomia para organizar tarefas e fazer pausas (1 = Nenhuma / 5 = Plena):</div>
-            <div class="ruler-wrap">
-                <input type="range" id="rngAutonomy" min="1" max="5" step="1" value="3" oninput="document.getElementById('valAutonomy').innerText=this.value">
-                <span class="ruler-val" id="valAutonomy">3</span>
-            </div>
-            <div class="ruler-scale-labels"><span>1 • Sem autonomia</span><span>5 • Plena</span></div>
-        </div>
-
-        <div class="ruler-card">
-            <div class="ruler-title">5. Clareza sobre prioridades e o que se espera do seu trabalho (1 a 5):</div>
-            <div class="ruler-wrap">
-                <input type="range" id="rngClarity" min="1" max="5" step="1" value="3" oninput="document.getElementById('valClarity').innerText=this.value">
-                <span class="ruler-val" id="valClarity">3</span>
-            </div>
-            <div class="ruler-scale-labels"><span>1 • Confuso</span><span>5 • Total clareza</span></div>
-        </div>
-
-        <div class="ruler-card">
-            <div class="ruler-title">6. Apoio prático da liderança e equipe quando há gargalos (1 a 5):</div>
-            <div class="ruler-wrap">
-                <input type="range" id="rngSupport" min="1" max="5" step="1" value="3" oninput="document.getElementById('valSupport').innerText=this.value">
-                <span class="ruler-val" id="valSupport">3</span>
-            </div>
-            <div class="ruler-scale-labels"><span>1 • Sem apoio</span><span>5 • Forte apoio</span></div>
-        </div>
-
-        <button class="btn btn-green" onclick="submitWeeklyAndFinish()">Concluir e Enviar Anonimamente ✅</button>
-    </div>
-
-    <!-- PASSO 5: CONFIRMAÇÃO NEUTRA -->
-    <div id="stepResult" class="step">
-        <div id="syncStatus" class="sync-banner">⏳ Enviando participação anônima...</div>
-
-        <div class="info-card" style="border-color: var(--accent-green);">
-            <h4>✅ Participação Anônima Registrada</h4>
-            <p id="resNeutralMsg">
-                Obrigado por participar. Seus indicadores não identificam você e serão exibidos ao RH apenas de forma agregada por setor quando houver quórum mínimo (N ≥ 5), para apoiar melhorias na organização do trabalho.
+        <div id="whistleTabReport">
+            <p style="font-size:11px; color:var(--text-sub); margin-bottom:12px; line-height:1.45;">
+                Base isolada da telemetria, sem captura de IP ou identificação. Relatos envolvendo chefia são direcionados exclusivamente ao Comitê de Ética.
             </p>
-            <p style="margin-top:8px; font-size:11px; color:var(--text-muted);" id="resDept">Setor: --</p>
-        </div>
-        <div class="info-card" style="border-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.05); margin-top: 12px;">
-            <h4>📏 Avaliação Semanal do Trabalho (Opcional — 1 minuto)</h4>
-            <p style="margin-bottom:8px; font-size:11px;">Deseja avaliar o descanso antes desta semana e sugerir melhorias no ambiente?</p>
-            <button type="button" class="btn btn-secondary" onclick="showStep('stepWeeklyQuestions')">Responder Avaliação Semanal (1 min) →</button>
-        </div>
-
-        <div class="info-card">
-            <h4>🛡️ Canais Confidenciais & Programas de Apoio</h4>
-            <p style="margin-bottom:8px;">Caso queira registrar uma situação específica em sigilo ou acessar os benefícios corporativos:</p>
-            <button class="btn btn-ethics" onclick="openWhistleModal()">🛡️ Abrir Canal de Denúncias / Escuta NR-05</button>
-            <button class="btn btn-secondary" onclick="loadCompanyBenefits()">🎁 Ver Programas & Benefícios de Apoio</button>
-            <div id="benefitsListBox" style="margin-top:10px; display:none;"></div>
-        </div>
-
-        <div class="info-card">
-            <h4>📏 Avaliação Rápida de Experiência (Opcional — Melhora do App)</h4>
-            <div class="ruler-title" style="font-size:11px;">Clareza e facilidade de uso (1 a 5):</div>
-            <div class="ruler-wrap" style="margin-bottom:8px;">
-                <input type="range" id="rngUxClarity" min="1" max="5" value="5" oninput="this.nextElementSibling.innerText=this.value">
-                <span class="ruler-val">5</span>
+            <div class="form-group">
+                <label>Setor relacionado:</label>
+                <input type="text" id="denSector" placeholder="Ex.: Operações, Comercial, TI">
             </div>
-            <div class="ruler-title" style="font-size:11px;">Confiança no anonimato da ferramenta (1 a 5):</div>
-            <div class="ruler-wrap" style="margin-bottom:10px;">
-                <input type="range" id="rngUxTrust" min="1" max="5" value="5" oninput="this.nextElementSibling.innerText=this.value">
-                <span class="ruler-val">5</span>
+            <div class="form-group">
+                <label>Categoria:</label>
+                <select id="denCategory">
+                    <option value="PRESSAO_ABUSIVA_METAS">Pressão Abusiva / Metas Inexequíveis</option>
+                    <option value="ASSEDIO_MORAL">Assédio Moral</option>
+                    <option value="ASSEDIO_SEXUAL">Assédio Sexual</option>
+                    <option value="DISCRIMINACAO">Discriminação</option>
+                    <option value="CONFLITO_LIDERANCA">Conflito com Liderança</option>
+                    <option value="ERGONOMIA_CONDICAO_INSEGURA">Ergonomia / Condição Insegura</option>
+                    <option value="DESCONFORTO_FERRAMENTA_APP">Desconforto / Pressão de Uso da Ferramenta</option>
+                    <option value="OUTRO">Outro motivo</option>
+                </select>
             </div>
-            <button id="btnSendUx" class="btn btn-secondary" onclick="submitPilotFeedback()">Enviar Avaliação Opcional</button>
+            <div class="form-group">
+                <label>Envolve liderança? (Opcional — bloqueia chefia local)</label>
+                <input type="text" id="denLeaderRole" placeholder="Ex.: Coordenação / Gerência (deixe em branco se não houver)">
+            </div>
+            <div class="form-group">
+                <label>Relato confidencial:</label>
+                <textarea id="denDesc" rows="3" placeholder="Descreva os fatos sem precisar se identificar..."></textarea>
+            </div>
+            <button class="btn btn-ethics" id="btnSubmitWhistle" onclick="sendWhistleblowerReport()">Enviar Relato Sigiloso &amp; Gerar Protocolo 🔒</button>
+            <div id="denResultBox" style="margin-top:10px; font-size:12px; display:none;"></div>
         </div>
 
-        <button class="btn" onclick="location.reload()">Concluir</button>
-    </div>
-
-    <!-- MODAL CANAL DE DENÚNCIAS & ESCUTA NR-05 -->
-    <div id="whistleModal" class="modal-backdrop">
-        <div class="modal-box">
-            <div class="modal-header">
-                <h3>🛡️ Canal de Escuta Segura & Denúncias (NR-05 / Lei 14.457)</h3>
-                <button class="modal-close" onclick="closeModal('whistleModal')">&times;</button>
+        <div id="whistleTabCheck" style="display:none;">
+            <div class="form-group">
+                <label>Consultar Andamento pelo Protocolo (sem login):</label>
+                <div style="display:flex; gap:8px;">
+                    <input type="text" id="denLookupCode" placeholder="Ex.: DEN-4821-A">
+                    <button class="btn" style="width:auto; padding:0 16px;" onclick="lookupProtocol()">Consultar</button>
+                </div>
             </div>
-            <div class="tab-pills">
-                <button class="tab-pill active" id="tabBtnReport" onclick="switchWhistleTab('report')">📝 Novo Relato</button>
-                <button class="tab-pill" id="tabBtnCheck" onclick="switchWhistleTab('check')">🔍 Consultar Protocolo</button>
-            </div>
-
-            <div id="whistleTabReport">
-                <p style="font-size:11px; color:var(--text-sub); margin-bottom:12px; line-height:1.45;">
-                    Base isolada da telemetria, sem captura de IP ou identificação. Relatos envolvendo chefia são direcionados exclusivamente ao Comitê de Ética.
-                </p>
-                <div class="form-group">
-                    <label>Setor relacionado:</label>
-                    <input type="text" id="denSector" placeholder="Ex.: Operações, Comercial, TI">
-                </div>
-                <div class="form-group">
-                    <label>Categoria:</label>
-                    <select id="denCategory">
-                        <option value="PRESSAO_ABUSIVA_METAS">Pressão Abusiva / Metas Inexequíveis</option>
-                        <option value="ASSEDIO_MORAL">Assédio Moral</option>
-                        <option value="ASSEDIO_SEXUAL">Assédio Sexual</option>
-                        <option value="DISCRIMINACAO">Discriminação</option>
-                        <option value="CONFLITO_LIDERANCA">Conflito com Liderança</option>
-                        <option value="ERGONOMIA_CONDICAO_INSEGURA">Ergonomia / Condição Insegura</option>
-                        <option value="DESCONFORTO_FERRAMENTA_APP">Desconforto / Pressão de Uso da Ferramenta</option>
-                        <option value="OUTRO">Outro motivo</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Envolve liderança? (Opcional — bloqueia chefia local)</label>
-                    <input type="text" id="denLeaderRole" placeholder="Ex.: Coordenação / Gerência (deixe em branco se não houver)">
-                </div>
-                <div class="form-group">
-                    <label>Relato confidencial:</label>
-                    <textarea id="denDesc" rows="3" placeholder="Descreva os fatos sem precisar se identificar..."></textarea>
-                </div>
-                <button class="btn btn-ethics" id="btnSubmitWhistle" onclick="sendWhistleblowerReport()">Enviar Relato Sigiloso & Gerar Protocolo 🔒</button>
-                <div id="denResultBox" style="margin-top:10px; font-size:12px; display:none;"></div>
-            </div>
-
-            <div id="whistleTabCheck" style="display:none;">
-                <div class="form-group">
-                    <label>Consultar Andamento pelo Protocolo (sem login):</label>
-                    <div style="display:flex; gap:8px;">
-                        <input type="text" id="denLookupCode" placeholder="Ex.: DEN-4821-A">
-                        <button class="btn" style="width:auto; padding:0 16px;" onclick="lookupProtocol()">Consultar</button>
-                    </div>
-                </div>
-                <div id="denLookupResult" style="font-size:12px; color:var(--text-sub); line-height:1.5;"></div>
-            </div>
+            <div id="denLookupResult" style="font-size:12px; color:var(--text-sub); line-height:1.5;"></div>
         </div>
     </div>
+</div>
 
-    <!-- MODAL DE AJUDA LGPD & DIREITOS -->
-    <div id="helpModal" class="modal-backdrop">
-        <div class="modal-box">
-            <div class="modal-header">
-                <h3>❓ Privacidade, Direitos Trabalhistas & LGPD</h3>
-                <button class="modal-close" onclick="closeModal('helpModal')">&times;</button>
-            </div>
-            <div style="font-size:12px; color:var(--text-sub); line-height:1.55;">
-                <ul style="padding-left:18px;">
-                    <li><b>Zero Câmera e Zero Identificação:</b> Não há foto, nome, CPF ou gravação persistente de áudio.</li>
-                    <li><b>Quórum Mínimo N ≥ 5:</b> O RH só vê médias do setor quando houver pelo menos 5 participações.</li>
-                    <li><b>Participação Facultativa:</b> Não há registro de recusa nem uso para controle de ponto, metas ou punições.</li>
-                    <li><b>Sem Diagnóstico Médico:</b> A ferramenta mede apenas atenção/voz agregada para prevenção e melhoria de ambiente.</li>
-                </ul>
-            </div>
+<!-- MODAL DE AJUDA LGPD & DIREITOS -->
+<div id="helpModal" class="modal-backdrop">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>❓ Privacidade, Direitos Trabalhistas &amp; LGPD</h3>
+            <button class="modal-close" onclick="closeModal('helpModal')">&times;</button>
+        </div>
+        <div style="font-size:12px; color:var(--text-sub); line-height:1.55;">
+            <ul style="padding-left:18px;">
+                <li><b>Zero Câmera e Zero Identificação:</b> Não há foto, nome, CPF ou gravação persistente de áudio.</li>
+                <li><b>Quórum Mínimo N ≥ 5:</b> O RH só vê médias do setor quando houver pelo menos 5 participações.</li>
+                <li><b>Participação Facultativa:</b> Não há registro de recusa nem uso para controle de ponto, metas ou punições.</li>
+                <li><b>Sem Diagnóstico Médico:</b> A ferramenta mede apenas atenção/voz agregada para prevenção e melhoria de ambiente.</li>
+            </ul>
         </div>
     </div>
+</div>
 
-    <div class="footer-brand">
-        <b>ExcelSilience SRT-RH</b> • Ferramenta Complementar de Prevenção e Escuta (NR-01 / NR-17 / NR-05)
-    </div>
+<div class="footer-brand">
+    <b>ExcelSilience SRT-RH</b> • Ferramenta Complementar de Prevenção e Escuta (NR-01 / NR-17 / NR-05)
+</div>
 </div>
 
 <script>
@@ -421,8 +420,8 @@ const urlParams = new URLSearchParams(window.location.search);
 const companyParam = (urlParams.get('company') || 'EXCELSILIENCE').toUpperCase();
 const sectorParam = urlParams.get('sector') || '';
 const forceWeekly = urlParams.get('weekly') === '1';
-const envMode = 'SANDBOX';
 
+const envMode = 'SANDBOX';
 let windowAllowed = true;
 let showWeeklyQuestions = true;
 let detectedShiftWindow = 'AVULSO';
@@ -447,13 +446,19 @@ let computedRt = 480;
 let lastBand = 'GREEN';
 
 function applyEnvUi() {
-    document.getElementById('sandboxBanner').style.display = 'block';
-    document.getElementById('sandboxWindowGroup').style.display = 'block';
-    document.getElementById('btnSkipAudio').style.display = 'flex';
+    const sbBanner = document.getElementById('sandboxBanner');
+    const sbWinGroup = document.getElementById('sandboxWindowGroup');
+    const skipAudioBtn = document.getElementById('btnSkipAudio');
+    if (sbBanner) sbBanner.style.display = 'block';
+    if (sbWinGroup) sbWinGroup.style.display = 'block';
+    if (skipAudioBtn) skipAudioBtn.style.display = 'flex';
 }
 
 window.addEventListener('DOMContentLoaded', async () => {
-    document.getElementById('lblHeaderCompany').innerText = `${companyParam} • Check-in Anônimo & Escuta NR-05`;
+    const headerEl = document.getElementById('lblHeaderCompany');
+    if (headerEl) {
+        headerEl.innerText = `${companyParam} • Check-in Anônimo & Escuta NR-05`;
+    }
     applyEnvUi();
 
     const savedDept = sectorParam || localStorage.getItem('srt_rh_dept');
@@ -505,6 +510,13 @@ async function loadCompanyVoicePhrase() {
 async function checkServerWindow() {
     const banner = document.getElementById('windowBanner');
     const btn = document.getElementById('btnStartCheckin');
+
+    if (envMode === 'SANDBOX') {
+        windowAllowed = true;
+        showWeeklyQuestions = true;
+        btn.disabled = false;
+    }
+
     try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/check_checkin_window`, {
             method: 'POST',
@@ -519,21 +531,23 @@ async function checkServerWindow() {
             const rows = await res.json();
             const row = Array.isArray(rows) ? rows : rows;
             if (row) {
-                windowAllowed = Boolean(row.allowed);
+                windowAllowed = (envMode === 'SANDBOX') ? true : Boolean(row.allowed);
                 detectedShiftWindow = row.detected_window || 'AVULSO';
                 showWeeklyQuestions = Boolean(row.show_weekly_questions) || envMode === 'SANDBOX' || forceWeekly;
+
                 if (windowAllowed) {
                     banner.className = 'window-banner open';
-                    banner.innerHTML = `🟢 <b>Janela aberta (${detectedShiftWindow}):</b> ${row.next_window_hint}` +
+                    const hintText = row.next_window_hint || 'Testes liberados 24h no modo homologação.';
+                    banner.innerHTML = `🟢 <b>Janela aberta (${detectedShiftWindow}):</b> ${hintText}` +
                         (showWeeklyQuestions ? ' <br>📏 Inclui as réguas semanais de melhoria (1x/semana).' : '');
                     btn.disabled = false;
+                    return;
                 } else {
                     banner.className = 'window-banner blocked';
-                    banner.innerHTML = `⛔ <b>Produção fora do horário permitido:</b> ${row.next_window_hint}` +
-                        `<div style="margin-top:8px;"><button type="button" onclick="unlockSandboxWithPin()" style="background:#7e22ce; color:#fff; border:none; border-radius:8px; padding:7px 12px; font-size:11px; font-weight:800; cursor:pointer;">🧪 Entrar no Modo Teste Sem Travas (PIN)</button></div>`;
+                    banner.innerHTML = `⛔ <b>Produção fora do horário permitido:</b> ${row.next_window_hint || ''}`;
                     btn.disabled = true;
+                    return;
                 }
-                return;
             }
         }
     } catch (e) {
@@ -541,13 +555,13 @@ async function checkServerWindow() {
     }
 
     if (envMode === 'SANDBOX') {
+        windowAllowed = true;
         banner.className = 'window-banner open';
         banner.innerText = '🧪 Modo Teste Sem Travas ativo: testes liberados 24h.';
         btn.disabled = false;
     } else {
         banner.className = 'window-banner blocked';
-        banner.innerHTML = `⚠️ Não foi possível validar a janela no servidor.` +
-            `<div style="margin-top:8px;"><button type="button" onclick="unlockSandboxWithPin()" style="background:#7e22ce; color:#fff; border:none; border-radius:8px; padding:7px 12px; font-size:11px; font-weight:800; cursor:pointer;">🧪 Entrar no Modo Teste Sem Travas (PIN)</button></div>`;
+        banner.innerHTML = '⚠️ Não foi possível validar a janela no servidor.';
         btn.disabled = true;
     }
 }
@@ -571,7 +585,6 @@ function startCheckinFlow() {
         alert('Confirme o termo de participação facultativa e anônima.');
         return;
     }
-
     localStorage.setItem('srt_rh_dept', dept);
     document.getElementById('denSector').value = dept;
     sessionStartMs = performance.now();
@@ -588,7 +601,6 @@ function startCheckinFlow() {
         else submitTelemetryFinal();
         return;
     }
-
     showStep('stepVoz');
 }
 
@@ -614,7 +626,6 @@ async function runAudioTest() {
                 autoGainControl: false
             }
         });
-
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         const analyser = audioCtx.createAnalyser();
         audioCtx.createMediaStreamSource(audioStream).connect(analyser);
@@ -670,7 +681,6 @@ async function runAudioTest() {
                     skipBtn.style.display = 'flex';
                     return;
                 }
-
                 audioQualityOk = true;
                 btn.innerText = '✅ Captação Vocal Concluída';
                 setTimeout(() => showStep('stepInstruction'), 700);
@@ -724,24 +734,19 @@ function nextRound() {
         finishVisuomotor();
         return;
     }
-
     const isGo = roundPlan[currentRound];
     currentRound++;
     isRoundProcessing = false;
     document.getElementById('lblRound').innerText = `${currentRound} / ${totalRounds}`;
-
     const area = document.getElementById('gameArea');
     area.innerHTML = '';
-
     const el = document.createElement('div');
     el.className = 'target-shape ' + (isGo ? 'shape-go' : 'shape-nogo');
     el.innerHTML = isGo ? '<span>✓</span><span>GO!</span>' : '<span>✕</span><span>NO-GO!</span>';
-
     const maxX = Math.max(40, (area.clientWidth || 300) - 76);
     const maxY = Math.max(40, (area.clientHeight || 200) - 76);
     el.style.left = Math.max(10, Math.floor(Math.random() * maxX)) + 'px';
     el.style.top = Math.max(10, Math.floor(Math.random() * maxY)) + 'px';
-
     ballSpawnTime = performance.now();
 
     function handleHit(e) {
@@ -749,10 +754,8 @@ function nextRound() {
         if (isRoundProcessing) return;
         const rt = Math.round(performance.now() - ballSpawnTime);
         if (rt < 100) return;
-
         isRoundProcessing = true;
         if (ballTimer) { clearTimeout(ballTimer); ballTimer = null; }
-
         if (isGo) {
             reactionTimes.push(rt);
         } else {
@@ -765,7 +768,6 @@ function nextRound() {
 
     el.addEventListener('pointerdown', handleHit, { passive: false });
     area.appendChild(el);
-
     ballTimer = setTimeout(() => {
         if (isRoundProcessing) return;
         isRoundProcessing = true;
@@ -810,7 +812,6 @@ async function submitTelemetryFinal() {
     let weeklyPayload = {};
     const tags = [];
     document.querySelectorAll('#improvementGrid input[type="checkbox"]:checked').forEach(cb => tags.push(cb.value));
-
     const rngRest = document.getElementById('rngPreWeekRest');
     if (rngRest) {
         weeklyPayload = {
@@ -888,7 +889,6 @@ async function sendWhistleblowerReport() {
     const leader = document.getElementById('denLeaderRole').value.trim();
     const desc = document.getElementById('denDesc').value.trim();
     const box = document.getElementById('denResultBox');
-
     if (desc.length < 10) { alert('Descreva o relato com pelo menos 10 caracteres.'); return; }
 
     try {
@@ -911,10 +911,10 @@ async function sendWhistleblowerReport() {
             const code = await res.json();
             box.style.display = 'block';
             box.innerHTML = `<div style="padding:10px; border-radius:8px; background:rgba(16,185,129,0.15); border:1px solid #10b981; color:#bbf7d0;">
-✅ Relato registrado em sigilo absoluto!<br>
-<b>Protocolo anônimo: <span id="lblProtoCode" style="font-size:15px; color:#fff;">${code}</span></b><br>
-<button type="button" class="benefit-btn" onclick="navigator.clipboard && navigator.clipboard.writeText('${code}'); alert('Protocolo ${code} copiado!')">📋 Copiar Protocolo</button>
-</div>`;
+                ✅ Relato registrado em sigilo absoluto!<br>
+                <b>Protocolo anônimo: <span id="lblProtoCode" style="font-size:15px; color:#fff;">${code}</span></b><br>
+                <button type="button" class="benefit-btn" onclick="navigator.clipboard && navigator.clipboard.writeText('${code}'); alert('Protocolo ${code} copiado!')">📋 Copiar Protocolo</button>
+            </div>`;
             document.getElementById('denDesc').value = '';
         }
     } catch (e) {
