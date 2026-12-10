@@ -169,17 +169,17 @@ canvas.audio-canvas { width: 100%; height: 100%; display: block; }
     <button class="btn btn-secondary" onclick="openModal('helpModal')">❓ Como funciona o anonimato e seus direitos?</button>
 </div>
 
-<!-- PASSO 2: VOZ BRUTA (6 SEGUNDOS SEM AGC/SUPRESSÃO) -->
+<!-- PASSO 2: VOZ BRUTA (6 SEGUNDOS COM FILTRO PASSA-BANDA VOCAL) -->
 <div id="stepVoz" class="step">
     <h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:8px; font-size:15px;">🎙️ Captação Vocal (6 segundos)</h3>
     <p style="font-size:12px; text-align:center; color:var(--text-muted); margin-bottom:10px;">
-        Leia em voz natural no microfone (sem filtros automáticos de ganho):
+        Segure o aparelho a ~15 cm da boca e leia em tom natural:
     </p>
     <div id="lblVoicePhrase" style="background:var(--input-bg); padding:14px; border-radius:12px; text-align:center; font-weight:700; color:var(--accent-yellow-bright); margin-bottom:14px; border:1px solid var(--input-border); font-size:13px;">
         "Hoje começo o expediente com foco, calma e atenção no que importa."
     </div>
     <div class="audio-vis-box"><canvas id="audioCanvas" class="audio-canvas"></canvas></div>
-    <p id="audioHint" style="font-size:11px; text-align:center; color:var(--text-muted); margin-bottom:10px;"></p>
+    <p id="audioHint" style="font-size:11px; text-align:center; color:var(--text-muted); margin-bottom:10px; min-height:16px;"></p>
     <button id="btnRec" class="btn" onclick="runAudioTest()">🔴 Gravar Voz (6s)</button>
     <button id="btnSkipAudio" class="btn btn-secondary" style="display:none;" onclick="skipAudioAndContinue()">⏭️ Pular Áudio / Seguir com teste visuomotor →</button>
     <div class="meter-bar"><div class="meter-fill" id="progressAudio"></div></div>
@@ -529,7 +529,7 @@ async function checkServerWindow() {
         });
         if (res.ok) {
             const rows = await res.json();
-            const row = Array.isArray(rows) ? rows : rows;
+            const row = Array.isArray(rows) ? rows[0] : rows;
             if (row) {
                 windowAllowed = (envMode === 'SANDBOX') ? true : Boolean(row.allowed);
                 detectedShiftWindow = row.detected_window || 'AVULSO';
@@ -613,23 +613,55 @@ async function runAudioTest() {
 
     btn.disabled = true;
     btn.innerText = '🎙️ Gravando voz (6s)... Fale em tom natural';
-    hint.innerText = '';
+    hint.style.color = '#38bdf8';
+    hint.innerText = '📢 Aproxime o aparelho (~15 cm) e leia a frase.';
     progress.style.width = '0%';
     audioFrames = [];
     skipBtn.style.display = (envMode === 'SANDBOX') ? 'flex' : 'none';
 
+    const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
+    const audioCtx = new AudioCtxClass();
+    if (audioCtx.state === 'suspended') {
+        try { await audioCtx.resume(); } catch (_) {}
+    }
+
     try {
-        const audioStream = await navigator.mediaDevices.getUserMedia({
-            audio: {
-                echoCancellation: false,
-                noiseSuppression: false,
-                autoGainControl: false
-            }
-        });
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        let audioStream = null;
+        try {
+            audioStream = await navigator.mediaDevices.getUserMedia({
+                audio: {
+                    echoCancellation: false,
+                    noiseSuppression: true,
+                    autoGainControl: false,
+                    channelCount: 1
+                }
+            });
+        } catch (_) {
+            audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        }
+
+        if (audioCtx.state === 'suspended') {
+            await audioCtx.resume();
+        }
+
+        const sourceNode = audioCtx.createMediaStreamSource(audioStream);
+
+        const highpassFilter = audioCtx.createBiquadFilter();
+        highpassFilter.type = 'highpass';
+        highpassFilter.frequency.value = 85;
+        highpassFilter.Q.value = 0.707;
+
+        const lowpassFilter = audioCtx.createBiquadFilter();
+        lowpassFilter.type = 'lowpass';
+        lowpassFilter.frequency.value = 3400;
+        lowpassFilter.Q.value = 0.707;
+
         const analyser = audioCtx.createAnalyser();
-        audioCtx.createMediaStreamSource(audioStream).connect(analyser);
-        analyser.fftSize = 1024;
+        analyser.fftSize = 2048;
+
+        sourceNode.connect(highpassFilter);
+        highpassFilter.connect(lowpassFilter);
+        lowpassFilter.connect(analyser);
 
         const timeByteData = new Uint8Array(analyser.frequencyBinCount);
         const freqData = new Uint8Array(analyser.frequencyBinCount);
@@ -642,7 +674,7 @@ async function runAudioTest() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             const barWidth = canvas.width / 32;
             for (let i = 0; i < 32; i++) {
-                const barHeight = (freqData[i] / 255) * canvas.height * 0.9;
+                const barHeight = (freqData[i + 1] / 255) * canvas.height * 0.9;
                 ctx.fillStyle = '#38bdf8';
                 ctx.fillRect(i * barWidth, canvas.height - barHeight, barWidth - 2, barHeight);
             }
@@ -664,34 +696,80 @@ async function runAudioTest() {
             const rms = Math.sqrt(sumSq / timeByteData.length);
             audioFrames.push(Number(rms.toFixed(3)));
 
+            if (audioFrames.length >= 4 && audioFrames.length % 4 === 0) {
+                const recentAvg = audioFrames.slice(-4).reduce((a, b) => a + b, 0) / 4;
+                if (recentAvg < 0.8) {
+                    hint.style.color = '#fbbf24';
+                    hint.innerText = '📢 Volume baixo — aproxime o microfone (~15 cm).';
+                } else {
+                    hint.style.color = '#34d399';
+                    hint.innerText = '✅ Voz captada — continue lendo até completar os 6s.';
+                }
+            }
+
             if (elapsed >= VOICE_WINDOW_MS) {
                 clearInterval(timer);
                 if (animId) cancelAnimationFrame(animId);
                 audioStream.getTracks().forEach(t => t.stop());
-                audioCtx.close();
+                try { audioCtx.close(); } catch (_) {}
 
-                const speechFrames = audioFrames.filter(v => v > 5.0).length;
-                if (speechFrames < 8) {
+                const sortedAll = [...audioFrames].sort((a, b) => a - b);
+                const noiseFloor = sortedAll.length >= 10
+                    ? sortedAll[Math.floor(sortedAll.length * 0.20)]
+                    : 0;
+
+                const speechThreshold = Math.max(1.0, noiseFloor * 1.40);
+                const validFrames = audioFrames.filter(v => v > speechThreshold);
+
+                if (validFrames.length < 8) {
                     audioRetryCount++;
                     audioQualityOk = false;
                     audioFrames = [];
                     btn.disabled = false;
                     btn.innerText = '🔄 Áudio insuficiente — Tentar novamente (6s)';
-                    hint.innerText = 'Silêncio ou volume baixo detectado. Nenhum número foi inventado — repita ou siga sem voz.';
+                    hint.style.color = '#fbbf24';
+                    hint.innerText = noiseFloor > 4.0
+                        ? 'Muito ruído externo. Fale mais perto do microfone (~15 cm).'
+                        : 'Silêncio ou volume muito baixo detectado — repita ou siga sem voz.';
                     skipBtn.style.display = 'flex';
                     return;
                 }
+
+                const cleanedFrames = audioFrames.map(v => Math.max(0, v - noiseFloor * 0.75));
+                const cleanedValid = cleanedFrames.filter(v => v > Math.max(0.7, noiseFloor * 0.45));
+
+                if (cleanedValid.length < 8) {
+                    audioRetryCount++;
+                    audioQualityOk = false;
+                    audioFrames = [];
+                    btn.disabled = false;
+                    btn.innerText = '🔄 Voz abafada pelo ruído — Repita (6s)';
+                    hint.style.color = '#fbbf24';
+                    hint.innerText = 'Ruído de fundo forte. Aproxime o aparelho e leia com firmeza.';
+                    skipBtn.style.display = 'flex';
+                    return;
+                }
+
+                const meanValid = cleanedValid.reduce((a, b) => a + b, 0) / cleanedValid.length;
+                const gainFactor = meanValid < 15.0 ? (15.0 / meanValid) : 1.0;
+                audioFrames = cleanedFrames.map(v => Number((v * gainFactor).toFixed(3)));
+
                 audioQualityOk = true;
                 btn.innerText = '✅ Captação Vocal Concluída';
-                setTimeout(() => showStep('stepInstruction'), 700);
+                btn.className = 'btn btn-green';
+                hint.style.color = '#34d399';
+                hint.innerText = 'Áudio filtrado e calibrado com sucesso.';
+                setTimeout(() => showStep('stepInstruction'), 600);
             }
         }, 100);
     } catch (err) {
+        try { audioCtx.close(); } catch (_) {}
         audioRetryCount++;
         audioQualityOk = false;
         audioFrames = [];
         btn.disabled = false;
         btn.innerText = '🔄 Microfone bloqueado — Tentar novamente (6s)';
+        hint.style.color = '#fbbf24';
         hint.innerText = 'Microfone indisponível. Nenhuma nota simulada será gerada.';
         skipBtn.style.display = 'flex';
     }
@@ -938,7 +1016,7 @@ async function lookupProtocol() {
         });
         if (res.ok) {
             const rows = await res.json();
-            const row = Array.isArray(rows) ? rows : rows;
+            const row = Array.isArray(rows) ? rows[0] : rows;
             if (!row) { out.innerText = 'Protocolo não encontrado.'; return; }
             out.innerHTML = `<b>Status:</b> ${row.status}<br><b>Resposta do Comitê:</b> ${row.committee_public_reply || 'Em análise pelo Comitê de Ética.'}<br><b>Medida:</b> ${row.resolution_action || 'Aguardando conclusão.'}`;
         }
