@@ -273,7 +273,7 @@ background: rgba(56, 189, 248, 0.1);
 color: var(--accent-cyan);
 border: 1px solid rgba(56, 189, 248, 0.3);
 }
-.hint-box { font-size: 11px; text-align: center; color: var(--text-muted); margin-top: 6px; }
+.hint-box { font-size: 11px; text-align: center; color: var(--text-muted); margin-top: 6px; min-height: 16px; }
 .footer-brand { margin-top: 14px; text-align: center; font-size: 10.5px; color: var(--text-muted); }
 </style>
 </head>
@@ -352,7 +352,7 @@ Enquadre o rosto em local iluminado para conferência no CCO (sem leitura pupila
 <div id="stepVoz" class="step">
 <h3 style="text-align:center; color:var(--accent-cyan); margin-bottom:8px; font-size:15px;">🎙️ Captação Bioacústica da Voz (6s)</h3>
 <p style="font-size:12px; text-align:center; color:var(--text-muted); margin-bottom:10px;">
-Leia em voz firme e clara:
+Segure o aparelho a ~15 cm da boca e leia em voz firme:
 </p>
 <div style="background:var(--input-bg); padding:15px; border-radius:12px; text-align:center; font-weight:700; color:var(--accent-yellow-bright); margin-bottom:14px; border:1px solid var(--input-border); font-size:14px;">
 "Pronto para operar hoje com foco, energia e segurança."
@@ -719,7 +719,8 @@ const canvas = document.getElementById("audioCanvas");
 
 btn.disabled = true;
 btn.innerText = "🎙️ Captando voz (6s)... Fale a frase em tom firme!";
-hint.innerText = "";
+hint.style.color = "#38bdf8";
+hint.innerText = "📢 Aproxime o celular da boca (~15 cm) e leia em tom firme.";
 progress.style.width = "0%";
 audioFrames = [];
 skipBtn.style.display = "none";
@@ -734,7 +735,12 @@ try {
 let audioStream = null;
 try {
 audioStream = await navigator.mediaDevices.getUserMedia({
-audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true },
+audio: {
+echoCancellation: false,
+noiseSuppression: true,
+autoGainControl: false,
+channelCount: 1
+},
 });
 } catch (_) {
 audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -744,9 +750,24 @@ if (audioCtx.state === "suspended") {
 await audioCtx.resume();
 }
 
+const sourceNode = audioCtx.createMediaStreamSource(audioStream);
+
+const highpassFilter = audioCtx.createBiquadFilter();
+highpassFilter.type = "highpass";
+highpassFilter.frequency.value = 85;
+highpassFilter.Q.value = 0.707;
+
+const lowpassFilter = audioCtx.createBiquadFilter();
+lowpassFilter.type = "lowpass";
+lowpassFilter.frequency.value = 3400;
+lowpassFilter.Q.value = 0.707;
+
 const analyser = audioCtx.createAnalyser();
-audioCtx.createMediaStreamSource(audioStream).connect(analyser);
-analyser.fftSize = 1024;
+analyser.fftSize = 2048;
+
+sourceNode.connect(highpassFilter);
+highpassFilter.connect(lowpassFilter);
+lowpassFilter.connect(analyser);
 
 const timeByteData = new Uint8Array(analyser.frequencyBinCount);
 const freqData = new Uint8Array(analyser.frequencyBinCount);
@@ -759,7 +780,7 @@ analyser.getByteFrequencyData(freqData);
 ctx.clearRect(0, 0, canvas.width, canvas.height);
 const bw = canvas.width / 32;
 for (let i = 0; i < 32; i++) {
-const bh = (freqData[i] / 255) * canvas.height * 0.9;
+const bh = (freqData[i + 1] / 255) * canvas.height * 0.9;
 ctx.fillStyle = "#38bdf8";
 ctx.fillRect(i * bw, canvas.height - bh, bw - 2, bh);
 }
@@ -781,33 +802,69 @@ sumSq += v * v;
 const rms = Math.sqrt(sumSq / timeByteData.length);
 audioFrames.push(Number(rms.toFixed(3)));
 
+if (audioFrames.length >= 4 && audioFrames.length % 4 === 0) {
+const recentAvg = audioFrames.slice(-4).reduce((a, b) => a + b, 0) / 4;
+if (recentAvg < 1.0) {
+hint.style.color = "#fbbf24";
+hint.innerText = "📢 Volume muito baixo — aproxime o celular da boca (~15 cm).";
+} else {
+hint.style.color = "#34d399";
+hint.innerText = "✅ Voz captada — continue lendo até completar os 6s.";
+}
+}
+
 if (elapsed >= VOICE_WINDOW_MS) {
 clearInterval(timer);
 if (animId) cancelAnimationFrame(animId);
 audioStream.getTracks().forEach((t) => t.stop());
 try { audioCtx.close(); } catch (_) {}
 
-const validFrames = audioFrames.filter((v) => v > 1.2);
+const sortedAll = [...audioFrames].sort((a, b) => a - b);
+const noiseFloor = sortedAll.length >= 10
+? sortedAll[Math.floor(sortedAll.length * 0.20)]
+: 0;
+
+const speechThreshold = Math.max(1.2, noiseFloor * 1.45);
+const validFrames = audioFrames.filter((v) => v > speechThreshold);
+
 if (validFrames.length < 8) {
 audioRetries++;
 audioQualityOk = false;
 audioFrames = [];
 btn.disabled = false;
 btn.innerText = "🔄 Voz não identificada — Repita a leitura (6s)";
-hint.innerText = "Silêncio ou volume muito baixo. Fale mais próximo ao microfone.";
+hint.style.color = "#fbbf24";
+hint.innerText = noiseFloor > 4.0
+? "Muito ruído de rua. Proteja o microfone do vento e fale a ~15 cm."
+: "Silêncio ou volume muito baixo. Fale mais próximo ao microfone.";
 if (audioRetries >= 2) skipBtn.style.display = "flex";
 return;
 }
 
-const meanValid = validFrames.reduce((a, b) => a + b, 0) / validFrames.length;
-if (meanValid < 15.0) {
-const gainFactor = 15.0 / meanValid;
-audioFrames = audioFrames.map((v) => Number((v * gainFactor).toFixed(3)));
+const cleanedFrames = audioFrames.map((v) => Math.max(0, v - noiseFloor * 0.75));
+const cleanedValid = cleanedFrames.filter((v) => v > Math.max(0.8, noiseFloor * 0.45));
+
+if (cleanedValid.length < 8) {
+audioRetries++;
+audioQualityOk = false;
+audioFrames = [];
+btn.disabled = false;
+btn.innerText = "🔄 Voz abafada pelo ruído — Repita (6s)";
+hint.style.color = "#fbbf24";
+hint.innerText = "Ruído externo muito forte. Aproxime o aparelho da boca e leia firme.";
+if (audioRetries >= 2) skipBtn.style.display = "flex";
+return;
 }
+
+const meanValid = cleanedValid.reduce((a, b) => a + b, 0) / cleanedValid.length;
+const gainFactor = meanValid < 15.0 ? (15.0 / meanValid) : 1.0;
+audioFrames = cleanedFrames.map((v) => Number((v * gainFactor).toFixed(3)));
 
 audioQualityOk = true;
 btn.innerText = "✅ Captação Vocal Válida!";
 btn.className = "btn btn-green";
+hint.style.color = "#34d399";
+hint.innerText = "Áudio filtrado e calibrado para o CCO.";
 setTimeout(() => showStep("stepInstruction"), 500);
 }
 }, 100);
@@ -818,6 +875,7 @@ audioQualityOk = false;
 audioFrames = [];
 btn.disabled = false;
 btn.innerText = "🔄 Microfone bloqueado — Tentar novamente (6s)";
+hint.style.color = "#fbbf24";
 hint.innerText = "Microfone indisponível. Verifique as permissões do navegador.";
 skipBtn.style.display = "flex";
 }
